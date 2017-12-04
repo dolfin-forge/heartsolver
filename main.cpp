@@ -1,0 +1,582 @@
+// Copyright (C) 2005 Johan Hoffman.
+// Licensed under the GNU GPL Version 2.
+//
+// Modified by 
+//   Anders Logg 2005. 
+//   Matthias Aechtner 2008
+//   Jeannette Spuhler, 2009
+//
+// First added:  2008
+// Last changed: 2017-06-25
+//
+// A cG(1)cG(1) solver for the incompressible Navier-Stokes equations 
+//
+//     du/dt + u * grad u - nu * div grad u + grad p = f 
+//     div u = 0
+
+#include <fstream> 
+#include <iomanip>
+#include <stdlib.h>
+#include <sys/time.h>
+#include <dolfin/mesh/Face.h>
+#include <dolfin/fem/DirichletBC.h>
+#include <dolfin/mesh/BoundaryMesh.h>
+#include <dolfin/mesh/Vertex.h>
+#include <dolfin/mesh/Cell.h>
+#include <unicorn/NodeNormal.h>
+#include <unicorn/ErrorEstimate.h>
+#include <unicorn/init.h>
+#include <unicorn/util.h>
+
+#include "unicorn/BF.h"
+#include "Heart_Solver.h" // son of ALE solver and grandson of TimeDependentPDE 
+#include "Heart_Deformer.h" // calculates the new position of boundary nodes
+#include "heart.h" // contains all the parameters
+#include "SurfaceDistribution.h"
+
+using namespace dolfin;
+using namespace unicorn;
+
+//-----------------------------------------------------------------------------------------------------  
+void GetMinimumCellSize(Mesh& mesh, real& hmin)
+{
+  // Get minimum cell diameter                                                                                    
+  hmin = 1.0e6;
+  for (CellIterator cell(mesh); !cell.end(); ++cell)
+    {
+      if ((*cell).diameter() < hmin) hmin = (*cell).diameter();
+    }
+}
+//-----------------------------------------------------------------------------------------------------  
+//Define direction and magnitude of inflow during diastole
+class InflowProfile : public Function
+{
+public:
+  InflowProfile(Mesh& mesh, real& theta, real& phi, real& mag_velocity): Function(mesh){
+    this->mag=&mag_velocity;
+    this->thetaInflow = &theta; 
+    this->phiInflow = &phi; 
+  }
+  real* mag;
+  real* thetaInflow;
+  real* phiInflow;
+  //static real change;
+
+  void eval(real* values, const real* x) const
+  {
+    real change = 1; //M_PI/180;
+    
+    values[0] = (*mag)*cos(*phiInflow*change)*sin(*thetaInflow*change);
+    values[2] = (*mag)*sin(*phiInflow*change)*sin(*thetaInflow*change);
+    values[1] = (*mag)*cos(*thetaInflow*change);
+      }
+};
+
+
+//-----------------------------------------------------------------------------------------------------  
+void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit, 
+	      timeval& s_time, Mesh* structure_mesh)
+
+{
+  if(dolfin::MPI::processNumber() == 0)
+    dolfin_set("output destination", "terminal");
+  else
+    dolfin_set("output destination", "silent");
+
+ 
+  BoundaryMesh boundary_mesh;
+  boundary_mesh.init(mesh);
+  MeshFunction<dolfin::uint> sub_domains_facets(mesh, 2);
+  sub_domains_facets=0;
+  MeshFunction<dolfin::uint> sub_domains_nodes(mesh, 0);
+  sub_domains_nodes = 0;
+  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
+  std::vector<MeshFunction<double>* > velo_mesh_funcs_dist;
+  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist_new;
+  std::vector<MeshFunction<double>* > velo_mesh_funcs_dist_new;
+  dolfin::uint fix_point;
+  dolfin::uint fix_point_core;	
+
+  //to measure 
+  dolfin::uint mitral_point;
+  dolfin::uint mitral_point_core;	
+  
+  //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
+  Function boolbc;
+  Form* fform = new BFBilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
+  Vector mf;
+  boolbc.init(mesh, mf, *fform, 0);
+  boolbc.sync_ghosts();
+  
+  //testsurface sets a value to the vertex according to which domain the vertex belongs to
+  Function testsurface;
+  Vector testsurfacevec;
+  testsurface.init(mesh, testsurfacevec, *fform, 0);
+  testsurface.sync_ghosts();
+  Function backup;
+  Vector backupvec;
+  backup.init(mesh, backupvec, *fform, 0);
+  backup.sync_ghosts();
+
+  real centrum[DIM];
+  for(int i = 0;i<DIM; i++)
+    centrum[i]= 0.0;
+  dolfin_set("output destination", "terminal");
+  real hminlocal, hmin;
+  GetMinimumCellSize(mesh,hminlocal);
+  MPI_Barrier(dolfin::MPI::DOLFIN_COMM);  
+  
+  MPI_Allreduce(&hminlocal, &hmin, 1, MPI_DOUBLE,MPI_MIN, dolfin::MPI::DOLFIN_COMM);
+  if(dolfin::MPI::processNumber() == 0)
+    dolfin_set("output destination", "terminal");
+  else
+    dolfin_set("output destination", "silent");
+
+  message("hmin is %g", hmin);
+  //-----------------------------------------------------------------------------------------------------------------------
+  //Re-start the calculation, necessary information is defined for movement of the boundary and surface domains
+  if(chkp.restart()){
+    std::ifstream myfile("variables.txt");
+    std::string line; 
+    int i = 0;
+    std::vector<real> savevalue;
+    std::vector<real>::iterator it;
+    if (myfile.is_open())
+      {
+	while(std::getline(myfile, line)) {
+	  i++;
+	  std::stringstream linestream(line);
+	  getline(linestream, line);
+	  if(i<3)
+	    savevalue.push_back(atof(line.c_str()));
+	  else
+	    savevalue.push_back(atof(line.c_str()));
+	}
+      }
+    it=savevalue.begin();
+    fix_point = (int)*it;
+    it++;
+    fix_point_core = (int)*it;
+    it++;
+    for(int k =0; k<DIM; k++){
+      centrum[k]=*it;
+      it++;
+    }
+    mitral_point = (int)*it;
+    it++;
+    mitral_point_core = (int)*it;
+    it++;
+    if (dolfin::MPI::processNumber() == 0){
+      message("fix_point %d", fix_point);
+      message("fix_point_core %d", fix_point_core);
+      message("centrum %g", centrum[0]);
+      message("centrum %g", centrum[1]);
+      message("centrum %g", centrum[2]);
+    }
+    for (int i = 0; i < NO_SAMPLES; ++i) {
+      for (int j = 0; j < DIM; ++j) {
+	surf_mesh_funcs_dist.push_back(new MeshFunction<double>(mesh, 0));
+	velo_mesh_funcs_dist.push_back(new MeshFunction<double>(mesh, 0));
+      }
+    }
+    
+
+      for (int i = 0; i < NO_SAMPLES; ++i) {
+      int m = i+NO_SAMPLES;
+      MeshFunction<double> movevertes(mesh, 0);
+      real value = 0.0;
+      dolfin::uint number = 1;
+      dolfin::uint gi=0;
+      BoundaryMesh ib;
+      ib.init(mesh);
+      MeshFunction<dolfin::uint>* vertex_map_boundary = ib.data().meshFunction("vertex map");
+    
+      for (int j = 0; j < DIM; ++j) {
+	std::stringstream buf_osstr;
+	std::stringstream surf_file_name;
+	int k =(i)*DIM+j;
+	buf_osstr <<std::setfill('0') << std::setw(6)<<k;
+	surf_file_name<< "surf_nodes_mesh_func" <<buf_osstr.str() << ".bin";
+	
+	File surfbin(surf_file_name.str());
+	*surf_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j] = 0.0;
+	surfbin >> (*surf_mesh_funcs_dist[k]);//movevertes;//
+	std::stringstream velo_file_name;
+	velo_file_name<< "velo_nodes_mesh_func" <<buf_osstr.str() <<".bin";
+	File velobin(velo_file_name.str());
+	*velo_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j] = 0.0;
+	velobin >> (*velo_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j]);
+      }
+    }
+    File surface_file("surface000000.bin");
+    surface_file>>testsurface;
+    testsurface.sync_ghosts();
+    File boolbc_file("boundary000000.bin");
+    boolbc_file>>boolbc;
+    boolbc.sync_ghosts();
+
+    //preparemesh
+    MeshFunction<dolfin::uint> cell_subdomains_marker(mesh);
+    cell_subdomains_marker.init(mesh.topology().dim());
+    cell_subdomains_marker = 0;
+    BoundaryMesh bmesh(mesh);
+    // convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
+    if(bmesh.numCells()){
+      MeshFunction<dolfin::uint>* vertex_map = bmesh.data().meshFunction("vertex map");
+      MeshFunction<dolfin::uint>* cell_map = bmesh.data().meshFunction("cell map");
+      real value = 0.0;
+      dolfin::uint number = 1;
+      dolfin::uint gi=0;
+      for (CellIterator facet(bmesh); !facet.end(); ++facet) {
+	int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
+	for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) {
+	  gi=(mesh.distdata().get_global(vertex_map->get(vertex->index()),0));
+	  testsurface.vector().get(&value, number,&gi);
+	  markers[int(value)] += 1;
+	}
+	
+	for (int i = 0; i < NO_SUBDOMAINS+1; ++i) 
+	  if (markers[SUB_DOMAIN_PRIORITIES[i]]) {
+	    sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[i]);
+	    Facet fc(mesh, cell_map->get(facet->index()));
+	    Cell cc(mesh, fc.entities(mesh.topology().dim())[0]);
+	    cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[i]);
+	    if(i == 0){
+	      if(markers[SUB_DOMAIN_PRIORITIES[i]]<3){
+		sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[1]);
+		cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[1]);
+	      }
+	    }
+	    break;
+	  }
+      }
+    }
+  }
+  //-----------------------------------------------------------------------------------------------------------------------
+  //Define the surface domaines and movement for the refined mesh
+  else{
+    
+    MeshFunction<dolfin::uint> cellfunction(mesh, 2);
+    
+    SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
+    if (dolfin::MPI::processNumber() == 0){
+      message("fix_point %d", fix_point);
+      message("fix_point_core %d", fix_point_core);
+      message("mitral_point %d", mitral_point);
+      message("mitral_point_core %d", mitral_point_core);
+      message("centrum %g", centrum[0]);
+      message("centrum %g", centrum[1]);
+      message("centrum %g", centrum[2]);
+    }
+  
+    File surface_file("surface.bin");
+    surface_file<<testsurface;
+    File boolbc_file("boundary.bin");
+    boolbc_file<<boolbc;
+
+
+    std::stringstream surf_file_name;
+    std::stringstream velo_file_name;
+
+    surf_file_name<< "surf_nodes_mesh_func.bin";
+    velo_file_name<< "velo_nodes_mesh_func.bin";
+    File surfbin(surf_file_name.str());
+    File velobin(velo_file_name.str());
+    for (int i = 0; i < NO_SAMPLES; ++i) {
+      int m = i+NO_SAMPLES;
+      for (int j = 0; j < DIM; ++j) {
+	std::stringstream buf_osstr;
+	int k = (i)*DIM+j;
+	
+	surfbin << (*surf_mesh_funcs_dist[k]);
+	
+	velobin << (*velo_mesh_funcs_dist[k]);
+
+      }
+      
+    }
+
+  }
+
+  //-----------------------------------------------------------------------------------------------------------------------
+  //scale the model such that the volume mesh is in dm
+  if(!chkp.restart()){
+    for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
+      Vertex v(mesh, vertex->index());
+      for (int j = 0; j < DIM; ++j){ 
+	v.x()[j] = scale*v.x()[j];
+      }
+    }
+  }
+   
+   GetMinimumCellSize(mesh,hminlocal);
+   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);  
+   
+   MPI_Allreduce(&hminlocal, &hmin, 1, MPI_DOUBLE,MPI_MIN, dolfin::MPI::DOLFIN_COMM);
+
+
+  if (dolfin::MPI::processNumber() == 0)
+    message("fix point set in main %d", fix_point);
+  //-----------------------------------------------------------------------------------------------------------------------
+  //Set initial and boundary condition
+  Function f(mesh, 0.0);//source function
+ 
+  // Boundary condition for momentum equation 
+  MBC_Function bcf_mom_wall(mesh);
+  MBC_Function bcf_mom_in(mesh);
+
+  //Inflow profile, theta and phi are set arbitrarily here. They are adjusted during the simulation such that the inflow is perpendicular to the inflow area (averaged)
+  real theta = 160.0;
+  real change = M_PI/180;
+  real phi_inflow =60.0;
+  real mag_velocity = 0;
+  InflowProfile bcf_mom_inflow(mesh,theta, phi_inflow,mag_velocity);
+
+  // Boundary condition for continuity equation 
+
+  Function bcf_con(mesh, 0.0);
+ 
+  // load the boundary marker for the sub domains: inflow, outflow, wall
+  dolfin_debug("sub domains assigned");
+  // create BC for Systole
+  //Momentum equation
+  DirichletBC bc_mom0(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
+  DirichletBC bc_mom1_1(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
+  //Continuity equation
+  DirichletBC bc_con0_1_outflow(bcf_con, sub_domains_facets, OUTFLOW_BOUNDARY);
+
+  // create BC for Diastole
+  //Momentum equation
+  DirichletBC bc_mom1_2(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
+  DirichletBC bc_mom1_3(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);//inflow bc
+  //Continuity equation
+  DirichletBC bc_con0_2(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
+ 
+
+  //BC for isovolumetric phase not created in this version. Thus 2 could be enough instead of 3
+  Array<BoundaryCondition*> bc_mom[3]; 
+  Array<BoundaryCondition*> bc_con[3];
+  //BC for Systole
+  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom0);//wall
+  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom1_1);//inflow
+  bc_con[CONTRACTION_PHASE].push_back(&bc_con0_1_outflow);//outflow
+
+ //BC for Diastole
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom0);//wall
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom1_2); //outflow
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom1_3); //inflow
+  bc_con[EXPANSION_PHASE].push_back(&bc_con0_2);//inflow
+
+  //-----------------------------------------------------------------------------------------------------------------------
+  //Define the functions for the movement of the boundary (position and velocity for the vertices at the time points
+  Mesh fake(mesh); 
+  Heart_Deformer heart_def(fake, surf_mesh_funcs_dist, velo_mesh_funcs_dist);
+  std::vector<Function*> testmesh;
+  std::vector<Function *>func;
+  std::vector<Vector*> testvec;
+
+  std::vector<Function*> testmeshNEW;
+  std::vector<Function *>funcNEW;
+  std::vector<Vector*> testvecNEW;
+
+  for (int l = 0; l<DIM; l++){
+    testmesh.push_back(new Function); 
+    testvec.push_back(new Vector);
+    testmesh[l]->init(fake, *testvec[l], *fform, 0);
+    testmesh[l]->vector().zero();
+    testmesh[l]->sync_ghosts();
+  }
+
+  for (int l = 0; l<DIM+1; l++){
+    testmeshNEW.push_back(new Function); 
+    testvecNEW.push_back(new Vector);
+    testmeshNEW[l]->init(fake, *testvecNEW[l], *fform, 0);
+    testmeshNEW[l]->vector().zero();
+    testmeshNEW[l]->sync_ghosts();
+  }
+  
+  real value = 0.0;
+  uint number = 1;
+  uint gi=0;
+  uint gi_neighbor; 
+  real vertexvalue = 0.0;
+  real vertexnumber = 0.0;
+  for (int i = 0; i < NO_SAMPLES; ++i) {
+    for (int j = 0; j < DIM; ++j) {
+      surf_mesh_funcs_dist_new.push_back(new MeshFunction<double>(fake, 0));
+      velo_mesh_funcs_dist_new.push_back(new MeshFunction<double>(fake, 0));
+    }
+  }
+  
+  MeshFunction<dolfin::uint> colors;
+  colors.init(fake,fake.topology().dim());
+  colors=dolfin::MPI::processNumber();
+  double intervals[NO_SAMPLES];
+
+  for (int i = 0; i < NO_SAMPLES; ++i)
+    intervals[i] = (sample_times[i+1] - sample_times[i])/1000.0;
+  for(int k = 0; k<NO_SAMPLES; k++){
+    heart_def.Mupdate(sample_times[k]*0.001, boolbc, testmesh);
+    for (int l = 0; l<DIM+1; l++){
+      testmeshNEW[l]->vector().zero();
+    }
+    for (VertexIterator vertex(fake); !vertex.end(); ++vertex){
+      {
+	gi=(fake.distdata().get_global(vertex->index(),0));
+	testsurface.vector().get(&value, number,&gi);
+	if(value>0.0)
+	  {
+	    for (VertexIterator v(*vertex); !v.end(); ++v){
+	      gi_neighbor=(fake.distdata().get_global(v->index(),0));
+	      boolbc.vector().get(&value, number,&gi_neighbor);
+	      if(value){
+		real num_value = 1.0; 
+		testmeshNEW[DIM]->vector().add(&num_value, number,&gi);
+		for (int i = 0; i < DIM; i++)
+		  testmeshNEW[i]->vector().add(&v->x()[i], number,&gi);
+	      }
+	  }
+	  }
+      }
+    }
+    
+    
+    for (int l = 0; l<DIM+1; l++){
+      testmeshNEW[l]->vector().apply();
+      testmeshNEW[l]->sync_ghosts();
+    }
+    
+    for (VertexIterator v(fake); !v.end(); ++v){
+      Vertex vertex(fake,  v->index());
+      gi=(fake.distdata().get_global(vertex.index(),0));
+      testsurface.vector().get(&value, number,&gi);
+      if (!fake.distdata().is_ghost(vertex.index(), 0)) 
+	{
+	  testmeshNEW[DIM]->vector().get(&vertexnumber, number,&gi);
+	  for (int i = 0; i < DIM; ++i) {
+	    testmeshNEW[i]->vector().get(&vertexvalue, number,&gi);
+	    vertex.x()[i] = vertexvalue/vertexnumber;
+	    testmeshNEW[i]->vector().set(&vertex.x()[i], number,&gi);
+	  }
+	}
+  }
+    
+    for (int l = 0; l<DIM; l++){
+      testmeshNEW[l]->vector().apply();
+      testmeshNEW[l]->sync_ghosts();
+    }  
+    
+    for (VertexIterator v(fake); !v.end(); ++v){
+      Vertex vertex(fake,  v->index());
+      gi=(fake.distdata().get_global(vertex.index(),0));
+      boolbc.vector().get(&value, number,&gi);
+      if(value){
+	if((fake.distdata().is_ghost(vertex.index(), 0))){
+	  for (int i = 0; i < DIM; ++i) {
+	    testmeshNEW[i]->vector().get(&vertexvalue, number,&gi);
+	    vertex.x()[i] = vertexvalue;
+	  }
+	}
+      }
+    }
+
+    
+    int m = k+NO_SAMPLES;
+    if (k==0){
+      for (int j = 0; j < DIM; ++j){
+	for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
+	  gi=(fake.distdata().get_global(vertex->index(),0));
+	  boolbc.vector().get(&value, number,&gi);
+	  if(value){
+	    (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*surf_mesh_funcs_dist[DIM*((m)%NO_SAMPLES)+j]->get(vertex->index());
+	  }
+	  else
+	    (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = 0.0;
+	}
+      }
+    }
+    
+    for (int j = 0; j < DIM; ++j){
+      for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
+	gi=(fake.distdata().get_global(vertex->index(),0));
+	boolbc.vector().get(&value, number,&gi);
+	if(value){
+	  testmeshNEW[j]->vector().get(&vertexvalue, number,&gi);
+	  (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*vertexvalue;
+	}
+	else
+	  (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = 0.0;
+      }
+    }
+  }
+  for(int k = 0; k<NO_SAMPLES; k++){
+    int m = k+NO_SAMPLES;
+    double mmm1 = 1/intervals[(m-1)%NO_SAMPLES];
+    double mp1m = 1/intervals[m%NO_SAMPLES];
+    
+    for (int j = 0; j < DIM; ++j) {
+      velo_mesh_funcs_dist_new.push_back(new MeshFunction<double>(fake, 0));
+      for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
+	(*(velo_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
+	  * (  (mmm1 - mp1m) * (*(surf_mesh_funcs_dist_new[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
+	       + (-mmm1)       * (*(surf_mesh_funcs_dist_new[DIM*((m-1)%NO_SAMPLES)+j]))(*vertex)
+	       + (mp1m)        * (*(surf_mesh_funcs_dist_new[DIM*((m+1)%NO_SAMPLES)+j]))(*vertex));
+      }
+    }
+    
+    
+  }
+  Heart_Deformer heart_def_new(mesh, surf_mesh_funcs_dist_new, velo_mesh_funcs_dist_new);
+  //-----------------------------------------------------------------------------------------------------------------------
+  Function U;
+  Function U0(mesh, 0.0);
+  
+  real l = 1.0;
+  while (floor((hmin)*l)<1.0){
+    l=l*10;
+  }
+  
+  real time_step_size=1.0/l;
+  const real T = sample_times[NO_SAMPLES]*0.001;  // time for one cycle in seconds
+  message("timestep: %f, final T %f", time_step_size, T);  
+  
+  Heart_Solver pde(U, U0,mesh, &bc_mom[0], &bc_con[0], f, BLOOD_VISCOSITY, BLOOD_DENSITY,time_step_size, T*double(NO_CYCLES), heart_def_new, bcf_mom_wall, bcf_mom_in,boundary_mesh, sub_domains_nodes, fix_point, fix_point_core, boolbc, testsurface, centrum, chkp,mag_velocity, sub_domains_facets, mitral_point,mitral_point_core, phi_inflow, theta); 
+  
+    dolfin_set("PDE reassemble matrix",true);  
+    // and GO!
+    pde.solve(U,U0);
+    
+    for (int i = 0; i < DIM*NO_SAMPLES; ++i){
+      delete surf_mesh_funcs_dist[i];
+      delete velo_mesh_funcs_dist[i];
+      delete surf_mesh_funcs_dist_new[i];
+      delete velo_mesh_funcs_dist_new[i];
+    }
+    
+  }
+
+int main(int argc, char* argv[])
+{
+  dolfin_init(argc, argv);
+  timeval s_time;
+  gettimeofday(&s_time, NULL);
+  Checkpoint chkp;
+  int iter = 0;
+  long w_limit = 0;
+  dolfin_set("Mesh read in serial", false);
+
+  Mesh mesh;
+  Mesh* structure_mesh;
+  unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
+
+  const std::string output_format = dolfin_get("output_format");  
+  if(output_format == "vtk")
+    dolfin_set("solution file name","solution.pvd");
+  else if(output_format == "binary")
+    dolfin_set("solution file name","solution.bin"); 
+
+  unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve);
+  
+  dolfin_finalize();
+  return 0;
+}

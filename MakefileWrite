@@ -1,0 +1,51 @@
+CFLAGS  = `pkg-config --cflags unicorn` -I./  -I../ -g  #frida: why compile with debug?
+LIBS    = `pkg-config --libs unicorn` 
+CXX     = `pkg-config --variable=compiler dolfin`
+
+TARGETS = write
+
+all: $(TARGETS)
+
+install:
+
+clean:
+	-rm -f *.o core *.core $(TARGETS)
+
+$(TARGETS):
+	$(CXX) $(CFLAGS) WriteFile.cpp $(LIBS) -o $@
+
+
+.cpp.o:
+	$(CXX) $(CFLAGS) -c $< 
+
+
+rmout:
+	rm -f *.vtu *.pvd *.pvtu
+
+
+
+
+
+
+
+
+
+
+
+#clean:
+	#-rm -f *.o core *.core $(OBJECTS) $(TARGETS)
+
+#forms:	$(FORM_SRC)
+	#$(MAKE) -C unicorn/
+
+#TARGETS = mark
+#SRC = SurfaceDistribution.cpp Heart_Deformer.cpp
+#FORM_SRC = unicorn/Error.cpp unicorn/BF.cpp
+
+#FORM_OBJ = ${FORM_SRC:.cpp=.o}
+#OBJECTS = ${SRC:.cpp=.o}
+
+
+#solver: $(OBJECTS)
+
+
