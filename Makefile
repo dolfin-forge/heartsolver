@@ -4,9 +4,7 @@ CXX     = `pkg-config --variable=compiler dolfin`
 
 TARGET  = heart
 FORM_SRC =  unicorn/BF.cpp unicorn/MeanPressure.cpp  unicorn/NavierStokesPressure3D.cpp unicorn/NavierStokes3D.cpp 
-
-
-SOLVER_SRC =  MBC_Function.cpp FormFactory.cpp Heart_Deformer.cpp  ALESolver.cpp SurfaceDistribution.cpp 
+SOLVER_SRC =  Leaflet.cpp MitralValve.cpp InflowProfile.cpp MBC_Function.cpp FormFactory.cpp Heart_Deformer.cpp  ALESolver.cpp SurfaceDistribution.cpp 
 
 FORM_OBJ = ${FORM_SRC:.cpp=.o}
 OBJECTS = ${SOLVER_SRC:.cpp=.o}
