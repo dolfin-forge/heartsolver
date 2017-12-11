@@ -27,10 +27,10 @@ namespace dolfin
 
       private:
 
-        // real ic_center[3]; // Center of intercommissural (IC) axis
+        real ic_center[3]; // Center of intercommissural (IC) axis
 
-        Leaflet anterior_leaflet;
-        Leaflet posterior_leaflet;
+        Leaflet anterior_leaflet; // Knows about anterior short axis
+        Leaflet posterior_leaflet; // Knows about posterior short axis
     };
   }
 }
