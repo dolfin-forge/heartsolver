@@ -31,7 +31,7 @@ void InflowProfile::eval(real* values, const real* x) const
   if(mitral_valve)
   {
     // There is a mitral valve object defining the opening 
-    isopen = mitral_valve->isOpen(x, t);
+    isopen = mitral_valve->isOpen(x);
   }
 
   real change = 1; // M_PI / 180;

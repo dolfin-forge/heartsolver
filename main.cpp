@@ -35,6 +35,8 @@
 #include "SurfaceDistribution.h"
 #include "InflowProfile.h"
 
+#include "leaflet_motion.h"
+
 using namespace dolfin;
 using namespace unicorn;
 
@@ -47,7 +49,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   else
     dolfin_set("output destination", "silent");
 
-
+  // Define the heart (geometry) 
   BoundaryMesh boundary_mesh;
   boundary_mesh.init(mesh);
   MeshFunction<dolfin::uint> sub_domains_facets(mesh, 2);
@@ -59,7 +61,23 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   std::vector<MeshFunction<double>* > surf_mesh_funcs_dist_new;
   std::vector<MeshFunction<double>* > velo_mesh_funcs_dist_new;
   dolfin::uint fix_point;
-  dolfin::uint fix_point_core;	
+  dolfin::uint fix_point_core;
+
+  // Define time dependent opening of the mitral valve
+  // TODO: update when the simulation is restarted from a checkpoint?
+  real ic_axis_center[3]  = {0.0}; // TODO
+  real ic_axis_dir[3]     = {0.0}; // TODO
+
+  Leaflet anterior_leaflet(&(ic_axis_center[0]), &anteriorLeafletShortAxisLength);
+  Leaflet posterior_leaflet(&(ic_axis_center[0]), &posteriorLeafletShortAxisLength);
+
+  MitralValve mitral_valve(
+      anterior_leaflet, 
+      posterior_leaflet, 
+      0.0,
+      ic_axis_center, 
+      ic_axis_dir, 
+      mesh);
 
   //to measure 
   dolfin::uint mitral_point;
@@ -85,7 +103,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   real centrum[DIM];
   for(int i = 0;i<DIM; i++)
     centrum[i]= 0.0;
-  
+
   dolfin_set("output destination", "terminal");
   real hminlocal, hmin;
   getMinimumCellSize(mesh,hminlocal);
@@ -218,7 +236,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     }
   }
   //-----------------------------------------------------------------------------------------------------------------------
-  //Define the surface domaines and movement for the refined mesh
+  //Define the surface domains and movement for the refined mesh
   else{
 
     MeshFunction<dolfin::uint> cellfunction(mesh, 2);
@@ -297,7 +315,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   real mag_velocity = 0;
   real t = 0.0;
   InflowProfile bcf_mom_inflow(mesh,theta, phi_inflow,mag_velocity, t);
-  
+
   // Boundary condition for continuity equation 
 
   Function bcf_con(mesh, 0.0);
@@ -507,11 +525,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   message("timestep: %f, final T %f", time_step_size, T);  
 
   Heart_Solver pde(U, U0,mesh, &bc_mom[0], &bc_con[0], f, BLOOD_VISCOSITY,
-  BLOOD_DENSITY,time_step_size, T*double(NO_CYCLES), heart_def_new,
-  bcf_mom_wall, bcf_mom_in,boundary_mesh, sub_domains_nodes, fix_point,
-  fix_point_core, boolbc, testsurface, centrum, chkp,mag_velocity,
-  sub_domains_facets, mitral_point,mitral_point_core, phi_inflow, theta,
-  bcf_mom_inflow); 
+      BLOOD_DENSITY,time_step_size, T*double(NO_CYCLES), heart_def_new,
+      bcf_mom_wall, bcf_mom_in,boundary_mesh, sub_domains_nodes, fix_point,
+      fix_point_core, boolbc, testsurface, centrum, chkp,mag_velocity,
+      sub_domains_facets, mitral_point,mitral_point_core, phi_inflow, theta,
+      bcf_mom_inflow, mitral_valve); 
 
   dolfin_set("PDE reassemble matrix",true);  
   // and GO!

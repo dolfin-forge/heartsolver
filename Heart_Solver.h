@@ -53,7 +53,8 @@ namespace dolfin {
           dolfin::uint& mitral_point_core, 
           real& phi, 
           real& theta, 
-          InflowProfile &inflow_profile) : 
+          InflowProfile &inflow_profile, 
+          MitralValve &mitral_valve) : 
             ALESolver(mesh,
                 U, 
                 U0,
@@ -79,6 +80,7 @@ namespace dolfin {
                 mitral_point,
                 mitral_point_core, phi, theta),
                 inflow_profile(inflow_profile),
+                mitral_valve(mitral_valve),
                 volume_out("volume.m"),
                 sub_domains_nodes_solver(sub_domains_nodes),
                 bc_mom_heart(bc_mom), 
@@ -140,7 +142,7 @@ namespace dolfin {
 
         // Update InflowProfile with current time and phase
         double s_since_cycle_start = ms_since_cycle_start / 1000.0;
-        inflow_profile.setTime(s_since_cycle_start); 
+        // inflow_profile.setTime(s_since_cycle_start); 
         
         //bc() = bc_mom_heart[phase]; //bc() function with TimeDependentSolver to assign correct BC to TimeDependentSolver
 
@@ -160,7 +162,11 @@ namespace dolfin {
       }
 
       Function bcf_mom;
-      InflowProfile &inflow_profile; // For update of a time dependent inflow profile (Frida)
+      InflowProfile inflow_profile;   // For update of a time dependent 
+                                      // inflow profile (Frida)
+      MitralValve mitral_valve;       // For representation of the time
+                                      // dependent open part of the mitral 
+                                      // valve (Frida)
 
       std::ofstream volume_out;
       std::vector<double> volumes;

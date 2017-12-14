@@ -8,9 +8,17 @@
 using namespace dolfin;
 using namespace dolfin::unicorn;
 
-Leaflet:: Leaflet()
+
+Leaflet::Leaflet(
+    const real* ic_axis_center,
+    real (*calcShortAxisLength)(const real &t))
 {
-  // TODO
+  for(int i = 0; i < 3; i++)
+  {
+    *(this->center + i) = *(ic_axis_center + i);  
+  }
+
+  this->calcShortAxisLength = calcShortAxisLength;
 }
 
 
@@ -25,9 +33,9 @@ bool Leaflet::encapsulates(const real *x, const real &t) const
   }
   else 
   {
-    // Check if x is inside the geometrical shape (currently ellipse) defining
+    // Check if x is pointIsInside the geometrical shape (currently ellipse) defining
     // the leaflet
-    return openingIntersects(x, t);
+    return pointIsInsideOpening(x, t);
   }
 }
 
@@ -44,25 +52,25 @@ bool Leaflet::forecloses(const real *x, const real &t) const
   {
     // Check if x is outside the geometrical shape (currently ellipse) defining
     // the leaflet
-    return !openingIntersects(x, t);
+    return !pointIsInsideOpening(x, t);
   }
 }
 
-bool Leaflet::openingIntersects(const real *x, const real &t) const 
+bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const 
 {
   // Assume that the leaflet curvature and the IC axis enclose a half-ellipse
   // with center in the center of the IC axis
   // Assume it is known that x is on the same side of the IC axis as the 
   // half-ellipse
-  
+
   // TODO: translate coordinates
   real x_local[2];
   real center_local[2];
 
   return (x_local[0] - center_local[0]) * (x_local[0] - center_local[0]) + 
-         (x_local[1] - center_local[1]) * (x_local[1] - center_local[1]) < 1.0; 
+    (x_local[1] - center_local[1]) * (x_local[1] - center_local[1]) < 1.0; 
 
- }
+}
 
 void Leaflet::calcShortAxisEndPoint(real *p, const real &t) const
 {
