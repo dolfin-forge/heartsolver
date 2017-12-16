@@ -78,7 +78,8 @@ namespace dolfin {
                 mag_velocity,
                 sub_domains_facets, 
                 mitral_point,
-                mitral_point_core, phi, theta),
+                mitral_point_core, phi, theta,
+                inflow_profile),
                 inflow_profile(inflow_profile),
                 mitral_valve(mitral_valve),
                 volume_out("volume.m"),
@@ -96,12 +97,8 @@ namespace dolfin {
 
       void preparestep()
       {
-        message("HeartSolver::prepareStep...\n");
         ALESolver::preparestep();
-        message("Done.\n");
-        message("HeartSolver::checkBC\n");
         check_BC(t);	  
-        message("Done.\n");
         MPI_Barrier(dolfin::MPI::DOLFIN_COMM); 
         //	  ALESolver::computeAlpha(sub_domains_nodes_solver);
       }
@@ -152,6 +149,8 @@ namespace dolfin {
         message("phase: %d time: %g", phase, t);
         return phase;
       }
+
+
       void save(Function& U, real t)
       {
         ALESolver::save(U, t);
@@ -162,11 +161,14 @@ namespace dolfin {
       }
 
       Function bcf_mom;
-      InflowProfile inflow_profile;   // For update of a time dependent 
+      InflowProfile& inflow_profile;  // For update of a time dependent 
                                       // inflow profile (Frida)
-      MitralValve mitral_valve;       // For representation of the time
+                                      // TODO: reference? Problem with copy
+                                      // constructor
+      MitralValve& mitral_valve;      // For representation of the time
                                       // dependent open part of the mitral 
                                       // valve (Frida)
+                                      // TODO: reference?
 
       std::ofstream volume_out;
       std::vector<double> volumes;

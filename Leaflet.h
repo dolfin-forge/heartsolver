@@ -4,8 +4,8 @@
 //
 // Author: Frida Svelander
 //
-// First added: 2017-12-20
-// Last changed: 2017-12-20
+// First added: 2017-12-10
+// Last changed: 2017-12-14
 
 #ifndef __LEAFLET_H
 #define __LEAFLET_H

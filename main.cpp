@@ -65,8 +65,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Define time dependent opening of the mitral valve
   // TODO: update when the simulation is restarted from a checkpoint?
-  real ic_axis_center[3]  = {0.0}; // TODO
-  real ic_axis_dir[3]     = {0.0}; // TODO
+  real ic_axis_center[3]  = {-0.0513099, 1.05611, 0.0323523}; // TODO
+  real ic_axis_dir[3]     = {1.0, 0.0, 0.0}; // TODO
 
   Leaflet anterior_leaflet(&(ic_axis_center[0]), &anteriorLeafletShortAxisLength);
   Leaflet posterior_leaflet(&(ic_axis_center[0]), &posteriorLeafletShortAxisLength);
@@ -300,56 +300,76 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   if (dolfin::MPI::processNumber() == 0)
     message("fix point set in main %d", fix_point);
-  //-----------------------------------------------------------------------------------------------------------------------
-  //Set initial and boundary condition
-  Function f(mesh, 0.0);//source function
 
-  // Boundary condition for momentum equation 
+  /////////////////////////////////////////////////////////////////////////////
+  // Set initial and boundary conditions 
+  ///////////////////////////////////////////////////////////////////////////// 
+
+  Function f(mesh, 0.0); // Source function
+
+  // Boundary conditions for momentum equation 
   MBC_Function bcf_mom_wall(mesh);
   MBC_Function bcf_mom_in(mesh);
 
-  //Inflow profile, theta and phi are set arbitrarily here. They are adjusted during the simulation such that the inflow is perpendicular to the inflow area (averaged)
-  real theta = 160.0;
-  real change = M_PI/180;
-  real phi_inflow =60.0;
-  real mag_velocity = 0;
-  real t = 0.0;
-  InflowProfile bcf_mom_inflow(mesh,theta, phi_inflow,mag_velocity, t);
-
   // Boundary condition for continuity equation 
-
   Function bcf_con(mesh, 0.0);
 
-  // load the boundary marker for the sub domains: inflow, outflow, wall
+  // Inflow profile, theta and phi are set arbitrarily here. 
+  // They are adjusted during the simulation such that the inflow is 
+  // perpendicular to the inflow area (averaged)
+  real theta = 160.0;
+  real change = M_PI/180;
+  real phi_inflow = 60.0;
+  real mag_velocity = 10.0;
+  real t = 0.0;
+  InflowProfile bcf_mom_inflow(
+      mesh, 
+      theta, 
+      phi_inflow, 
+      mag_velocity, 
+      t,
+      &mitral_valve);
+
+  // Load the boundary marker for the sub domains: inflow, outflow, wall
   dolfin_debug("sub domains assigned");
-  // create BC for Systole
-  //Momentum equation
+
+  // Momentum equation (systole)
   DirichletBC bc_mom0(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
   DirichletBC bc_mom1_1(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
-  //Continuity equation
+
+  // Continuity equation (systole)
   DirichletBC bc_con0_1_outflow(bcf_con, sub_domains_facets, OUTFLOW_BOUNDARY);
 
-  // create BC for Diastole
-  //Momentum equation
+  // Momentum equation (diastole)
   DirichletBC bc_mom1_2(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
   DirichletBC bc_mom1_3(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);//inflow bc
-  //Continuity equation
-  DirichletBC bc_con0_2(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
+  // DirichletBC bc_mom1_2_5(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY); //
+  // Default inflow bc to mesh velocity, and override the open part of the
+  // mitral valve (Frida)
+  // DirichletBC bc_mom1_3(bcf_mom_inflow, mesh, mitral_valve); // Inflow at the
+  // open part of the mitral valve (Frida)
 
+  // Continuity equation (diastole)
+  DirichletBC bc_con0_2(bcf_con, mesh, mitral_valve);
+  // DirichletBC bc_con0_2(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
 
-  //BC for isovolumetric phase not created in this version. Thus 2 could be enough instead of 3
+  // BC for isovolumetric phase not created in this version. 
+  // Thus 2 could be enough instead of 3
   Array<BoundaryCondition*> bc_mom[3]; 
   Array<BoundaryCondition*> bc_con[3];
-  //BC for Systole
-  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom0);//wall
-  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom1_1);//inflow
-  bc_con[CONTRACTION_PHASE].push_back(&bc_con0_1_outflow);//outflow
 
-  //BC for Diastole
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom0);//wall
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom1_2); //outflow
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom1_3); //inflow
-  bc_con[EXPANSION_PHASE].push_back(&bc_con0_2);//inflow
+  // BC for Systole
+  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom0);            // Wall
+  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom1_1);          // Inflow
+  bc_con[CONTRACTION_PHASE].push_back(&bc_con0_1_outflow);  // Outflow
+
+  // BC for Diastole
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom0);              // Wall
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom1_2);            // Outflow
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom1_3);            // Inflow
+  bc_con[EXPANSION_PHASE].push_back(&bc_con0_2);            // Inflow
+
+  /////////////////////////////////////////////////////////////////////////////
 
   //-----------------------------------------------------------------------------------------------------------------------
   //Define the functions for the movement of the boundary (position and velocity for the vertices at the time points

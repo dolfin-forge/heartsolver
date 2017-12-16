@@ -11,7 +11,7 @@ InflowProfile::InflowProfile(
     const real& mag_velocity,
     const real& t, 
     const MitralValve *mitral_valve): 
-    Function(mesh)
+  MBC_Function(mesh)
 {
   this->mag           = &mag_velocity;
   this->thetaInflow   = &theta; 
@@ -20,42 +20,24 @@ InflowProfile::InflowProfile(
   this->mitral_valve  = mitral_valve;
 }
 
-// TODO: ok that the value is zero outside the open part?
-// TODO: what is the alternative? To change the BC type to 
-// TODO: wall?
 void InflowProfile::eval(real* values, const real* x) const
 { 
   // Calculate time dependent opening of the mitral valve (Frida)
-  bool isopen = 1;
-  
-  if(mitral_valve)
+  if((mitral_valve and mitral_valve->isOpen(x)) or !mitral_valve) 
   {
-    // There is a mitral valve object defining the opening 
-    isopen = mitral_valve->isOpen(x);
+    real change = 1; // M_PI / 180;
+  
+    values[0] = (*mag) * cos(*phiInflow * change) * sin(*thetaInflow * change);
+    values[2] = (*mag) * sin(*phiInflow * change) * sin(*thetaInflow * change);
+    values[1] = (*mag) * cos(*thetaInflow * change); 
   }
-
-  real change = 1; // M_PI / 180;
-
-  values[0] = isopen * (*mag) * cos(*phiInflow * change) * sin(*thetaInflow * change);
-  values[2] = isopen * (*mag) * sin(*phiInflow * change) * sin(*thetaInflow * change);
-  values[1] = isopen * (*mag) * cos(*thetaInflow * change);
+  else 
+  {
+    // There is a mitral valve object defining the opening, but x is not in the 
+    // open part of the valve. Set the velocity to the mesh velocity
+    MBC_Function::eval(values, x);
+  }
 }
-
-// Time dependent opening of mitral valve
-bool InflowProfile::mitralValveIsOpen(const real* x) const 
-{
-  // TODO: function pointer for different opening behaviour
-  // TODO: accurate enough to ckech if the vertices/nodes are inside the 
-  // TODO: open part of the mitral valve? What would be the alternative?
-  // TODO: are inflow triangles (mitral valve triangles) always in a plane?
-  // TODO: - does not seem so by looking at pat02_30fps in paraview
-  // TODO: is the phase variable needed? can we assume that we only enter
-  // TODO: this functio in diastole?
-
-  return true;
-}
-
-
 
 /*
 // Transform t to a value in [diastole_start, diastole_end]

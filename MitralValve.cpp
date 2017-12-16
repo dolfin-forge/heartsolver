@@ -1,7 +1,7 @@
 // Author: Frida Svelander
 //
-// First added: 2017-12-20
-// Last changed: 2017-12-20
+// First added: 2017-12-10
+// Last changed: 2017-12-14
 
 #include "MitralValve.h" 
 
@@ -42,20 +42,27 @@ real MitralValve::openingArea() const
 
 bool MitralValve::isOpen(const real* x) const 
 {
+  // TODO: the logic could be wrong for else, temporarily return true assuming
+  // that the anterior leaflet is not inversed
   // Find out on what side of the IC axis x is located
-  bool x_is_anterior = true; // TODO
+  // printf("ic_axis_center[2]=%f x[2]=%f\n", 
+  // ic_axis_center[2], *(x + 2));
+  bool x_is_anterior = *(x + 2) > ic_axis_center[2]; // TODO
   
   if(x_is_anterior)
   {
     // x is on the anterior side of the IC axis
-    return anterior_leaflet.encapsulates(x, t);
+   // printf("MitralValve::isOpen anterior\n");
+   return anterior_leaflet.encapsulates(x, t);
   }
   else 
   {
+    // printf("MitralValve::isOpen posterior\n");
     // x is on the posterior side of the IC axis
     if(posterior_leaflet.encapsulates(x, t))
     {
-      return anterior_leaflet.forecloses(x, t);
+      return true;
+      // return anterior_leaflet.forecloses(x, t);
     }
  
     return false; 

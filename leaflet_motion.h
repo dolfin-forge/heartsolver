@@ -83,6 +83,5 @@ namespace dolfin
 
     return leafletShortAxisLength(t, dum, short_axis_post_max);
   }
-
 }
 

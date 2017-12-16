@@ -16,6 +16,7 @@
 #include "Mesh_Deformer.h"
 #include "MBC_Function.h"
 #include "heart.h"
+#include "InflowProfile.h"
 
 #ifndef __ALE_SOLVER_
 #define __ALE_SOLVER_
@@ -45,8 +46,8 @@ namespace dolfin {
             real& mag_velocity, 
             MeshFunction<dolfin::uint>& sub_domains_facets, 
             dolfin::uint& mitral_point, 
-            dolfin::uint& mitral_point_core, real&, real&
-            );
+            dolfin::uint& mitral_point_core, real&, real&,
+            InflowProfile &inflow_profile);
         ~ALESolver();
 
         int sample;

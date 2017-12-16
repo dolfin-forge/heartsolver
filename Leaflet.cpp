@@ -1,7 +1,7 @@
 // Author: Frida Svelander
 //
-// First added: 2017-12-20
-// Last changed: 2017-12-20
+// First added: 2017-12-10
+// Last changed: 2017-12-14
 
 #include "Leaflet.h"
 
@@ -63,13 +63,26 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
   // Assume it is known that x is on the same side of the IC axis as the 
   // half-ellipse
 
+  // Temporarily assume that the ellipse is axis aligned in the xz-plane
+  // with fixed axis lengths
+  real h = center[0];
+  real k = center[2];
+  real a = 0.1;
+  real b = 0.1;
+ 
+ // printf("Leaflet::pointIsInsideOpening h=%f k=%f a=%f b=%f x=[%f %f %f]\n", 
+  // h, k, a, b, *x, *(x + 1), *(x + 2));
+
+  return ((x[0] - h) / a) * ((x[0] - h) / a) + ((x[2] - k) / b) * ((x[2] -
+        k) / b) < 1.0; 
+
   // TODO: translate coordinates
-  real x_local[2];
-  real center_local[2];
+  /*real x_local[2];
+    real center_local[2];
 
-  return (x_local[0] - center_local[0]) * (x_local[0] - center_local[0]) + 
+    return (x_local[0] - center_local[0]) * (x_local[0] - center_local[0]) + 
     (x_local[1] - center_local[1]) * (x_local[1] - center_local[1]) < 1.0; 
-
+   */
 }
 
 void Leaflet::calcShortAxisEndPoint(real *p, const real &t) const

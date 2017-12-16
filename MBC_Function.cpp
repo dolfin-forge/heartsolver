@@ -18,8 +18,7 @@ using namespace unicorn;
 MBC_Function::MBC_Function(Mesh& mesh) : Function(mesh){}
 
 void MBC_Function::eval(real* values, const real* p) const
-{
-  
+{  
   UFC ufc(form->form(), mesh(), form->dofMaps());
   uint nsd = mesh().topology().dim(); 
   Cell non_const_cell(cell());	

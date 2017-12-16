@@ -1,5 +1,6 @@
 #include <dolfin.h>
 #include "heart.h"
+#include "MBC_Function.h"
 #include "MitralValve.h"
 
 #ifndef __INFLOW_PROFILE_H
@@ -11,7 +12,7 @@ namespace dolfin
 {
   namespace unicorn 
   {
-    class InflowProfile : public Function
+    class InflowProfile : public MBC_Function
     {
       public:
         InflowProfile(
