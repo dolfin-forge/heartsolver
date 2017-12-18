@@ -9,24 +9,25 @@ using namespace dolfin;
 using namespace dolfin::unicorn;
 
 MitralValve::MitralValve(
-  const Leaflet &anterior_leaflet, 
-  const Leaflet &posterior_leaflet, 
-  const real &t, 
-  const real *ic_axis_center, 
-  const real *ic_axis_dir,
-  Mesh &mesh):
-    SubDomain(mesh), 
-    anterior_leaflet(anterior_leaflet), 
-    posterior_leaflet(posterior_leaflet),
-    t(t),
-    mesh(mesh)
+    const Leaflet &anterior_leaflet, 
+    const Leaflet &posterior_leaflet, 
+    const real &t_cycle, 
+    const real *ic_axis_center, 
+    const real *ic_axis_dir,
+    Mesh &mesh):
+  SubDomain(mesh), 
+  anterior_leaflet(anterior_leaflet), 
+  posterior_leaflet(posterior_leaflet),
+  t_cycle(t_cycle),
+  ic_axis_center(ic_axis_center),
+  mesh(mesh)
+{
+  for(int i = 0; i < 3; i++)
   {
-    for(int i = 0; i < 3; i++)
-    {
-      *(this->ic_axis_center + i) = *(ic_axis_center + i);  
-      *(this->ic_axis_dir + i)    = *(ic_axis_dir + i);  
-    }
+    //*(this->ic_axis_center + i) = *(ic_axis_center + i);  
+    *(this->ic_axis_dir + i)    = *(ic_axis_dir + i);  
   }
+}
 
 bool MitralValve::inside(const real* x, bool on_boundary) const
 {
@@ -36,8 +37,8 @@ bool MitralValve::inside(const real* x, bool on_boundary) const
 
 real MitralValve::openingArea() const
 {
-  // TODO
-  return 0.0;
+  return anterior_leaflet.openingArea(t_cycle) +
+    posterior_leaflet.openingArea(t_cycle);
 }
 
 bool MitralValve::isOpen(const real* x) const 
@@ -47,24 +48,26 @@ bool MitralValve::isOpen(const real* x) const
   // Find out on what side of the IC axis x is located
   // printf("ic_axis_center[2]=%f x[2]=%f\n", 
   // ic_axis_center[2], *(x + 2));
-  bool x_is_anterior = *(x + 2) > ic_axis_center[2]; // TODO
   
+  // Assumes IC axis is aligned with the z-axis
+  bool x_is_anterior = *x > *ic_axis_center; // TODO
+
   if(x_is_anterior)
   {
     // x is on the anterior side of the IC axis
-   // printf("MitralValve::isOpen anterior\n");
-   return anterior_leaflet.encapsulates(x, t);
+    // printf("MitralValve::isOpen anterior\n");
+    return anterior_leaflet.encapsulates(x, t_cycle);
   }
   else 
   {
-    // printf("MitralValve::isOpen posterior\n");
+    //printf("MitralValve::isOpen posterior\n");
     // x is on the posterior side of the IC axis
-    if(posterior_leaflet.encapsulates(x, t))
+    if(posterior_leaflet.encapsulates(x, t_cycle))
     {
-      return true;
-      // return anterior_leaflet.forecloses(x, t);
+     // printf("MitralValve::isOpen posterior forecloses\n");
+      return anterior_leaflet.forecloses(x, t_cycle);
     }
- 
+
     return false; 
   } 
 }

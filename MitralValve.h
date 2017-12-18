@@ -22,7 +22,7 @@ namespace dolfin
         MitralValve(
             const Leaflet &anterioir_leaflet, 
             const Leaflet &posterior_leaflet, 
-            const real &t, 
+            const real &t_cycle, 
             const real *ic_axis_center, 
             const real *ic_axis_dir, 
             Mesh &mesh);
@@ -35,16 +35,21 @@ namespace dolfin
 
         // Area of the currently open part of the mitral valve  
         real openingArea() const;
+
+        // Update time in current cycle
+        void updateTime(const real &t) {t_cycle = t; }
       
       private:
 
-        real ic_axis_center[3];     // Center of intercommissural (IC) axis
+        const real *ic_axis_center; // Center of intercommissural (IC) axis
         real ic_axis_dir[3];        // Normalized direction of IC axis
 
         Leaflet anterior_leaflet;   // Knows about anterior short axis
         Leaflet posterior_leaflet;  // Knows about posterior short axis
 
-        const real &t;              // Current time in the simulation/heart cycle, 
+        real t_cycle;               // Time in the current heart cycle
+                                    // Assumes that t_cycle is zero at the start
+                                    // of diastole
                                     // TODO: who should keep track of this? 
         const Mesh &mesh;           // The mesh of which the mitral valve
                                     // opening is a subdomain

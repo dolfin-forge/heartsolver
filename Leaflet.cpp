@@ -11,12 +11,15 @@ using namespace dolfin::unicorn;
 
 Leaflet::Leaflet(
     const real* ic_axis_center,
-    real (*calcShortAxisLength)(const real &t))
+    const real* ic_axis_length,
+    real (*calcShortAxisLength)(const real &t)):
+    center(ic_axis_center),
+    ic_axis_length(ic_axis_length)
 {
-  for(int i = 0; i < 3; i++)
+  /*for(int i = 0; i < 3; i++)
   {
     *(this->center + i) = *(ic_axis_center + i);  
-  }
+  }*/
 
   this->calcShortAxisLength = calcShortAxisLength;
 }
@@ -24,7 +27,11 @@ Leaflet::Leaflet(
 
 bool Leaflet::encapsulates(const real *x, const real &t) const
 {
-
+  // Assumes that x is on the same side of the IC axis as the geometircal shape 
+  // (currently ellipse) defining the leaflet is when it is not inversed
+  // Returns true if x is inside the geometrical shape and if the leaflet is not 
+  // inversed
+  
   if(isInversed(t))
   {
     // The curvature of the leaflet is inversed with respect to the
@@ -33,7 +40,7 @@ bool Leaflet::encapsulates(const real *x, const real &t) const
   }
   else 
   {
-    // Check if x is pointIsInside the geometrical shape (currently ellipse) defining
+    // Check if x is inside the geometrical shape (currently ellipse) defining
     // the leaflet
     return pointIsInsideOpening(x, t);
   }
@@ -41,12 +48,16 @@ bool Leaflet::encapsulates(const real *x, const real &t) const
 
 bool Leaflet::forecloses(const real *x, const real &t) const
 {
+  // Assumes that x is on the posterior side of the IC axis
+  // Returns true if the leaflet is not inversed, or if the leaflet is inversed
+  // and x is outside the geometrical shape (currently ellipse) defining the leaflet
+  // Useful only for the anterior leaflet
 
   if(!isInversed(t))
   {
     // The curvature of the leaflet is not inversed with respect to the
     // fully open state 
-    return false;
+    return true;
   }
   else 
   {
@@ -65,13 +76,13 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
 
   // Temporarily assume that the ellipse is axis aligned in the xz-plane
   // with fixed axis lengths
-  real h = center[0];
-  real k = center[2];
-  real a = 0.1;
-  real b = 0.1;
+  real h = *center;
+  real k = *(center + 2);
+  real a = calcShortAxisLength(t);
+  real b = *ic_axis_length;
  
- // printf("Leaflet::pointIsInsideOpening h=%f k=%f a=%f b=%f x=[%f %f %f]\n", 
-  // h, k, a, b, *x, *(x + 1), *(x + 2));
+  //printf("Leaflet::pointIsInsideOpening h=%f k=%f a=%f b=%f t = %f x=[%f %f %f]\n", 
+   //h, k, a, b, t, *x, *(x + 1), *(x + 2));
 
   return ((x[0] - h) / a) * ((x[0] - h) / a) + ((x[2] - k) / b) * ((x[2] -
         k) / b) < 1.0; 
@@ -85,6 +96,22 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
    */
 }
 
+real Leaflet::signedOpeningArea(const real &t) const
+{
+  real sign = isInversed(t) ? -1.0 : 1.0;
+
+  return sign * openingArea(t);
+}
+
+real Leaflet::openingArea(const real &t) const
+{
+  // Currently assumes that the geometrucal shape defining the leaflet is
+  // described by a half ellipse
+  real short_axis_length = calcShortAxisLength(t);
+
+  return 0.5 * DOLFIN_PI * *ic_axis_length * short_axis_length;  
+}
+
 void Leaflet::calcShortAxisEndPoint(real *p, const real &t) const
 {
   // Calculate length of the short axis at time t
@@ -93,7 +120,7 @@ void Leaflet::calcShortAxisEndPoint(real *p, const real &t) const
   // Calculate position of the short axis end point at time t
   for(int i = 0; i < 3; i++)
   {
-    *(p + i) = center[i] + short_axis_length * short_axis_dir[i];  
+    *(p + i) = *(center + i) + short_axis_length * short_axis_dir[i];  
   }
 }
 
@@ -110,7 +137,7 @@ bool Leaflet::isInversed(const real &t) const
 
   for(int i = 0; i < 3; i++)
   {
-    short_axis[i] -= center[i];
+    short_axis[i] -= *(center + i);
     dot_prod += short_axis[i] * short_axis_dir[i]; 
   }
 

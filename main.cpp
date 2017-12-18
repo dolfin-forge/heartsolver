@@ -35,7 +35,7 @@
 #include "SurfaceDistribution.h"
 #include "InflowProfile.h"
 
-#include "leaflet_motion.h"
+#include "leaflet_motion_pat02_30fps.h"
 
 using namespace dolfin;
 using namespace unicorn;
@@ -65,18 +65,25 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Define time dependent opening of the mitral valve
   // TODO: update when the simulation is restarted from a checkpoint?
-  real ic_axis_center[3]  = {-0.0513099, 1.05611, 0.0323523}; // TODO
-  real ic_axis_dir[3]     = {1.0, 0.0, 0.0}; // TODO
+  real ic_axis_center[3]  = {0.0, 0.0, 0.0}; 
+  real ic_axis_length     = icAxisLength();  
+  real ic_axis_dir[3]     = {0.0, 0.0, 1.0};  // TODO
 
-  Leaflet anterior_leaflet(&(ic_axis_center[0]), &anteriorLeafletShortAxisLength);
-  Leaflet posterior_leaflet(&(ic_axis_center[0]), &posteriorLeafletShortAxisLength);
+  Leaflet anterior_leaflet(
+      &(ic_axis_center[0]), 
+      &ic_axis_length, 
+      &anteriorLeafletShortAxisLength);
+  Leaflet posterior_leaflet(
+      &(ic_axis_center[0]), 
+      &ic_axis_length,
+      &posteriorLeafletShortAxisLength);
 
   MitralValve mitral_valve(
       anterior_leaflet, 
       posterior_leaflet, 
       0.0,
-      ic_axis_center, 
-      ic_axis_dir, 
+      &ic_axis_center[0], 
+      &ic_axis_dir[0], 
       mesh);
 
   //to measure 
@@ -544,12 +551,37 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   const real T = sample_times[NO_SAMPLES]*0.001;  // time for one cycle in seconds
   message("timestep: %f, final T %f", time_step_size, T);  
 
-  Heart_Solver pde(U, U0,mesh, &bc_mom[0], &bc_con[0], f, BLOOD_VISCOSITY,
-      BLOOD_DENSITY,time_step_size, T*double(NO_CYCLES), heart_def_new,
-      bcf_mom_wall, bcf_mom_in,boundary_mesh, sub_domains_nodes, fix_point,
-      fix_point_core, boolbc, testsurface, centrum, chkp,mag_velocity,
-      sub_domains_facets, mitral_point,mitral_point_core, phi_inflow, theta,
-      bcf_mom_inflow, mitral_valve); 
+  Heart_Solver pde(
+      U, 
+      U0,
+      mesh, 
+      &bc_mom[0], 
+      &bc_con[0], 
+      f, 
+      BLOOD_VISCOSITY,
+      BLOOD_DENSITY,
+      time_step_size, 
+      T*double(NO_CYCLES), 
+      heart_def_new,
+      bcf_mom_wall, 
+      bcf_mom_in,
+      boundary_mesh, 
+      sub_domains_nodes, 
+      fix_point,
+      fix_point_core, 
+      boolbc, 
+      testsurface, 
+      centrum, 
+      chkp,
+      mag_velocity,
+      sub_domains_facets, 
+      mitral_point,
+      mitral_point_core, 
+      phi_inflow, 
+      theta,
+      &ic_axis_center[0],
+      bcf_mom_inflow, 
+      mitral_valve); 
 
   dolfin_set("PDE reassemble matrix",true);  
   // and GO!

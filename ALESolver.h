@@ -46,7 +46,10 @@ namespace dolfin {
             real& mag_velocity, 
             MeshFunction<dolfin::uint>& sub_domains_facets, 
             dolfin::uint& mitral_point, 
-            dolfin::uint& mitral_point_core, real&, real&,
+            dolfin::uint& mitral_point_core, 
+            real&, 
+            real&,
+            real*,
             InflowProfile &inflow_profile);
         ~ALESolver();
 
@@ -227,6 +230,7 @@ namespace dolfin {
         real* magnitude;
         real* phi; 
         real* theta;
+        real* inflow_center;
         MeshFunction<dolfin::uint> sub_domains_facets_ale;
         real area;
         real total_area;
