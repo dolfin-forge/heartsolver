@@ -1027,27 +1027,11 @@ void ALESolver::preparestep()
 
   //*magnitude = (fabs(old_volume-total_volume_ale)*time_entity)/total_area;
 
-  *magnitude = (fabs(old_volume-total_volume_ale))/(k*total_area);
+  *magnitude = (fabs(old_volume - total_volume_ale)) / k; // (k * total_area); 
+  //TODO: rename magnitude -> mass_flow_rate and calculate magnitude of inflow 
+  // velocity inside the InflowProfile instead, where the area of the mitral 
+  // opening is known
   old_volume = total_volume_ale;
-
-  // Print inflow area (Frida)
-  /*if(dolfin::MPI::processNumber() == 0)
-    {
-    FILE *fp = fopen("inflow_area.txt", "a");
-
-    if(phase == EXPANSION_PHASE)
-    {
-  // Mitral valve is open
-  fprintf(fp, "%f %f %f\n", t, total_area, old_volume);
-  }
-  else 
-  {
-  // Mitral valve is closed 
-  fprintf(fp, "%f %f %f\n", t, 0.0, old_volume);
-  }
-
-  fclose(fp);
-  }*/
 
   //  for (uint i = 0; i < _mesh->topology().dim(); ++i)
   //delete old_coords[i];

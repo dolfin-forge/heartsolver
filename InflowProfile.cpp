@@ -25,11 +25,17 @@ void InflowProfile::eval(real* values, const real* x) const
   // Calculate time dependent opening of the mitral valve (Frida)
   if((mitral_valve and mitral_valve->isOpen(x)) or !mitral_valve) 
   {
-    real change = 1; // M_PI / 180;
-  
-    values[0] = (*mag) * cos(*phiInflow * change) * sin(*thetaInflow * change);
-    values[2] = (*mag) * sin(*phiInflow * change) * sin(*thetaInflow * change);
-    values[1] = (*mag) * cos(*thetaInflow * change); 
+    real change = 1; // M_PI / 180; (Jeannette)
+
+    real velocity_magnitude = 
+      *mag / mitral_valve->openingArea(); // *mag is currently the mass flow 
+                                          // rate. TODO: rename
+
+    values[0] = velocity_magnitude * cos(*phiInflow * change) * 
+      sin(*thetaInflow * change);
+    values[2] = velocity_magnitude * sin(*phiInflow * change) * 
+      sin(*thetaInflow * change);
+    values[1] = velocity_magnitude * cos(*thetaInflow * change); 
   }
   else 
   {
