@@ -130,6 +130,10 @@ bool Leaflet::isInversed(const real &t) const
   // same side of the long axis as it is in the fully closed state
   // TODO: use function for dot product and subtraction
 
+  real short_axis_length = calcShortAxisLength(t);
+  return short_axis_length < 0.0; 
+
+/*
   real short_axis[3];
   calcShortAxisEndPoint(short_axis, t);
 
@@ -141,7 +145,7 @@ bool Leaflet::isInversed(const real &t) const
     dot_prod += short_axis[i] * short_axis_dir[i]; 
   }
 
-  return dot_prod < 0.0;
+  return dot_prod < 0.0; */
 }
 
 
