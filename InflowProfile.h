@@ -25,7 +25,7 @@ namespace dolfin
 
         void eval(real* values, const real* x) const;
 
-        bool mitralValveIsOpen(const real* x) const; 
+        // bool mitralValveIsOpen(const real* x) const; 
 
         real getTime() const { return t; }
         void setTime(const real &t) { this->t = t; }

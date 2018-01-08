@@ -1022,8 +1022,8 @@ void ALESolver::preparestep()
     *(inflow_center + i) /= total_area;
   }
 
-  printf("%d %f %f %f\n", dolfin::MPI::processNumber(), *inflow_center,
-  *(inflow_center + 1), *(inflow_center + 2));
+  //printf("%d %f %f %f\n", dolfin::MPI::processNumber(), *inflow_center,
+  //*(inflow_center + 1), *(inflow_center + 2));
 
   //*magnitude = (fabs(old_volume-total_volume_ale)*time_entity)/total_area;
 

@@ -62,7 +62,6 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   SurfaceDistribution::readsurface(mesh_org, surf_mesh_funcs_old, velo_mesh_funcs_old, &intervals[0]); 
   dolfin_set("Mesh read in serial", false);
 
-
   //Calculating the fix point  
   BoundaryMesh boundary_mesh(mesh);
   MeshFunction<dolfin::uint>* vertex_map = 0;
@@ -72,10 +71,13 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   real z_outflow = 0.0;
   real z_outflow_total = 0.0;
 
-  if(boundary_mesh.numCells()) {
+  if(boundary_mesh.numCells()) 
+  {
     vertex_map = boundary_mesh.data().meshFunction("vertex map");
     cell_map = boundary_mesh.data().meshFunction("cell map");
-    for (VertexIterator vertex(boundary_mesh); !vertex.end(); ++vertex){
+
+    for (VertexIterator vertex(boundary_mesh); !vertex.end(); ++vertex)
+    {
       if (vertex->x()[1]<z_apex)
       {
         Vertex xv(mesh, vertex_map->get(*vertex));
@@ -159,11 +161,15 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   cell_refinement_marker.init(mesh_surf.topology().dim());
   cell_refinement_marker = 0;
 
-  sub_domains_nodes_Org= 0;
-  for (CellIterator facet(mesh_surf); !facet.end(); ++facet) {
+  sub_domains_nodes_Org = 0;
+
+  for (CellIterator facet(mesh_surf); !facet.end(); ++facet) 
+  {
     int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
     uint boundary = sub.get(*facet);
-    if(boundary>0){
+
+    if(boundary > 0)
+    {
       Facet fc(mesh_surf,facet->index());
       cell_refinement_marker.set(fc.index(),boundary);
 
@@ -207,30 +213,43 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
     double intervals[])
 {	// load surface meshes from dolfin files
 
-  for (int i = 0; i < NO_SAMPLES; ++i) {
+  for (int i = 0; i < NO_SAMPLES; ++i) 
+  {
     int m = (i)+NO_SAMPLES;
-    for (int j = 0; j < DIM; ++j) {
+
+    for (int j = 0; j < DIM; ++j) 
+    {
 
       std::ostringstream buf_osstr;
       if (i < 10) 
         buf_osstr << "0";
+
       buf_osstr << i << "." << static_cast<char>('x'+j); // 0=x 1=y 2=z
+
       std::string surf_file_name = UMU_DATA_DIR +SURFACENAME+"-frame."+buf_osstr.str() + ".xml";
       double *recv_buff = new double[mesh.numVertices()];
 
-      if(dolfin::MPI::processNumber() == 0){
+      if(dolfin::MPI::processNumber() == 0)
+      {
         surf_mesh_funcs.push_back(new MeshFunction<double>(mesh, surf_file_name));
         int counter  = 0;
-        for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
+
+        for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
+        {
           recv_buff[counter] = ((*(surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])).get((*vertex)));
           counter +=1;
         }
       }
+
       MPI_Bcast(&recv_buff[0], mesh.numVertices(),MPI_DOUBLE, 0 , dolfin::MPI::DOLFIN_COMM);
-      if(dolfin::MPI::processNumber()> 0){
+
+      if(dolfin::MPI::processNumber() > 0)
+      {
         surf_mesh_funcs.push_back(new MeshFunction<double>(mesh,0));
         int counter = 0;
-        for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
+
+        for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
+        {
           (*(surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])).set(vertex->index(), recv_buff[counter]);
           counter +=1;
         }
@@ -714,16 +733,19 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
   dolfin::uint outflow_counter = 0;
 
   IntersectionDetector detector(mesh_org);
-  for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
+  for (VertexIterator vertex(ib); !vertex.end(); ++vertex)
+  {
     Vertex vb(mesh,  vertex_map->get(vertex->index()));
 
     gi=(mesh.distdata().get_global(vb.index(),0));
     boolbc.vector().get(&value, number,&gi);
 
-    if(value > 0.0){
+    if(value > 0.0)
+    {
       Point pref;
 
-      if((!mesh.distdata().is_ghost(vb.index(), 0)) ){
+      if((!mesh.distdata().is_ghost(vb.index(), 0)) )
+      {
         for (int m = 0; m < DIM; m++)
           pref[m]=vb.x()[m];
 

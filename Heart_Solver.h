@@ -154,8 +154,8 @@ namespace dolfin {
           real t_cycle      = fmod(dia_length - sys_start + t_simulation,
               cycle_length);
           mitral_valve.updateTime(t_cycle);
-          printf("\n dia_length %f sys_start %f cycle_length %f t_cycle %f\n",
-          dia_length, sys_start, cycle_length, t_cycle);
+          //printf("\n dia_length %f sys_start %f cycle_length %f t_cycle %f\n",
+          //dia_length, sys_start, cycle_length, t_cycle);
 
           //bc() = bc_mom_heart[phase]; //bc() function with TimeDependentSolver to assign correct BC to TimeDependentSolver
 

@@ -22,7 +22,9 @@ namespace dolfin
         Leaflet(
         const real* ic_axis_center,
         const real* ic_axis_length,
-        real (*calcShortAxisLength)(const real &t));
+        real (*calcShortAxisLength)(const real &t),
+        const real* cos_alpha, 
+        const real* sin_alpha);
 
         // Function describing whether the point x is encapsulated by the
         // curvature of the leaflet at time t
@@ -61,6 +63,11 @@ namespace dolfin
         const real *center;           // Center of the elliptic leaflet 
                                       // (center of IC axis)
 
+        const real *cos_alpha;        // The mitral valve is assumed to lie in a
+        const real *sin_alpha;        // plane, and alpha is the angle between the IC axis
+                                      // and the x-axis in the coordinate system  
+                                      // of the plane
+
         // real short_axis_min;       // Length of short axis in the fully closed state
         // real short_axis_max;       // Length of short axis in the fully open state
         real short_axis_dir[3];       // Normalized direction of short axis. From
@@ -70,7 +77,8 @@ namespace dolfin
         real (*calcShortAxisLength)(const real &t); 
     
         // Function calculating the short axis end point p at time t 
-        void calcShortAxisEndPoint(real *p, const real &t) const;
+        // To determine if the leaflet is inversed or not
+        // void calcShortAxisEndPoint(real *p, const real &t) const;
 
     };
   }

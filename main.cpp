@@ -65,18 +65,27 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Define time dependent opening of the mitral valve
   // TODO: update when the simulation is restarted from a checkpoint?
+  // TODO: automatic calculation of axes
+  // TODO: axes not used right now
   real ic_axis_center[3]  = {0.0, 0.0, 0.0}; 
   real ic_axis_length     = icAxisLength();  
-  real ic_axis_dir[3]     = {0.0, 0.0, 1.0};  // TODO
+  real ic_axis_dir[3]     = {-0.863007029219516, 0.0, 0.503989275308356};
+  // real short_axis_dir[3]    = {-0.503989275308356, 0.0, 0.863007029219516};
+  real cos_alpha          = 0.863007029219516;
+  real sin_alpha          = -0.503989275308356;
 
   Leaflet anterior_leaflet(
       &(ic_axis_center[0]), 
       &ic_axis_length, 
-      &anteriorLeafletShortAxisLength);
+      &anteriorLeafletShortAxisLength, 
+      &cos_alpha, 
+      &sin_alpha);
   Leaflet posterior_leaflet(
       &(ic_axis_center[0]), 
       &ic_axis_length,
-      &posteriorLeafletShortAxisLength);
+      &posteriorLeafletShortAxisLength, 
+      &cos_alpha, 
+      &sin_alpha);
 
   MitralValve mitral_valve(
       anterior_leaflet, 
@@ -125,15 +134,18 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   message("hmin is %g", hmin);
   //-----------------------------------------------------------------------------------------------------------------------
   //Re-start the calculation, necessary information is defined for movement of the boundary and surface domains
-  if(chkp.restart()){
+  if(chkp.restart())
+  {
     std::ifstream myfile("variables.txt");
     std::string line; 
     int i = 0;
     std::vector<real> savevalue;
     std::vector<real>::iterator it;
+    
     if (myfile.is_open())
     {
-      while(std::getline(myfile, line)) {
+      while(std::getline(myfile, line)) 
+      {
         i++;
         std::stringstream linestream(line);
         getline(linestream, line);
@@ -143,28 +155,36 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
           savevalue.push_back(atof(line.c_str()));
       }
     }
+    
     it=savevalue.begin();
     fix_point = (int)*it;
     it++;
     fix_point_core = (int)*it;
     it++;
-    for(int k =0; k<DIM; k++){
+    
+    for(int k =0; k<DIM; k++)
+    {
       centrum[k]=*it;
       it++;
     }
+    
     mitral_point = (int)*it;
     it++;
     mitral_point_core = (int)*it;
     it++;
-    if (dolfin::MPI::processNumber() == 0){
+    
+    if (dolfin::MPI::processNumber() == 0)
+    {
       message("fix_point %d", fix_point);
       message("fix_point_core %d", fix_point_core);
       message("centrum %g", centrum[0]);
       message("centrum %g", centrum[1]);
       message("centrum %g", centrum[2]);
     }
-    for (int i = 0; i < NO_SAMPLES; ++i) {
-      for (int j = 0; j < DIM; ++j) {
+    for (int i = 0; i < NO_SAMPLES; ++i) 
+    {
+      for (int j = 0; j < DIM; ++j) 
+      {
         surf_mesh_funcs_dist.push_back(new MeshFunction<double>(mesh, 0));
         velo_mesh_funcs_dist.push_back(new MeshFunction<double>(mesh, 0));
       }
@@ -205,34 +225,42 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     boolbc_file>>boolbc;
     boolbc.sync_ghosts();
 
-    //preparemesh
+    // Prepare mesh
     MeshFunction<dolfin::uint> cell_subdomains_marker(mesh);
     cell_subdomains_marker.init(mesh.topology().dim());
     cell_subdomains_marker = 0;
     BoundaryMesh bmesh(mesh);
-    // convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
-    if(bmesh.numCells()){
+    
+    // Convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
+    if(bmesh.numCells())
+    {
       MeshFunction<dolfin::uint>* vertex_map = bmesh.data().meshFunction("vertex map");
       MeshFunction<dolfin::uint>* cell_map = bmesh.data().meshFunction("cell map");
       real value = 0.0;
       dolfin::uint number = 1;
       dolfin::uint gi=0;
-      for (CellIterator facet(bmesh); !facet.end(); ++facet) {
+    
+    for (CellIterator facet(bmesh); !facet.end(); ++facet) 
+    {
         int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
-        for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) {
+        for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) 
+        {
           gi=(mesh.distdata().get_global(vertex_map->get(vertex->index()),0));
           testsurface.vector().get(&value, number,&gi);
           markers[int(value)] += 1;
         }
 
         for (int i = 0; i < NO_SUBDOMAINS+1; ++i) 
-          if (markers[SUB_DOMAIN_PRIORITIES[i]]) {
+          if (markers[SUB_DOMAIN_PRIORITIES[i]]) 
+          {
             sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[i]);
             Facet fc(mesh, cell_map->get(facet->index()));
             Cell cc(mesh, fc.entities(mesh.topology().dim())[0]);
             cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[i]);
-            if(i == 0){
-              if(markers[SUB_DOMAIN_PRIORITIES[i]]<3){
+            if(i == 0)
+            {
+              if(markers[SUB_DOMAIN_PRIORITIES[i]]<3)
+              {
                 sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[1]);
                 cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[1]);
               }
@@ -249,7 +277,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     MeshFunction<dolfin::uint> cellfunction(mesh, 2);
 
     SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
-    if (dolfin::MPI::processNumber() == 0){
+    
+    if (dolfin::MPI::processNumber() == 0)
+    {
       message("fix_point %d", fix_point);
       message("fix_point_core %d", fix_point_core);
       message("mitral_point %d", mitral_point);
@@ -341,24 +371,20 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   dolfin_debug("sub domains assigned");
 
   // Momentum equation (systole)
-  DirichletBC bc_mom0(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
-  DirichletBC bc_mom1_1(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
+  DirichletBC bc_mom_sys_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
+  DirichletBC bc_mom_sys_inflow(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
 
   // Continuity equation (systole)
-  DirichletBC bc_con0_1_outflow(bcf_con, sub_domains_facets, OUTFLOW_BOUNDARY);
+  DirichletBC bc_con_sys_outflow(bcf_con, sub_domains_facets, OUTFLOW_BOUNDARY);
 
   // Momentum equation (diastole)
-  DirichletBC bc_mom1_2(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
-  DirichletBC bc_mom1_3(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);//inflow bc
-  // DirichletBC bc_mom1_2_5(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY); //
-  // Default inflow bc to mesh velocity, and override the open part of the
-  // mitral valve (Frida)
-  // DirichletBC bc_mom1_3(bcf_mom_inflow, mesh, mitral_valve); // Inflow at the
-  // open part of the mitral valve (Frida)
+  DirichletBC bc_mom_dia_wall(bcf_mom_inflow, sub_domains_facets, WALL_BOUNDARY);  
+  DirichletBC bc_mom_dia_outflow(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
+  DirichletBC bc_mom_dia_inflow(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);
 
   // Continuity equation (diastole)
-  DirichletBC bc_con0_2(bcf_con, mesh, mitral_valve);
-  // DirichletBC bc_con0_2(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
+  DirichletBC bc_con_dia_inflow(bcf_con, mesh, mitral_valve);
+  // DirichletBC bc_con_dia_inflow(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
 
   // BC for isovolumetric phase not created in this version. 
   // Thus 2 could be enough instead of 3
@@ -366,15 +392,15 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   Array<BoundaryCondition*> bc_con[3];
 
   // BC for Systole
-  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom0);            // Wall
-  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom1_1);          // Inflow
-  bc_con[CONTRACTION_PHASE].push_back(&bc_con0_1_outflow);  // Outflow
+  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_wall);
+  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_inflow);
+  bc_con[CONTRACTION_PHASE].push_back(&bc_con_sys_outflow);
 
   // BC for Diastole
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom0);              // Wall
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom1_2);            // Outflow
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom1_3);            // Inflow
-  bc_con[EXPANSION_PHASE].push_back(&bc_con0_2);            // Inflow
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_sys_wall);     
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_outflow);  
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_inflow);   
+  bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_inflow);   
 
   /////////////////////////////////////////////////////////////////////////////
 

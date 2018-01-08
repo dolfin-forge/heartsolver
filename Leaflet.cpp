@@ -12,9 +12,13 @@ using namespace dolfin::unicorn;
 Leaflet::Leaflet(
     const real* ic_axis_center,
     const real* ic_axis_length,
-    real (*calcShortAxisLength)(const real &t)):
+    real (*calcShortAxisLength)(const real &t), 
+    const real *cos_alpha,
+    const real *sin_alpha):
     center(ic_axis_center),
-    ic_axis_length(ic_axis_length)
+    ic_axis_length(ic_axis_length), 
+    cos_alpha(cos_alpha), 
+    sin_alpha(sin_alpha)
 {
   /*for(int i = 0; i < 3; i++)
   {
@@ -74,26 +78,22 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
   // Assume it is known that x is on the same side of the IC axis as the 
   // half-ellipse
 
-  // Temporarily assume that the ellipse is axis aligned in the xz-plane
-  // with fixed axis lengths
+  // Temporarily assume that the ellipse is in the xz-plane, with center in 
+  // (h, 0, k), and rotated an angle alpha about the y-axis
   real h = *center;
   real k = *(center + 2);
   real a = calcShortAxisLength(t);
   real b = *ic_axis_length;
- 
-  //printf("Leaflet::pointIsInsideOpening h=%f k=%f a=%f b=%f t = %f x=[%f %f %f]\n", 
-   //h, k, a, b, t, *x, *(x + 1), *(x + 2));
 
-  return ((x[0] - h) / a) * ((x[0] - h) / a) + ((x[2] - k) / b) * ((x[2] -
-        k) / b) < 1.0; 
+  real x0 = x[0];
+  real x1 = x[2];
+  real u = ((x0 - h) * *cos_alpha + (x1 - k) * *sin_alpha) / b;
+  real v = ((x0 - h) * *sin_alpha - (x1 - k) * *cos_alpha) / a;
 
-  // TODO: translate coordinates
-  /*real x_local[2];
-    real center_local[2];
+  return u * u + v * v < 1.0;  
 
-    return (x_local[0] - center_local[0]) * (x_local[0] - center_local[0]) + 
-    (x_local[1] - center_local[1]) * (x_local[1] - center_local[1]) < 1.0; 
-   */
+  // return ((x[0] - h) / a) * ((x[0] - h) / a) + ((x[2] - k) / b) * ((x[2] -
+  //      k) / b) < 1.0; 
 }
 
 real Leaflet::signedOpeningArea(const real &t) const
@@ -112,6 +112,7 @@ real Leaflet::openingArea(const real &t) const
   return 0.5 * DOLFIN_PI * *ic_axis_length * short_axis_length;  
 }
 
+/*
 void Leaflet::calcShortAxisEndPoint(real *p, const real &t) const
 {
   // Calculate length of the short axis at time t
@@ -122,30 +123,14 @@ void Leaflet::calcShortAxisEndPoint(real *p, const real &t) const
   {
     *(p + i) = *(center + i) + short_axis_length * short_axis_dir[i];  
   }
-}
+}*/
 
 bool Leaflet::isInversed(const real &t) const
 {
-  // The leaflet is in an inverse position if the short axis end point is on the
-  // same side of the long axis as it is in the fully closed state
-  // TODO: use function for dot product and subtraction
+  // The leaflet is in an inverse position if the short axis length is negative
 
   real short_axis_length = calcShortAxisLength(t);
   return short_axis_length < 0.0; 
-
-/*
-  real short_axis[3];
-  calcShortAxisEndPoint(short_axis, t);
-
-  real dot_prod = 0.0;
-
-  for(int i = 0; i < 3; i++)
-  {
-    short_axis[i] -= *(center + i);
-    dot_prod += short_axis[i] * short_axis_dir[i]; 
-  }
-
-  return dot_prod < 0.0; */
 }
 
 

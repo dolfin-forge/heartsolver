@@ -40,7 +40,7 @@ namespace dolfin
   static real sa_ant_ratio        = -1.625;
 
   static real time_scale          = 0.001;
-  static real cycle_length        = time_scale * sample_times[NO_SAMPLES]; 
+  static real cycle_length        = time_scale * sample_times[NO_SAMPLES]; //  
   static real sys_length          = time_scale * (sample_times[12] -
   sample_times[1]);   
   static real dia_length          = cycle_length - sys_length;

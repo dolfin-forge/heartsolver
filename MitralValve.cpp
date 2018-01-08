@@ -49,7 +49,8 @@ bool MitralValve::isOpen(const real* x) const
   // printf("ic_axis_center[2]=%f x[2]=%f\n", 
   // ic_axis_center[2], *(x + 2));
   
-  // Assumes IC axis is aligned with the z-axis
+  // Assumes IC axis is aligned with the z-axis, and that the mitral valve is
+  // located in the xz-plane
   bool x_is_anterior = *x > *ic_axis_center; // TODO
 
   if(x_is_anterior)
