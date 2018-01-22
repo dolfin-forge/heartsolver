@@ -69,11 +69,15 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // TODO: axes not used right now
   real ic_axis_center[3]  = {0.0, 0.0, 0.0}; 
   real ic_axis_length     = icAxisLength();  
-  real ic_axis_dir[3]     = {-0.863007029219516, 0.0, 0.503989275308356};
-  // real short_axis_dir[3]    = {-0.503989275308356, 0.0, 0.863007029219516};
-  real cos_alpha          = 0.863007029219516;
-  real sin_alpha          = -0.503989275308356;
-
+  real ic_axis_dir[3]     = {-0.863007029219516, 0.0, -0.503989275308356};
+  real short_axis_dir[3]  = {-0.503989275308356, 0.0, 0.863007029219516};
+  real cos_alpha          = ic_axis_dir[2]; // Assuming the mitral valve opening
+  real sin_alpha          = ic_axis_dir[0]; // is in the xz-plane, where global z is
+                                            // the local x, and global x is the
+                                            // local y. alpha is the angle
+                                            // between the ic_axis and the local
+                                            // x axis (describes the rotation of
+                                            // the ellipse) 
   Leaflet anterior_leaflet(
       &(ic_axis_center[0]), 
       &ic_axis_length, 
@@ -92,7 +96,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       posterior_leaflet, 
       0.0,
       &ic_axis_center[0], 
-      &ic_axis_dir[0], 
+      &ic_axis_dir[0],
+      &short_axis_dir[0],
       mesh);
 
   //to measure 

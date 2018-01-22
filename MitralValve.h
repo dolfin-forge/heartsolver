@@ -24,7 +24,8 @@ namespace dolfin
             const Leaflet &posterior_leaflet, 
             const real &t_cycle, 
             const real *ic_axis_center, 
-            const real *ic_axis_dir, 
+            const real *ic_axis_dir,
+            const real *short_axis_dir,
             Mesh &mesh);
 
         // Checks if the point x is in the open part of the mitral valve
@@ -42,7 +43,14 @@ namespace dolfin
       private:
 
         const real *ic_axis_center; // Center of intercommissural (IC) axis
-        real ic_axis_dir[3];        // Normalized direction of IC axis
+        real ic_axis_dir[3];        // Normalized direction of IC axis.
+                                    // Direction that makes the local coordinate
+                                    // system right handed assuming that
+                                    // short_axis_dir is the y-axis in the local
+                                    // coordinate system
+        real short_axis_dir[3];     // Normalized direction of short axis. 
+                                    // From ic_axis_center to the "top" of the
+                                    // posterior leaflet
 
         Leaflet anterior_leaflet;   // Knows about anterior short axis
         Leaflet posterior_leaflet;  // Knows about posterior short axis
