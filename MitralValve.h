@@ -43,12 +43,12 @@ namespace dolfin
       private:
 
         const real *ic_axis_center; // Center of intercommissural (IC) axis
-        real ic_axis_dir[3];        // Normalized direction of IC axis.
+        const real *ic_axis_dir;        // Normalized direction of IC axis.
                                     // Direction that makes the local coordinate
                                     // system right handed assuming that
                                     // short_axis_dir is the y-axis in the local
                                     // coordinate system
-        real short_axis_dir[3];     // Normalized direction of short axis. 
+        const real *short_axis_dir;     // Normalized direction of short axis. 
                                     // From ic_axis_center to the "top" of the
                                     // posterior leaflet
 

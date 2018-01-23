@@ -20,10 +20,13 @@ namespace dolfin
   // TODO: change to patient specific values. Current values are from Didier
   // Lucor's example profile
   // TODO: read static data from file  
+  // TODO is this file completely replaced by the patient specific file 
+  // leaflet_motion_pat02_30fps.h?
 
   // Patient specific parameters
   static real long_axis           = 28.0 / 2.0; // Length (mm) of the half 
-  // Inter-commissural (IC) axis
+  // Inter-commissural (IC) axis //TODO The lengths should be in dm. Compare
+  // leaflet_motion_pat02_30fps.h 
 
   static real short_axis_post     = 21.1;
   static real short_axis_ant      = 10.4;
@@ -48,6 +51,13 @@ namespace dolfin
 
   static real t1                  = time_init + t_shift1; 
   static real t2                  = time_final - t_shift2;
+
+  // Function returning the length of the long axis (IC axis) of the mitral
+  // valve
+  real icAxisLength()
+  {
+    return long_axis;
+  }
 
   // Function returning the length (at time t) of the short axis of the ellipse 
   // that models the leaflet.

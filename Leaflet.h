@@ -70,7 +70,7 @@ namespace dolfin
 
         // real short_axis_min;       // Length of short axis in the fully closed state
         // real short_axis_max;       // Length of short axis in the fully open state
-        real short_axis_dir[3];       // Normalized direction of short axis. From
+        const real *short_axis_dir;   // Normalized direction of short axis. From
                                       // center to max point
 
         // Function returning the length of the short axis at time t 

@@ -8,7 +8,6 @@
 using namespace dolfin;
 using namespace dolfin::unicorn;
 
-
 Leaflet::Leaflet(
     const real* ic_axis_center,
     const real* ic_axis_length,
@@ -79,18 +78,17 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
   // half-ellipse
 
   uint x_local = 2; // z-axis is local x-axis, to make the coordinate system
-  uint z_local = 0; // right handed
+  uint y_local = 0; // right handed
 
   // Temporarily assume that the ellipse is in the xz-plane, with center in 
   // (h, 0, k), and rotated an angle alpha about the y-axis
   real h = *(center + x_local);
-  real k = *(center + z_local);
-  real a = calcShortAxisLength(t);
+  real k = *(center + y_local);
   real b = *ic_axis_length;
-
+  real a = calcShortAxisLength(t);
   
   real x0 = x[x_local]; 
-  real x1 = x[z_local];
+  real x1 = x[y_local];
   real u = ((x0 - h) * *cos_alpha + (x1 - k) * *sin_alpha) / b;
   real v = ((x0 - h) * *sin_alpha - (x1 - k) * *cos_alpha) / a;
 

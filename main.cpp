@@ -68,7 +68,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // TODO: automatic calculation of axes
   // TODO: axes not used right now
   real ic_axis_center[3]  = {0.0, 0.0, 0.0}; 
-  real ic_axis_length     = icAxisLength();  
+  real ic_axis_length     = icAxisLength();   
   real ic_axis_dir[3]     = {-0.863007029219516, 0.0, -0.503989275308356};
   real short_axis_dir[3]  = {-0.503989275308356, 0.0, 0.863007029219516};
   real cos_alpha          = ic_axis_dir[2]; // Assuming the mitral valve opening
