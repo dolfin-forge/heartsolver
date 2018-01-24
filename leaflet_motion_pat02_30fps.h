@@ -7,7 +7,10 @@
 // The models are used to define the inflow profile during diastole.
 //
 // The models were originally developed by Didier Lucor.
-// 
+// The models are adapted to fit the geometry of the patient pat02_30fps
+//
+// This model corresponds to Didier Lucor's script ellipses_time.m
+//
 // Author: Frida Svelander
 //
 // First added: 2017-12-14
