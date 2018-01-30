@@ -33,42 +33,10 @@ bool MitralValve::inside(const real* x, bool on_boundary) const
   return isOpen(x);
 }
 
-real MitralValve::openingArea() const
-{
-  return anterior_leaflet.openingArea(t_cycle) +
-    posterior_leaflet.openingArea(t_cycle);
-}
-
 bool MitralValve::isOpen(const real* x) const 
 {
-  // TODO: the logic could be wrong for else, temporarily return true assuming
-  // that the anterior leaflet is not inversed
-
   // Find out on what side of the IC axis x is located 
-  // Check dot product between the vector from the IC axis center to the point 
-  // and the short axis
-  // Assumes that the mitral valve is located in the xz-plane, and that
-  // short_axis_dir is directed from the IC axis center to the "top" of the 
-  // posterior leaflet
-  real v[3] = {*x - *(ic_axis_center), 0.0, *(x + 2) - *(ic_axis_center + 2)};
-  real dot_prod = v[0] * short_axis_dir[0] + v[2] * short_axis_dir[2];
-
-  bool x_is_anterior  = dot_prod < 0.0; 
-
-  /*
-     uint x_local = 2; // z-axis is the local x-axis, to make the coordinate
-     uint y_local = 0; // system right handed
-
-     real h    = *(ic_axis_center + x_local);
-     real k    = *(ic_axis_center + y_local);
-     real x0   = *(x + x_local);
-     real x1   = *(x + y_local); 
-
-     real v[2]           = {x0 - h, x1 - k};
-     real dot_prod       = v[0] * short_axis_dir[x_local] + v[1] * short_axis_dir[y_local];
-   */
-
-  if(x_is_anterior)
+  if(!pointIsPosterior(x))
   {
     // x is on the anterior side of the IC axis 
     return anterior_leaflet.encapsulates(x, t_cycle);
@@ -86,4 +54,24 @@ bool MitralValve::isOpen(const real* x) const
   } 
 }
 
+real MitralValve::openingArea() const
+{
+  return anterior_leaflet.openingArea(t_cycle) +
+    posterior_leaflet.openingArea(t_cycle);
+}
+
+bool MitralValve::pointIsPosterior(const real* x) const 
+{
+  // Check dot product between the vector from the IC axis center to the point 
+  // and the short axis
+  // Assumes that the mitral valve is located in the xz-plane, and that
+  // short_axis_dir is directed from the IC axis center to the "top" of the 
+  // posterior leaflet
+  real v[3] = {*x - *(ic_axis_center), 0.0, *(x + 2) - *(ic_axis_center + 2)};
+  real dot_prod = v[0] * short_axis_dir[0] + v[2] * short_axis_dir[2];
+
+  bool x_is_posterior  = dot_prod > 0.0; 
+
+  return x_is_posterior;
+}
 

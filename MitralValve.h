@@ -27,15 +27,19 @@ namespace dolfin
             const real *ic_axis_dir,
             const real *short_axis_dir,
             Mesh &mesh);
-
+ 
+        // Redefine virtual inside method in the parent SubDomain class
+        bool inside(const real* x, bool on_boundary) const;
+        
         // Checks if the point x is in the open part of the mitral valve
         bool isOpen(const real *x) const;
 
-        // Redefine virtual inside method in the parent SubDomain class
-        bool inside(const real* x, bool on_boundary) const;
-
         // Area of the currently open part of the mitral valve  
         real openingArea() const;
+
+        // Checks if the point x is on the same side of the IC axis as the
+        // posterior leaflet
+        bool pointIsPosterior(const real* x) const; 
 
         // Update time in current cycle
         void updateTime(const real &t) {t_cycle = t; }
@@ -43,12 +47,12 @@ namespace dolfin
       private:
 
         const real *ic_axis_center; // Center of intercommissural (IC) axis
-        const real *ic_axis_dir;        // Normalized direction of IC axis.
+        const real *ic_axis_dir;    // Normalized direction of IC axis.
                                     // Direction that makes the local coordinate
                                     // system right handed assuming that
                                     // short_axis_dir is the y-axis in the local
                                     // coordinate system
-        const real *short_axis_dir;     // Normalized direction of short axis. 
+        const real *short_axis_dir; // Normalized direction of short axis. 
                                     // From ic_axis_center to the "top" of the
                                     // posterior leaflet
 
