@@ -14,16 +14,11 @@ Leaflet::Leaflet(
     real (*calcShortAxisLength)(const real &t), 
     const real *cos_alpha,
     const real *sin_alpha):
-    center(ic_axis_center),
+    ic_axis_center(ic_axis_center),
     ic_axis_length(ic_axis_length), 
     cos_alpha(cos_alpha), 
     sin_alpha(sin_alpha)
 {
-  /*for(int i = 0; i < 3; i++)
-  {
-    *(this->center + i) = *(ic_axis_center + i);  
-  }*/
-
   this->calcShortAxisLength = calcShortAxisLength;
 }
 
@@ -70,20 +65,37 @@ bool Leaflet::forecloses(const real *x, const real &t) const
   }
 }
 
+bool Leaflet::isInversed(const real &t) const
+{
+  // The leaflet is in an inverse position if the short axis length is negative
+
+  real short_axis_length = calcShortAxisLength(t);
+  return short_axis_length < 0.0; 
+}
+
+real Leaflet::openingArea(const real &t) const
+{
+  // Currently assumes that the geometrical shape defining the leaflet is
+  // described by a half ellipse
+  real short_axis_length = calcShortAxisLength(t);
+
+  return 0.5 * DOLFIN_PI * *ic_axis_length * short_axis_length;  
+}
+
 bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const 
 {
   // Assume that the leaflet curvature and the IC axis enclose a half-ellipse
-  // with center in the center of the IC axis
+  // with ic_axis_center in the ic_axis_center of the IC axis
   // Assume it is known that x is on the same side of the IC axis as the 
   // half-ellipse
 
   uint x_local = 2; // z-axis is local x-axis, to make the coordinate system
   uint y_local = 0; // right handed
 
-  // Temporarily assume that the ellipse is in the xz-plane, with center in 
+  // Temporarily assume that the ellipse is in the xz-plane, with ic_axis_center in 
   // (h, 0, k), and rotated an angle alpha about the y-axis
-  real h = *(center + x_local);
-  real k = *(center + y_local);
+  real h = *(ic_axis_center + x_local);
+  real k = *(ic_axis_center + y_local);
   real b = *ic_axis_length;
   real a = calcShortAxisLength(t);
   
@@ -93,9 +105,6 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
   real v = ((x0 - h) * *sin_alpha - (x1 - k) * *cos_alpha) / a;
 
   return u * u + v * v < 1.0;  
-
-  // return ((x[0] - h) / a) * ((x[0] - h) / a) + ((x[2] - k) / b) * ((x[2] -
-  //      k) / b) < 1.0; 
 }
 
 real Leaflet::signedOpeningArea(const real &t) const
@@ -105,35 +114,6 @@ real Leaflet::signedOpeningArea(const real &t) const
   return sign * openingArea(t);
 }
 
-real Leaflet::openingArea(const real &t) const
-{
-  // Currently assumes that the geometrucal shape defining the leaflet is
-  // described by a half ellipse
-  real short_axis_length = calcShortAxisLength(t);
-
-  return 0.5 * DOLFIN_PI * *ic_axis_length * short_axis_length;  
-}
-
-/*
-void Leaflet::calcShortAxisEndPoint(real *p, const real &t) const
-{
-  // Calculate length of the short axis at time t
-  const real short_axis_length = calcShortAxisLength(t);
-
-  // Calculate position of the short axis end point at time t
-  for(int i = 0; i < 3; i++)
-  {
-    *(p + i) = *(center + i) + short_axis_length * short_axis_dir[i];  
-  }
-}*/
-
-bool Leaflet::isInversed(const real &t) const
-{
-  // The leaflet is in an inverse position if the short axis length is negative
-
-  real short_axis_length = calcShortAxisLength(t);
-  return short_axis_length < 0.0; 
-}
 
 
 
@@ -142,21 +122,3 @@ bool Leaflet::isInversed(const real &t) const
 
 
 
-
-
-
-
-/*
-// TODO: move to appropriate file or find equivalent implementation
-real Leaflet::dot(const real *x, const real *y, int dim) const 
-{
-real dot = 0.0;
-
-for(int i = 0; i < dim; i++)
-{
-dot += *(x + i) * *(y + i);
-}
-
-return dot;
-}
- */
