@@ -359,17 +359,15 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Inflow profile, theta and phi are set arbitrarily here. 
   // They are adjusted during the simulation such that the inflow is 
   // perpendicular to the inflow area (averaged)
-  real theta = 160.0;
-  real change = M_PI/180;
+  real theta_inflow = 160.0;
   real phi_inflow = 60.0;
-  real mag_velocity = 10.0;
-  real t = 0.0;
+  real mass_flow_rate_inflow = 10.0;
+  
   InflowProfile bcf_mom_inflow(
       mesh, 
-      theta, 
+      theta_inflow, 
       phi_inflow, 
-      mag_velocity, 
-      t,
+      mass_flow_rate_inflow, 
       &mitral_valve);
 
   // Load the boundary marker for the sub domains: inflow, outflow, wall
@@ -604,12 +602,12 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       testsurface, 
       centrum, 
       chkp,
-      mag_velocity,
+      mass_flow_rate_inflow,
       sub_domains_facets, 
       mitral_point,
       mitral_point_core, 
       phi_inflow, 
-      theta,
+      theta_inflow,
       &ic_axis_center[0],
       bcf_mom_inflow, 
       mitral_valve); 

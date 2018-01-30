@@ -42,7 +42,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     Function& testsurface,
     real centrum[],
     Checkpoint& chkp,
-    real& mag_velocity,
+    real& mass_flow_rate,
     MeshFunction<dolfin::uint>& sub_domains_facets, 
     dolfin::uint& mitral_point, 
     dolfin::uint& mitral_point_core, 
@@ -59,7 +59,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
-      fix_point_core(fix_point_core), magnitude(&mag_velocity),
+      fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate),
       inflow_center(inflow_center), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta){ 
 
         real beta = dolfin_get("beta");
@@ -574,7 +574,7 @@ void ALESolver::save(Function& U, real t)
     if(dolfin::MPI::processNumber() == 0)
     {
       mean_pressure_volume_File << t << "\t" << volume_pressure / total_volume_ale << "\t" << total_volume_ale <<
-        "\t" << *magnitude << "\t" << total_area << "\t"<<total_volume_ale << "\t"<<Mean_parallel << "\t" << Max_parallel << "\n";
+        "\t" << *mass_flow_rate << "\t" << total_area << "\t"<<total_volume_ale << "\t"<<Mean_parallel << "\t" << Max_parallel << "\n";
       mean_pressure_volume_File.flush();
     }
 
@@ -1022,15 +1022,8 @@ void ALESolver::preparestep()
     *(inflow_center + i) /= total_area;
   }
 
-  //printf("%d %f %f %f\n", dolfin::MPI::processNumber(), *inflow_center,
-  //*(inflow_center + 1), *(inflow_center + 2));
-
-  //*magnitude = (fabs(old_volume-total_volume_ale)*time_entity)/total_area;
-
-  *magnitude = (fabs(old_volume - total_volume_ale)) / k; // (k * total_area); 
-  //TODO: rename magnitude -> mass_flow_rate and calculate magnitude of inflow 
-  // velocity inside the InflowProfile instead, where the area of the mitral 
-  // opening is known
+  *mass_flow_rate = (fabs(old_volume - total_volume_ale)) / k; // (k * total_area); 
+  
   old_volume = total_volume_ale;
 
   //  for (uint i = 0; i < _mesh->topology().dim(); ++i)

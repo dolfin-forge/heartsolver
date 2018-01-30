@@ -43,7 +43,7 @@ namespace dolfin {
             Function&,
             real*,
             Checkpoint& chkp,
-            real& mag_velocity, 
+            real& mass_flow_rate, 
             MeshFunction<dolfin::uint>& sub_domains_facets, 
             dolfin::uint& mitral_point, 
             dolfin::uint& mitral_point_core, 
@@ -227,7 +227,7 @@ namespace dolfin {
         real cen[DIM];
         real old_volume;
         real total_Entry; 
-        real* magnitude;
+        real* mass_flow_rate;
         real* phi; 
         real* theta;
         real* inflow_center;

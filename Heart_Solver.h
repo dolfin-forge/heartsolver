@@ -47,7 +47,7 @@ namespace dolfin {
             Function& testsurface, 
             real centrum[],
             Checkpoint& chkp,
-            real& mag_velocity, 
+            real& mass_flow_rate, 
             MeshFunction<dolfin::uint>& sub_domains_facets, 
             dolfin::uint& mitral_point, 
             dolfin::uint& mitral_point_core, 
@@ -76,7 +76,7 @@ namespace dolfin {
                   testsurface,
                   centrum,
                   chkp,
-                  mag_velocity,
+                  mass_flow_rate,
                   sub_domains_facets, 
                   mitral_point,
                   mitral_point_core, 
@@ -154,11 +154,7 @@ namespace dolfin {
           real t_cycle      = fmod(dia_length - sys_start + t_simulation,
               cycle_length);
           mitral_valve.updateTime(t_cycle);
-          //printf("\n dia_length %f sys_start %f cycle_length %f t_cycle %f\n",
-          //dia_length, sys_start, cycle_length, t_cycle);
-
-          //bc() = bc_mom_heart[phase]; //bc() function with TimeDependentSolver to assign correct BC to TimeDependentSolver
-
+          
           for (int k =0; k<bc_con_heart[phase].size(); k++)
             _bc_con.push_back(bc_con_heart[phase][k]);
 
@@ -177,14 +173,10 @@ namespace dolfin {
         }
 
         Function bcf_mom;
-        InflowProfile& inflow_profile;  // For update of a time dependent 
-        // inflow profile (Frida)
-        // TODO: reference? Problem with copy
-        // constructor
+        InflowProfile& inflow_profile;  // For update of time dependent 
+        // inflow profile TODO: reference? Problem with copy constructor
         MitralValve& mitral_valve;      // For representation of the time
-        // dependent open part of the mitral 
-        // valve (Frida)
-        // TODO: reference?
+        // dependent open part of the mitral valve 
 
         std::ofstream volume_out;
         std::vector<double> volumes;
