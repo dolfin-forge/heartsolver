@@ -1,6 +1,7 @@
 // Class representing a leaflet in the mitral valve in the heart
 // Used to define the inflow profile during diastole
 // Currently assumes that the curvature of the leaflet is elliptic
+// TODO: Allow for non-elliptic curvature?
 //
 // Author: Frida Svelander
 //

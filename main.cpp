@@ -29,7 +29,7 @@
 #include <unicorn/util.h>
 
 #include "unicorn/BF.h"
-#include "Heart_Solver.h" // son of ALE solver and grandson of TimeDependentPDE 
+#include "Heart_Solver.h" // child of ALE solver and grandchild of TimeDependentPDE 
 #include "Heart_Deformer.h" // calculates the new position of boundary nodes
 #include "heart.h" // contains all the parameters
 #include "SurfaceDistribution.h"
