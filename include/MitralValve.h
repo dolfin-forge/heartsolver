@@ -1,0 +1,72 @@
+// Class representing the mitral valve in the heart
+// Used to define the inflow profile during diastole
+//
+// Author: Frida Svelander
+//
+// First added: 2017-12-10
+// Last changed: 2017-12-14
+
+#ifndef __MITRAL_VALVE_H
+#define __MITRAL_VALVE_H
+
+#include <dolfin.h>
+#include "Leaflet.h"
+
+namespace dolfin 
+{
+  namespace unicorn
+  {
+    class MitralValve : public SubDomain
+    {
+      public:
+        MitralValve(
+            const Leaflet &anterioir_leaflet, 
+            const Leaflet &posterior_leaflet, 
+            const real &t_cycle, 
+            const real *ic_axis_center, 
+            const real *ic_axis_dir,
+            const real *short_axis_dir,
+            Mesh &mesh);
+ 
+        // Redefine virtual inside method in the parent SubDomain class
+        bool inside(const real* x, bool on_boundary) const;
+        
+        // Checks if the point x is in the open part of the mitral valve
+        bool isOpen(const real *x) const;
+
+        // Area of the currently open part of the mitral valve  
+        real openingArea() const;
+
+        // Checks if the point x is on the same side of the IC axis as the
+        // posterior leaflet
+        bool pointIsPosterior(const real* x) const; 
+
+        // Update time in current cycle
+        void updateTime(const real &t) {t_cycle = t; }
+      
+      private:
+
+        const real *ic_axis_center; // Center of intercommissural (IC) axis
+        const real *ic_axis_dir;    // Normalized direction of IC axis.
+                                    // Direction that makes the local coordinate
+                                    // system right handed assuming that
+                                    // short_axis_dir is the y-axis in the local
+                                    // coordinate system
+        const real *short_axis_dir; // Normalized direction of short axis. 
+                                    // From ic_axis_center to the "top" of the
+                                    // posterior leaflet
+
+        Leaflet anterior_leaflet;   // Knows about anterior short axis
+        Leaflet posterior_leaflet;  // Knows about posterior short axis
+
+        real t_cycle;               // Time in the current heart cycle
+                                    // Assumes that t_cycle is zero at the start
+                                    // of diastole
+                                    // TODO: who should keep track of this? 
+        const Mesh &mesh;           // The mesh of which the mitral valve
+                                    // opening is a subdomain
+    };
+  }
+}
+
+#endif

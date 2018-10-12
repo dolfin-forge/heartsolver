@@ -1,0 +1,23 @@
+# Copyright (c) 2005 Johan Jansson (johanjan@math.chalmers.se)
+# Licensed under the GNU GPL Version 2
+#
+# First added:  2005
+# Last changed: 2012-05-10
+# Last modified: 2017-06-25 by Jeannette Spuhler
+#
+# Used to define dof maps for the scalar function defining the boundary (1 if on boundary, otherwise 0)
+# Compile this form with FFC: ffc -l dolfin -f split_implementation BF.form
+
+cell = "tetrahedron"
+
+K1 = VectorElement("Lagrange", cell, 1)
+K2 = FiniteElement("Lagrange", cell, 1)
+K = K2
+
+q = TestFunction(K)
+P = TrialFunction(K)
+U = Function(K1)
+
+
+a = dot(grad(P), grad(q)) * dx
+L=-(q*div(U))*dx
