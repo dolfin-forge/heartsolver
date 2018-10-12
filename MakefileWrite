@@ -12,7 +12,7 @@ clean:
 	-rm -f *.o core *.core $(TARGETS)
 
 $(TARGETS):
-	$(CXX) $(CFLAGS) WriteFile.cpp $(LIBS) -o $@
+	$(CXX) $(CFLAGS) src/WriteFile.cpp $(LIBS) -o $@
 
 
 .cpp.o:
