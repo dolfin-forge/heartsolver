@@ -7,10 +7,10 @@
 //FormFactory.cpp defines the function spaces via the form files 
 
 #include "FormFactory.h"
-#include "unicorn/NavierStokes3D.h"
-#include "unicorn/NavierStokesPressure3D.h"
+#include "NavierStokes3D.h"
+#include "NavierStokesPressure3D.h"
 //#include "unicorn/ResidualHeart3D.h"
-#include "unicorn/MeanPressure.h"
+#include "MeanPressure.h"
 //#include "unicorn/Drag3D.h"
 //#include "unicorn/Drag3D_ds.h"
 //#include "unicorn/Energy.h"

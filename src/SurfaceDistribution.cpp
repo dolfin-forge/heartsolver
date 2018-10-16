@@ -23,9 +23,9 @@
 #include <dolfin/common/constants.h>
 #include <ufc.h>
 #include "SurfaceDistribution.h"
-#include "unicorn/BF.h"
+#include "BF.h"
 //#include <unicorn/AdaptiveRefinementProjectVector.h>
-#include "unicorn/BF.h"
+#include "BF.h"
 
 using namespace dolfin;
 using namespace dolfin::unicorn;

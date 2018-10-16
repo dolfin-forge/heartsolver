@@ -4,7 +4,7 @@
 echo "running execute.sh..."
 echo ""
 
-PREFIX=$PWD
+PREFIX="$(dirname "$(pwd)")"
 DATA_DIR=$PREFIX/data
 INCL_DIR=$PREFIX/include
 
@@ -27,13 +27,13 @@ echo $c $d
 for i in {0..0} #listed in listclinical to be simulated
 do :
    k=$(($l + 1))
-   m=$(($l + 2))
+   m=$(($l + 2)) 
 
-   aprun -n 1 ./write $(INCL_DIR)/heartorg.h $(INCL_DIR)/heart.h $PREFIX/uq/pat02/${myArray[$l]}/ ${myArray[$k]} ${myArray[$m]}  ${myArray[$l]} submit.sh parameters m.2017-1-80 0.0
+   aprun -n 1 ./write $DATA_DIR/heartorg.h $DATA_DIR/heart.h $PREFIX/uq/pat02/${myArray[$l]}/ ${myArray[$k]} ${myArray[$m]} ${myArray[$l]} submit.sh $DATA_DIR/parameters 2018-3-296 0.0
 
    make clean all
 
-   mv $(INCL_DIR)/heart.h $PREFIX/uq/pat02/${myArray[$l]}
+   mv $DATA_DIR/heart.h $PREFIX/uq/pat02/${myArray[$l]}
    mv heart $PREFIX/uq/pat02/${myArray[$l]}
    mv submit.sh $PREFIX/uq/pat02/${myArray[$l]}
    mv parameters $PREFIX/uq/pat02/${myArray[$l]}

@@ -13,7 +13,7 @@ clean:
 	-rm -f *.o core *.core $(TARGET)
 
 $(TARGET):
-	$(CXX) $(CFLAGS) $(SRC_DIR)/WriteFile.cpp $(LIBS) -o $@
+	$(CXX) $(CFLAGS) WriteFile.cpp $(LIBS) -o $@
 
 
 .cpp.o:

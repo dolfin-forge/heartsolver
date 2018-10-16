@@ -30,6 +30,8 @@ int main (int argc, char * argv[]) {
   const char * writefilename = argv[2]; //heart.h
   const char * folderfilename = argv[3]; //path_to_folder
 
+  std::cout << readfilename << " " << writefilename << std::endl;
+
   //const char * readfilename_sub = argv[7];//submitorg.h
   const char * writefilename_sub = argv[7]; //submit.sh
 

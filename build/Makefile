@@ -1,9 +1,11 @@
-INCL_DIR = include
-SRC_DIR = src
-OBJ_DIR = obj
-UNICORN_DIR = unicorn
+PREFIX = $(shell dirname "$(shell pwd)")
+INCL_DIR = $(PREFIX)/include
+SRC_DIR = $(PREFIX)/src
+OBJ_DIR = $(PREFIX)/obj
+DATA_DIR = $(PREFIX)/data
+UNICORN_DIR = $(PREFIX)/unicorn
 
-CFLAGS  = `pkg-config --cflags unicorn` -I./ -I./$(INCL_DIR)/ -g             #-I../  -g # frida: why debug?
+CFLAGS  = `pkg-config --cflags unicorn` -I$(INCL_DIR)/ -I$(DATA_DIR) -I$(UNICORN_DIR) -g             #-I../  -g # frida: why debug?
 LIBS    = `pkg-config --libs unicorn` 
 CXX     = `pkg-config --variable=compiler dolfin`
 
@@ -25,12 +27,12 @@ rmout:
 	rm -f *.vtu *.pvd *.pvtu *.m log paraview.e* paraview.o* heartcray.* *.bin
 
 forms:	$(FORM_SRC)
-	$(MAKE) -C unicorn/
+	$(MAKE) -C $(UNICORN_DIR)
 
 solver: $(OBJS)
 
 $(TARGET): forms solver $(INCL_DIR)/Heart_Solver.h
-	$(CXX) $(CFLAGS) main.cpp $(FORM_OBJ) $(OBJS) $(LIBS) -o $@
+	$(CXX) $(CFLAGS) $(PREFIX)/main.cpp $(FORM_OBJ) $(OBJS) $(LIBS) -o $@
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 	$(CXX) $(CFLAGS) -c $< -o $@
