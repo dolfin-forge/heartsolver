@@ -2,17 +2,18 @@ CFLAGS  = `pkg-config --cflags unicorn` -I./  -I../ -g  #frida: why compile with
 LIBS    = `pkg-config --libs unicorn` 
 CXX     = `pkg-config --variable=compiler dolfin`
 
-TARGETS = write
+TARGET = write
+SRC_DIR = src
 
-all: $(TARGETS)
+all: $(TARGET)
 
 install:
 
 clean:
-	-rm -f *.o core *.core $(TARGETS)
+	-rm -f *.o core *.core $(TARGET)
 
-$(TARGETS):
-	$(CXX) $(CFLAGS) src/WriteFile.cpp $(LIBS) -o $@
+$(TARGET):
+	$(CXX) $(CFLAGS) $(SRC_DIR)/WriteFile.cpp $(LIBS) -o $@
 
 
 .cpp.o:
@@ -33,12 +34,12 @@ rmout:
 
 
 #clean:
-	#-rm -f *.o core *.core $(OBJECTS) $(TARGETS)
+	#-rm -f *.o core *.core $(OBJECTS) $(TARGET)
 
 #forms:	$(FORM_SRC)
 	#$(MAKE) -C unicorn/
 
-#TARGETS = mark
+#TARGET = mark
 #SRC = SurfaceDistribution.cpp Heart_Deformer.cpp
 #FORM_SRC = unicorn/Error.cpp unicorn/BF.cpp
 

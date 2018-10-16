@@ -5,10 +5,12 @@ echo "running execute.sh..."
 echo ""
 
 PREFIX=$PWD
+DATA_DIR=$PREFIX/data
+INCL_DIR=$PREFIX/include
 
 c=0 
 #
-for line in $(cat listclinical.txt) 
+for line in $(cat $DATA_DIR/listclinical.txt) 
 do
     myArray[$c]="$line" # store line
     c=$(($c + 1)) # increase counter by 1
@@ -27,11 +29,11 @@ do :
    k=$(($l + 1))
    m=$(($l + 2))
 
-   aprun -n 1 ./write heartorg.h heart.h $PREFIX/uq/pat02/${myArray[$l]}/ ${myArray[$k]} ${myArray[$m]}  ${myArray[$l]} submit.sh parameters m.2017-1-80 0.0
+   aprun -n 1 ./write $(INCL_DIR)/heartorg.h $(INCL_DIR)/heart.h $PREFIX/uq/pat02/${myArray[$l]}/ ${myArray[$k]} ${myArray[$m]}  ${myArray[$l]} submit.sh parameters m.2017-1-80 0.0
 
    make clean all
 
-   mv heart.h $PREFIX/uq/pat02/${myArray[$l]}
+   mv $(INCL_DIR)/heart.h $PREFIX/uq/pat02/${myArray[$l]}
    mv heart $PREFIX/uq/pat02/${myArray[$l]}
    mv submit.sh $PREFIX/uq/pat02/${myArray[$l]}
    mv parameters $PREFIX/uq/pat02/${myArray[$l]}
