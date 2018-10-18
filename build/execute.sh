@@ -29,7 +29,7 @@ do :
    k=$(($l + 1))
    m=$(($l + 2)) 
 
-   aprun -n 1 ./write $DATA_DIR/heartorg.h $DATA_DIR/heart.h $PREFIX/uq/pat02/${myArray[$l]}/ ${myArray[$k]} ${myArray[$m]} ${myArray[$l]} submit.sh $DATA_DIR/parameters 2018-3-296 0.0
+   aprun -n 1 ./write $DATA_DIR/heartorg.h $DATA_DIR/heart.h $PREFIX/uq/pat02/${myArray[$l]}/ ${myArray[$k]} ${myArray[$m]} ${myArray[$l]} submit.sh parameters 2018-3-296 0.0
 
    make clean all
 
