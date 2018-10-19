@@ -9,11 +9,11 @@
 #include "FormFactory.h"
 #include "NavierStokes3D.h"
 #include "NavierStokesPressure3D.h"
-//#include "unicorn/ResidualHeart3D.h"
+//#include "ResidualHeart3D.h"
 #include "MeanPressure.h"
-//#include "unicorn/Drag3D.h"
-//#include "unicorn/Drag3D_ds.h"
-//#include "unicorn/Energy.h"
+//#include "Drag3D.h"
+//#include "Drag3D_ds.h"
+//#include "Energy.h"
 #include <ufc.h>
 #include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>

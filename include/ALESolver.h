@@ -7,11 +7,11 @@
 #include <dolfin/mesh/MeshFunction.h>
 #include <dolfin/mesh/BoundaryMesh.h>
 
-#include <unicorn/NodeNormal.h>
-#include <unicorn/ErrorEstimate.h>
-#include <unicorn/TimeDependentPDE.h>
-#include <unicorn/ElasticSmoother.h>
-#include <unicorn/LaplacianSmoother.h>
+#include <NodeNormal.h>
+#include <ErrorEstimate.h>
+#include <TimeDependentPDE.h>
+#include <ElasticSmoother.h>
+#include <LaplacianSmoother.h>
 
 #include "Mesh_Deformer.h"
 #include "MBC_Function.h"

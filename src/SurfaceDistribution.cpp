@@ -24,7 +24,7 @@
 #include <ufc.h>
 #include "SurfaceDistribution.h"
 #include "BF.h"
-//#include <unicorn/AdaptiveRefinementProjectVector.h>
+//#include <AdaptiveRefinementProjectVector.h>
 #include "BF.h"
 
 using namespace dolfin;

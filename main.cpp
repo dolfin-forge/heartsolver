@@ -23,12 +23,12 @@
 #include <dolfin/mesh/BoundaryMesh.h>
 #include <dolfin/mesh/Vertex.h>
 #include <dolfin/mesh/Cell.h>
-#include <unicorn/NodeNormal.h>
-#include <unicorn/ErrorEstimate.h>
-#include <unicorn/init.h>
-#include <unicorn/util.h>
+#include <NodeNormal.h>
+#include <ErrorEstimate.h>
+#include <init.h>
+#include <util.h>
 
-#include "unicorn/BF.h"
+#include "BF.h"
 #include "Heart_Solver.h" // child of ALE solver and grandchild of TimeDependentPDE 
 #include "Heart_Deformer.h" // calculates the new position of boundary nodes
 #include "heart.h" // contains all the parameters

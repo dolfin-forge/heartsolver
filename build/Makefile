@@ -5,8 +5,8 @@ OBJ_DIR = $(PREFIX)/obj
 DATA_DIR = $(PREFIX)/data
 UNICORN_DIR = $(PREFIX)/unicorn
 
-CFLAGS  = `pkg-config --cflags unicorn` -I$(INCL_DIR)/ -I$(DATA_DIR) -I$(UNICORN_DIR) -g             #-I../  -g # frida: why debug?
-LIBS    = `pkg-config --libs unicorn` 
+CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1` -I$(INCL_DIR)/ -I$(DATA_DIR) -I$(UNICORN_DIR) -g #-I../  -g # frida: why debug? `pkg-config --cflags ufc` 
+LIBS    = `pkg-config --libs dolfin`
 CXX     = `pkg-config --variable=compiler dolfin`
 
 TARGET  = heart
@@ -27,7 +27,7 @@ rmout:
 	rm -f *.vtu *.pvd *.pvtu *.m log paraview.e* paraview.o* heartcray.* *.bin
 
 forms:	$(FORM_SRC)
-	$(MAKE) -C $(UNICORN_DIR)
+#	$(MAKE) -C $(UNICORN_DIR)
 
 solver: $(OBJS)
 
