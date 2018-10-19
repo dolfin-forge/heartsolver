@@ -34,7 +34,7 @@ do :
    make clean all
 
    mv $DATA_DIR/heart.h $PREFIX/uq/pat02/${myArray[$l]}
-   mv heart $PREFIX/uq/pat02/${myArray[$l]}
+   mv heartsolver $PREFIX/uq/pat02/${myArray[$l]}
    mv submit.sh $PREFIX/uq/pat02/${myArray[$l]}
    mv parameters $PREFIX/uq/pat02/${myArray[$l]}
    

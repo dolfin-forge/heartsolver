@@ -1,4 +1,5 @@
 uq/
+obj/
 *.o
 binary_to_vtk.sh
 dolfin_post
