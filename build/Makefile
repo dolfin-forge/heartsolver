@@ -14,13 +14,15 @@ TARGET  = heartsolver
 SRC = $(wildcard $(SRC_DIR)/*.cpp) 
 OBJS = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o) 
 
-all: $(TARGET)
+all: heartdatapreparation $(TARGET)
 
 $(TARGET): $(OBJS) 
 	$(CXX) $(CFLAGS) $(PREFIX)/main.cpp $(OBJS) $(LIBS) -o $@
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 	$(CXX) $(CFLAGS) -c $< -o $@
+
+heartdatapreparation: 
 
 install:
 
