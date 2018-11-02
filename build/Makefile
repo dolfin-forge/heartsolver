@@ -48,9 +48,9 @@ run:
 	(cd ${PATIENT_DIRECTORY} && sbatch submit.sh)	
 
 clean:
-	-rm -f *.o core *.core main.o parameters submit.sh write *.e log $(OBJS) $(TARGET) 
+	-rm -f *.o core *.core main.o parameters submit.sh write *.e log ../Makefile $(OBJS) $(TARGET) 
 
 rmout:
 	rm -f *.vtu *.pvd *.pvtu *.m log paraview.e* paraview.o* heartcray.* *.bin
 
-
+.PHONY:	testa
