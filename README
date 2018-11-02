@@ -1,0 +1,50 @@
+
+FEniCS-HPC HeartSolver
+----------
+
+Background:
+
+FEniCS-HPC HeartSolver is a finite element based fluid flow solver for patient specific simulation of the blood flow
+in the left ventricle of the human heart. The hemodynamics is modelled using the
+incompressible Navier-Stokes equations, and the motion of the endocardial wall
+is captured by data from medical imaging. 
+
+The computational backend is DOLFIN HPC
+(https://bitbucket.org/fenics-hpc/dolfin-hpc/src/0.8.x/), a special branch of
+DOLFIN (https://bitbucket.org/fenics-project/dolfin/src/master/) parallelized using a hybrid MPI/OpenMP approach with parallel local mesh
+refinement, dynmaic load balancing and parallel I/O (MPI I/O).  
+
+Dependencies:
+
+The package dependencies of FEniCS-HPC HeartSolver are:
+
+    * DOLFIN HPC
+    * ufc 1.1
+
+Installation:
+
+FEniCS-HPC HeartSolver is built using GNU Make. To build and install the solver, follow
+these steps:
+
+1. cd <path-to-heartsolver>/build
+2. source setup
+3. make 
+4. make install
+
+Run:
+
+Upon successful installation, the solver is launched as follows:
+
+1. cd <path-to-heartsolver>
+2. make run
+
+Repositories:
+
+https://bitbucket.org/fenicsheartsolver/
+
+Contact: 
+
+Frida Svelander   svel@kth.se
+Johan Hoffman     jhoffman@kth.se
+
+

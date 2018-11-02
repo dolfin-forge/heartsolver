@@ -1,0 +1,10 @@
+# Load modules required by the heartsolver
+module swap PrgEnv-cray PrgEnv-intel;
+module load cray-petsc/3.6.1.0;
+module add cray-tpsl/1.5.2;
+
+source /afs/pdc.kth.se/home/n/njansson/Public/pkg/beskow/setup.sh;
+module add dolfin;
+
+# Link against ufc [needed when unicorn is no longer a dependency]
+export PKG_CONFIG_PATH=/cfs/klemming/nobackup/s/svel/frida/localinstall/ufc/1.1/lib/pkgconfig/:$PKG_CONFIG_PATH;
