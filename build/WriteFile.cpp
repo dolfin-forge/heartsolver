@@ -6,7 +6,7 @@
 // First added:  xxx
 // Last changed: 2017-06-25
 //
-//The purpose of this file is to create necessary files for executing the simulation: heart (executable), heart.h, submitfile, surface file xml.
+//The purpose of this file is to create necessary files for executing the simulation: heartsolver (executable), heart.h, submitfile, surface file xml.
 //Compile it with MakefileWrite and run it in serial.
 //run ./execute.sh
 // aprun -n 1 ./write heartorg.h(1) heart.h(2) path_to_folder(3) sample_start_systole(4) sample_end_systole(5) patient_name(6) submit.sh(7) path_to_parameter_files(8) project_ number(9) beta(10)
@@ -24,6 +24,11 @@ using namespace std;
 using namespace dolfin;
 
 int main (int argc, char * argv[]) {
+
+  for(int i = 0; i < argc; i++)
+  {
+    std::cout << argv[i] << std::endl;
+  }
 
   string line;
   const char * readfilename = argv[1]; //heartorg.h
@@ -46,7 +51,8 @@ int main (int argc, char * argv[]) {
   ff>>f; 
   //-----------------------------------------------------------------------------------------------------------------------
   //read in all time stamps
-  string fs = s +f+"-timestamsp.txt"; //clinical_evalution
+  string pat_prefix =  s + "/" + f;
+  string fs = pat_prefix +"-timestamsp.txt"; //clinical_evalution
   std::cout<<"path to time stamp folder: "<<fs<<std::endl; 
   ifstream myfile(readfilename);
   //  ifstream myfile_sub(readfilename_sub);
@@ -90,13 +96,14 @@ int main (int argc, char * argv[]) {
   //-----------------------------------------------------------------------------------------------------------------------
   //write heart.h  
   std::ostringstream folder; 
-  folder<<"static std::string UMU_DATA_DIR = " <<"\""<<argv[3]<<argv[6]<<"-endo/"<<"\""<<";"<<"\n"; 
+  folder << "static std::string UMU_DATA_DIR = " << "\"" << pat_prefix << "-endo/"<<"\"" << ";" << "\n"; 
 
 
-  folder<<"static const int NO_SAMPLES = "<<linecounter-2<<";"<<"\n"; 
+  folder << "static const int NO_SAMPLES = " << linecounter-2 << ";" << "\n"; 
 
-  folder<<"static const double sample_times[NO_SAMPLES+1] = {"; 
-  for (int k =0; k<linecounter-2; k++)
+  folder << "static const double sample_times[NO_SAMPLES+1] = {"; 
+  
+  for (int k = 0; k < linecounter - 2; k++)
   {
     folder<<1000.0*(timestamps[k]-timestamps[0])<<" ,"; 
   }
@@ -131,8 +138,8 @@ int main (int argc, char * argv[]) {
   folder_sub 	<< "#SBATCH -e error_file.e" 											<< "\n"; 
   folder_sub 	<< "#SBATCH -o output_file.o"											<< "\n"; 
 
-  folder_sub 	<< "aprun -n " << n << " ./heart -m "<< argv[6]<<"-endo/VolumeMesh.xml -p "<<argv[8]<<"> log 2>&1"<<"\n"; 
-  folder_sub 	<< "#aprun -n " << n << " ./heart -c iter_0/primal0 -p "<<argv[8]<<"> log 2>&1"<<"\n"; 
+  folder_sub 	<< "aprun -n " << n << " ./heartsolver -m "<< argv[6]<<"-endo/VolumeMesh.xml -p "<<argv[8]<<"> log 2>&1"<<"\n"; 
+  folder_sub 	<< "#aprun -n " << n << " ./heartsolver -c iter_0/primal0 -p "<<argv[8]<<"> log 2>&1"<<"\n"; 
   newfile_sub << folder_sub.str(); 
 
   //  myfile_sub.close();
@@ -140,13 +147,13 @@ int main (int argc, char * argv[]) {
   //-----------------------------------------------------------------------------------------------------------------------
 
   //create surface file (marking different areas for outflow, inflow etc)
-  Mesh mesh(s+f+"-endo/RefinedSurfaceMesh.xml"); 
+  Mesh mesh(pat_prefix + "-endo/RefinedSurfaceMesh.xml"); 
   std::cout << "size of mesh " << mesh.numCells() << std::endl; 
 
   MeshFunction<int> cellfunction(mesh, 2);
   cellfunction = 100;
 
-  string file_lbl = s+f+"-endo-label-ellipse.lbl"; 
+  string file_lbl = pat_prefix + "-endo-label-ellipse.lbl"; 
 
   std::cout<<"label name "<< file_lbl<<std::endl; 
   const char *cstr = file_lbl.c_str();
@@ -170,10 +177,10 @@ int main (int argc, char * argv[]) {
   }
 
   std::cout << "aaa" << std::endl;
-  std::cout<<"label" <<s+f+"-endo/"+f+"-endo-label.xml"<<std::endl; 
+  std::cout << "label" << pat_prefix +"-endo/" + f + "-endo-label.xml" << std::endl; 
 
   std::cout << "before" << std::endl;
-  File test(s+f+"-endo/"+f+"-endo-label.xml"); 
+  File test(pat_prefix +"-endo/"+f+"-endo-label.xml"); 
 
   test << cellfunction; 
   std::cout << "after";

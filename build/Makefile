@@ -13,7 +13,7 @@ DATA_DIR = $(PREFIX)/data
 
 # Patient specific parameters for for local installation
 PATIENT_NAME=pat02_30fps
-PATIENT_DIRECTORY_NAME=${PREFIX}/uq/pat02/${PATIENT_NAME}/ 
+PATIENT_DIRECTORY=${PREFIX}/uq/pat02/${PATIENT_NAME}
 INDEX_SYSTOLE_START=2
 INDEX_SYSTOLE_END=13
 
@@ -22,7 +22,7 @@ TARGET  = heartsolver
 SRC = $(wildcard $(SRC_DIR)/*.cpp) 
 OBJS = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o) 
 
-all: heartdatapreparation $(TARGET)
+all: dataprepare $(TARGET)
 
 $(TARGET): $(OBJS) 
 	$(CXX) $(CFLAGS) $(PREFIX)/main.cpp $(OBJS) $(LIBS) -o $@
@@ -31,20 +31,24 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 	$(CXX) $(CFLAGS) -c $< -o $@
 
 # Compile patient specific data
-heartdatapreparation:
-	aprun -n 1 ./write ${DATA_DIR}/heartorg.h ${DATA_DIR}/heart.h \
-	${PATIENT_DIRECTORY_NAME} ${INDEX_SYSTOLE_START} ${INDEX_SYSTOLE_END} \
-	${PATIENT_NAME} submit.sh parameters 2018-3-296 0.0
+dataprepare: clean	
+	$(CXX) $(CFLAGS) WriteFile.cpp $(LIBS) -o write
+
+	aprun -n 1 ./write ${DATA_DIR}/heartorg.h ${DATA_DIR}/heart.h ${PATIENT_DIRECTORY} ${INDEX_SYSTOLE_START} ${INDEX_SYSTOLE_END} ${PATIENT_NAME} submit.sh parameters 2018-3-296 0.0
 
 # Installation in patient specific folder
 install:
-	mv ${DATA_DIR}/heart.h ${PATIENT_DIRECTORY_NAME}
-	mv heartsolver ${PATIENT_DIRECTORY_NAME}
-	mv submit.sh ${PATIENT_DIRECTORY_NAME}
-	mv parameters ${PATIENT_DIRECTORY_NAME}
+	mv ${DATA_DIR}/heart.h ${PATIENT_DIRECTORY}
+	mv heartsolver ${PATIENT_DIRECTORY}
+	mv submit.sh ${PATIENT_DIRECTORY}
+	mv parameters ${PATIENT_DIRECTORY}
+
+# Run the heartsolver
+run:
+	(cd ${PATIENT_DIRECTORY} && sbatch submit.sh)	
 
 clean:
-	-rm -f *.o core *.core main.o $(OBJS) $(TARGET) 
+	-rm -f *.o core *.core main.o parameters submit.sh write *.e log $(OBJS) $(TARGET) 
 
 rmout:
 	rm -f *.vtu *.pvd *.pvtu *.m log paraview.e* paraview.o* heartcray.* *.bin
