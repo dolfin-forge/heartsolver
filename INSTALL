@@ -1,0 +1,22 @@
+
+FEniCS-HPC HeartSolver
+----------
+
+Installation:
+
+FEniCS-HPC HeartSolver is built using GNU Make. To build and install the solver, follow
+these steps:
+
+1. cd <path-to-heartsolver>/build
+2. source setup
+3. make 
+4. make install
+
+Run:
+
+Upon successful installation, the solver is launched as follows:
+
+1. cd <path-to-heartsolver>
+2. make run
+
+
