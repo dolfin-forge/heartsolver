@@ -1,0 +1,4 @@
+1 adapt_iter - number of adaptive iterations
+binary output_format - otherwise: pvd output format, binary
+0.1 adapt_tol - in HeartSolver used to define cfl number
+0.0 beta - in HeartSolver used to define if simulation starts with systole (1.0) or diastole (0.0)

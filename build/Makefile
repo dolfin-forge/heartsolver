@@ -1,4 +1,4 @@
-# Compiler variables
+# Compiler flags
 CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1` -I$(INCL_DIR)/ -I$(DATA_DIR)/ -g  
 LIBS    = `pkg-config --libs dolfin`
 CXX     = `pkg-config --variable=compiler dolfin`
@@ -12,7 +12,7 @@ OBJ_DIR = $(PREFIX)/obj
 DATA_DIR = $(PREFIX)/data
 
 # Patient specific parameters for for local installation
-PATIENT_NAME=pat02_30fps
+PATIENT_NAME=30fps
 PATIENT_DIRECTORY=${PREFIX}/uq/pat02/${PATIENT_NAME}
 INDEX_SYSTOLE_START=2
 INDEX_SYSTOLE_END=13
@@ -34,21 +34,24 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 dataprepare: clean	
 	$(CXX) $(CFLAGS) WriteFile.cpp $(LIBS) -o write
 
-	aprun -n 1 ./write ${DATA_DIR}/heartorg.h ${DATA_DIR}/heart.h ${PATIENT_DIRECTORY} ${INDEX_SYSTOLE_START} ${INDEX_SYSTOLE_END} ${PATIENT_NAME} submit.sh parameters 2018-3-296 0.0
+	aprun -n 1 ./write ${DATA_DIR}/heartorg.h ${DATA_DIR}/heart.h ${PATIENT_DIRECTORY} ${INDEX_SYSTOLE_START} ${INDEX_SYSTOLE_END} ${PATIENT_NAME}
 
 # Installation in patient specific folder
 install:
 	mv ${DATA_DIR}/heart.h ${PATIENT_DIRECTORY}
 	mv heartsolver ${PATIENT_DIRECTORY}
-	mv submit.sh ${PATIENT_DIRECTORY}
-	mv parameters ${PATIENT_DIRECTORY}
+	cp submit.sh ${PATIENT_DIRECTORY}
+	cp parameters ${PATIENT_DIRECTORY}
 
 # Run the heartsolver
 run:
 	(cd ${PATIENT_DIRECTORY} && sbatch submit.sh)	
 
-clean:
-	-rm -f *.o core *.core main.o parameters submit.sh write *.e log ../Makefile $(OBJS) $(TARGET) 
+clean: patientdirectoryclean
+	-rm -f *.o core *.core main.o write *.e log ../Makefile $(OBJS) $(TARGET)  
+
+patientdirectoryclean:
+	-rm -f ${PATIENT_DIRECTORY}/*
 
 rmout:
 	rm -f *.vtu *.pvd *.pvtu *.m log paraview.e* paraview.o* heartcray.* *.bin
