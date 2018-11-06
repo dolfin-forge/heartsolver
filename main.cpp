@@ -627,7 +627,53 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
 int main(int argc, char* argv[])
 {
+  
+  // Setup DOLFIN
   dolfin_init(argc, argv);
+
+  // Mark mesh surface elements (inflow, outflow, ..) 
+  if(dolfin::MPI::processNumber() == 0)
+  {
+     std::string surface_mesh_name = UMU_DATA_DIR + "RefinedSurfaceMesh.xml"; 
+ 
+    dolfin_set("Mesh read in serial", true);
+
+    Mesh surface_mesh(surface_mesh_name); 
+   
+    MeshFunction<int> cellfunction(surface_mesh, 2);
+    cellfunction = 100;
+
+    std::string file_lbl = UMU_DATA_DIR + "label-ellipse.lbl"; 
+
+    const char *cstr = file_lbl.c_str();
+    std::ifstream off(cstr);
+    if (!off.is_open())
+    {
+      dolfin::error("Unable to open file.");
+    }
+    std::string line_lbl;
+
+    bool comment = true;
+    uint counter = 0; 
+    std::getline(off, line_lbl);
+
+    while (!off.eof())
+    {
+      std::getline(off, line_lbl);
+      
+      if(counter < surface_mesh.numCells()) // FIXME: improve (frida)
+        cellfunction.set(counter, atoi(line_lbl.c_str())); 
+      
+      counter ++;
+    }
+
+    File test(UMU_DATA_DIR + "label.xml"); 
+    test << cellfunction;
+  }
+
+  // Wait for surface data file to be written by master process
+  MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
+  
   timeval s_time;
   gettimeofday(&s_time, NULL);
   Checkpoint chkp;

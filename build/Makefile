@@ -48,7 +48,7 @@ run:
 	(cd ${PATIENT_DIRECTORY} && sbatch submit.sh)	
 
 clean: patientdirectoryclean
-	-rm -f *.o core *.core main.o write *.e log ../Makefile $(OBJS) $(TARGET)  
+	-rm -f *.o core *.core main.o write *.e log $(OBJS) $(TARGET)  
 
 patientdirectoryclean:
 	-rm -f ${PATIENT_DIRECTORY}/*

@@ -121,41 +121,5 @@ int main (int argc, char * argv[]) {
   heart_data_out<<folder.str(); 
   heart_data_in.close();
 
-
-  // FIXME - MOVE THIS TO SOLVER OR MAIN FILE
- 
-  //create surface file (marking different areas for outflow, inflow etc)
-  Mesh mesh(patient_specific_data_directory + "/RefinedSurfaceMesh.xml"); 
-  std::cout << "size of mesh " << mesh.numCells() << std::endl; 
-
-  MeshFunction<int> cellfunction(mesh, 2);
-  cellfunction = 100;
-
-  string file_lbl = patient_specific_data_directory + "/label-ellipse.lbl"; 
-
-  std::cout<<"label name "<< file_lbl<<std::endl; 
-  const char *cstr = file_lbl.c_str();
-  std::ifstream off(cstr);
-  if (!off.is_open())
-  {
-    dolfin::error("Unable to open file.");
-  }
-  std::string line_lbl;
-
-  bool comment = true;
-  uint counter = 0; 
-  std::getline(off, line_lbl);
-
-  while (!off.eof())
-  {
-    std::getline(off, line_lbl);
-    if(counter < mesh.numCells()) // FIXME: improve (frida)
-      cellfunction.set(counter, atoi(line_lbl.c_str())); 
-    counter ++;
-  }
-
-  File test(patient_specific_data_directory + "label.xml"); 
-  test << cellfunction; 
-  
   return 0;
 }
