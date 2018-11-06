@@ -48,10 +48,7 @@ int main (int argc, char * argv[]) {
 
   //-----------------------------------------------------------------------------------------------------------------------
   //read in all time stamps
-  //string time_stamps = patient_specific_data_directory + "/timestamps.txt"; //clinical_evalution
- 
-  //std::cout << time_stamps << std::endl;
-
+  
   ifstream heart_data_in(heart_data_general.c_str());
  
   string time_stamps_path = patient_specific_data_directory+ "/timestamps.txt";
@@ -125,7 +122,7 @@ int main (int argc, char * argv[]) {
   heart_data_in.close();
 
 
-  std::cout << "mesh" << std::endl;
+  // FIXME - MOVE THIS TO SOLVER OR MAIN FILE
  
   //create surface file (marking different areas for outflow, inflow etc)
   Mesh mesh(patient_specific_data_directory + "/RefinedSurfaceMesh.xml"); 
