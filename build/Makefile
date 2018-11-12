@@ -40,8 +40,6 @@ install:
 	cp submit.sh ${PATIENT_DIRECTORY}
 	cp parameters ${PATIENT_DIRECTORY}
 
-	$(MAKE) buildclean
-
 # Run the heartsolver
 run:
 	(cd ${PATIENT_DIRECTORY} && sbatch submit.sh)	
