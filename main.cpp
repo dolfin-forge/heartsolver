@@ -31,11 +31,14 @@
 #include "BF.h"
 #include "Heart_Solver.h" // child of ALE solver and grandchild of TimeDependentPDE 
 #include "Heart_Deformer.h" // calculates the new position of boundary nodes
-#include "heart.h" // contains all the parameters
+#include "heart.h" // contains all the parameters //TODO move to data file
 #include "SurfaceDistribution.h"
 #include "InflowProfile.h"
 
 #include "leaflet_motion_pat02_30fps.h"
+
+char DATA_DIR[256] = "/cfs/klemming/nobackup/s/svel/frida/software/fenics-hpc/heartsolver/frida/data"; 
+// char UMU_DATA_DIR[256];  
 
 using namespace dolfin;
 using namespace unicorn;
@@ -625,16 +628,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
 }
 
-int main(int argc, char* argv[])
+// TODO cleanup: moved here from WriteFile.cpp
+int prepare_data() 
 {
-  
-  // Setup DOLFIN
-  dolfin_init(argc, argv);
-
-  // Mark mesh surface elements (inflow, outflow, ..) 
-  if(dolfin::MPI::processNumber() == 0)
-  {
-     std::string surface_mesh_name = UMU_DATA_DIR + "RefinedSurfaceMesh.xml"; 
+    // Mark surcae mesh elements (inflow, outflow, etc)
+    std::string surface_mesh_name = UMU_DATA_DIR + "RefinedSurfaceMesh.xml"; 
  
     dolfin_set("Mesh read in serial", true);
 
@@ -669,6 +667,25 @@ int main(int argc, char* argv[])
 
     File test(UMU_DATA_DIR + "label.xml"); 
     test << cellfunction;
+  
+  return 0;
+}
+
+int main(int argc, char* argv[])
+{
+  
+  // Setup DOLFIN
+  dolfin_init(argc, argv); 
+
+  // TODO : temporary solution to remove dependency on WriteFile.cpp
+  //getcwd(UMU_DATA_DIR, sizeof(UMU_DATA_DIR));
+  //strcat(UMU_DATA_DIR, "/data");
+
+  // Mark mesh surface elements (inflow, outflow, ..) and write patient specific
+  // data file
+  if(dolfin::MPI::processNumber() == 0)
+  {
+    prepare_data();
   }
 
   // Wait for surface data file to be written by master process
