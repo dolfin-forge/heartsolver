@@ -35,7 +35,7 @@
 #include "SurfaceDistribution.h"
 #include "InflowProfile.h"
 
-#include "leaflet_motion_pat02_30fps.h"
+#include "leaflet_motion_v0.h"  
 
 char DATA_DIR[256] = "/cfs/klemming/nobackup/s/svel/frida/software/fenics-hpc/heartsolver/frida/data"; 
 // char UMU_DATA_DIR[256];  
@@ -52,7 +52,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   else
     dolfin_set("output destination", "silent");
 
-  // Define the heart (geometry) 
+  /////////////////////////////////////////////////////////////////////////////
+  // Define the heart (geometry)  
+  /////////////////////////////////////////////////////////////////////////////
+
   BoundaryMesh boundary_mesh;
   boundary_mesh.init(mesh);
   MeshFunction<dolfin::uint> sub_domains_facets(mesh, 2);
@@ -81,6 +84,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
                                             // between the ic_axis and the local
                                             // x axis (describes the rotation of
                                             // the ellipse) 
+
+  // Create anterior and posterior leaflets of the mitral valve 
   Leaflet anterior_leaflet(
       &(ic_axis_center[0]), 
       &ic_axis_length, 
@@ -94,6 +99,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       &cos_alpha, 
       &sin_alpha);
 
+  // Create the mitral valve from the two (elliptic) leaflets 
   MitralValve mitral_valve(
       anterior_leaflet, 
       posterior_leaflet, 
@@ -140,8 +146,16 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     dolfin_set("output destination", "silent");
 
   message("hmin is %g", hmin);
-  //-----------------------------------------------------------------------------------------------------------------------
-  //Re-start the calculation, necessary information is defined for movement of the boundary and surface domains
+
+  /////////////////////////////////////////////////////////////////////////////
+  /////////////////////////////////////////////////////////////////////////////
+
+
+  /////////////////////////////////////////////////////////////////////////////
+  // Re-start the calculation if needed. Necessary information is defined for 
+  // movement of the boundary and surface domains
+  /////////////////////////////////////////////////////////////////////////////
+  
   if(chkp.restart())
   {
     std::ifstream myfile("variables.txt");
@@ -359,8 +373,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Boundary condition for continuity equation 
   Function bcf_con(mesh, 0.0);
 
-  // Inflow profile, theta and phi are set arbitrarily here. 
-  // They are adjusted during the simulation such that the inflow is 
+  // Inflow profile over the mitral valve, theta and phi are arbitrary 
+  // and adjusted during the simulation such that the inflow is 
   // perpendicular to the inflow area (averaged)
   real theta_inflow = 160.0;
   real phi_inflow = 60.0;
