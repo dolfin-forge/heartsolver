@@ -35,7 +35,7 @@
 #include "SurfaceDistribution.h"
 #include "InflowProfile.h"
 
-#include "leaflet_motion_pat02_30fps.h"  
+#include "leaflet_motion_v0.h"  
 
 char DATA_DIR[256] = "/cfs/klemming/nobackup/s/svel/frida/software/fenics-hpc/heartsolver/frida/data"; 
 // char UMU_DATA_DIR[256];  
