@@ -35,7 +35,7 @@
 #include "SurfaceDistribution.h"
 #include "InflowProfile.h"
 
-#include "leaflet_motion_v0.h"  
+#include "leaflet_motion_pat02_30fps.h"  
 
 char DATA_DIR[256] = "/cfs/klemming/nobackup/s/svel/frida/software/fenics-hpc/heartsolver/frida/data"; 
 // char UMU_DATA_DIR[256];  
@@ -58,14 +58,17 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   BoundaryMesh boundary_mesh;
   boundary_mesh.init(mesh);
+  
   MeshFunction<dolfin::uint> sub_domains_facets(mesh, 2);
   sub_domains_facets=0;
   MeshFunction<dolfin::uint> sub_domains_nodes(mesh, 0);
   sub_domains_nodes = 0;
+  
   std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
   std::vector<MeshFunction<double>* > velo_mesh_funcs_dist;
   std::vector<MeshFunction<double>* > surf_mesh_funcs_dist_new;
   std::vector<MeshFunction<double>* > velo_mesh_funcs_dist_new;
+  
   dolfin::uint fix_point;
   dolfin::uint fix_point_core;
 
@@ -98,6 +101,32 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       &posteriorLeafletShortAxisLength, 
       &cos_alpha, 
       &sin_alpha);
+
+ 
+  if(dolfin::MPI::processNumber() == 0)
+  {
+    // Test implementation of leaflet short axis length TODO: remove
+    double t_test_start = 0.0;
+    double t_test_end   = 0.001 * sample_times[NO_SAMPLES];
+    int n_test          = 100;
+    double delta_test   = (t_test_end - t_test_start) / n_test; 
+
+    FILE *fp;
+    fp = fopen("leaflets.txt", "wb");
+
+    double t_test_curr = t_test_start;
+    for(int k = 0; k < n_test; k++)
+    {
+      fprintf(fp, "%.6e %.6e %.6e \n", 
+        t_test_curr,
+        anteriorLeafletShortAxisLength(t_test_curr), 
+        posteriorLeafletShortAxisLength(t_test_curr));
+
+      t_test_curr += delta_test;
+    }
+
+    fclose(fp);
+  }
 
   // Create the mitral valve from the two (elliptic) leaflets 
   MitralValve mitral_valve(
@@ -294,6 +323,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   }
   //-----------------------------------------------------------------------------------------------------------------------
   //Define the surface domains and movement for the refined mesh
+  // TODO: change order on if and else
   else{
 
     MeshFunction<dolfin::uint> cellfunction(mesh, 2);

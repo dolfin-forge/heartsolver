@@ -102,7 +102,7 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
   real x0 = x[x_local]; 
   real x1 = x[y_local];
   real u = ((x0 - h) * *cos_alpha + (x1 - k) * *sin_alpha) / b;
-  real v = ((x0 - h) * *sin_alpha - (x1 - k) * *cos_alpha) / a;
+  real v = ((x0 - h) * *sin_alpha - (x1 - k) * *cos_alpha) / a; //TODO: a = 0?!
 
   return u * u + v * v < 1.0;  
 }

@@ -35,6 +35,7 @@ bool MitralValve::inside(const real* x, bool on_boundary) const
 
 bool MitralValve::isOpen(const real* x) const 
 {
+
   // Find out on what side of the IC axis x is located 
   if(!pointIsPosterior(x))
   {

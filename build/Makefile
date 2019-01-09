@@ -14,8 +14,6 @@ DATA_DIR = $(PREFIX)/data
 # Patient specific parameters for local installation
 PATIENT_NAME=30fps
 PATIENT_DIRECTORY=${PREFIX}/uq/pat02/${PATIENT_NAME}
-INDEX_SYSTOLE_START=2
-INDEX_SYSTOLE_END=13
 
 TARGET  = heartsolver
 

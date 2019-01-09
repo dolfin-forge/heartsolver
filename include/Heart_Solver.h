@@ -144,7 +144,7 @@ namespace dolfin {
           // Update InflowProfile with current time and phase
           // Assumes that t_cycle = 0 at the start of diastole
           // TODO: currently assumes that the measured cycle starts in diastole
-          real time_scale = 0.001;
+          real time_scale = 0.001; // sample times are given in milliseconds
           real cycle_length = time_scale * sample_times[NO_SAMPLES];
           real sys_start    = time_scale * iso_sys_dia[0];
           real sys_end      = time_scale * iso_sys_dia[1];
@@ -153,6 +153,7 @@ namespace dolfin {
           real t_simulation = time_scale * ms_since_cycle_start;
           real t_cycle      = fmod(dia_length - sys_start + t_simulation,
               cycle_length);
+          //t_cycle           = fmod(t_simulation, cycle_length); // Frida: for MV opening of 201812
           mitral_valve.updateTime(t_cycle);
           
           for (int k =0; k<bc_con_heart[phase].size(); k++)
