@@ -114,7 +114,7 @@ namespace dolfin {
           int         l           = floor(time_phase);
           double      L           = floor(time_phase); //(double) l; 
 
-          ms_since_cycle_start = t*1000.0-L*sample_times[NO_SAMPLES]+1e-7;
+          ms_since_cycle_start = t*1000.0-L*sample_times[NO_SAMPLES]+1e-7; //TODO: fmod 
           message("ms_since_cycle_start check_BC: %g, lower bound %f", 
               ms_since_cycle_start, iso_sys_dia[0]);
 
@@ -141,24 +141,20 @@ namespace dolfin {
             _bc_mom.push_back(bc_mom_heart[phase][k]);
           }
 
+          for (int k =0; k<bc_con_heart[phase].size(); k++)
+            _bc_con.push_back(bc_con_heart[phase][k]);
+
           // Update InflowProfile with current time and phase
-          // Assumes that t_cycle = 0 at the start of diastole
-          // TODO: currently assumes that the measured cycle starts in diastole
-          real time_scale = 0.001; // sample times are given in milliseconds
+          real time_scale   = 0.001; // Sample times are given in milliseconds
           real cycle_length = time_scale * sample_times[NO_SAMPLES];
           real sys_start    = time_scale * iso_sys_dia[0];
           real sys_end      = time_scale * iso_sys_dia[1];
           real sys_length   = sys_end - sys_start;
           real dia_length   = cycle_length - sys_length;
-          real t_simulation = time_scale * ms_since_cycle_start;
-          real t_cycle      = fmod(dia_length - sys_start + t_simulation,
-              cycle_length);
-          //t_cycle           = fmod(t_simulation, cycle_length); // Frida: for MV opening of 201812
-          mitral_valve.updateTime(t_cycle);
           
-          for (int k =0; k<bc_con_heart[phase].size(); k++)
-            _bc_con.push_back(bc_con_heart[phase][k]);
-
+          real t_cycle      = time_scale * ms_since_cycle_start; // Time unit [s]    
+          mitral_valve.updateTime(t_cycle);
+         
           message("phase: %d time: %g", phase, t);
           return phase;
         }
