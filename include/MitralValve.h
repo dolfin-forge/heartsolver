@@ -34,7 +34,7 @@ namespace dolfin
         // Checks if the point x is in the open part of the mitral valve
         bool isOpen(const real *x) const;
 
-        // Area of the currently open part of the mitral valve  
+        // Area [dm^2] of the currently open part of the mitral valve  
         real openingArea() const;
 
         // Checks if the point x is on the same side of the IC axis as the

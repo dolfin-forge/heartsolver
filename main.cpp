@@ -106,23 +106,23 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   if(dolfin::MPI::processNumber() == 0)
   {
     // Test implementation of leaflet short axis length TODO: remove
-    double t_test_start = 0.0;
-    double t_test_end   = 0.001 * sample_times[NO_SAMPLES];
-    int n_test          = 100;
-    double delta_test   = (t_test_end - t_test_start) / n_test; 
-
+    double time_init    = 0.3906;                                                  
+    double time_final   = 0.8301;                                                            
+    int n_test          = 49;                                                                   
+    double delta_test   = (time_final - time_init) / (n_test - 1);
+    
     FILE *fp;
     fp = fopen("leaflets.txt", "wb");
 
-    double t_test_curr = t_test_start;
+    double t_test_curr = time_init;
     for(int k = 0; k < n_test; k++)
     {
-      fprintf(fp, "%.6e %.6e %.6e \n", 
+      fprintf(fp, "%.6e %.6e %.6e\n",
         t_test_curr,
         anteriorLeafletShortAxisLength(t_test_curr), 
         posteriorLeafletShortAxisLength(t_test_curr));
 
-      t_test_curr += delta_test;
+        t_test_curr += delta_test;
     }
 
     fclose(fp);
@@ -727,9 +727,10 @@ int main(int argc, char* argv[])
 
   // Mark mesh surface elements (inflow, outflow, ..) and write patient specific
   // data file
+
   if(dolfin::MPI::processNumber() == 0)
   {
-    prepare_data();
+//    prepare_data();
   }
 
   // Wait for surface data file to be written by master process
@@ -747,6 +748,7 @@ int main(int argc, char* argv[])
   unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
   const std::string output_format = dolfin_get("output_format");  
+  //const std::string output_format = "binary";
   if(output_format == "vtk")
     dolfin_set("solution file name","solution.pvd");
   else if(output_format == "binary")

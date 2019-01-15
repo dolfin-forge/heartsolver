@@ -53,8 +53,8 @@ namespace dolfin
   // Diastole timings, generated from Didier Lucor's Matlab script
   const real time_Es             = 0.3906; // E-wave start = opening
   const real time_Et             = 0.5208; // E-wave peak
-  const real time_Ee             = 0.6673; // E-wave end = diastasis start
-  const real time_As             = 0.6673; // A-wave start = diastasis end
+  const real time_Ee             = 0.6341; // E-wave end = diastasis start
+  const real time_As             = 0.7005; // A-wave start = diastasis end
   const real time_At             = 0.7650; // A-wave peak 
   const real time_Ae             = 0.8301; // A-wave end = closing
 
@@ -75,16 +75,16 @@ namespace dolfin
   
   // Evaluate the polynomial of order n with coefficients p_i, i = 0, ..., n,
   // at (time) t
-  real polyval(
+  double polyval(
       unsigned int n, 
-      const real* p,
-      real t)
+      const double* p,
+      double t)
   {
-    real val = 0.0;
+    double val = p[n];
 
-    for(unsigned int i = 0; i <= n; i++)
+    for(unsigned int i = 1; i <= n; i++)
     {
-      val += p[i] * pow(t, i);
+      val += p[n - i] * pow(t, i);
     }
 
     return val;
@@ -108,67 +108,62 @@ namespace dolfin
   // t_5 = time_Ae
   real leafletShortAxisLength(
       const real &t, 
-      const real ramping_polynomials[5][4], 
+      const double ramping_polynomials[5][4], 
       const real &short_axis_max)
   {
 
     // Initialize ramping to the value at the start of diastole 
-    real ramping      = polyval(4, ramping_polynomials[0], 0.0);
+    int n             = 3;
+    real ramping      = polyval(n, ramping_polynomials[0], 0.0);
   
-    if(t >= time_Es and t < time_Et) 
+    if(t < time_Et and t >= time_Es) 
     {
-      ramping = polyval(4, ramping_polynomials[0], t - time_Es);
+      ramping = polyval(n, ramping_polynomials[0], t - time_Es);
     }
-    else if(t >= time_Et and t < time_Ee)
+    else if(t < time_Ee and t >= time_Et)
     {
-      ramping = polyval(4, ramping_polynomials[1], t - time_Et);
+      ramping = polyval(n, ramping_polynomials[1], t - time_Et);
     }
-    else if(t >= time_Ee and t < time_As)
+    else if(t < time_As and t >= time_Ee)
     {
-      ramping = polyval(4, ramping_polynomials[2], t - time_Ee);
+      ramping = polyval(n, ramping_polynomials[2], t - time_Ee);
     }
-    else if(t >= time_As and t < time_At)
+    else if(t < time_At and t >= time_As)
     {
-      ramping = polyval(4, ramping_polynomials[3], t - time_As);
+      ramping = polyval(n, ramping_polynomials[3], t - time_As);
     }
-    else if(t >= time_At and t < time_Ae); 
+    else if(t < time_Ae and t >= time_At) 
     {
-      ramping = polyval(4, ramping_polynomials[4], t - time_At);
+      ramping = polyval(n, ramping_polynomials[4], t - time_At);
     } 
 
     real short_axis   = ramping * short_axis_max;  
-
-    printf("Short axis %.6e\n", short_axis);
-
-    /*printf("short axis length: t %f sa_ratio %f la_ratio %f t_shift %f dum"
-    "%f dum1 %f dum2 %f ramping_post %f sa_post %f\n", t, short_axis_ratio,
-    long_axis_ratio, t_shift1, dum, dum1, dum2, ramping, short_axis);
-*/
+    
     return short_axis; 
   }
 
   real anteriorLeafletShortAxisLength(const real &t)
   {
-    real rpa[5][4] = {
-        {-224.779365516121, -29.9311013985239, 19.2282353995230, -0.5}, 
-        {459.769184130152, -89.3547886733890, 0.0, 1.0},
-        {0.0, 0.0, 0.0, 0.5},
-        {-2613.67098000581, 252.711234696209, 0.0, 0.5},
-        {5616.04757287071, -840.429496898965, 0, 0.85}};
+    double rpa[5][4] = {
+      {-176.902444770586e+000, -42.3993780764435e+000, 20.0399935540595e+000, -500.000000000000e-003},
+      {687.773699943132e+000, -116.875003122395e+000, 0.00000000000000e+000, 1.00000000000000e+000},
+      {0.00000000000000e+000, 0.00000000000000e+000, 0.00000000000000e+000, 500.000000000000e-003},
+      {-2.61367098000579e+003, 252.711234696208e+000, 0.00000000000000e+000, 500.000000000000e-003},
+      {1.79001661618937e+003, -435.028784802044e+000, 0.00000000000000e+000, 850.000000000000e-003}};
 
     return leafletShortAxisLength(t, rpa, short_axis_ant_max);
   }
 
   real posteriorLeafletShortAxisLength(const real &t)
   {
-    real rpv[5][4] = {
-     {-67.0944988923850, -17.9145886363990, 8.07816295343342, 0.4},
-     {275.861510478091, -53.6128732040334, 0.0, 1.0},
-     {0.0, 0.0, 0.0, 0.7},
-     {-1120.14470571677, 108.304814869803, 0.0, 0.7},
-     {1778.53341184753, -275.578472795418, 0.0, 0.85}};
+    double rpp[5][4] = {
+      {-42.9211851575252e+000, -24.2098883168091e+000, 8.48802399380271e+000, 400.000000000000e-003},
+      {412.664219965879e+000, -70.1250018734372e+000, 0.00000000000000e+000, 1.00000000000000e+000},
+      {0.00000000000000e+000, 0.00000000000000e+000, 0.00000000000000e+000, 700.000000000000e-003},
+      {-1.12014470571677e+003, 108.304814869803e+000, 0.00000000000000e+000, 700.000000000000e-003},
+      {535.368118526369e+000, -141.018338266496e+000, 0.00000000000000e+000, 850.000000000000e-003}};
 
-      return leafletShortAxisLength(t, rpv, short_axis_post_max);
+      return leafletShortAxisLength(t, rpp, short_axis_post_max);
   }
 }
 

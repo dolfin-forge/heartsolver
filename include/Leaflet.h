@@ -51,13 +51,13 @@ namespace dolfin
         bool pointIsInsideOpening(const real *x, const real &t) const; 
         // TODO: rename 
 
-        // Function returning the signed area between the IC axis and the geometrical
+        // Function returning the signed area [dm^2] between the IC axis and the geometrical
         // shape (currently ellipse) defining the leaflet
         // The area is negative if the leaflet is inversed
         real signedOpeningArea(const real &t) const;
 
       private:
-        const real *ic_axis_length;   // Length of long (IC) axis in the mitral valve
+        const real *ic_axis_length;   // Length [dm] of long (IC) axis in the mitral valve
         const real *ic_axis_center;   // Center of the elliptic leaflet 
                                       // (center of IC axis)
 
@@ -69,7 +69,7 @@ namespace dolfin
         const real *short_axis_dir;   // Normalized direction of short axis. From
                                       // center to max point
 
-        // Function returning the length of the short axis at time t 
+        // Function returning the length [dm] of the short axis at time t 
         real (*calcShortAxisLength)(const real &t);  
 
     };
