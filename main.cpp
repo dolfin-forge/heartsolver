@@ -730,7 +730,7 @@ int main(int argc, char* argv[])
 
   if(dolfin::MPI::processNumber() == 0)
   {
-//    prepare_data();
+    prepare_data();
   }
 
   // Wait for surface data file to be written by master process
@@ -748,7 +748,7 @@ int main(int argc, char* argv[])
   unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
   const std::string output_format = dolfin_get("output_format");  
-  //const std::string output_format = "binary";
+  
   if(output_format == "vtk")
     dolfin_set("solution file name","solution.pvd");
   else if(output_format == "binary")
