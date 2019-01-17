@@ -58,6 +58,7 @@ namespace dolfin
   const real time_At             = 0.7650; // A-wave peak 
   const real time_Ae             = 0.8301; // A-wave end = closing
 
+
 /*
   const real heart_cycle_length  = time_scale * sample_times[NO_SAMPLES]; //  
   const real dia_length          = time_Ae - time_Es;

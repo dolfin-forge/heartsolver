@@ -62,7 +62,11 @@ const unsigned int index_systole_start    = 0; // should be 1, but since the MV
 // matlab script can not handle a split diastole, temporary set to 0
 const unsigned int index_systole_end      = 12;
 const unsigned int index_diastole_start   = 12;
-const double iso_sys_dia[2]               = {sample_times[index_systole_start], sample_times[index_diastole_start]};
+
+// TODO: temporary initialize here with iso_sys_dia[1] = leaflet_motion.h::time_Es
+// could initialize time_Es etc in this file instead
+const double iso_sys_dia[2]               = {0.0, 0.3906};
+// {sample_times[index_systole_start], sample_times[index_diastole_start]};
 
 } // namespace dolfin
 #endif
