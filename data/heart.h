@@ -65,7 +65,7 @@ const unsigned int index_diastole_start   = 12;
 
 // TODO: temporary initialize here with iso_sys_dia[1] = leaflet_motion.h::time_Es
 // could initialize time_Es etc in this file instead
-const double iso_sys_dia[2]               = {0.0, 0.3906};
+const double iso_sys_dia[2]               = {0.0, 390.6};
 // {sample_times[index_systole_start], sample_times[index_diastole_start]};
 
 } // namespace dolfin

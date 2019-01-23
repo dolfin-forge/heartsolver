@@ -33,19 +33,12 @@ namespace dolfin
   const real short_axis_post     = 0.1285;
   const real short_axis_ant      = 0.06424;
 
-  const real sa_post_ratio       = 0.8; 
-  const real sa_ant_ratio        = -1.625;
-
-  const real short_axis_ratio    = short_axis_ant / short_axis_post; // Sep-
-  // tolateral distances nominal ratio btw anterior and posterior minor axes
+  const real short_axis_ratio    = 0.8; // Septolateral distances nominal ratio btw anterior and posterior minor axes
   const real long_axis_ratio     = short_axis_post / long_axis;
 
   const real short_axis_post_max = long_axis * long_axis_ratio;
-  const real short_axis_post_min = sa_post_ratio * short_axis_post_max;
-
   const real short_axis_ant_max  = short_axis_ratio * short_axis_post_max;
-  const real short_axis_ant_min  = sa_ant_ratio * short_axis_ant_max;
-
+  
   /**************************************
   *** Timings for mitral valve events ***
   ***************************************/  
