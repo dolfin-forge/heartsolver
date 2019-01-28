@@ -1031,6 +1031,7 @@ void ALESolver::preparestep()
   delete[] ale_indices;
   delete[] ale_block;
 
+  message("ic_axis_center %.6e %.6e %.6e\n", inflow_center[0], inflow_center[1], inflow_center[2]); //TODO: remove
   message("Leaving ALESolver::preparestep");
 
 }
