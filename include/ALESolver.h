@@ -89,8 +89,8 @@ namespace dolfin {
 
         Array <BoundaryCondition*>& bc_mom;
         Array <BoundaryCondition*>& bc_con;
-        Function& U;
-        Function W;
+        Function& U; // fluid velocity
+        Function W; // mesh velocity
 
       private:
         //Computing the mesh velocity
@@ -111,7 +111,7 @@ namespace dolfin {
         real nu;
         real Presnorm;
 
-        Function P;
+        Function P; // pressure
         Function alpha;
         Function Um;
         Function Wm;
@@ -183,7 +183,7 @@ namespace dolfin {
         std::ofstream energyFile;
         std::ofstream workFile;
         std::ofstream ofile;
-        std::vector<std::pair<Function*, std::string> > output;
+        std::vector<std::pair<Function*, std::string> > output; // velocity and pressure
 
         MeshFunction<int> cell_b_marker;
         MeshFunction<int> cell_marker;
@@ -211,8 +211,8 @@ namespace dolfin {
         double time_since_cycle_start;
         uint *indices, *c_indices;
         uint nsd, local_dim;
-        uint fix_point;
-        uint fix_point_core;
+        uint fix_point; // id of apex
+        uint fix_point_core; // id of PE owning the fix_point
         uint mitral_point;
         uint mitral_point_core;
 
