@@ -675,13 +675,14 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 // TODO cleanup: moved here from WriteFile.cpp
 int prepare_data() 
 {
-    // Mark surcae mesh elements (inflow, outflow, etc)
+    // Mark surface mesh elements (inflow, outflow, etc)
+    // Write result to the file label.xml
     std::string surface_mesh_name = UMU_DATA_DIR + "RefinedSurfaceMesh.xml"; 
  
     dolfin_set("Mesh read in serial", true);
 
     Mesh surface_mesh(surface_mesh_name); 
-   
+  
     MeshFunction<int> cellfunction(surface_mesh, 2);
     cellfunction = 100;
 
@@ -725,9 +726,7 @@ int main(int argc, char* argv[])
   //getcwd(UMU_DATA_DIR, sizeof(UMU_DATA_DIR));
   //strcat(UMU_DATA_DIR, "/data");
 
-  // Mark mesh surface elements (inflow, outflow, ..) and write patient specific
-  // data file
-
+  // Mark mesh surface elements (wall = 1, outflow = 2, inflow = 3)
   if(dolfin::MPI::processNumber() == 0)
   {
     prepare_data();
