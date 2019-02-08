@@ -87,10 +87,15 @@ namespace dolfin {
         //Checking if a core contains the outflow domain
         void containsoutflow(Mesh&, bool& , real*, uint&, real&);
 
+        // Center of mass of the triangles marked as inflow triangles
+        void computeInflowCenter(real inflow_center[3]); 
+
         Array <BoundaryCondition*>& bc_mom;
         Array <BoundaryCondition*>& bc_con;
         Function& U; // fluid velocity
         Function W; // mesh velocity
+
+        uint nsd, local_dim; 
 
       private:
         //Computing the mesh velocity
@@ -209,8 +214,7 @@ namespace dolfin {
 
         double volume_pressure;
         double time_since_cycle_start;
-        uint *indices, *c_indices;
-        uint nsd, local_dim;
+        uint *indices, *c_indices;  
         uint fix_point; // id of apex
         uint fix_point_core; // id of PE owning the fix_point
         uint mitral_point;

@@ -11,11 +11,13 @@ using namespace dolfin::unicorn;
 Leaflet::Leaflet(
     const real* ic_axis_center,
     const real* ic_axis_length,
-    real (*calcShortAxisLength)(const real &t), 
+    real (*calcShortAxisLength)(const real &t),
+    const real &short_axis_max,
     const real *cos_alpha,
     const real *sin_alpha):
     ic_axis_center(ic_axis_center),
-    ic_axis_length(ic_axis_length), 
+    ic_axis_length(ic_axis_length),
+    short_axis_max(short_axis_max),
     cos_alpha(cos_alpha), 
     sin_alpha(sin_alpha)
 {

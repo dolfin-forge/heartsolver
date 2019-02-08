@@ -50,17 +50,21 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     real& theta,
     real* inflow_center,
     InflowProfile &inflow_profile) :
-      TimeDependentPDE(mesh, bc_mom, T, "real"),
-      U(velocity),U0(initial_velocity),
-      nu(viscosity), rho(mesh, density),
-      bc_mom(bc_mom), bc_con(bc_con),phase(CONTRACTION_PHASE),
+      TimeDependentPDE(mesh, bc_mom, T, "real"), 
+      U(velocity),
+      U0(initial_velocity),
+      nu(viscosity), 
+      rho(mesh, density),
+      bc_mom(bc_mom), 
+      bc_con(bc_con),
+      phase(CONTRACTION_PHASE),
       mesh_deformer(mesh_deformer),sample(0),cell_marker(mesh), indices(0),
       c_indices(0), node_normal(mesh), cell_b_marker(mesh),
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate),
-      inflow_center(inflow_center), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta){ 
+      inflow_center(inflow_center), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta){  
 
         real beta = dolfin_get("beta");
         //which phase
@@ -975,6 +979,9 @@ void ALESolver::preparestep()
 
   message("ALESolver::preparestep intermediate");
 
+  // Calculate volume, inflow area, and inflow center of the heart at current time
+  // TODO: subroutine
+
   normal_ale.vector().apply(); 
   normal_ale.sync_ghosts();
   area = 0.0;
@@ -984,11 +991,13 @@ void ALESolver::preparestep()
   BoundaryMesh bmesh(mesh());
   MeshFunction<dolfin::uint>* cell_map_bm = bmesh.data().meshFunction("cell map");
   
+  /*
   real inflow_center_local[nsd]; // Frida
   for(uint i = 0; i < nsd; i++)
   {
     inflow_center_local[i] = 0.0;
   }
+  */
 
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
     vol_core += cell->volume();
@@ -1002,11 +1011,11 @@ void ALESolver::preparestep()
         real facet_area = facet->volume();
         area += facet_area;
 
-        for(uint i = 0; i < nsd; i++) // Frida
+        /*for(uint i = 0; i < nsd; i++) // Frida
         {
           Point centroid = facet->midpoint();
           inflow_center_local[i] += facet_area * centroid[i];
-        }
+        }*/
       }
     }
   }
@@ -1014,16 +1023,22 @@ void ALESolver::preparestep()
   MPI_Allreduce(&vol_core, &total_volume_ale, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
   MPI_Allreduce(&area, &total_area, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
 
+  /*
+  // Inflow center
+  // Calculate center of mass of the inflow triangles
   MPI_Allreduce(&inflow_center_local[0], inflow_center, nsd, MPI_DOUBLE, MPI_SUM,
       dolfin::MPI::DOLFIN_COMM); // Frida
   
   for(uint i = 0; i < nsd; i++) // Frida
   {
     *(inflow_center + i) /= total_area;
-  }
+  } 
+  */
 
+  // Mass flow rate
   *mass_flow_rate = (fabs(old_volume - total_volume_ale)) / k; // (k * total_area); 
   
+  // Update previous time step volume
   old_volume = total_volume_ale;
 
   //  for (uint i = 0; i < _mesh->topology().dim(); ++i)
@@ -1031,7 +1046,6 @@ void ALESolver::preparestep()
   delete[] ale_indices;
   delete[] ale_block;
 
-  message("ic_axis_center %.6e %.6e %.6e\n", inflow_center[0], inflow_center[1], inflow_center[2]); //TODO: remove
   message("Leaving ALESolver::preparestep");
 
 }
@@ -1429,6 +1443,55 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
   delete[] w_block;
   delete[] u_indices;
 
+}
+
+void ALESolver::computeInflowCenter(real inflow_center[3]) 
+{
+  message("ALESolver::computeInflowCenter");
+  real inflow_center_local[nsd]; 
+  
+  for(uint i = 0; i < nsd; i++)
+  {
+    inflow_center_local[i] = 0.0;
+  }
+ message("ALESolver::computeInflowCenter");
+
+  // TODO: a boundary mesh is created a lot of times. Better to do it once at each time step
+  // and set the boundary_mesh member
+  BoundaryMesh bmesh(mesh());
+  message("ALESolver::computeInflowCenter");
+ 
+  MeshFunction<dolfin::uint>* cell_map_bmesh = bmesh.data().meshFunction("cell map");
+
+  message("ALESolver::computeInflowCenter");
+
+  for (CellIterator facet(bmesh); !facet.end(); ++facet) 
+    {
+      if(sub_domains_facets_ale.get(cell_map_bmesh->get(facet->index())) == INFLOW_BOUNDARY)
+      //if(sub_domains_facets_ale.get(cell_b_marker.get(facet->index())) == INFLOW_BOUNDARY)
+      {
+        real facet_area = facet->volume();
+  
+        for(uint i = 0; i < nsd; i++) 
+        {
+          Point centroid = facet->midpoint();
+          inflow_center_local[i] += facet_area * centroid[i];
+        }
+      }
+    }
+
+message("ALESolver::computeInflowCenter");
+
+  // Collect center of mass contribution from each PE 
+  MPI_Allreduce(&inflow_center_local[0], inflow_center, nsd, MPI_DOUBLE, MPI_SUM,
+      dolfin::MPI::DOLFIN_COMM);
+ 
+message("ALESolver::computeInflowCenter");
+
+  for(uint i = 0; i < nsd; i++)
+  {
+    inflow_center[i] /= total_area;
+  } 
 }
 
 // //-----------------------------------------------------------------------------

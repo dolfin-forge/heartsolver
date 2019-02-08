@@ -12,7 +12,7 @@ MitralValve::MitralValve(
     const Leaflet &anterior_leaflet, 
     const Leaflet &posterior_leaflet, 
     const real &t_cycle, 
-    const real *ic_axis_center, 
+    const real ic_axis_center[3], 
     const real *ic_axis_dir,
     const real *short_axis_dir,
     Mesh &mesh):
@@ -20,11 +20,14 @@ MitralValve::MitralValve(
   anterior_leaflet(anterior_leaflet), 
   posterior_leaflet(posterior_leaflet),
   t_cycle(t_cycle),
-  ic_axis_center(ic_axis_center),
   ic_axis_dir(ic_axis_dir),
   short_axis_dir(short_axis_dir),
   mesh(mesh)
 {
+  for(int i = 0; i < 3; i++)
+  {
+    this->ic_axis_center[i] = ic_axis_center[i]; 
+  }
 }
 
 bool MitralValve::inside(const real* x, bool on_boundary) const
@@ -76,3 +79,26 @@ bool MitralValve::pointIsPosterior(const real* x) const
   return x_is_posterior;
 }
 
+void MitralValve::updateICAxisCenter(const real* inflow_center)
+{
+  // Assumes that dim(inflow_center) = 3
+
+  // Distance to IC axis center from the center of the inflow triangles
+  // Assuming that the posterior leaflet is longer than the anterios leaflet
+  // at their respective maximum 
+  real delta_center = -0.5 * (posterior_leaflet.getMaxLength() -
+    anterior_leaflet.getMaxLength()); 
+
+  for(unsigned int i = 0; i < 3; i++)
+  {
+    ic_axis_center[i] = *(inflow_center + i) + delta_center * short_axis_dir[i];
+  }
+}
+
+void MitralValve::getICAxisCenter(real ic_axis_center[3]) const
+{
+  for(int i = 0; i < 3; i++)
+  {
+    ic_axis_center[i] = this->ic_axis_center[i];
+  }
+}

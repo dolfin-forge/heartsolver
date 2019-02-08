@@ -24,6 +24,7 @@ namespace dolfin
             const real* ic_axis_center,
             const real* ic_axis_length,
             real (*calcShortAxisLength)(const real &t),
+            const real &short_axis_max,
             const real* cos_alpha, 
             const real* sin_alpha);
 
@@ -56,6 +57,9 @@ namespace dolfin
         // The area is negative if the leaflet is inversed
         real signedOpeningArea(const real &t) const;
 
+        // Length of the leaflet short axis when the mitral valve is fully open
+        real getMaxLength() const {return short_axis_max; }
+
       private:
         const real *ic_axis_length;   // Length [dm] of long (IC) axis in the mitral valve
         const real *ic_axis_center;   // Center of the elliptic leaflet 
@@ -70,7 +74,10 @@ namespace dolfin
                                       // center to max point
 
         // Function returning the length [dm] of the short axis at time t 
-        real (*calcShortAxisLength)(const real &t);  
+        real (*calcShortAxisLength)(const real &t); 
+
+        const real short_axis_max;    // Length of the leaflet short axis when
+                                      // the mitral valve is fully open 
 
     };
   }

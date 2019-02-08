@@ -92,13 +92,15 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   Leaflet anterior_leaflet(
       &(ic_axis_center[0]), 
       &ic_axis_length, 
-      &anteriorLeafletShortAxisLength, 
+      &anteriorLeafletShortAxisLength,
+      short_axis_ant_max,
       &cos_alpha, 
       &sin_alpha);
   Leaflet posterior_leaflet(
       &(ic_axis_center[0]), 
       &ic_axis_length,
       &posteriorLeafletShortAxisLength, 
+      short_axis_post_max,
       &cos_alpha, 
       &sin_alpha);
 
@@ -133,7 +135,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       anterior_leaflet, 
       posterior_leaflet, 
       0.0,
-      &ic_axis_center[0], 
+      ic_axis_center, 
       &ic_axis_dir[0],
       &short_axis_dir[0],
       mesh);

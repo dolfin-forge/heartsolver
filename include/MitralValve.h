@@ -23,7 +23,7 @@ namespace dolfin
             const Leaflet &anterioir_leaflet, 
             const Leaflet &posterior_leaflet, 
             const real &t_cycle, 
-            const real *ic_axis_center, 
+            const real ic_axis_center[3], 
             const real *ic_axis_dir,
             const real *short_axis_dir,
             Mesh &mesh);
@@ -43,15 +43,24 @@ namespace dolfin
 
         // Update time in current cycle
         void updateTime(const real &t) {t_cycle = t; }
-      
+    
+        // Update the center of the IC axis, given the center of the inflow
+        // triangles in the heart geometry
+        void updateICAxisCenter(const real* inflow_center);
+
+        // Center of the Intercommissural (IC) axis of the mitral valve
+        void getICAxisCenter(real ic_axis_center[3]) const;
+
       private:
 
-        const real *ic_axis_center; // Center of intercommissural (IC) axis
+        real ic_axis_center[3];     // Center of intercommissural (IC) axis
         const real *ic_axis_dir;    // Normalized direction of IC axis.
                                     // Direction that makes the local coordinate
-                                    // system right handed assuming that
-                                    // short_axis_dir is the y-axis in the local
-                                    // coordinate system
+                                    // system of the MV "plane" right handed,  
+                                    // assuming that short_axis_dir is the 
+                                    // y-axis in the local coordinate system
+                                    // Or, direction of the ic axis pointing
+                                    // towards the anterolateral commissure
         const real *short_axis_dir; // Normalized direction of short axis. 
                                     // From ic_axis_center to the "top" of the
                                     // posterior leaflet
