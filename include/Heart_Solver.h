@@ -44,7 +44,6 @@ namespace dolfin {
             dolfin::uint& mitral_point_core, 
             real& phi, 
             real& theta,
-            real* inflow_center,
             InflowProfile &inflow_profile, 
             MitralValve &mitral_valve) : 
               ALESolver(mesh,
@@ -73,7 +72,6 @@ namespace dolfin {
                   mitral_point_core, 
                   phi, 
                   theta,
-                  inflow_center,
                   inflow_profile),
                   inflow_profile(inflow_profile),
                   mitral_valve(mitral_valve),

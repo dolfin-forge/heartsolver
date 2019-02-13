@@ -9,19 +9,23 @@ using namespace dolfin;
 using namespace dolfin::unicorn;
 
 Leaflet::Leaflet(
-    const real* ic_axis_center,
+    const real ic_axis_center[3],
     const real* ic_axis_length,
     real (*calcShortAxisLength)(const real &t),
     const real &short_axis_max,
     const real *cos_alpha,
     const real *sin_alpha):
-    ic_axis_center(ic_axis_center),
     ic_axis_length(ic_axis_length),
     short_axis_max(short_axis_max),
     cos_alpha(cos_alpha), 
     sin_alpha(sin_alpha)
 {
   this->calcShortAxisLength = calcShortAxisLength;
+
+  for(int i = 0; i < 3; i++)
+  {
+    this->ic_axis_center[i] = ic_axis_center[i];
+  }
 }
 
 
@@ -96,8 +100,8 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
 
   // Temporarily assume that the ellipse is in the xz-plane, with ic_axis_center in 
   // (h, 0, k), and rotated an angle alpha about the y-axis
-  real h = *(ic_axis_center + x_local);
-  real k = *(ic_axis_center + y_local);
+  real h = ic_axis_center[x_local];//*(ic_axis_center + x_local);
+  real k = ic_axis_center[y_local];//*(ic_axis_center + y_local);
   real b = *ic_axis_length;
   real a = calcShortAxisLength(t);
   
@@ -114,6 +118,14 @@ real Leaflet::signedOpeningArea(const real &t) const
   real sign = isInversed(t) ? -1.0 : 1.0;
 
   return sign * openingArea(t);
+}
+
+void Leaflet::setICAxisCenter(const real ic_axis_center[3])
+{
+  for(int i = 0; i < 3; i++)
+  {
+    this->ic_axis_center[i] = ic_axis_center[i];
+  }
 }
 
 

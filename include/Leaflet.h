@@ -21,7 +21,7 @@ namespace dolfin
     {
       public:
         Leaflet(
-            const real* ic_axis_center,
+            const real ic_axis_center[3],
             const real* ic_axis_length,
             real (*calcShortAxisLength)(const real &t),
             const real &short_axis_max,
@@ -60,9 +60,12 @@ namespace dolfin
         // Length of the leaflet short axis when the mitral valve is fully open
         real getMaxLength() const {return short_axis_max; }
 
+        // Update the center of the Intercommissural (IC) axis
+        void setICAxisCenter(const real ic_axis_center[3]);
+
       private:
         const real *ic_axis_length;   // Length [dm] of long (IC) axis in the mitral valve
-        const real *ic_axis_center;   // Center of the elliptic leaflet 
+        real ic_axis_center[3];       // Center of the elliptic leaflet 
                                       // (center of IC axis)
 
         const real *cos_alpha;        // The mitral valve is assumed to lie in a

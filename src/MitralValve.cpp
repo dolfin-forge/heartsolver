@@ -93,6 +93,10 @@ void MitralValve::updateICAxisCenter(const real* inflow_center)
   {
     ic_axis_center[i] = *(inflow_center + i) + delta_center * short_axis_dir[i];
   }
+
+  // Update IC axis center of the two leaflets of the mitral valve
+  anterior_leaflet.setICAxisCenter(ic_axis_center);
+  posterior_leaflet.setICAxisCenter(ic_axis_center);
 }
 
 void MitralValve::getICAxisCenter(real ic_axis_center[3]) const

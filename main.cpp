@@ -90,14 +90,14 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Create anterior and posterior leaflets of the mitral valve 
   Leaflet anterior_leaflet(
-      &(ic_axis_center[0]), 
+      ic_axis_center, 
       &ic_axis_length, 
       &anteriorLeafletShortAxisLength,
       short_axis_ant_max,
       &cos_alpha, 
       &sin_alpha);
   Leaflet posterior_leaflet(
-      &(ic_axis_center[0]), 
+      ic_axis_center, 
       &ic_axis_length,
       &posteriorLeafletShortAxisLength, 
       short_axis_post_max,
@@ -430,7 +430,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   DirichletBC bc_con_sys_outflow(bcf_con, sub_domains_facets, OUTFLOW_BOUNDARY);
 
   // Momentum equation (diastole)
-  DirichletBC bc_mom_dia_wall(bcf_mom_inflow, sub_domains_facets, WALL_BOUNDARY);  
+  DirichletBC bc_mom_dia_wall(bcf_mom_inflow, sub_domains_facets, WALL_BOUNDARY); //TODO: use this one to check all boundary facets for inflow
+  // and not only bc_mom_dia_inflow. Currently not pushed to array of BC
   DirichletBC bc_mom_dia_outflow(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
   DirichletBC bc_mom_dia_inflow(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);
 
@@ -657,7 +658,6 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       mitral_point_core, 
       phi_inflow, 
       theta_inflow,
-      &ic_axis_center[0],
       bcf_mom_inflow, 
       mitral_valve); 
 

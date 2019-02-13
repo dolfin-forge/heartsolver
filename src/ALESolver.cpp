@@ -47,8 +47,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     dolfin::uint& mitral_point, 
     dolfin::uint& mitral_point_core, 
     real& phi, 
-    real& theta,
-    real* inflow_center,
+    real& theta, 
     InflowProfile &inflow_profile) :
       TimeDependentPDE(mesh, bc_mom, T, "real"), 
       U(velocity),
@@ -63,8 +62,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
-      fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate),
-      inflow_center(inflow_center), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta){  
+      fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta){  
 
         real beta = dolfin_get("beta");
         //which phase
@@ -823,6 +821,8 @@ void ALESolver::smoothMesh(bool adaptive)
 //-----------------------------------------------------------------------------
 void ALESolver::preparestep()
 {
+  message("");
+  message("Entering ALESolver::preparestep at time %f", t);
   real time_phase =(t*1000)/sample_times[NO_SAMPLES];
   time_phase = time_phase + 1e-7;
   double l_period = floor(time_phase); //(double) l; 
@@ -991,13 +991,12 @@ void ALESolver::preparestep()
   BoundaryMesh bmesh(mesh());
   MeshFunction<dolfin::uint>* cell_map_bm = bmesh.data().meshFunction("cell map");
   
-  /*
+  
   real inflow_center_local[nsd]; // Frida
   for(uint i = 0; i < nsd; i++)
   {
     inflow_center_local[i] = 0.0;
   }
-  */
 
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
     vol_core += cell->volume();
@@ -1011,11 +1010,11 @@ void ALESolver::preparestep()
         real facet_area = facet->volume();
         area += facet_area;
 
-        /*for(uint i = 0; i < nsd; i++) // Frida
+        for(uint i = 0; i < nsd; i++) // Frida
         {
           Point centroid = facet->midpoint();
           inflow_center_local[i] += facet_area * centroid[i];
-        }*/
+        }
       }
     }
   }
@@ -1023,8 +1022,9 @@ void ALESolver::preparestep()
   MPI_Allreduce(&vol_core, &total_volume_ale, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
   MPI_Allreduce(&area, &total_area, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
 
-  /*
+  
   // Inflow center
+  real inflow_center[3];
   // Calculate center of mass of the inflow triangles
   MPI_Allreduce(&inflow_center_local[0], inflow_center, nsd, MPI_DOUBLE, MPI_SUM,
       dolfin::MPI::DOLFIN_COMM); // Frida
@@ -1033,7 +1033,18 @@ void ALESolver::preparestep()
   {
     *(inflow_center + i) /= total_area;
   } 
-  */
+ 
+  if(dolfin::MPI::processNumber() == 0)
+  {
+    FILE *fp;
+    fp = fopen("inflow_center_old.txt", "ab");
+
+    fprintf(fp, "%.6e %.6e %.6e %.6e\n", t,
+      inflow_center[0], inflow_center[1], inflow_center[2]);
+
+    fclose(fp);
+  }
+
 
   // Mass flow rate
   *mass_flow_rate = (fabs(old_volume - total_volume_ale)) / k; // (k * total_area); 
@@ -1468,8 +1479,7 @@ void ALESolver::computeInflowCenter(real inflow_center[3])
   for (CellIterator facet(bmesh); !facet.end(); ++facet) 
     {
       if(sub_domains_facets_ale.get(cell_map_bmesh->get(facet->index())) == INFLOW_BOUNDARY)
-      //if(sub_domains_facets_ale.get(cell_b_marker.get(facet->index())) == INFLOW_BOUNDARY)
-      {
+    { 
         real facet_area = facet->volume();
   
         for(uint i = 0; i < nsd; i++) 

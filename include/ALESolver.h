@@ -27,7 +27,10 @@ namespace dolfin {
     class ALESolver : public TimeDependentPDE
     {
       public:
-        ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
+        ALESolver(
+        Mesh& mesh, 
+        Function& velocity,
+        Function& initial_velocity,
             Array <BoundaryCondition*>& bc_mom,
             Array <BoundaryCondition*>& bc_con,
             Function& body_force,
@@ -49,7 +52,6 @@ namespace dolfin {
             dolfin::uint& mitral_point_core, 
             real&, 
             real&,
-            real*,
             InflowProfile &inflow_profile);
         ~ALESolver();
 
@@ -234,7 +236,6 @@ namespace dolfin {
         real* mass_flow_rate;
         real* phi; 
         real* theta;
-        real* inflow_center;
         MeshFunction<dolfin::uint> sub_domains_facets_ale;
         real area;
         real total_area;

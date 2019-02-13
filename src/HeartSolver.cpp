@@ -99,11 +99,27 @@ int Heart_Solver::check_BC(real t)
   updateICAxisCenter();
   //}
 
+  // test inflow center computation
+  real inflow_center[3];
+  computeInflowCenter(inflow_center);
+  
   real ic_axis_center[3];
   mitral_valve.getICAxisCenter(ic_axis_center);
   message("%.6e %.6e %.6e", ic_axis_center[0], ic_axis_center[1],
   ic_axis_center[2]);
   
+  if(dolfin::MPI::processNumber() == 0)
+  {
+    FILE *fp;
+    fp = fopen("ic_axis_center.txt", "ab");
+
+    fprintf(fp, "%.6e %.6e %.6e %.6e %.6e %.6e %.6e\n", t,
+      inflow_center[0], inflow_center[1], inflow_center[2],
+      ic_axis_center[0], ic_axis_center[1], ic_axis_center[2]);
+
+    fclose(fp);
+  }
+
   return phase;
 }
 
