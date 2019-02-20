@@ -1,0 +1,13 @@
+# Load modules required by the heartsolver
+source /afs/pdc.kth.se/home/n/njansson/Public/pkg/tegner/setup.sh;
+module add dolfin;
+
+# BLAS
+module load gsl;
+# OBS! Change in unicorn_config.h: HAVE_CBLAS_H 0
+
+
+# Link against ufc [needed when unicorn is no longer a dependency]
+export PKG_CONFIG_PATH=/cfs/klemming/nobackup/s/svel/frida/localinstall/ufc/1.1/lib/pkgconfig/:$PKG_CONFIG_PATH;
+
+

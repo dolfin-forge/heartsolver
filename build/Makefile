@@ -15,7 +15,7 @@ DATA_DIR = $(PREFIX)/data
 # Patient specific parameters for local installation
 PATIENT_NAME=30fps
 PATIENT_DIRECTORY=${PREFIX}/uq/pat02/${PATIENT_NAME}
-PATIENT_DIRECTORY=${PREFIX}/simulation/mitralvalve/v0/190212
+PATIENT_DIRECTORY=${PREFIX}/simulation/mitralvalve/v0/190220
 
 TARGET  = heartsolver
 
