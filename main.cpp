@@ -27,6 +27,7 @@
 #include <ErrorEstimate.h>
 #include <init.h>
 #include <util.h>
+#include "UniParameters.h" //Frida, for writing fixed time step to paramters file and reading it upon restart from chkp //TODO 
 
 #include "BF.h"
 #include "Heart_Solver.h" // child of ALE solver and grandchild of TimeDependentPDE 
@@ -628,6 +629,27 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   real time_step_size=1.0/l;
   const real T = sample_times[NO_SAMPLES]*0.001;  // time for one cycle in seconds
+
+  // Fixed time step
+  // Write initial time step to file to be able to read it at restart from chkp (Frida) 
+  if(!chkp.restart())
+  {
+     if(dolfin::MPI::processNumber() == 0)
+     {
+       message("adding fixed time step to parameters file");
+       FILE *fp;
+       fp = fopen("../parameters", "a");
+       fprintf(fp, "%.6f time_step\n", time_step_size);
+       fclose(fp);
+     }
+  }
+  else 
+  {
+    message("reading fixed time step from parameters file");
+    UniParameters::parse_parameters("parameters");
+    time_step_size = dolfin_get("time_step"); 
+  }
+
   message("timestep: %f, final T %f", time_step_size, T);  
 
   Heart_Solver pde(
