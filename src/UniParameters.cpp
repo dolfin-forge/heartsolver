@@ -114,5 +114,59 @@ void UniParameters::parse_parameters(std::string fname)
   }
   param_file.close();
 }
+
+bool UniParameters::parse_time_step(std::string fname, real& time_step)
+{
+  std::string parameter = "time_step";
+  
+  std::ifstream param_file;
+  
+  std::string str;
+  
+  param_file.open(fname.c_str());
+
+  if (!param_file.good())
+    error("The parameters file %s cannot be opened", fname.c_str());
+
+  const char *sep = " -\n\t";
+  char *token;
+
+  while (param_file.good()) 
+  {
+    getline(param_file, str);
+    std::string str_value;
+    uint state = 0;
+  
+    for(token = strtok(const_cast<char *>(str.c_str()), sep); 
+	    token; token = strtok(NULL, sep), (++state %= 2))
+    {
+      if ( state == 0)
+      {
+        // Value comes first in parameters file, then state == 0
+	      str_value = token;
+	      continue;
+      }
+
+      if( token  == parameter )
+	    {
+        // Found the line including time_step 
+        if (!parse_numeric(&time_step, str_value))
+        {
+          error("Failed to parse time step");
+	        return false;
+        }
+   
+        // Parsing succeeded
+        param_file.close();
+        return true;
+
+      }
+    }
+  }
+  // Found no line including the time_step paramter
+  param_file.close();
+  return false;
+
+}
 //-----------------------------------------------------------------------------
 

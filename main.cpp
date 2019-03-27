@@ -646,8 +646,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   else 
   {
     message("reading fixed time step from parameters file");
-    UniParameters::parse_parameters("parameters");
-    time_step_size = dolfin_get("time_step"); 
+    UniParameters::parse_time_step("../parameters", time_step_size); 
   }
 
   message("timestep: %f, final T %f", time_step_size, T);  

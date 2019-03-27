@@ -19,7 +19,9 @@ namespace dolfin
     {
     public:
       
-      static void parse_parameters(std::string);    
+      static void parse_parameters(std::string);
+
+      static bool parse_time_step(std::string, real&);
       
     private:
       
