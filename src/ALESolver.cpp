@@ -572,6 +572,7 @@ void ALESolver::save(Function& U, real t)
     delete[] XX_block;
     delete[] idx;
 
+  //TODO: calculate max diameter
 
     if(dolfin::MPI::processNumber() == 0)
     {
@@ -991,29 +992,32 @@ void ALESolver::preparestep()
   BoundaryMesh bmesh(mesh());
   MeshFunction<dolfin::uint>* cell_map_bm = bmesh.data().meshFunction("cell map");
   
-  
+  for (CellIterator cell(mesh()); !cell.end(); ++cell)
+    vol_core += cell->volume();
+
   real inflow_center_local[nsd]; // Frida
   for(uint i = 0; i < nsd; i++)
   {
     inflow_center_local[i] = 0.0;
   }
 
-  for (CellIterator cell(mesh()); !cell.end(); ++cell)
-    vol_core += cell->volume();
+  if(phase == EXPANSION_PHASE) //Frida
+  { 
 
-  if(bmesh.numCells()) 
-  {
-    for (CellIterator facet(bmesh); !facet.end(); ++facet) 
+    if(bmesh.numCells()) 
     {
-      if(sub_domains_facets_ale.get(cell_map_bm->get(facet->index())) == INFLOW_BOUNDARY)
+      for (CellIterator facet(bmesh); !facet.end(); ++facet) 
       {
-        real facet_area = facet->volume();
-        area += facet_area;
-
-        for(uint i = 0; i < nsd; i++) // Frida
+        if(sub_domains_facets_ale.get(cell_map_bm->get(facet->index())) == INFLOW_BOUNDARY)
         {
-          Point centroid = facet->midpoint();
-          inflow_center_local[i] += facet_area * centroid[i];
+          real facet_area = facet->volume();
+          area += facet_area;
+
+          for(uint i = 0; i < nsd; i++) // Frida
+          {
+            Point centroid = facet->midpoint();
+            inflow_center_local[i] += facet_area * centroid[i];
+          }
         }
       }
     }

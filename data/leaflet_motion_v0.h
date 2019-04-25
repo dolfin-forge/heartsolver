@@ -16,7 +16,7 @@
 // Author: Frida Svelander
 //
 // First added: 2018-12-05
-// Last changed: 2018-12-05
+// Last changed: 2019-04-09
 
 #include <dolfin.h>
 #include "heart.h"
@@ -24,21 +24,13 @@
 
 namespace dolfin 
 {
-
   /************************************
   *** Geometrical mitral valve data ***
   *************************************/
-  const real long_axis           = 0.0825; // Length (dm) of the half IC axis
+  const real long_axis               = 0.1473;  // Length (dm) of the half IC axis
+  const real short_axis_post_max     = 0.133;   // Length (dm) of the short axes
+  const real short_axis_ant_max      = 0.093; 
 
-  const real short_axis_post     = 0.1285;
-  const real short_axis_ant      = 0.06424;
-
-  const real short_axis_ratio    = 0.8; // Septolateral distances nominal ratio btw anterior and posterior minor axes
-  const real long_axis_ratio     = short_axis_post / long_axis;
-
-  const real short_axis_post_max = long_axis * long_axis_ratio;
-  const real short_axis_ant_max  = short_axis_ratio * short_axis_post_max;
-  
   /**************************************
   *** Timings for mitral valve events ***
   ***************************************/  
@@ -52,12 +44,6 @@ namespace dolfin
   const real time_Ae             = 0.8301; // A-wave end = closing
 
 
-/*
-  const real heart_cycle_length  = time_scale * sample_times[NO_SAMPLES]; //  
-  const real dia_length          = time_Ae - time_Es;
-  const real sys_length          = heart_cycle_length - dia_length;   
-*/
-
   // Time shift to make the heart cycle start in diastole  
   const real time_dia_init       = time_Es;     // Initial time of diastole (s)
   const real time_dia_final      = time_Ae;     // Final time of diastole (s) 
@@ -69,6 +55,7 @@ namespace dolfin
   
   // Evaluate the polynomial of order n with coefficients p_i, i = 0, ..., n,
   // at (time) t
+  // TODO
   double polyval(
       unsigned int n, 
       const double* p,
@@ -161,3 +148,9 @@ namespace dolfin
   }
 }
 
+
+/*
+  const real heart_cycle_length  = time_scale * sample_times[NO_SAMPLES]; //  
+  const real dia_length          = time_Ae - time_Es;
+  const real sys_length          = heart_cycle_length - dia_length;   
+*/
