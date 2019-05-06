@@ -69,7 +69,7 @@ namespace dolfin
   // printf("");
   // Function returning the length of the long axis (IC axis) of the mitral
   // valve
-  real icAxisLength()
+  real longAxisMax()
   {
     return long_axis;
   }

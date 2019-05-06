@@ -27,7 +27,7 @@ namespace dolfin
   /************************************
   *** Geometrical mitral valve data ***
   *************************************/
-  const real long_axis               = 0.1473;  // Length (dm) of the half IC axis
+  const real long_axis_max           = 0.1473;  // Length (dm) of the half IC axis
   const real short_axis_post_max     = 0.133;   // Length (dm) of the short axes
   const real short_axis_ant_max      = 0.093; 
 
@@ -72,11 +72,11 @@ namespace dolfin
 
   }
 
-  // Function returning the length of the long axis (IC axis) of the mitral
-  // valve
-  real icAxisLength()
+  // Function returning the maximum length of the long axis (IC axis) of the 
+  // mitral valve
+  real longAxisMax()
   {
-    return long_axis;
+    return long_axis_max;
   }
 
   // Function returning the length (at time t) of the short axis of the ellipse 
