@@ -24,13 +24,13 @@ void InflowProfile::eval(real* values, const real* x) const
   if((mitral_valve and mitral_valve->isOpen(x)) or !mitral_valve) 
   {
     real velocity_magnitude = *mass_flow_rate / 
-    mitral_valve->openingArea(); 
+    mitral_valve->getOpeningArea(); 
 
     values[0] = velocity_magnitude * cos(*phi) * sin(*theta);
     values[2] = velocity_magnitude * sin(*phi) * sin(*theta);
     values[1] = velocity_magnitude * cos(*theta); 
   }
-  else 
+  else
   {
     // There is a mitral valve object defining the opening, but x is not in the 
     // open part of the valve. Set the velocity to the mesh velocity

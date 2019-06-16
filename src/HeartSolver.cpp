@@ -90,7 +90,15 @@ int Heart_Solver::check_BC(real t)
   
   real t_cycle      = time_scale * ms_since_cycle_start; // Time unit [s]    
   mitral_valve.updateTime(t_cycle);
- 
+  
+  // TODO: add to parameter file
+  bool mv_model = false;
+  if(mv_model)
+    mitral_valve.updateOpeningArea(); 
+  else 
+    mitral_valve.setOpeningArea(total_area);
+
+  message("total area: %.6f", total_area);
   message("phase: %d time: %g", phase, t);
 
   // Update the position (IC axis center) of the mitral valve 

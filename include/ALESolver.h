@@ -98,6 +98,7 @@ namespace dolfin {
         Function W; // mesh velocity
 
         uint nsd, local_dim; 
+        real total_area;
 
       private:
         //Computing the mesh velocity
@@ -238,7 +239,6 @@ namespace dolfin {
         real* theta;
         MeshFunction<dolfin::uint> sub_domains_facets_ale;
         real area;
-        real total_area;
         real qual_min;
         int no_samples;
         bool check_restart;

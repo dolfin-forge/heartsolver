@@ -420,6 +420,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       mass_flow_rate_inflow, 
       &mitral_valve);
 
+  
+
   // Load the boundary marker for the sub domains: inflow, outflow, wall
   dolfin_debug("sub domains assigned");
 
@@ -431,11 +433,12 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   DirichletBC bc_con_sys_outflow(bcf_con, sub_domains_facets, OUTFLOW_BOUNDARY);
 
   // Momentum equation (diastole)
-  DirichletBC bc_mom_dia_wall(bcf_mom_inflow, sub_domains_facets, WALL_BOUNDARY); //TODO: use this one to check all boundary facets for inflow
+   DirichletBC bc_mom_dia_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
+ //DirichletBC bc_mom_dia_wall(bcf_mom_inflow, sub_domains_facets, WALL_BOUNDARY); //TODO: use this one to check all boundary facets for inflow
   // and not only bc_mom_dia_inflow. Currently not pushed to array of BC
   DirichletBC bc_mom_dia_outflow(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
   DirichletBC bc_mom_dia_inflow(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);
-
+ 
   // Continuity equation (diastole)
   DirichletBC bc_con_dia_inflow(bcf_con, mesh, mitral_valve);
   // DirichletBC bc_con_dia_inflow(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
@@ -451,7 +454,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   bc_con[CONTRACTION_PHASE].push_back(&bc_con_sys_outflow);
 
   // BC for Diastole
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_sys_wall);     
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_wall);     
   bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_outflow);  
   bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_inflow);   
   bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_inflow);   

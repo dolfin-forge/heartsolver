@@ -1001,8 +1001,8 @@ void ALESolver::preparestep()
     inflow_center_local[i] = 0.0;
   }
 
-  if(phase == EXPANSION_PHASE) //Frida
-  { 
+  //if(phase == EXPANSION_PHASE) //Frida
+  //{ 
 
     if(bmesh.numCells()) 
     {
@@ -1021,7 +1021,7 @@ void ALESolver::preparestep()
         }
       }
     }
-  }
+  //}
 
   MPI_Allreduce(&vol_core, &total_volume_ale, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
   MPI_Allreduce(&area, &total_area, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
