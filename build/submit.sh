@@ -7,5 +7,5 @@
 #SBATCH -n 160
 #SBATCH -e error_file.e
 #SBATCH -o output_file.o
-aprun -n 160 ./heartsolver -m data/VolumeMesh.xml -p parameters> log 2>&1
+srun -n 160 ./heartsolver -m data/VolumeMesh.xml -p parameters> log 2>&1
 #aprun -n 160 ./heartsolver -c iter_0/primal0 -p parameters> log 2>&1
