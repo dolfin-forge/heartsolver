@@ -1,7 +1,10 @@
 # Load modules required by the heartsolver
-module load PrgEnv-cray;
+# module load PrgEnv-cray;
+module swap PrgEnv-cray PrgEnv-intel;
+module swap intel intel/19.0.1.144; 
 module load cray-petsc;
 module load cray-tpsl;
 
 # Link against ufc [needed when unicorn is no longer a dependency]
 export PKG_CONFIG_PATH=/cfs/klemming/nobackup/s/svel/frida/localinstall/dolfin-hpc/0.8.5/lib/pkgconfig:/cfs/klemming/nobackup/s/svel/frida/localinstall/ufc/1.1/lib/pkgconfig/:$PKG_CONFIG_PATH;
+
