@@ -97,7 +97,7 @@ void LaplacianSmoother::smooth(MeshFunction<bool>& smoothed_cells,
   bc1.apply(A, b, *a);
  
   KrylovSolver ksolver(bicgstab, default_pc);
-  ksolver.set("Krylov monitor convergence", true);
+  ksolver.set("Krylov monitor convergence", false);
   MPI::startTimer();
   ksolver.solve(A, motionx, b);
   message("LaplacianSmoother timer smooth: %g", MPI::stopTimer());
