@@ -16,24 +16,33 @@
 // Author: Frida Svelander
 //
 // First added: 2018-12-05
-// 
-// Changed by: Adam Skarbo Jonsson and Hanna Kylhammar
-// Last changed: 2020-04-28
+// Last changed: 2020-12-04
 //
-
+// Changed by: Adam Skarbo Jonsson and Hanna Kylhammar
+//
+//
+//
 #include <dolfin.h>
 #include "heart.h"
 #include <math.h>
 
 namespace dolfin 
 {
+
   /************************************
   *** Geometrical mitral valve data ***
   *************************************/
-  const real long_axis_max           = 0.1473;  // Length (dm) of the half IC axis
-  const real short_axis_post_max     = 0.133;   // Length (dm) of the short axes
-  const real short_axis_ant_max      = 0.093; 
 
+  const real scale_axes		 = 1.0;  // Scaling factor to simulate mitral stenosis
+  // by scaling the axes, 1 uses original healthy mitral valve. Area [1, 1.5, 2,
+  // 2.5, 3] cm^2 motsvarar scale_axes = [0.4373, 0.5356, 0.6184, 0.6914, ]
+  
+  const real long_axis           = scale_axes * 0.1473; // Length (dm) of the half IC axis
+
+  const real short_axis_post_max     = scale_axes * 0.133;       //0.1285;
+  const real short_axis_ant_max      = scale_axes * 0.093;            //0.06424;
+
+ 
   /**************************************
   *** Timings for mitral valve events ***
   ***************************************/  
@@ -46,7 +55,8 @@ namespace dolfin
   const real time_At             = 0.7650; // A-wave peak 
   const real time_Ae             = 0.8301; // A-wave end = closing
 
- // Time shift to make the heart cycle start in diastole  
+
+  // Time shift to make the heart cycle start in diastole  
   const real time_dia_init       = time_Es;     // Initial time of diastole (s)
   const real time_dia_final      = time_Ae;     // Final time of diastole (s) 
 
@@ -57,7 +67,7 @@ namespace dolfin
   
   // Evaluate the polynomial of order n with coefficients p_i, i = 0, ..., n,
   // at (time) t
-   double polyval(
+  double polyval(
       unsigned int n, 
       const double* p,
       double t)
@@ -73,13 +83,12 @@ namespace dolfin
 
   }
 
- // Function returning the length of the long axis (IC axis) of the mitral
+  // Function returning the length of the long axis (IC axis) of the mitral
   // valve
-  real longAxisMax() 
+  real icAxisLength()
   {
-    return long_axis_max;
+    return long_axis;
   }
-  
 
   // Function returning the length (at time t) of the short axis of the ellipse 
   // that models the leaflet.
@@ -125,7 +134,7 @@ namespace dolfin
     return short_axis; 
   }
 
-  real anteriorLeafletShortAxisLength(const real &t)
+ real anteriorLeafletShortAxisLength(const real &t)
   {
     double rpa[5][4] = {
       {-176.902444770586e+000, -42.3993780764435e+000, 20.0399935540595e+000, -500.000000000000e-003},
@@ -149,10 +158,4 @@ namespace dolfin
       return leafletShortAxisLength(t, rpp, short_axis_post_max);
   }
 }
-
-/*
-  const real heart_cycle_length  = time_scale * sample_times[NO_SAMPLES]; //  
-  const real dia_length          = time_Ae - time_Es;
-  const real sys_length          = heart_cycle_length - dia_length;   
-*/
 

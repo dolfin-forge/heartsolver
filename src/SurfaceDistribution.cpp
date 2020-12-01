@@ -1,7 +1,7 @@
 // Copyright (C) 2005 Johan Hoffman.
 // Licensed under the GNU GPL Version 2.
 
-//Written by Jeannette Spühler 2010
+//Written by Jeannette SpÃ¼hler 2010
 //First added:  2011-07-25
 //Last change: 2017-06-25
 
@@ -432,7 +432,7 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
                       real a11, a12, a13, a21, a22, a23, a31, a32, a33, b1, b2, b3;
                       int NRHS = 1;//number of right hand side
                       int N = DIM; //same as LDB
-                      int INFO;
+                      int INFO = 0;
                       int IPIV[DIM];
                       A[0] = a[0];//lanpack works in columns 
                       A[1] = a[1];

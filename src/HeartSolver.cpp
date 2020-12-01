@@ -92,7 +92,7 @@ int Heart_Solver::check_BC(real t)
   mitral_valve.updateTime(t_cycle);
   
   // TODO: add to parameter file
-  bool mv_model = false;
+  bool mv_model = true;
   if(mv_model)
     mitral_valve.updateOpeningArea(); 
   else 

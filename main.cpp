@@ -78,7 +78,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // TODO: automatic calculation of axes
   // TODO: axes not used right now
   real ic_axis_center[3]  = {0.0, 0.0, 0.0}; 
-  real ic_axis_length     = longAxisMax();   
+  real ic_axis_length     = icAxisLength();   
   real ic_axis_dir[3]     = {-0.863007029219516, 0.0, -0.503989275308356};
   real short_axis_dir[3]  = {-0.503989275308356, 0.0, 0.863007029219516};
   real cos_alpha          = ic_axis_dir[2]; // Assuming the mitral valve opening
@@ -433,8 +433,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   DirichletBC bc_con_sys_outflow(bcf_con, sub_domains_facets, OUTFLOW_BOUNDARY);
 
   // Momentum equation (diastole)
-   DirichletBC bc_mom_dia_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
- //DirichletBC bc_mom_dia_wall(bcf_mom_inflow, sub_domains_facets, WALL_BOUNDARY); //TODO: use this one to check all boundary facets for inflow
+  DirichletBC bc_mom_dia_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
+  // DirichletBC bc_mom_dia_wall(bcf_mom_inflow, sub_domains_facets, WALL_BOUNDARY); //TODO: use this one to check all boundary facets for inflow
   // and not only bc_mom_dia_inflow. Currently not pushed to array of BC
   DirichletBC bc_mom_dia_outflow(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
   DirichletBC bc_mom_dia_inflow(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);

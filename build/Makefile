@@ -15,7 +15,7 @@ CXX     = `pkg-config --variable=compiler dolfin`
 # Patient specific parameters for local installation
 PATIENT_NAME=30fps
 PATIENT_DIRECTORY=${PREFIX}/uq/pat02/${PATIENT_NAME}
-PATIENT_DIRECTORY=${PREFIX}/simulation/mitralvalve/v0/test
+PATIENT_DIRECTORY=${PREFIX}/simulation/mitralvalve/v0/201209/healthyinflowbc
 
 TARGET  = heartsolver
 

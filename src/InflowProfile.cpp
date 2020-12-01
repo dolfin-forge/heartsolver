@@ -20,11 +20,15 @@ InflowProfile::InflowProfile(
 
 void InflowProfile::eval(real* values, const real* x) const
 { 
-  // Calculate time dependent opening of the mitral valve (Frida)
-  if((mitral_valve and mitral_valve->isOpen(x)) or !mitral_valve) 
+  // Calculate time dependent opening of the mitral valve (Frida) 
+  message("................. In InflowProfile::eval ................");
+
+
+  if(mitral_valve and mitral_valve->isOpen(x)) 
   {
-    real velocity_magnitude = *mass_flow_rate / 
-    mitral_valve->getOpeningArea(); 
+    real velocity_magnitude = *mass_flow_rate/mitral_valve->getOpeningArea(); // mitral_valve->openingArea(); 
+  
+    message("InflowProfile::eval opening area: %.6f", mitral_valve->getOpeningArea());
 
     values[0] = velocity_magnitude * cos(*phi) * sin(*theta);
     values[2] = velocity_magnitude * sin(*phi) * sin(*theta);
@@ -32,7 +36,7 @@ void InflowProfile::eval(real* values, const real* x) const
   }
   else
   {
-    // There is a mitral valve object defining the opening, but x is not in the 
+    // There might be a mitral valve object defining the opening, but x is not in the 
     // open part of the valve. Set the velocity to the mesh velocity
     MBC_Function::eval(values, x);
   }
