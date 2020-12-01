@@ -16,10 +16,7 @@
 // Author: Frida Svelander
 //
 // First added: 2018-12-05
-// 
-// Changed by: Adam Skarbo Jonsson and Hanna Kylhammar
-// Last changed: 2020-04-28
-//
+// Last changed: 2019-04-09
 
 #include <dolfin.h>
 #include "heart.h"
@@ -46,7 +43,8 @@ namespace dolfin
   const real time_At             = 0.7650; // A-wave peak 
   const real time_Ae             = 0.8301; // A-wave end = closing
 
- // Time shift to make the heart cycle start in diastole  
+
+  // Time shift to make the heart cycle start in diastole  
   const real time_dia_init       = time_Es;     // Initial time of diastole (s)
   const real time_dia_final      = time_Ae;     // Final time of diastole (s) 
 
@@ -57,7 +55,8 @@ namespace dolfin
   
   // Evaluate the polynomial of order n with coefficients p_i, i = 0, ..., n,
   // at (time) t
-   double polyval(
+  // TODO
+  double polyval(
       unsigned int n, 
       const double* p,
       double t)
@@ -73,13 +72,12 @@ namespace dolfin
 
   }
 
- // Function returning the length of the long axis (IC axis) of the mitral
-  // valve
-  real longAxisMax() 
+  // Function returning the maximum length of the long axis (IC axis) of the 
+  // mitral valve
+  real longAxisMax()
   {
     return long_axis_max;
   }
-  
 
   // Function returning the length (at time t) of the short axis of the ellipse 
   // that models the leaflet.
@@ -150,9 +148,9 @@ namespace dolfin
   }
 }
 
+
 /*
   const real heart_cycle_length  = time_scale * sample_times[NO_SAMPLES]; //  
   const real dia_length          = time_Ae - time_Es;
   const real sys_length          = heart_cycle_length - dia_length;   
 */
-
