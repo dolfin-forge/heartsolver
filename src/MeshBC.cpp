@@ -22,12 +22,11 @@
 #define max(a,b) (a > b ? a : b) ;
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
-MeshBC::MeshBC(Mesh& mesh, SubDomain& sub_domain, MeshFunction<bool>& meshf_vertices,
-	       GenericVector* node_values)
-  : BoundaryCondition(), mesh(mesh),
+MeshBC::MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain,
+    MeshFunction<bool>& meshf_vertices, GenericVector* node_values)
+  : BoundaryCondition(type, mesh, sub_domain), mesh(mesh),
     sub_domains(0), sub_domain(0), sub_domains_local(false),
     user_sub_domain(&sub_domain), meshf_vertices(meshf_vertices), As(0),
     row_block(0), zero_block(0), a1_indices_array(0),
@@ -61,12 +60,12 @@ MeshBC::~MeshBC()
 void MeshBC::apply(GenericMatrix& A, GenericVector& b, 
 		   const Form& form)
 {
-  apply(A, b, form.dofMaps()[1], form);
+  apply(A, b, form.dofmaps()[1], form);
 }
 //-----------------------------------------------------------------------------
 void MeshBC::apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, const Form& form)
 {
-  apply(A, b, form.dofMaps()[1], form);
+  apply(A, b, form.dofmaps()[1], form);
 }
 //-----------------------------------------------------------------------------
 void MeshBC::apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, const DofMap& dof_map,
@@ -93,22 +92,22 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
   else
   message("node values do not exists");   */
 
-  UFC ufc(form.form(), mesh, form.dofMaps());
+  UFC ufc(form);
 
   if(boundary == 0)  {
-    boundary = new BoundaryMesh(mesh);
-    if (boundary->numCells()) 
-    {
-      cell_map = boundary->data().meshFunction("cell map");
-      vertex_map = boundary->data().meshFunction("vertex map");
-    }
+    boundary = &mesh.exterior_boundary();
+//    if (boundary->num_cells()) 
+//    {
+//      cell_map = boundary->data().meshFunction("cell map");
+//      vertex_map = boundary->data().meshFunction("vertex map");
+//    }
   }    
 
   if(As == 0) {
         
     // Create data structure for local assembly data    
 
-    const std::string la_backend = dolfin_get("linear algebra backend");
+    const std::string la_backend = dolfin_get<std::string>("linear algebra backend");
     if(la_backend == "JANPACK") {
       As = new Matrix(A.size(0), A.size(1));    
       *(As->instance()) =  A;
@@ -119,14 +118,14 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
       (*(As->instance())).down_cast<PETScMatrix>().dup(A);
     }
     
-    if(MPI::numProcesses() > 1) {
+    if(MPI::size() > 1) {
       std::map<uint, uint> mapping;
       for(CellIterator c(mesh); !c.end(); ++c) {
-	ufc.update(*c, mesh.distdata());
-	(form.dofMaps())[0].tabulate_dofs(ufc.dofs[0], ufc.cell, c->index());
+	      ufc.cell.update(*c);
+	      (form.dofmaps())[0].tabulate_dofs(ufc.dofs[0], ufc.cell);
 	
-	for(uint j = 0; j < (form.dofMaps())[0].local_dimension(); j++) 
-	  off_proc_rows.insert(ufc.dofs[0][j]);
+	      for(uint j = 0; j < (form.dofmaps())[0].local_dimension(); j++) 
+	        off_proc_rows.insert(ufc.dofs[0][j]);
       }
       
       b.init_ghosted(off_proc_rows.size(), off_proc_rows, mapping);
@@ -142,7 +141,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 
   Array<uint> nodes;
   uint gdim = mesh.geometry().dim();
-  uint cdim = mesh.type().numVertices(mesh.topology().dim());
+  uint cdim = mesh.type().num_vertices(mesh.topology().dim());
 
   int d = mesh.topology().dim();
 
@@ -154,26 +153,26 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
       Vertex vertex = *v;
       
       uint node = vertex.index();     
-      if(!mesh.distdata().is_ghost(node, 0) || MPI::numProcesses() == 1) {
+      if(!mesh.distdata()[0].is_ghost(node) || MPI::size() == 1) {
+
+	      Cell cell(mesh, (vertex.entities(d))[0]);
 	
-	Cell cell(mesh, (vertex.entities(d))[0]);
+	      Array<uint> cvi = cell.entities(0);
+	      uint ci = 0;
+	      for(ci = 0; ci < cell.num_entities(0); ci++)
+	      if(cvi[ci] == node)
+	      break;
 	
-	uint *cvi = cell.entities(0);
-	uint ci = 0;
-	for(ci = 0; ci < cell.numEntities(0); ci++)
-	  if(cvi[ci] == node)
-	    break;
-	
-	ufc.update(cell, mesh.distdata());
-	(form.dofMaps())[0].tabulate_dofs(ufc.dofs[0], ufc.cell, cell.index());
+	      ufc.cell.update(cell);
+	      (form.dofmaps())[0].tabulate_dofs(ufc.dofs[0], ufc.cell);
 	
 	
-	for(uint i = 0; i < gdim; i++, ci+=cdim) 
-	  nodes.push_back(ufc.dofs[0][ci]); 
+	      for(uint i = 0; i < gdim; i++, ci+=cdim) 
+	        nodes.push_back(ufc.dofs[0][ci]); 
 	
-	applyMeshBC((Matrix&) A, *As, (Vector&) b, mesh, node, nodes); 
-	count++;   
-	nodes.clear();
+	      applyMeshBC((Matrix&) A, *As, (Vector&) b, mesh, node, nodes); 
+	      count++;   
+	      nodes.clear();
       }
     }
   }
@@ -188,7 +187,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 
 }
 //-----------------------------------------------------------------------------
-void MeshBC::init(SubDomain& sub_domain)
+/*void MeshBC::init(SubDomain& sub_domain)
 {
   // Create mesh function for sub domain markers on facets
   mesh.init(0);
@@ -200,7 +199,7 @@ void MeshBC::init(SubDomain& sub_domain)
   
   // Mark the sub domain as sub domain 0
   sub_domain.mark(*sub_domains, 0);
-}
+}*/
 
 //-----------------------------------------------------------------------------
 void MeshBC::applyMeshBC(Matrix& A, Matrix& As, Vector& b, Mesh& mesh, 

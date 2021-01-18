@@ -14,7 +14,6 @@
 #include "EquiAffineMap.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 typedef std::pair<unsigned int, unsigned int> pr;
 
@@ -71,7 +70,7 @@ Point EquiAffineMap::map(real X, real Y, real Z) const
     for (uint j = 0; j < 3; j++)
       p[i] += B[RM(i, j, 3)] * P[j];
 
-  p[0] += p0.x(); p[1] += p0.y(); p[2] += p0.z();
+  p[0] += p0[0]; p[1] += p0[1]; p[2] += p0[2];
 
   return Point(p[0], p[1], p[2]);
 }
@@ -81,8 +80,8 @@ Point EquiAffineMap::mapinv(real X, real Y, real Z) const
   real p[3] ={0.0, 0.0, 0.0};
   real P[3] ={0.0, 0.0, 0.0};
 
-  p[0] = X - p0.x(); p[1] = Y - p0.y(); p[2] = Z - p0.z();
-  //  C.mult(p, P);
+  p[0] = X - p0[0]; p[1] = Y - p0[1]; p[2] = Z - p0[2];
+
   for (uint i = 0; i < 3; i ++) 
     for (uint j = 0; j < 3; j++)
       p[i] += C[RM(i, j, 3)] * p[j];
@@ -109,11 +108,11 @@ void EquiAffineMap::updateTriangle(Cell& cell)
 //   B(0, 1) = p2.x() - p0.x(); B(1, 1) = p2.y() - p0.y();
   real a = 1.0 / sqrt(3.0);
 
-  B[RM(0,0,3)] = -a * p0.x() + 2 * a * p1.x() - a * p2.x();
-  B[RM(1,0,3)] = -a * p0.y() + 2 * a * p1.y() - a * p2.y();
+  B[RM(0,0,3)] = -a * p0[0] + 2 * a * p1[0] - a * p2[0];
+  B[RM(1,0,3)] = -a * p0[1] + 2 * a * p1[1] - a * p2[1];
   B[RM(2,0,3)] = 0.0;
-  B[RM(0,1,3)] = p2.x() - p0.x();
-  B[RM(1,1,3)] = p2.y() - p0.y();
+  B[RM(0,1,3)] = p2[0] - p0[0];
+  B[RM(1,1,3)] = p2[1] - p0[1];
   B[RM(2,1,3)] = 0.0;
   B[RM(0,2,3)] = 0.0;
   B[RM(1,2,3)] = 0.0;
@@ -156,15 +155,15 @@ void EquiAffineMap::updateTetrahedron(Cell& cell)
   real b = 1.0 / sqrt(2.0) * a;
   real c = sqrt(3.0) / sqrt(2.0);
   
-  B[RM(0, 0, 3)] = -a * p0.x() + 2 * a * p1.x() - a * p2.x();
-  B[RM(0, 1, 3)] = -p0.x() + p2.x();
-  B[RM(0, 2, 3)] = -b * p0.x() - b * p1.x() - b * p2.x() + c * p3.x();
-  B[RM(1, 0, 3)] = -a * p0.y() + 2 * a * p1.y() - a * p2.y();
-  B[RM(1, 1, 3)] = -p0.y() + p2.y();
-  B[RM(1, 2, 3)] = -b * p0.y() - b * p1.y() - b * p2.y() + c * p3.y();
-  B[RM(2, 0, 3)] = -a * p0.z() + 2 * a * p1.z() - a * p2.z();
-  B[RM(2, 1, 3)] = -p0.z() + p2.z();
-  B[RM(2, 2, 3)] = -b * p0.z() - b * p1.z() - b * p2.z() + c * p3.z();
+  B[RM(0, 0, 3)] = -a * p0[0] + 2 * a * p1[0] - a * p2[0];
+  B[RM(0, 1, 3)] = -p0[0] + p2[0];
+  B[RM(0, 2, 3)] = -b * p0[0] - b * p1[0] - b * p2[0] + c * p3[0];
+  B[RM(1, 0, 3)] = -a * p0[1] + 2 * a * p1[1] - a * p2[1];
+  B[RM(1, 1, 3)] = -p0[1] + p2[1];
+  B[RM(1, 2, 3)] = -b * p0[1] - b * p1[1] - b * p2[1] + c * p3[1];
+  B[RM(2, 0, 3)] = -a * p0[2] + 2 * a * p1[2] - a * p2[2];
+  B[RM(2, 1, 3)] = -p0[2] + p2[2];
+  B[RM(2, 2, 3)] = -b * p0[2] - b * p1[2] - b * p2[2] + c * p3[2];
 
    // Compute sub-determinants
    real d00 = B[RM(1, 1, 3)] * B[RM(2, 2, 3)] - B[RM(1, 2, 3)] * B[RM(2, 1, 3)];

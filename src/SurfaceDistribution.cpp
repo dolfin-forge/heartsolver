@@ -13,7 +13,6 @@
 #include <queue>
 #include <algorithm>
 #include <mpi.h>
-#include <dolfin/mesh/GlobalFacetMap.h>
 #include <dolfin/mesh/Mesh.h>
 #include <dolfin/mesh/Vertex.h>
 #include <dolfin/mesh/Cell.h>
@@ -25,7 +24,6 @@
 #include "SurfaceDistribution.h"
 #include "BF.h"
 //#include <AdaptiveRefinementProjectVector.h>
-#include "BF.h"
 
 using namespace dolfin;
 using namespace dolfin::unicorn;
@@ -48,7 +46,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
     real hmin)
 {
 
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
     dolfin_set("output destination", "terminal");
   else
     dolfin_set("output destination", "silent");
@@ -57,13 +55,13 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   dolfin_set("Mesh read in serial", true);
   Mesh mesh_org(UMU_DATA_DIR+"InitialSurfaceMesh.xml");//Surface mesh
 
-  BoundaryMesh bmesh(mesh_org);
+  BoundaryMesh bmesh = mesh_org.exterior_boundary();
   double intervals[NO_SAMPLES];
   SurfaceDistribution::readsurface(mesh_org, surf_mesh_funcs_old, velo_mesh_funcs_old, &intervals[0]); 
   dolfin_set("Mesh read in serial", false);
 
   //Calculating the fix point  
-  BoundaryMesh boundary_mesh(mesh);
+  BoundaryMesh boundary_mesh = mesh.exterior_boundary();
   MeshFunction<dolfin::uint>* vertex_map = 0;
   MeshFunction<dolfin::uint>* cell_map = 0;
   real z_apex = 1000.0;
@@ -71,7 +69,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   real z_outflow = 0.0;
   real z_outflow_total = 0.0;
 
-  if(boundary_mesh.numCells()) 
+  if(boundary_mesh.num_cells()) 
   {
     vertex_map = boundary_mesh.data().meshFunction("vertex map");
     cell_map = boundary_mesh.data().meshFunction("cell map");
@@ -101,7 +99,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
 
   in.z_apex = z_apex;
-  in.fix_root = MPI::processNumber();
+  in.fix_root = MPI::rank();
 
   MPI_Allreduce(&in,&out, 1, MPI_DOUBLE_INT,MPI_MINLOC, dolfin::MPI::DOLFIN_COMM); 
   MPI_Bcast(&fix_point, 1 ,MPI_UNSIGNED, out.fix_root, dolfin::MPI::DOLFIN_COMM);
@@ -111,7 +109,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Find facet on the original mesh for the new vertices and defined their position geometrially
   Cell c(mesh, 0);
-  uint local_dim = c.numEntities(0);
+  uint local_dim = c.num_entities(0);
   uint*  indices = new uint[mesh.numVertices()];
   SurfaceDistribution::BoundaryBC(fform, mesh, boolbc, &indices[0]);
   MeshFunction<real> vertex_u(mesh);
@@ -142,7 +140,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   //intersection detector is applied on a volume and not surface. This way was more robust.
   SurfaceDistribution::findbyDetectorRobust(mesh_org, bmesh, mesh, boundary_mesh, gmarg, Iter, points, diff_vu, diff_wu,  s, u, s_nenner,s_zahler,  missing, vertex_s,vertex_u, vertex_l, vertex_tree, boolbc, testsurface, sub_domains_nodes_org, backup);
 
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
     dolfin_set("output destination", "terminal");
   else
     dolfin_set("output destination", "silent");
@@ -229,7 +227,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
       std::string surf_file_name = UMU_DATA_DIR + "frame."+buf_osstr.str() + ".xml";
       double *recv_buff = new double[mesh.numVertices()];
 
-      if(dolfin::MPI::processNumber() == 0)
+      if(dolfin::MPI::rank() == 0)
       {
         surf_mesh_funcs.push_back(new MeshFunction<double>(mesh, surf_file_name));
         int counter  = 0;
@@ -243,7 +241,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       MPI_Bcast(&recv_buff[0], mesh.numVertices(),MPI_DOUBLE, 0 , dolfin::MPI::DOLFIN_COMM);
 
-      if(dolfin::MPI::processNumber() > 0)
+      if(dolfin::MPI::rank() > 0)
       {
         surf_mesh_funcs.push_back(new MeshFunction<double>(mesh,0));
         int counter = 0;
@@ -330,7 +328,7 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
     if(value > 0.0){
       Point pref;
 
-      if((!mesh.distdata().is_ghost(vb.index(), 0)) ){
+      if(!mesh.distdata()[0].is_ghost(vb.index())){
         testsurface.vector().set(&wvalue, number,&gi);
         for (int m = 0; m < DIM; m++)
           pref[m]=vb.x()[m];
@@ -512,7 +510,7 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains
   std::map<dolfin::uint, dolfin::uint >::iterator ghost_surface_it;
   ghost_surface_it = receive_surface.begin();
   // convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
-  if(bmesh.numCells()){
+  if(bmesh.num_cells()){
     MeshFunction<dolfin::uint>* vertex_map = bmesh.data().meshFunction("vertex map");
     MeshFunction<dolfin::uint>* cell_map = bmesh.data().meshFunction("cell map");
     real value = 0.0;
@@ -571,7 +569,7 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
   BoundaryMesh ib;
   ib.init_local(mesh);
   Cell c(mesh, 0);
-  uint local_dim = c.numEntities(0);
+  uint local_dim = c.num_entities(0);
   real l = 0.0;
   real value = 0.0;
   uint number = 1;
@@ -592,7 +590,7 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
         boolbc.vector().get(&value, number,&gi);
 
         if(value > 0.0){
-          if(!mesh.distdata().is_ghost(vb.index(), 0)){
+          if(!mesh.distdata()[0].is_ghost(vb.index())){
             MapIterator = vertex_tree.find(vb.index());
 
             if (MapIterator == vertex_tree.end()){
@@ -664,9 +662,9 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
 
   BoundaryMesh bm(mesh);
   Cell c(mesh, 0);
-  uint local_dim = c.numEntities(0);
+  uint local_dim = c.num_entities(0);
 
-  if(bm.numCells()){
+  if(bm.num_cells()){
     real *XX_block = new real[(fform.dofMaps())[0].num_facet_dofs()]; 
     uint *id  = new uint[(fform.dofMaps())[0].num_facet_dofs()];
     uint *facet_dofs = new uint[(fform.dofMaps())[0].num_facet_dofs()];
@@ -744,7 +742,7 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
     {
       Point pref;
 
-      if((!mesh.distdata().is_ghost(vb.index(), 0)) )
+      if(!mesh.distdata()[0].is_ghost(vb.index()) )
       {
         for (int m = 0; m < DIM; m++)
           pref[m]=vb.x()[m];

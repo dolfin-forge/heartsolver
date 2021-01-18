@@ -15,7 +15,7 @@
 
 #define RM(row,col,nrow) ((row) + ((nrow)*(col)))
 
-namespace dolfin { namespace unicorn
+namespace dolfin
 {
   /// This class represents the affine map from the reference element to
   /// the current element.
@@ -73,6 +73,6 @@ namespace dolfin { namespace unicorn
 
   };
 
-}}
+}
 
 #endif

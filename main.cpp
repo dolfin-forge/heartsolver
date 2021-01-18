@@ -38,7 +38,7 @@
 
 #include "leaflet_motion_v0.h"  
 
-char DATA_DIR[256] = "/cfs/klemming/nobackup/s/svel/frida/software/fenics-hpc/heartsolver/frida/data"; 
+char DATA_DIR[256] = "/home/joelkro/repos/heart/heartsolver/patient_directory/v0/"; 
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;

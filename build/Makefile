@@ -9,13 +9,12 @@ DATA_DIR = $(PREFIX)/data
 # Compiler flags
 #CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1`-I$(INCL_DIR)/ -I$(DATA_DIR)/ -O0 -g  
 CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1` -I$(INCL_DIR)/ -I$(DATA_DIR)/ 
-LIBS    = `pkg-config --libs dolfin`
+LIBS    = `pkg-config --libs dolfin` `pkg-config --libs ufc-1`
 CXX     = `pkg-config --variable=compiler dolfin`
 
 # Patient specific parameters for local installation
-PATIENT_NAME=30fps
-PATIENT_DIRECTORY=${PREFIX}/uq/pat02/${PATIENT_NAME}
-PATIENT_DIRECTORY=${PREFIX}/simulation/mitralvalve/v0/190718
+PATIENT_NAME=v0
+PATIENT_DIRECTORY=${PREFIX}/patient_directory/${PATIENT_NAME}
 
 TARGET  = heartsolver
 

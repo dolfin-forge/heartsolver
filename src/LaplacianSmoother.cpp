@@ -66,7 +66,7 @@ void LaplacianSmoother::smooth(MeshFunction<bool>& smoothed_cells,
   DirichletBC bc0(bcf, sub, dboundary);
   NodeNormal node_normal(mesh);
   SlipBC bc2(sub, dboundary, node_normal);
-  MeshBC bc1(sub, dboundary, masked_vertices, node_values);
+  MeshBC bc1("Dirichlet", sub, dboundary, masked_vertices, node_values);
   
   Form* a = 0;
   Form* L = 0;

@@ -101,7 +101,7 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
   DirichletBoundary dboundary;
   //  SlipBC bc0(sub, dboundary, node_normal);
   DirichletBC bc0(bcf, sub, dboundary);
-  MeshBC bc1(sub, dboundary, masked_vertices);
+  MeshBC bc1("Dirichlet", sub, dboundary, masked_vertices);
   
   Function lmbda(sub, lmbdaval);
   //Function mu(sub, muval);
