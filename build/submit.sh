@@ -1,11 +1,11 @@
 #!/bin/bash -l
-#SBATCH -A 2020-5-363
+#SBATCH -A 2021-5-4
 #SBATCH -J heartsimulation
 #SBATCH -t 24:00:00
-#SBATCH -N 4
+#SBATCH -N 5
 #SBATCH --ntasks-per-node=32
-#SBATCH -n 128
+#SBATCH -n 160
 #SBATCH -e error_file.e
 #SBATCH -o output_file.o
-srun -n 128 --ntasks-per-node 32 ./heartsolver -m data/VolumeMesh.xml -p parameters> log 2>&1
-# srun -n 128 --ntasks-per-node 32 ./heartsolver -c iter_0/primal0 -p parameters> log 2>&1
+srun -n 160 --ntasks-per-node 32 ./heartsolver -m v0/VolumeMesh.xml -p parameters> log_$SLURM_JOB_ID 2>&1
+# srun -n 160 --ntasks-per-node 32 ./heartsolver -c iter_0/primal0 -p parameters> log_$SLURM_JOB_ID 2>&1

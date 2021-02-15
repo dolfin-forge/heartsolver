@@ -1,7 +1,7 @@
 # Load modules required by the heartsolver
-# module load PrgEnv-cray;
-module swap PrgEnv-cray PrgEnv-intel;
-module swap intel intel/19.0.1.144; 
+module load PrgEnv-cray;
+# module swap PrgEnv-cray PrgEnv-intel;
+# module swap intel intel/19.0.1.144; 
 module load cray-petsc;
 module load cray-tpsl;
 
