@@ -1,7 +1,9 @@
 // Author: Frida Svelander
 //
+// Modified by: Samuel Eriksson Lidbrink & Ludvig Lindström
+//
 // First added: 2017-12-10
-// Last changed: 2017-12-14
+// Last changed: 2021-03-08
 
 #include "MitralValve.h" 
 
@@ -40,25 +42,10 @@ bool MitralValve::inside(const real* x, bool on_boundary) const
 
 bool MitralValve::isOpen(const real* x) const 
 {
-
-  // Find out on what side of the IC axis x is located 
-  if(!pointIsPosterior(x))
-  {
-    // x is on the anterior side of the IC axis 
-    return anterior_leaflet.encapsulates(x, t_cycle);
-  }
-  else 
-  {
     // x is on the posterior side of the IC axis
-    if(posterior_leaflet.encapsulates(x, t_cycle))
-    {
-      // printf("MitralValve::isOpen posterior forecloses\n");
-      return anterior_leaflet.forecloses(x, t_cycle);
-    }
-
-    return false; 
-  } 
+    return (posterior_leaflet.encapsulates(x, t_cycle) && anterior_leaflet.encapsulates(x,t_cycle));
 }
+
 
 real MitralValve::openingArea() const
 {

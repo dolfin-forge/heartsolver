@@ -45,28 +45,30 @@ void Heart_Solver::preparestep()
 
 int Heart_Solver::check_BC(real t) 
 {
-  real        time_phase  = (t * 1000.0) / sample_times[NO_SAMPLES];
+  real        time_phase  = (t * 1000.0-iso_sys_dia[0]) / sample_times[NO_SAMPLES];
   time_phase              = time_phase + 1e-7;
   int         l           = floor(time_phase);
   double      L           = floor(time_phase); //(double) l; 
 
-  ms_since_cycle_start = t*1000.0-L*sample_times[NO_SAMPLES]+1e-7; //TODO: fmod 
+  ms_since_cycle_start = t*1000.0-iso_sys_dia[0]-L*sample_times[NO_SAMPLES]+1e-7; //TODO: fmod
   message("ms_since_cycle_start check_BC: %g, lower bound %f", 
       ms_since_cycle_start, iso_sys_dia[0]);
 
 
-  sys_dia_start = (iso_sys_dia[0] <= ms_since_cycle_start && ms_since_cycle_start<iso_sys_dia[1]);//changing to Expansion starts
-  sys_dia_end = (t*1000.0>=L*sample_times[NO_SAMPLES]+iso_sys_dia[1]);//changing to Expansion ends
+  sys_dia_start = (0 <= ms_since_cycle_start && ms_since_cycle_start<iso_sys_dia[1]-iso_sys_dia[0]);//changing to Expansion starts
+  sys_dia_end = (ms_since_cycle_start>iso_sys_dia[1]-iso_sys_dia[0]);//changing to Expansion ends
 
   if (phase == EXPANSION_PHASE && sys_dia_start ) {
-    message("Changing BC from Expansion to Contraction (dia-sys) t %f, ms_since %f, limit %f, L %f, iso_sys_dia %f", t, ms_since_cycle_start, L*sample_times[NO_SAMPLES]+iso_sys_dia[1], L, iso_sys_dia[1]);
-    phase = CONTRACTION_PHASE;
+      message("Changing BC from Expansion to Contraction (dia-sys) t %f, ms_since %f, limit %f, L %f, iso_sys_dia %f", t, ms_since_cycle_start, L*sample_times[NO_SAMPLES]+iso_sys_dia[1], L, iso_sys_dia[1]);
+      phase = CONTRACTION_PHASE;
   }
 
   if (phase == CONTRACTION_PHASE && sys_dia_end) {
-    message("Changing BC from Contraction to Expansion (sys-dia) t %f, ms_since %f, limit %f, L %f, iso_sys_dia %f", t, ms_since_cycle_start, L*sample_times[NO_SAMPLES]+iso_sys_dia[1], L, iso_sys_dia[1]);
-    phase= EXPANSION_PHASE;
-  } 
+      message("Changing BC from Contraction to Expansion (sys-dia) t %f, ms_since %f, limit %f, L %f, iso_sys_dia %f", t, ms_since_cycle_start, L*sample_times[NO_SAMPLES]+iso_sys_dia[1], L, iso_sys_dia[1]);
+      phase= EXPANSION_PHASE;
+  }
+
+
 
 
   _bc_mom.clear();
@@ -87,8 +89,8 @@ int Heart_Solver::check_BC(real t)
   real sys_end      = time_scale * iso_sys_dia[1];
   real sys_length   = sys_end - sys_start;
   real dia_length   = cycle_length - sys_length;
-  
-  real t_cycle      = time_scale * ms_since_cycle_start; // Time unit [s]    
+
+  real t_cycle      = time_scale * ms_since_cycle_start; // Time unit [s]
   mitral_valve.updateTime(t_cycle);
   
   // TODO: add to parameter file

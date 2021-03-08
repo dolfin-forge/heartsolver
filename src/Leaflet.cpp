@@ -1,7 +1,9 @@
 // Author: Frida Svelander
 //
+// Modified by: Samuel Eriksson Lidbrink & Ludvig Lindström
+//
 // First added: 2017-12-10
-// Last changed: 2017-12-14
+// Last changed: 2021-03-08
 
 #include "Leaflet.h"
 
@@ -14,11 +16,22 @@ Leaflet::Leaflet(
     real (*calcShortAxisLength)(const real &t),
     const real &short_axis_max,
     const real *cos_alpha,
-    const real *sin_alpha):
+    const real *sin_alpha,
+    const real clip_pos,
+    const real clip_width,
+    const real scale):
     ic_axis_length(ic_axis_length),
     short_axis_max(short_axis_max),
     cos_alpha(cos_alpha), 
-    sin_alpha(sin_alpha)
+    sin_alpha(sin_alpha),
+    clip_pos(clip_pos),
+    clip_width(clip_width),
+    scale(scale),
+    left_width(*ic_axis_length * (1+clip_pos)-clip_width/2),
+    right_width(*ic_axis_length * (1-clip_pos)-clip_width/2),
+    scaleL(scale),
+    scaleR(scale*right_width/left_width),
+    short_min(calcShortAxisLength(0))
 {
   this->calcShortAxisLength = calcShortAxisLength;
 
@@ -26,49 +39,20 @@ Leaflet::Leaflet(
   {
     this->ic_axis_center[i] = ic_axis_center[i];
   }
+
 }
 
 
 bool Leaflet::encapsulates(const real *x, const real &t) const
 {
-  // Assumes that x is on the same side of the IC axis as the geometircal shape 
-  // (currently ellipse) defining the leaflet is when it is not inversed
-  // Returns true if x is inside the geometrical shape and if the leaflet is not 
-  // inversed
-  
-  if(isInversed(t))
-  {
-    // The curvature of the leaflet is inversed with respect to the
-    // fully open state
-    return false;
-  }
-  else 
-  {
-    // Check if x is inside the geometrical shape (currently ellipse) defining
-    // the leaflet
+    // pointIsInsideOpening has been updated so it manages to check all points
     return pointIsInsideOpening(x, t);
-  }
 }
 
 bool Leaflet::forecloses(const real *x, const real &t) const
 {
-  // Assumes that x is on the posterior side of the IC axis
-  // Returns true if the leaflet is not inversed, or if the leaflet is inversed
-  // and x is outside the geometrical shape (currently ellipse) defining the leaflet
-  // Useful only for the anterior leaflet
+  return !pointIsInsideOpening(x, t);
 
-  if(!isInversed(t))
-  {
-    // The curvature of the leaflet is not inversed with respect to the
-    // fully open state 
-    return true;
-  }
-  else 
-  {
-    // Check if x is outside the geometrical shape (currently ellipse) defining
-    // the leaflet
-    return !pointIsInsideOpening(x, t);
-  }
 }
 
 bool Leaflet::isInversed(const real &t) const
@@ -84,8 +68,9 @@ real Leaflet::openingArea(const real &t) const
   // Currently assumes that the geometrical shape defining the leaflet is
   // described by a half ellipse
   real short_axis_length = calcShortAxisLength(t);
+  
 
-  return 0.5 * DOLFIN_PI * *ic_axis_length * short_axis_length;  
+  return 0.25 * DOLFIN_PI * (short_axis_length - short_min) * (right_width * scaleR + left_width * scaleL);  
 }
 
 bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const 
@@ -107,11 +92,47 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
   
   real x0 = x[x_local]; 
   real x1 = x[y_local];
-  real u = ((x0 - h) * *cos_alpha + (x1 - k) * *sin_alpha) / b;
-  real v = ((x0 - h) * *sin_alpha - (x1 - k) * *cos_alpha) / a; //TODO: a = 0?!
+  real u = ((x0 - h) * *cos_alpha + (x1 - k) * *sin_alpha);
+  real v = ((x0 - h) * *sin_alpha - (x1 - k) * *cos_alpha);
+  
 
-  return u * u + v * v < 1.0;  
+  if (short_min>0) //If the length is defined without direction everything is flipped for the posterior leaflet
+  {
+    v=-v; 
+  }
+
+  if (u<-b || b<u) 
+  {
+      return false;
+  }
+
+  //att definera är clip_pos, clip_width och scaleL (post och ant)
+  //sen räkna ut ellipsL_width och ellipsR_width samt scaleR från det
+
+  real v_edge;
+  if (u<clip_pos * b-clip_width/2)
+  {
+      v_edge = scaleL * (a-short_min) * sqrt(1-pow((2*u-(2*clip_pos * b -clip_width-left_width))/(left_width),2)) + short_min*sqrt(1-pow(u/b,2));
+  }
+  else if (u>clip_pos * b+clip_width/2)
+  {
+      v_edge= scaleR * (a-short_min) * sqrt(1-pow((2*u-(2*clip_pos * b +clip_width+right_width))/(right_width),2)) + short_min*sqrt(1-pow(u/b,2));
+  }
+  else
+  {
+      return false;
+  }
+  
+  if (v<v_edge)
+  {
+      return true;
+  }
+  else
+  {
+      return false;
+  }
 }
+
 
 real Leaflet::signedOpeningArea(const real &t) const
 {
@@ -127,12 +148,3 @@ void Leaflet::setICAxisCenter(const real ic_axis_center[3])
     this->ic_axis_center[i] = ic_axis_center[i];
   }
 }
-
-
-
-
-
-
-
-
-

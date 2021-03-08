@@ -29,7 +29,7 @@ namespace dolfin
         const real* phi;
 
       private:
-        const MitralValve* mitral_valve; 
+        const MitralValve* mitral_valve;
      };
   }
 }

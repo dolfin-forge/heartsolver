@@ -5,9 +5,10 @@
 //   Anders Logg 2005. 
 //   Matthias Aechtner 2008
 //   Jeannette Spuhler, 2009
+//   Samuel Eriksson Lidbrink & Ludvig Lindström 2021
 //
 // First added:  2008
-// Last changed: 2017-06-25
+// Last changed: 2021-03-08
 //
 // A cG(1)cG(1) solver for the incompressible Navier-Stokes equations 
 //
@@ -88,6 +89,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
                                             // between the ic_axis and the local
                                             // x axis (describes the rotation of
                                             // the ellipse) 
+  real clip_pos           = 0.4;              //In relative scale from center (+1 is the right hand edge, -1 is left hand edge)
+  real clip_width         = 0.05;           //In dm
+  real scale_anterior     = 0.4073;            //From Matlab code; scale of the left side of the clip based on length of the leaflet
+  real scale_posterior    = 0.5520;
+  
 
   // Create anterior and posterior leaflets of the mitral valve 
   Leaflet anterior_leaflet(
@@ -96,14 +102,20 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       &anteriorLeafletShortAxisLength,
       short_axis_ant_max,
       &cos_alpha, 
-      &sin_alpha);
+      &sin_alpha,
+      clip_pos,
+      clip_width,
+      scale_anterior);
   Leaflet posterior_leaflet(
       ic_axis_center, 
       &ic_axis_length,
       &posteriorLeafletShortAxisLength, 
       short_axis_post_max,
       &cos_alpha, 
-      &sin_alpha);
+      &sin_alpha,
+      clip_pos,
+      clip_width,
+      scale_posterior);
 
  
   if(dolfin::MPI::processNumber() == 0)
@@ -420,6 +432,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       mass_flow_rate_inflow, 
       &mitral_valve);
 
+
   
 
   // Load the boundary marker for the sub domains: inflow, outflow, wall
@@ -438,7 +451,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // and not only bc_mom_dia_inflow. Currently not pushed to array of BC
   DirichletBC bc_mom_dia_outflow(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
   DirichletBC bc_mom_dia_inflow(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);
- 
+  // DirichletBC bc_mom_dia_no_inflow(bcf_mom_no_inflow, sub_domains_facets, INFLOW_BOUNDARY);
+
+
   // Continuity equation (diastole)
   DirichletBC bc_con_dia_inflow(bcf_con, mesh, mitral_valve);
   // DirichletBC bc_con_dia_inflow(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
@@ -456,8 +471,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // BC for Diastole
   bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_wall);     
   bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_outflow);  
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_inflow);   
-  bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_inflow);   
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_inflow);
+  // bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_no_inflow);
+  bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_inflow);
 
   /////////////////////////////////////////////////////////////////////////////
 

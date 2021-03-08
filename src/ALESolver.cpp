@@ -147,7 +147,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         // initialize special BC for moving boundaries
         bcf_mom_in.init(W, *L);
         bcf_mom_wall.init(W, *L);
-        inflow_profile.init(W, *L); 
+        inflow_profile.init(W, *L);
         normal_ale.init(mesh, normalx, *L, 15);
         normal_ale.sync_ghosts();
 
@@ -426,7 +426,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         message("total outflow number %f", total_outflow_parallel);
         //deformating so that heart can start with systole
-        double ms_since_cycle_start = 0;
+        // double ms_since_cycle_start = 0;
         std::string Variable_fname = "variables.txt";
         if(!chkp.restart() && dolfin::MPI::processNumber() == 0){
           VariableFile.open(Variable_fname.c_str());
@@ -1051,7 +1051,13 @@ void ALESolver::preparestep()
 
 
   // Mass flow rate
-  *mass_flow_rate = (fabs(old_volume - total_volume_ale)) / k; // (k * total_area); 
+  if(old_volume > total_volume_ale){
+      *mass_flow_rate = 0;
+  }
+  else {
+      *mass_flow_rate = (fabs(old_volume - total_volume_ale)) / k; // (k * total_area);
+  }
+
   
   // Update previous time step volume
   old_volume = total_volume_ale;
@@ -1118,7 +1124,7 @@ void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, 
   //   d2 = C2 * h^2  
   /*
      normw = sqrt(normw);
-  /*
+
   or(uint i =0; i < (3 * local_dim) ; i++, wp += local_dim) 
   normw += sqr( (*(wp) + *(wp + 1) + *(wp + 2) + *(wp + 3)) / local_dim);    
   normw = sqrt(normw);

@@ -6,5 +6,7 @@ module load cray-petsc;
 module load cray-tpsl;
 
 # Link against ufc [needed when unicorn is no longer a dependency]
-export PKG_CONFIG_PATH=/cfs/klemming/nobackup/s/svel/frida/localinstall/dolfin-hpc/0.8.5/lib/pkgconfig:/cfs/klemming/nobackup/s/svel/frida/localinstall/ufc/1.1/lib/pkgconfig/:$PKG_CONFIG_PATH;
-
+#export PKG_CONFIG_PATH=/cfs/klemming/nobackup/s/svel/frida/localinstall/dolfin-hpc/0.8.5/lib/pkgconfig:/cfs/klemming/nobackup/s/svel/frida/localinstall/ufc/1.1/lib/pkgconfig/:$PKG_CONFIG_PATH;
+#  export paths
+export PKG_CONFIG_PATH=/cfs/klemming/nobackup/j/joelkro/repos/dolfin-hpc/src/:/cfs/klemming/nobackup/j/joelkro/dolfin_installation/gts-0.7.6/lib/pkgconfig/:/cfs/klemming/nobackup/j/joelkro/dolfin_installation/glib-2.4.0/lib/pkgconfig/:/cfs/klemming/nobackup/j/joelkro/dolfin_installation/ufc-1.1/lib/pkgconfig/:$PKG_CONFIG_PATH
+export LD_LIBRARY_PATH=/cfs/klemming/nobackup/j/joelkro/dolfin_installation/gts-0.7.6/lib/:/cfs/klemming/nobackup/j/joelkro/dolfin_installation/glib-2.4.0/lib/:/cfs/klemming/nobackup/j/joelkro/dolfin_installation/ufc-1.1/lib/:$LD_LIBRARY_PATH

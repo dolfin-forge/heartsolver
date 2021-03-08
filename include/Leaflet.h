@@ -5,8 +5,10 @@
 //
 // Author: Frida Svelander
 //
+// Modified by: Samuel Eriksson Lidbrink and Ludvig Lindström
+//
 // First added: 2017-12-10
-// Last changed: 2017-12-14
+// Last changed: 2021-03-08
 
 #ifndef __LEAFLET_H
 #define __LEAFLET_H
@@ -26,7 +28,10 @@ namespace dolfin
             real (*calcShortAxisLength)(const real &t),
             const real &short_axis_max,
             const real* cos_alpha, 
-            const real* sin_alpha);
+            const real* sin_alpha,
+            const real clip_pos,
+            const real clip_width,
+            const real scale);
 
         // Function describing whether the point x is encapsulated by the
         // curvature of the leaflet at time t
@@ -81,6 +86,18 @@ namespace dolfin
 
         const real short_axis_max;    // Length of the leaflet short axis when
                                       // the mitral valve is fully open 
+        
+        const real clip_pos;          //In relative scale from center (+1 is the right hand edge, -1 is left hand edge)
+
+        const real clip_width;        //In dm
+
+        const real scale;             //from matlab code based on length of the leaflet
+
+        const real left_width;
+        const real right_width;
+        const real scaleL;
+        const real scaleR;
+        const real short_min;
 
     };
   }
