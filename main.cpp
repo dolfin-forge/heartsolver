@@ -27,7 +27,7 @@
 #include <NodeNormal.h>
 #include <ErrorEstimate.h>
 #include <init.h>
-#include <util.h>
+#include "/cfs/klemming/nobackup/j/joelkro/repos/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
 #include "UniParameters.h" //Frida, for writing fixed time step to paramters file and reading it upon restart from chkp //TODO 
 
 #include "BF.h"
@@ -39,7 +39,7 @@
 
 #include "leaflet_motion_v0.h"  
 
-char DATA_DIR[256] = "/cfs/klemming/nobackup/s/svel/frida/software/fenics-hpc/heartsolver/frida/data"; 
+char DATA_DIR[256] = "/cfs/klemming/nobackup/j/joelkro/repos/heartsolver/patient_directory/v0/"; 
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;
@@ -89,10 +89,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
                                             // between the ic_axis and the local
                                             // x axis (describes the rotation of
                                             // the ellipse) 
-  real clip_pos           = 0.4;              //In relative scale from center (+1 is the right hand edge, -1 is left hand edge)
+  real clip_pos           = 0.4;            //In relative scale from center (+1 is the right hand edge, -1 is left hand edge)
   real clip_width         = 0.05;           //In dm
-  real scale_anterior     = 0.4073;            //From Matlab code; scale of the left side of the clip based on length of the leaflet
-  real scale_posterior    = 0.5520;
+  real scale_anterior     = 0.5782;         //From Matlab code; scale of the left side of the clip based on length of the leaflet
+  real scale_posterior    = 0.8117;
   
 
   // Create anterior and posterior leaflets of the mitral valve 

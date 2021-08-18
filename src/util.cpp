@@ -13,7 +13,7 @@
 #include <sys/time.h>
 #include <dolfin.h>
 #include "UniParameters.h"
-#include "util.h"
+#include "../include/util.h"
 
 using namespace dolfin;
 using namespace dolfin::unicorn;

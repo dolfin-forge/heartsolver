@@ -13,9 +13,8 @@ LIBS    = `pkg-config --libs dolfin`
 CXX     = `pkg-config --variable=compiler dolfin`
 
 # Patient specific parameters for local installation
-PATIENT_NAME=30fps
-PATIENT_DIRECTORY=${PREFIX}/uq/pat02/${PATIENT_NAME}
-PATIENT_DIRECTORY=${PREFIX}/simulation/mitralvalve/v0/201209/healthyinflowbc
+PATIENT_NAME=v0
+PATIENT_DIRECTORY=/cfs/klemming/scratch/j/joelkro/installations/${PATIENT_NAME}
 
 TARGET  = heartsolver
 
