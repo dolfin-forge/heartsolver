@@ -56,8 +56,8 @@ enum { UNCHECKED = -2, NO_CHANGE = -1, ISO_PHASE = 0, CONTRACTION_PHASE = 1, EXP
 /**************************
 *** Heart cycle timings *** //TODO
 **************************/
-const int NO_SAMPLES = 24;
-const double sample_times[NO_SAMPLES+1] = {0 ,66.4 ,99.6 ,132.8 ,166 ,199.2 ,232.4 ,265.6 ,298.8 ,332 ,365.2 ,398.4 ,431.6 ,464.8 ,498 ,531.2 ,564.4 ,597.6 ,630.9 ,664.1 ,697.3 ,730.5 ,763.7 ,796.9 ,830.1};
+const int NO_SAMPLES = 25;
+const double sample_times[NO_SAMPLES+1] = {0 ,66.4 ,99.6 ,132.8 ,166 ,199.2 ,232.4 ,265.6 ,298.8 ,332 ,365.2 ,398.4 ,431.6 ,464.8 ,498 ,531.2 ,564.4 ,597.6 ,630.9 ,664.1 ,697.3 ,730.5 ,763.7 ,796.9 ,830.1, 863.3};
 const unsigned int index_systole_start    = 0; // should be 1, but since the MV
 // matlab script can not handle a split diastole, temporary set to 0
 const unsigned int index_systole_end      = 12;
@@ -69,7 +69,7 @@ const double shift_start = 0; // Fine-tuning of when the cycles should start and
 // const double iso_sys_dia[2] = {0.0, 390.6};
 // const double iso_sys_dia[2] = {sample_times[index_systole_start], sample_times[index_diastole_start]};
 // const double iso_sys_dia[2] = {sample_times[index_systole_start]+shift_start, sample_times[index_systole_start]+390.609+shift_start};
-const double iso_sys_dia[2] = {0.0, 420.1}; //{31.3?, 414.3};
+const double iso_sys_dia[2] = {0.0, 399.0}; // diastole start directly from Matlab script
 
 } // namespace dolfin
 #endif
