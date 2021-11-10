@@ -7,3 +7,4 @@ write
 *.swp
 data/heartorg_frida.h
 .debugstatus
+patient_directory/

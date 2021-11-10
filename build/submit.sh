@@ -8,4 +8,4 @@
 #SBATCH -e error_file.e
 #SBATCH -o output_file.o
 srun -n 160 --ntasks-per-node 32 ./heartsolver -m /cfs/klemming/nobackup/j/joelkro/repos/heartsolver/patient_directory/v0/VolumeMesh.xml -p parameters> log_$SLURM_JOB_ID 2>&1
-# srun -n 160 --ntasks-per-node 32 ./heartsolver -c iter_0/primal0 -p parameters> log_$SLURM_JOB_ID 2>&1
+# srun -n 160 --ntasks-per-node 32 ./heartsolver -c iter_0/primal0 -p parameters> log_c_$SLURM_JOB_ID 2>&1

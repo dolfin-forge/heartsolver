@@ -68,20 +68,6 @@ int Heart_Solver::check_BC(real t)
       phase= EXPANSION_PHASE;
   }
 
-
-
-
-  _bc_mom.clear();
-  _bc_con.clear();
-
-  for (int k =0; k<bc_mom_heart[phase].size(); k++){
-    message("size of bc_mom_heart %d", bc_mom_heart[phase].size());		  
-    _bc_mom.push_back(bc_mom_heart[phase][k]);
-  }
-
-  for (int k =0; k<bc_con_heart[phase].size(); k++)
-    _bc_con.push_back(bc_con_heart[phase][k]);
-
   // Update InflowProfile with current time and phase
   real time_scale   = 0.001; // Sample times are given in milliseconds
   real cycle_length = time_scale * sample_times[NO_SAMPLES];
@@ -92,7 +78,7 @@ int Heart_Solver::check_BC(real t)
 
   real t_cycle      = time_scale * ms_since_cycle_start; // Time unit [s]
   mitral_valve.updateTime(t_cycle);
-  
+
   // TODO: add to parameter file
   bool mv_model = true;
   if(mv_model)
@@ -128,6 +114,25 @@ int Heart_Solver::check_BC(real t)
       ic_axis_center[0], ic_axis_center[1], ic_axis_center[2]);
 
     fclose(fp);
+  }
+
+  // Set boundary conditions
+  _bc_mom.clear();
+  _bc_con.clear();
+
+  for (int k =0; k<bc_mom_heart[phase].size(); k++){
+    message("size of bc_mom_heart %d", bc_mom_heart[phase].size());
+    _bc_mom.push_back(bc_mom_heart[phase][k]);
+  }
+
+  for (int k =0; k<bc_con_heart[phase].size(); k++)
+  {
+    if(phase == EXPANSION_PHASE)
+    {
+      // Moving pressure condition attempt
+      static_cast<DirichletBC*>(bc_con_heart[phase][k])->update();
+    }
+    _bc_con.push_back(bc_con_heart[phase][k]);
   }
 
   return phase;

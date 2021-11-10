@@ -18,7 +18,7 @@ MitralValve::MitralValve(
     const real *ic_axis_dir,
     const real *short_axis_dir,
     Mesh &mesh):
-  SubDomain(mesh), 
+  SubDomain(), 
   anterior_leaflet(anterior_leaflet), 
   posterior_leaflet(posterior_leaflet),
   t_cycle(t_cycle),
@@ -36,8 +36,11 @@ MitralValve::MitralValve(
 
 bool MitralValve::inside(const real* x, bool on_boundary) const
 {
-  // TODO: on_boundary?
-  return isOpen(x);
+  // TODO: How to make sure that only the upper boundary is affected in a better way?
+  if(on_boundary && x[1] > 0.6)
+    return isOpen(x);
+  else
+    return false;
 }
 
 bool MitralValve::isOpen(const real* x) const 

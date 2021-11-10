@@ -89,11 +89,18 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
                                             // between the ic_axis and the local
                                             // x axis (describes the rotation of
                                             // the ellipse) 
-  real clip_pos           = 0.4;            //In relative scale from center (+1 is the right hand edge, -1 is left hand edge)
-  real clip_width         = 0.05;           //In dm
-  real scale_anterior     = 0.5782;         //From Matlab code; scale of the left side of the clip based on length of the leaflet
-  real scale_posterior    = 0.8117;
-  
+  bool mitraclip          = true;          // TODO: Make this a setting in a settings file
+  real clip_pos           = 1.0;            // Set on the far right edge of the mitral valve to simulate clipless
+  real clip_width         = 0.0;            // Width 0 to simulate clipless
+  real scale_anterior     = 1.0;            // Scale 1 to simulate clipless
+  real scale_posterior    = 1.0;            // Scale 1 to simulate clipless
+  if(mitraclip)
+  {
+    clip_pos              = -0.4;          // In relative scale from center (+1 is the right hand edge, -1 is left hand edge)
+    clip_width            = 0.05;         // In dm
+    scale_anterior        = 0.2022;       // From Matlab code; scale of the left side of the clip based on length of the leaflet
+    scale_posterior       = 0.2839;
+  }
 
   // Create anterior and posterior leaflets of the mitral valve 
   Leaflet anterior_leaflet(
@@ -469,8 +476,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   bc_con[CONTRACTION_PHASE].push_back(&bc_con_sys_outflow);
 
   // BC for Diastole
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_wall);     
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_outflow);  
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_wall);
+  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_outflow);
   bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_inflow);
   // bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_no_inflow);
   bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_inflow);
