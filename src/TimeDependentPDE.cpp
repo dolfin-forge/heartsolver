@@ -16,10 +16,10 @@ using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
 TimeDependentPDE::TimeDependentPDE(
-    Form& a, 
+    BilinearForm& a, 
     Form& L, 
     Mesh& mesh, 
-    Array <BoundaryCondition*>& bcs, 
+    std::vector<BoundaryCondition*>& bcs, 
     real T,
     std::string name,
     Form* aJac, 
@@ -29,8 +29,8 @@ TimeDependentPDE::TimeDependentPDE(
   _bcs(&bcs),
   t(0), 
   T(T),
-  k(dolfin_get("ODE initial time step")),
-  solutionfile(dolfin_get("solution file name"), t),
+  k(dolfin_get<real>("ODE initial time step")),
+  solutionfile(dolfin_get<std::string>("solution file name"), t),
   x(0), 
   dotx(0),
   fevals(0),
@@ -38,7 +38,6 @@ TimeDependentPDE::TimeDependentPDE(
   sampleperiod(T / 100.0), 
   lastsample(0.0),
   ksolver(0),
-  assembler(0),
   reset_tensor(true),
   reassemble(true),
   J(0), 
@@ -55,19 +54,18 @@ TimeDependentPDE::TimeDependentPDE(
 //-----------------------------------------------------------------------------
 TimeDependentPDE::TimeDependentPDE(
     Mesh& mesh,
-    Array <BoundaryCondition*>& bcs, 
+    std::vector<BoundaryCondition*>& bcs, 
     real T, 
     std::string name) :
   _mesh(&mesh), 
   _bcs(&bcs),
   t(0), T(T),
-  k(dolfin_get("ODE initial time step")),
-  solutionfile(dolfin_get("solution file name"),t),
+  k(dolfin_get<real>("ODE initial time step")),
+  solutionfile(dolfin_get<std::string>("solution file name"),t),
   x(0), dotx(0),
   fevals(0), 
   sampleperiod(T / 100.0), 
   lastsample(0.0),
-  assembler(0),
   reset_tensor(true),
   reassemble(true),
   J(0), JNoBC(0),
@@ -82,7 +80,7 @@ TimeDependentPDE::TimeDependentPDE(
   // Up to subclass to initialize forms
 }
 //-----------------------------------------------------------------------------
-void TimeDependentPDE::init(Form& a, Form& L, Form* aJac,
+void TimeDependentPDE::init(BilinearForm& a, Form& L, Form* aJac,
     Form* aP, Form* LP)
 {
   _a = &a;
@@ -118,16 +116,6 @@ dolfin::uint TimeDependentPDE::solve(Function& U, Function& U0)
 
     total_timer = time(); //.start();
 
-    if(assembler)
-    {
-      delete assembler;
-      assembler = new Assembler(mesh());
-    }
-    else
-    {
-      assembler = new Assembler(mesh());
-    }
-
     preparestep();
 
     *x0 = *x;
@@ -160,12 +148,12 @@ void TimeDependentPDE::u0(GenericVector& x0)
 //-----------------------------------------------------------------------------
 void TimeDependentPDE::step()
 {
-  const real tol = dolfin_get("ODE discrete tolerance");
+  const real tol = dolfin_get<real>("ODE discrete tolerance");
   //cout << "discrete tolerance: " << tol<<endl;
   //cout << "TimeDependentPDE::step" << endl;
 
   real res0 = 0;
-  int maxit = dolfin_get("ODE maximum iterations");
+  int maxit = dolfin_get<int>("ODE maximum iterations");
   for(int it = 0; it < maxit; it++)
   {
     incr = 0;
@@ -240,7 +228,7 @@ real TimeDependentPDE::iter()
 
   //  MPI::startTimer();
   //message("TPDE: reassembling Jacobian matrix");
-  assembler->assemble(*J, a(), reset_tensor);
+  Assembler::assemble(*J, a(), reset_tensor);
 
   fu(*x, *dotx, t);
   message("size of bc_mom within time dependent is %d", bc().size());
@@ -315,7 +303,7 @@ real TimeDependentPDE::timestep(real t, real k0) const
 //-----------------------------------------------------------------------------
 void TimeDependentPDE::fu(const Vector& foox, Vector& foodotx, real t)
 {
-  assembler->assemble(*dotx, L(), reset_tensor);
+  Assembler::assemble(*dotx, L(), reset_tensor);
   /*
      cout << "DEBUG dotx: " << dotx->norm(linf) << endl;
      cout << "DEBUG U: " << foox.norm(linf) << endl;
@@ -324,7 +312,7 @@ void TimeDependentPDE::fu(const Vector& foox, Vector& foodotx, real t)
   fevals = fevals + 1;
 }
 //-----------------------------------------------------------------------------
-Form& TimeDependentPDE::a()
+BilinearForm& TimeDependentPDE::a()
 {
   dolfin_assert(_a);
   return *_a;
@@ -342,7 +330,7 @@ Mesh& TimeDependentPDE::mesh()
   return *_mesh;
 }
 //-----------------------------------------------------------------------------
-Array <BoundaryCondition*>& TimeDependentPDE::bc()
+std::vector<BoundaryCondition*>& TimeDependentPDE::bc()
 {
   dolfin_assert(_bcs);
   return *_bcs;
@@ -357,15 +345,13 @@ void TimeDependentPDE::init(Function& U, Function& U0)
 
   x = new Vector;
   x0 = new Vector;
-  U.init(mesh(), *x, a(), 0);
-  U0.init(mesh(), *x0, a(), 0);
+  U.init(a(), 0);
+  U0.init(a(), 0);
   xp = new Vector(x->local_size());
   dotx = new Vector(x->local_size());
   xtmp = new Vector(x->local_size());
   dx = new Vector(x->local_size());
   residual = new Vector(x->local_size());
-
-  assembler = new Assembler(mesh());
 
   ksolver = new KrylovSolver(bicgstab,default_pc);
   //ksolver = new KrylovSolver(cg, none); //original
@@ -388,10 +374,6 @@ void TimeDependentPDE::free()
 
   if(JNoBC != 0)
     delete JNoBC;
-  //   if(J != 0)
-  //     delete J;
-  if(assembler)
-    delete assembler;
 }
 //-----------------------------------------------------------------------------
 void TimeDependentPDE::save(Function& U, real t)

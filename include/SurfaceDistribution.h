@@ -12,7 +12,6 @@
 
 #include <dolfin/mesh/IntersectionDetector.h>
 #include <dolfin/mesh/BoundaryMesh.h>
-#include <dolfin/common/Array.h>
 #include <dolfin/mesh/MeshFunction.h>
 
 #include "heart.h"

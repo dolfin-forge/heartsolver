@@ -14,10 +14,10 @@
 #include <algorithm>
 #include <mpi.h>
 #include <dolfin/mesh/Mesh.h>
-#include <dolfin/mesh/Vertex.h>
-#include <dolfin/mesh/Cell.h>
-#include <dolfin/mesh/Facet.h>
-#include <dolfin/mesh/CellType.h>
+#include <dolfin/mesh/entities/Vertex.h>
+#include <dolfin/mesh/entities/Cell.h>
+#include <dolfin/mesh/entities/Facet.h>
+#include <dolfin/mesh/celltypes/CellType.h>
 #include <dolfin/main/MPI.h>
 #include <dolfin/common/constants.h>
 #include <ufc.h>
@@ -62,8 +62,8 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Calculating the fix point  
   BoundaryMesh boundary_mesh = mesh.exterior_boundary();
-  MeshFunction<dolfin::uint>* vertex_map = 0;
-  MeshFunction<dolfin::uint>* cell_map = 0;
+//  MeshFunction<dolfin::uint>* vertex_map = 0;
+//  MeshFunction<dolfin::uint>* cell_map = 0;
   real z_apex = 1000.0;
   //real x_apex = 1000.0;//for tracking the mitral point
   real z_outflow = 0.0;
@@ -71,21 +71,24 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   if(boundary_mesh.num_cells()) 
   {
-    vertex_map = boundary_mesh.data().meshFunction("vertex map");
-    cell_map = boundary_mesh.data().meshFunction("cell map");
+//    vertex_map = boundary_mesh.data().meshFunction("vertex map");
+//    cell_map = boundary_mesh.data().meshFunction("cell map");
 
     for (VertexIterator vertex(boundary_mesh); !vertex.end(); ++vertex)
     {
       if (vertex->x()[1]<z_apex)
       {
-        Vertex xv(mesh, vertex_map->get(*vertex));
-        fix_point=mesh.distdata().get_global(xv.index(),0);
-        z_apex=xv.x()[1];
+//        Vertex xv(mesh, vertex_map->get(*vertex));
+//        fix_point=mesh.distdata().get_global(xv.index(),0);
+        Vertex vb(mesh, boundary_mesh.vertex_index(*vertex));
+	fix_point = vb.global_index();
+        z_apex = vb.x()[1];
       }
       if (vertex->x()[2]>z_outflow)
       {
-        Vertex xv(mesh, vertex_map->get(*vertex));
-        z_outflow=xv.x()[1];
+//        Vertex xv(mesh, vertex_map->get(*vertex));
+        Vertex vb(mesh, boundary_mesh.vertex_index(*vertex));
+        z_outflow = vb.x()[1];
       }
     }
   }
@@ -110,11 +113,11 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   //Find facet on the original mesh for the new vertices and defined their position geometrially
   Cell c(mesh, 0);
   uint local_dim = c.num_entities(0);
-  uint*  indices = new uint[mesh.numVertices()];
+  uint*  indices = new uint[mesh.num_vertices()];
   SurfaceDistribution::BoundaryBC(fform, mesh, boolbc, &indices[0]);
-  MeshFunction<real> vertex_u(mesh);
-  vertex_u.init(mesh, 0);
-  vertex_u = 0.0;
+  MeshFunction<real> vertex_u(mesh, 0);
+//  vertex_u.init(mesh, 0);
+//  vertex_u = 0.0;
 
   MeshFunction<real> vertex_s(mesh);
   vertex_s.init(mesh, 0);
@@ -138,7 +141,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   dolfin_set("output destination", "terminal");
   //intersection detector is applied on a volume and not surface. This way was more robust.
-  SurfaceDistribution::findbyDetectorRobust(mesh_org, bmesh, mesh, boundary_mesh, gmarg, Iter, points, diff_vu, diff_wu,  s, u, s_nenner,s_zahler,  missing, vertex_s,vertex_u, vertex_l, vertex_tree, boolbc, testsurface, sub_domains_nodes_org, backup);
+  SurfaceDistribution::findbyDetectorRobust(mesh_org, bmesh, mesh, boundary_mesh, gmarg, Iter, points, diff_vu, diff_wu,  s, u, s_denominator, s_numerator,  missing, vertex_s,vertex_u, vertex_l, vertex_tree, boolbc, testsurface, sub_domains_nodes_org, backup);
 
   if(dolfin::MPI::rank() == 0)
     dolfin_set("output destination", "terminal");
@@ -225,7 +228,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
       buf_osstr << i << "." << static_cast<char>('x'+j); // 0=x 1=y 2=z
 
       std::string surf_file_name = UMU_DATA_DIR + "frame."+buf_osstr.str() + ".xml";
-      double *recv_buff = new double[mesh.numVertices()];
+      double *recv_buff = new double[mesh.num_vertices()];
 
       if(dolfin::MPI::rank() == 0)
       {
@@ -239,7 +242,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
         }
       }
 
-      MPI_Bcast(&recv_buff[0], mesh.numVertices(),MPI_DOUBLE, 0 , dolfin::MPI::DOLFIN_COMM);
+      MPI_Bcast(&recv_buff[0], mesh.num_vertices(),MPI_DOUBLE, 0 , dolfin::MPI::DOLFIN_COMM);
 
       if(dolfin::MPI::rank() > 0)
       {
@@ -289,8 +292,8 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
     real diff_wu[], 
     real s, 
     real u, 
-    real s_nenner, 
-    real s_zahler, 
+    real s_denominator, 
+    real s_numerator, 
     std::vector<dolfin::uint>& missing, 
     MeshFunction<real>& vertex_s, 
     MeshFunction<real>& vertex_u, 
@@ -306,24 +309,26 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
   real wvalue = real(WALL_BOUNDARY);
   real wovalue = real(WALL_OUTFLOW_BOUNDARY);
 
-  MeshFunction<dolfin::uint>* vertex_map_org = bmesh.data().meshFunction("vertex map");
-  MeshFunction<dolfin::uint>* vertex_map = 0;
-  MeshFunction<dolfin::uint>* cell_map_org_p = bmesh.data().meshFunction("cell map");
-  MeshFunction<dolfin::uint>* cell_map_p = 0;
+//  MeshFunction<dolfin::uint>* vertex_map_org = bmesh.data().meshFunction("vertex map");
+//  MeshFunction<dolfin::uint>* vertex_map = 0;
+//  MeshFunction<dolfin::uint>* cell_map_org_p = bmesh.data().meshFunction("cell map");
+//  MeshFunction<dolfin::uint>* cell_map_p = 0;
   real l; 
-  MeshFunction<dolfin::uint>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
+//  MeshFunction<dolfin::uint>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
 
   BoundaryMesh ib;
   ib.init_local(mesh);
-  vertex_map = ib.data().meshFunction("vertex map");   
+//  vertex_map = ib.data().meshFunction("vertex map");   
   real value = 0.0;
   uint number = 1;
-  uint gi=0;
+  uint gi = 0;
   real backup_value = 0.0;
   IntersectionDetector detector(mesh_org);
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
-    Vertex vb(mesh,  vertex_map->get(vertex->index()));
-    gi=(mesh.distdata().get_global(vb.index(),0));
+//    Vertex vb(mesh,  vertex_map->get(vertex->index()));
+    Vertex vb(mesh, ib.vertex_index(*vertex));
+//    gi=(mesh.distdata().get_global(vb.index(),0));
+    gi = vb.global_index();
     boolbc.vector().get(&value, number,&gi);
     if(value > 0.0){
       Point pref;
@@ -511,8 +516,8 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains
   ghost_surface_it = receive_surface.begin();
   // convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
   if(bmesh.num_cells()){
-    MeshFunction<dolfin::uint>* vertex_map = bmesh.data().meshFunction("vertex map");
-    MeshFunction<dolfin::uint>* cell_map = bmesh.data().meshFunction("cell map");
+//    MeshFunction<dolfin::uint>* vertex_map = bmesh.data().meshFunction("vertex map");
+//    MeshFunction<dolfin::uint>* cell_map = bmesh.data().meshFunction("cell map");
     real value = 0.0;
     uint number = 1;
     uint gi=0;
@@ -520,20 +525,25 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains
     for (CellIterator facet(bmesh); !facet.end(); ++facet) {
       int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
       for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) {
-        gi=(mesh.distdata().get_global(vertex_map->get(vertex->index()),0));
+//        gi=(mesh.distdata().get_global(vertex_map->get(vertex->index()),0));
+        Vertex vb(mesh, bmesh.vertex_index(*vertex));
+	gi = vb.global_index();
         testsurface.vector().get(&value, number,&gi);
         markers[int(value)] += 1;
       }
 
       for (int i = 0; i < NO_SUBDOMAINS+1; ++i) 
         if (markers[SUB_DOMAIN_PRIORITIES[i]]) {
-          sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[i]);
-          Facet fc(mesh, cell_map->get(facet->index()));
+//          sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[i]);
+          sub_domains_facets.set(bmesh.facet_index(*facet), SUB_DOMAIN_PRIORITIES[i]);
+//          Facet fc(mesh, cell_map->get(facet->index()));
+          Facet fc(mesh, bmesh.facet_index(*facet));
           Cell cc(mesh, fc.entities(mesh.topology().dim())[0]);
           cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[i]);
           if(i == 0){
             if(markers[SUB_DOMAIN_PRIORITIES[i]]<3){
-              sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[1]);
+//              sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[1]);
+              sub_domains_facets.set(bmesh.facet_index(*facet), SUB_DOMAIN_PRIORITIES[1]);
               cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[1]);
             }
           }
@@ -574,7 +584,7 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
   real value = 0.0;
   uint number = 1;
   uint gi=0;
-  MeshFunction<dolfin::uint>* vertex_map = ib.data().meshFunction("vertex map");  
+//  MeshFunction<dolfin::uint>* vertex_map = ib.data().meshFunction("vertex map");  
   Point ppv, ppw, a; 
   for (int i = 0; i < NO_SAMPLES; ++i) {
 
@@ -585,8 +595,10 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
       *surf_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
       *velo_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
       for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
-        Vertex vb(mesh,  vertex_map->get(vertex->index()));
-        gi=(mesh.distdata().get_global(vb.index(),0));
+//        Vertex vb(mesh,  vertex_map->get(vertex->index()));
+//        gi=(mesh.distdata().get_global(vb.index(),0));
+        Vertex vb(mesh, ib.vertex_index(*vertex));
+	gi = vb.global_index();
         boolbc.vector().get(&value, number,&gi);
 
         if(value > 0.0){
@@ -670,9 +682,10 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
     uint *facet_dofs = new uint[(fform.dofMaps())[0].num_facet_dofs()];
     uint *cell_dofs = new uint[local_dim];
 
-    MeshFunction<dolfin::uint>* cell_map = bm.data().meshFunction("cell map");  
+//    MeshFunction<dolfin::uint>* cell_map = bm.data().meshFunction("cell map");  
     for (CellIterator facet(bm); !facet.end(); ++facet) {
-      Facet fc(mesh, cell_map->get((*facet).index()));//local index on the mesh
+//      Facet fc(mesh, cell_map->get((*facet).index()));//local index on the mesh
+      Facet fc(mesh, bm.facet_index(*facet));
       Cell cell(mesh, fc.entities(mesh.topology().dim())[0]);
       uint local_facet = cell.index(fc);      //local facet index 0,1,2,4 
       UFCCell ufc_cell(cell);
@@ -713,17 +726,17 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
   real ovalue = real(OUTFLOW_BOUNDARY);
   real wvalue = real(WALL_BOUNDARY);
   real wovalue = real(WALL_OUTFLOW_BOUNDARY);
-  MeshFunction<dolfin::uint>* vertex_map_org = bmesh.data().meshFunction("vertex map");
-  MeshFunction<dolfin::uint>* vertex_map = 0;
-  MeshFunction<dolfin::uint>* cell_map_org_p = bmesh.data().meshFunction("cell map");
-  MeshFunction<dolfin::uint>* cell_map_p = 0;
+//  MeshFunction<dolfin::uint>* vertex_map_org = bmesh.data().meshFunction("vertex map");
+//  MeshFunction<dolfin::uint>* vertex_map = 0;
+//  MeshFunction<dolfin::uint>* cell_map_org_p = bmesh.data().meshFunction("cell map");
+//  MeshFunction<dolfin::uint>* cell_map_p = 0;
 
-  MeshFunction<dolfin::uint>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
-  MeshFunction<dolfin::uint> cell_map_inv;
+//  MeshFunction<dolfin::uint>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
+//  MeshFunction<dolfin::uint> cell_map_inv;
 
   BoundaryMesh ib;
   ib.init(mesh);
-  vertex_map = ib.data().meshFunction("vertex map");   
+//  vertex_map = ib.data().meshFunction("vertex map");   
   real value = 0.0;
   uint number = 1;
   uint gi=0;
@@ -733,9 +746,10 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
   IntersectionDetector detector(mesh_org);
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex)
   {
-    Vertex vb(mesh,  vertex_map->get(vertex->index()));
-
-    gi=(mesh.distdata().get_global(vb.index(),0));
+//    Vertex vb(mesh,  vertex_map->get(vertex->index()));
+//    gi=(mesh.distdata().get_global(vb.index(),0));
+    Vertex vb(mesh, ib.vertex_index(*vertex));
+    gi = vb.global_index();
     boolbc.vector().get(&value, number,&gi);
 
     if(value > 0.0)

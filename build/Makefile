@@ -13,8 +13,8 @@ LIBS    = `pkg-config --libs dolfin` `pkg-config --libs ufc-1`
 CXX     = `pkg-config --variable=compiler dolfin`
 
 # Patient specific parameters for local installation
-PATIENT_NAME=v0
-PATIENT_DIRECTORY=${PREFIX}/patient_directory/${PATIENT_NAME}
+PATIENT_NAME=new_dolfin
+PATIENT_DIRECTORY=/cfs/klemming/scratch/j/joelkro/installations/${PATIENT_NAME}
 
 TARGET  = heartsolver
 

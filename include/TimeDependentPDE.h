@@ -23,20 +23,20 @@ namespace dolfin { namespace unicorn
   public:
 
     /// Define a time dependent PDE with boundary conditions
-    TimeDependentPDE(Form& a, Form& L, Mesh& mesh,
-		     Array <BoundaryCondition*>& bcs, real T,
+    TimeDependentPDE(BilinearForm& a, Form& L, Mesh& mesh,
+		     std::vector<BoundaryCondition*>& bcs, real T,
 		     std::string name,
 		     Form* aJac = 0,
 		     Form* aP = 0,
 		     Form* LP = 0);
 
-    TimeDependentPDE(Mesh& mesh, Array <BoundaryCondition*>& bcs, real T, std::string name);
+    TimeDependentPDE(Mesh& mesh, std::vector<BoundaryCondition*>& bcs, real T, std::string name);
 
     /// Destructor
     virtual ~TimeDependentPDE();
 
     /// Initialize PDE
-    virtual void init(Form& a, Form& L, Form* aJac, Form* aP, Form* LP);
+    virtual void init(BilinearForm& a, Form& L, Form* aJac, Form* aP, Form* LP);
 
     /// Solve PDE (in general a mixed system)
     virtual uint solve(Function& U, Function& U0);
@@ -75,7 +75,7 @@ namespace dolfin { namespace unicorn
     virtual void computeM();
 
     /// Return the bilinear form a(.,.)
-    Form& a();
+    BilinearForm& a();
 
     /// Return the linear form L(.,.)
     Form& L();
@@ -84,14 +84,14 @@ namespace dolfin { namespace unicorn
     Mesh& mesh();
 
     /// Return the boundary condition
-    Array <BoundaryCondition*>& bc();
+    std::vector<BoundaryCondition*>& bc();
 
   protected:
 
-    Form* _a;
+    BilinearForm* _a;
     Form* _Lf;
     Mesh* _mesh;
-    Array <BoundaryCondition*>* _bcs;
+    std::vector<BoundaryCondition*>* _bcs;
 
     int N;
     real t;
@@ -126,7 +126,6 @@ namespace dolfin { namespace unicorn
     KrylovSolver* ksolver;
     LUSolver* lusolver;
 
-    Assembler* assembler;
     Form* aJac;
     Form* aP;
     Form* LP;
