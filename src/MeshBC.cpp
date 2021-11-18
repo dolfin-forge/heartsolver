@@ -14,7 +14,7 @@
 #include <dolfin/main/MPI.h>
 
 #include "MeshBC.h"
-#include "NodeNormal.h"
+#include <dolfin/fem/NodeNormal.h>
 
 #include <cstring>
 #include <map>

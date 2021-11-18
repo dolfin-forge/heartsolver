@@ -13,7 +13,7 @@
 
 #include <set>
 #include <dolfin.h>
-#include "NodeNormal.h"
+#include <dolfin/fem/NodeNormal.h>
 
 
 

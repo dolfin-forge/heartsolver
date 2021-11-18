@@ -9,7 +9,7 @@
 #include "ElasticityJac3D.h"
 #include "Projection3D.h"
 #include "SlipBC.h"
-#include "NodeNormal.h"
+#include <dolfin/fem/NodeNormal.h>
 
 using namespace dolfin::unicorn;
 using namespace dolfin;

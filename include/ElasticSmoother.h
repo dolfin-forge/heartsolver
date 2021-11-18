@@ -4,7 +4,7 @@
 #include <dolfin.h>
 #include <cstring>
 #include <unicorn_config.h>
-#include <EquiAffineMap.h> //TODO: EquiAffineMapping
+#include <dolfin/mesh/mappings/EquiAffineMapping.h>
 #include <dolfin/mesh/utilities/MeshQuality.h>
 #include <TimeDependentPDE.h>
 #include <Project.h>
@@ -149,7 +149,7 @@ namespace dolfin { namespace unicorn
 	{
 	  Cell& cc = *c;
 
-	  // 	EquiAffineMap map;
+	  // 	EquiAffineMapping map;
 	  // 	map.update(cc);
 	  real h = cc.diameter();
 	  real hh0 = h0.get(cc);
@@ -210,7 +210,7 @@ namespace dolfin { namespace unicorn
 
     static real initial_B(Cell& cell, MeshFunction<real>& h0, int i, bool solid)
     {
-      EquiAffineMap map;
+      EquiAffineMapping map;
       map.update(cell);
       
       real h = h0.get(cell.index());
@@ -286,7 +286,7 @@ namespace dolfin { namespace unicorn
 	int d = c.dim();
 	int N = 2 * d + d * d;
 
-	EquiAffineMap map;
+	EquiAffineMappingping map;
 	map.update(c);
 
 	real h = h0.get(c.index());
