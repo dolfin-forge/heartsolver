@@ -115,29 +115,34 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   uint local_dim = c.num_entities(0);
   uint*  indices = new uint[mesh.num_vertices()];
   SurfaceDistribution::BoundaryBC(fform, mesh, boolbc, &indices[0]);
-  MeshFunction<real> vertex_u(mesh, 0);
+//  MeshFunction<real> vertex_u(mesh, 0);
+  MeshValues<real, Vertex, 1> vertex_u(mesh, 0);
 //  vertex_u.init(mesh, 0);
 //  vertex_u = 0.0;
 
-  MeshFunction<real> vertex_s(mesh);
-  vertex_s.init(mesh, 0);
-  vertex_s = 0.0;
+  MeshValues<real, Vertex, 1> vertex_s(mesh, 0);
+//  MeshFunction<real> vertex_s(mesh);
+//  vertex_s.init(mesh, 0);
+//  vertex_s = 0.0;
 
-  MeshFunction<real> vertex_l(mesh);
-  vertex_l.init(mesh, 0);
-  vertex_l = 0.0;
+  MeshValues<real, Vertex, 1> vertex_l(mesh, 0);
+//  MeshFunction<real> vertex_l(mesh);
+//  vertex_l.init(mesh, 0);
+//  vertex_l = 0.0;
 
-  MeshFunction<real> vertex_wrong(mesh);
-  vertex_wrong.init(mesh, 0); 
-  vertex_wrong = 0.0; 
+  MeshValues<real, Vertex, 1> vertex_wrong(mesh, 0);
+//  MeshFunction<real> vertex_wrong(mesh);
+//  vertex_wrong.init(mesh, 0); 
+//  vertex_wrong = 0.0; 
 
   //  dolfin_set("GTS Tolerance", 1.0e-2);
   //  dolfin_set("GTS BB Tolerance", 1.0e-4);
   //dolfin_set("Geometrical Tolerance Triangle", 1.0e-2);
 
   real gmarg = hmin*1.0e-2;//Defines size of detection cube
-  MeshFunction<dolfin::uint> sub_domains_nodes_org(mesh_org);
-  sub_domains_nodes_org.init(mesh_org, 0);
+  MeshValues<size_t, Vertex, 1> sub_domains_nodes_org(mesh_org, 0);
+//  MeshFunction<dolfin::uint> sub_domains_nodes_org(mesh_org);
+//  sub_domains_nodes_org.init(mesh_org, 0);
 
   dolfin_set("output destination", "terminal");
   //intersection detector is applied on a volume and not surface. This way was more robust.
@@ -155,14 +160,16 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   dolfin_set("Mesh read in serial", true);
   Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.xml"); 
   MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); 
-  MeshFunction<dolfin::uint> sub_domains_nodes_Org(mesh_surf);
-  sub_domains_nodes_Org.init(mesh_surf, 0);
+  MeshValues<size_t, Vertex, 1> sub_domains_nodes_Org(mesh_surf, 0);
+//  MeshFunction<dolfin::uint> sub_domains_nodes_Org(mesh_surf);
+//  sub_domains_nodes_Org.init(mesh_surf, 0);
 
-  MeshFunction<int> cell_refinement_marker(mesh_surf);
-  cell_refinement_marker.init(mesh_surf.topology().dim());
-  cell_refinement_marker = 0;
+  MeshValues<int, Vertex, 1> cell_refinement_marker(mesh_surf, 0);
+//  MeshFunction<int> cell_refinement_marker(mesh_surf);
+//  cell_refinement_marker.init(mesh_surf.topology().dim());
+//  cell_refinement_marker = 0;
 
-  sub_domains_nodes_Org = 0;
+//  sub_domains_nodes_Org = 0;
 
   for (CellIterator facet(mesh_surf); !facet.end(); ++facet) 
   {
@@ -172,12 +179,11 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
     if(boundary > 0)
     {
       Facet fc(mesh_surf,facet->index());
-      cell_refinement_marker.set(fc.index(),boundary);
+      cell_refinement_marker(fc.index()) = boundary;
 
       for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) {
-        sub_domains_nodes_Org.set(vertex->index(), boundary);
+        sub_domains_nodes_Org(vertex->index()) = boundary;
       }
-
     }
   }
   dolfin_set("Mesh read in serial", false);
@@ -237,7 +243,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
         for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
         {
-          recv_buff[counter] = ((*(surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])).get((*vertex)));
+          recv_buff[counter] = (*surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(*vertex);
           counter +=1;
         }
       }
@@ -246,12 +252,12 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       if(dolfin::MPI::rank() > 0)
       {
-        surf_mesh_funcs.push_back(new MeshFunction<double>(mesh,0));
+        surf_mesh_funcs.push_back(new MeshValues<double, Vertex, 1>(mesh,0));
         int counter = 0;
 
         for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
         {
-          (*(surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])).set(vertex->index(), recv_buff[counter]);
+          (*surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(vertex->index()) = recv_buff[counter];
           counter +=1;
         }
       }
@@ -268,7 +274,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
     double mp1m = 1/intervals[m%NO_SAMPLES];
 
     for (int j = 0; j < DIM; ++j) {
-      velo_mesh_funcs.push_back(new MeshFunction<double>(mesh, 0));
+      velo_mesh_funcs.push_back(new MeshValues<double, Vertex, 1>(mesh, 0));
       for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
         (*(velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
           * (  (mmm1 - mp1m) * (*(surf_mesh_funcs[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
@@ -301,7 +307,7 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
     std::map<dolfin::uint,EdgeVertex>& vertex_tree, 
     Function& boolbc,
     Function& testsurface,
-    MeshFunction<dolfin::uint>& sub_domains_nodes_org, 
+    MeshValues<size_t, Vertex, 1>& sub_domains_nodes_org, 
     Function& backup)
 {
   real ivalue = real(INFLOW_BOUNDARY);
@@ -472,9 +478,9 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
                       u = (1.0/detA)*(I[2]*B[0]+I[5]*B[1]+I[8]*B[2]);//B[2];
                       //				      if(fabs(detA)>10)
 
-                      vertex_s.set(vb.index(),s);
-                      vertex_u.set(vb.index(),u);
-                      vertex_l.set(vb.index(),l);
+                      vertex_s(vb.index()) = s;
+                      vertex_u(vb.index()) = u;
+                      vertex_l(vb.index()) = l;
                       vertex_tree[vb.index()] = facetvertices;
                       backup_value = 1.0;
                       backup.vector().set(&backup_value, number, &gi); 
@@ -507,10 +513,10 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains
     std::map<dolfin::uint, dolfin::uint >& receive_surface, 
     Function& testsurface)
 {  
-
-  MeshFunction<dolfin::uint> cell_subdomains_marker(mesh);
-  cell_subdomains_marker.init(mesh.topology().dim());
-  cell_subdomains_marker = 0;
+  MeshValues<size_t, Vertex, 1> cell_subdomains_marker(mesh, 0);
+//  MeshFunction<dolfin::uint> cell_subdomains_marker(mesh);
+//  cell_subdomains_marker.init(mesh.topology().dim());
+//  cell_subdomains_marker = 0;
   // load the boundary marker for the sub domains: inflow, outflow, wall
   std::map<dolfin::uint, dolfin::uint >::iterator ghost_surface_it;
   ghost_surface_it = receive_surface.begin();
@@ -535,16 +541,16 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains
       for (int i = 0; i < NO_SUBDOMAINS+1; ++i) 
         if (markers[SUB_DOMAIN_PRIORITIES[i]]) {
 //          sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[i]);
-          sub_domains_facets.set(bmesh.facet_index(*facet), SUB_DOMAIN_PRIORITIES[i]);
+          sub_domains_facets(bmesh.facet_index(*facet)) = SUB_DOMAIN_PRIORITIES[i];
 //          Facet fc(mesh, cell_map->get(facet->index()));
           Facet fc(mesh, bmesh.facet_index(*facet));
           Cell cc(mesh, fc.entities(mesh.topology().dim())[0]);
-          cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[i]);
+          cell_subdomains_marker(cc.index()) = SUB_DOMAIN_PRIORITIES[i];
           if(i == 0){
             if(markers[SUB_DOMAIN_PRIORITIES[i]]<3){
 //              sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[1]);
-              sub_domains_facets.set(bmesh.facet_index(*facet), SUB_DOMAIN_PRIORITIES[1]);
-              cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[1]);
+              sub_domains_facets(bmesh.facet_index(*facet)) = SUB_DOMAIN_PRIORITIES[1];
+              cell_subdomains_marker(cc.index()) = SUB_DOMAIN_PRIORITIES[1];
             }
           }
           break;
@@ -619,24 +625,24 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
                   Vertex vl(mesh_org, (MapIterator->second).v1);
                   for (int q = 0; q < DIM; q++)
                     points[(counter)*DIM+q] = vl.x()[q];
-                  surf_points[counter]= surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j]->get(vl.index());
-                  velopoints[counter] = velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j]->get(vl.index());
+                  surf_points[counter] = (*surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
+                  velopoints[counter] = (*velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
                 }
 
                 else if(counter == 1){
                   Vertex vl(mesh_org, (MapIterator->second).v2);
                   for (int q = 0; q < DIM; q++)
                     points[(counter)*DIM+q] = vl.x()[q];
-                  surf_points[counter]=(surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])->get(vl.index());
-                  velopoints[counter] = velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j]->get(vl.index());
+                  surf_points[counter] = (*surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
+                  velopoints[counter] = (*velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
                 }
 
                 else if(counter == 2){
                   Vertex vl(mesh_org, (MapIterator->second).v3);
                   for (int q = 0; q < DIM; q++)
                     points[(counter)*DIM+q] = vl.x()[q];
-                  surf_points[counter]=(surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])->get(vl.index());
-                  velopoints[counter] = velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j]->get(vl.index());
+                  surf_points[counter] = (*surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
+                  velopoints[counter] = (*velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
                 }
               }
 
@@ -654,12 +660,12 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
               for (int g=0;g<DIM; g++){
                 a[g] = a[g]/anorm;
               }
-              s = vertex_s.get(vb.index());
-              u = vertex_u.get(vb.index());
-              l = vertex_l.get(vb.index());
+              s = vertex_s(vb.index());
+              u = vertex_u(vb.index());
+              l = vertex_l(vb.index());
               Vertex vl(mesh_org, (MapIterator->second).v1);
-              (*(surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])).set(vb.index(),surf_points[0]+l*a[j]+s*diff_vu[j]+u*diff_wu[j]);
-              (*(velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j])).set(vb.index(),velopoints[0]+l*a[j]+s*diff_vu_velo[j]+u*diff_wu_velo[j]);
+              (*(surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(vb.index()) = surf_points[0]+l*a[j]+s*diff_vu[j]+u*diff_wu[j];
+              (*(velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(vb.index()) = velopoints[0]+l*a[j]+s*diff_vu_velo[j]+u*diff_wu_velo[j];
             }
           }
         }
@@ -787,10 +793,10 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
 
                       for (VertexIterator vl(c); !vl.end();++vl){
                         Vertex vx(mesh_org, vl->index());
-                        if(sub_domains_nodes_org.get(vx) == INFLOW_BOUNDARY){
+                        if(sub_domains_nodes_org(vx) == INFLOW_BOUNDARY){
                           inflow_counter+=1;
                         }
-                        else if(sub_domains_nodes_org.get(vx) == OUTFLOW_BOUNDARY){
+                        else if(sub_domains_nodes_org(vx) == OUTFLOW_BOUNDARY){
                           outflow_counter+=1;
                         }
 

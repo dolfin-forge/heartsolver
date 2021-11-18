@@ -89,7 +89,7 @@ namespace dolfin
 				std::map<dolfin::uint,EdgeVertex>&, 
 				Function&,
 				Function&,
-				MeshFunction<dolfin::uint>&,
+				MeshValues<size_t, dolfin::Vertex, 1>&,
 				Function&);
       
       void findSurface(Mesh& , 
@@ -100,7 +100,7 @@ namespace dolfin
 		       std::vector<dolfin::uint>::iterator& ,
 		       Function&,
 		       Function&,
-		       MeshFunction<dolfin::uint>&,
+		       MeshFunction<size_t, dolfin::Vertex, size_t>&,
 		       real& z_outflow_apex);
       
       //The information of surface meshes attached to vertices are converted to information attached to surface elements
@@ -156,7 +156,7 @@ namespace dolfin
             
       real points[DIM*DIM];
       real diff_vu[DIM], diff_wu[DIM];
-      real s, u, s_nenner, s_zahler;
+      real s, u, s_denominator, s_numerator;
 
       real surf_points[DIM];
       real velopoints[DIM];
