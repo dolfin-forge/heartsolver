@@ -19,7 +19,7 @@ MBC_Function::MBC_Function(Mesh& mesh) : Function(mesh){}
 
 void MBC_Function::eval(real* values, const real* p) const
 {  
-  UFC ufc(form->form(), mesh(), form->dofMaps());
+  UFC ufc(form->form(), mesh(), form->dofmaps());
   size_t nsd = mesh().topology().dim(); 
   Cell non_const_cell(cell());	
   
@@ -27,7 +27,7 @@ void MBC_Function::eval(real* values, const real* p) const
   for(int i = 0; i < d; i++)
     values[i] = 0.0;
   
-  if((form->dofMaps())[0].local_dimension() != 12)
+  if((form->dofmaps())[0].local_dimension() != 12)
     error("error");
 
   size_t local_dim = non_const_cell.numEntities(0);
@@ -35,7 +35,7 @@ void MBC_Function::eval(real* values, const real* p) const
   size_t *mbc_indices =  new size_t[nsd * local_dim];
   size_t *ip = &mbc_indices[0];   
   ufc.update(non_const_cell, mesh().distdata());            
-  (form->dofMaps())[0].tabulate_dofs(ip, ufc.cell,  non_const_cell.index());            
+  (form->dofmaps())[0].tabulate_dofs(ip, ufc.cell,  non_const_cell.index());            
   W->vector().get(w_block, nsd*local_dim , mbc_indices);
   size_t ri = 0;
   for (size_t i = 0; i < nsd; i++) { 

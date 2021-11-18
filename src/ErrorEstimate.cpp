@@ -132,8 +132,8 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
   if(Lgradphi != 0)
     assembler.assemble(gradphix, *Lgradphi, false);
   
-  //UFC ufc(Lgradphi->form(), mesh, Lgradphi->dofMaps());
-  UFC ufc(Lres_2->form(), mesh, Lres_2->dofMaps());
+  //UFC ufc(Lgradphi->form(), mesh, Lgradphi->dofmaps());
+  UFC ufc(Lres_2->form(), mesh, Lres_2->dofmaps());
   
   UFC *ufc_1 = 0;
   UFC *ufc_2 = 0;
@@ -143,11 +143,11 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
   real* res_3arr = 0;
   if(Lres_1 != 0) { 
     res_1arr = new real[1]; 
-    ufc_1 = new UFC(Lres_1->form(), mesh, Lres_1->dofMaps());
+    ufc_1 = new UFC(Lres_1->form(), mesh, Lres_1->dofmaps());
   }
   if(Lres_2 != 0) {
     res_2arr =  new real[d];  
-    ufc_2 = new UFC(Lres_2->form(), mesh, Lres_2->dofMaps());
+    ufc_2 = new UFC(Lres_2->form(), mesh, Lres_2->dofmaps());
   }
   if(Lres_3 != 0)
     res_3arr = new real[d * mesh.numCells()];
@@ -172,11 +172,11 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
   {
     ufc.update(*c, mesh.distdata());
     //adaptive
-    //(Lgradphi->dofMaps())[0].tabulate_dofs(gphii, ufc.cell, c->index());
+    //(Lgradphi->dofmaps())[0].tabulate_dofs(gphii, ufc.cell, c->index());
     //gradphix.get(gradphiarr, d*d, gphii);
 
     //adaptive
-    (Lgradphi->dofMaps())[0].tabulate_dofs(gphii, ufc.cell, c->index());
+    (Lgradphi->dofmaps())[0].tabulate_dofs(gphii, ufc.cell, c->index());
     gradphix.get(gradphiarr, d*d, gphii);
  
    Cell& cell = *c;
@@ -215,7 +215,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     if(Lres_1 != 0)
     {
       ufc_1->update(*c, mesh.distdata());
-      (Lres_1->dofMaps())[0].tabulate_dofs(resii, ufc_1->cell, c->index());
+      (Lres_1->dofmaps())[0].tabulate_dofs(resii, ufc_1->cell, c->index());
       res_1x.get(res_1arr, 1, resii);
 
       normR += res_1arr[0] * res_1arr[0] * cell.volume();
@@ -224,7 +224,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     if(Lres_2 != 0) 
     {
       ufc_2->update(*c, mesh.distdata());
-      (Lres_2->dofMaps())[0].tabulate_dofs(resii, ufc_2->cell, c->index());
+      (Lres_2->dofmaps())[0].tabulate_dofs(resii, ufc_2->cell, c->index());
       res_2x.get(res_2arr, d, resii);
       
       for (int i = 0; i < d; i++)

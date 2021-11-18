@@ -464,7 +464,7 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
   if(MPI::numProcesses() > 1)
     N = mesh().distdata().global_numVertices();
   
-  UFC ufc(a().form(), mesh(), a().dofMaps());
+  UFC ufc(a().form(), mesh(), a().dofmaps());
   Cell c(mesh(), 0);
   size_t local_dim = c.numEntities(0);
   size_t *idx  = new size_t[d * local_dim];
@@ -475,7 +475,7 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
     ufc.update(*cell, mesh().distdata());
-    (a().dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+    (a().dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
 
     X.vector().get(X_block, d * local_dim, idx);
 
