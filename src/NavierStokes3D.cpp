@@ -241,7 +241,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -273,7 +273,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -355,7 +355,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -373,7 +373,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -423,10 +423,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -764,7 +764,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -796,7 +796,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -878,7 +878,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -896,7 +896,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -946,10 +946,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -1287,7 +1287,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -1319,7 +1319,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -1401,7 +1401,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -1419,7 +1419,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -1469,10 +1469,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -1914,7 +1914,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -1946,7 +1946,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -2030,7 +2030,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -2048,7 +2048,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -2098,10 +2098,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -2172,7 +2172,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -2190,7 +2190,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -2240,10 +2240,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -2314,7 +2314,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -2332,7 +2332,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -2382,10 +2382,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -2747,7 +2747,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -2779,7 +2779,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -2861,7 +2861,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -2879,7 +2879,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -2929,10 +2929,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -3270,7 +3270,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -3302,7 +3302,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -3384,7 +3384,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -3402,7 +3402,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -3452,10 +3452,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -3793,7 +3793,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -3825,7 +3825,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -3907,7 +3907,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivativ
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -3925,7 +3925,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -3975,10 +3975,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -4420,7 +4420,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -4452,7 +4452,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -4536,7 +4536,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -4554,7 +4554,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -4604,10 +4604,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -4678,7 +4678,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -4696,7 +4696,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -4746,10 +4746,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -4820,7 +4820,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -4838,7 +4838,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -4888,10 +4888,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1::evaluate_basis_derivatives
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -5236,7 +5236,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_0::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -5268,7 +5268,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_0::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -5327,7 +5327,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_0::evaluate_basis_derivativ
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -5339,7 +5339,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_0::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -5374,10 +5374,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_0::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -5698,7 +5698,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_1::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -5730,7 +5730,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_1::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -5789,7 +5789,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_1::evaluate_basis_derivativ
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -5801,7 +5801,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_1::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -5836,10 +5836,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_1::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -6160,7 +6160,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_2::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -6192,7 +6192,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_2::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -6251,7 +6251,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_2::evaluate_basis_derivativ
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -6263,7 +6263,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_2::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -6298,10 +6298,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2_2::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -6692,7 +6692,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -6724,7 +6724,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -6785,7 +6785,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -6797,7 +6797,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -6832,10 +6832,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -6883,7 +6883,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -6895,7 +6895,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -6930,10 +6930,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -6981,7 +6981,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -6993,7 +6993,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -7028,10 +7028,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_2::evaluate_basis_derivatives
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -7376,7 +7376,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_0::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -7408,7 +7408,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_0::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -7467,7 +7467,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_0::evaluate_basis_derivativ
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -7479,7 +7479,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_0::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -7514,10 +7514,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_0::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -7838,7 +7838,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_1::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -7870,7 +7870,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_1::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -7929,7 +7929,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_1::evaluate_basis_derivativ
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -7941,7 +7941,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_1::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -7976,10 +7976,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_1::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -8300,7 +8300,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_2::evaluate_basis_derivativ
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -8332,7 +8332,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_2::evaluate_basis_derivativ
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -8391,7 +8391,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_2::evaluate_basis_derivativ
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -8403,7 +8403,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_2::evaluate_basis_derivativ
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -8438,10 +8438,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3_2::evaluate_basis_derivativ
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -8832,7 +8832,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -8864,7 +8864,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -8925,7 +8925,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -8937,7 +8937,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -8972,10 +8972,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -9023,7 +9023,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -9035,7 +9035,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -9070,10 +9070,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -9121,7 +9121,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -9133,7 +9133,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -9168,10 +9168,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_3::evaluate_basis_derivatives
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -9516,7 +9516,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_4::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -9548,7 +9548,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_4::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -9607,7 +9607,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_4::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -9619,7 +9619,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_4::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -9654,10 +9654,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_4::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -9978,7 +9978,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_5::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -10010,7 +10010,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_5::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -10069,7 +10069,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_5::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -10081,7 +10081,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_5::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -10116,10 +10116,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_5::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -10440,7 +10440,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_6::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -10472,7 +10472,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_6::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -10531,7 +10531,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_6::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -10543,7 +10543,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_6::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -10578,10 +10578,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_6::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -10902,7 +10902,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_7::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -10934,7 +10934,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_7::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -10993,7 +10993,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_7::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -11005,7 +11005,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_7::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -11040,10 +11040,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_7::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -11364,7 +11364,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_8::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -11396,7 +11396,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_8::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -11455,7 +11455,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_8::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -11467,7 +11467,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_8::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -11502,10 +11502,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_8::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -11826,7 +11826,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_9::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -11858,7 +11858,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_9::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -11917,7 +11917,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_9::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -11929,7 +11929,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_9::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -11964,10 +11964,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_9::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -12288,7 +12288,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_10::evaluate_basis_derivative
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -12320,7 +12320,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_10::evaluate_basis_derivative
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -12379,7 +12379,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_10::evaluate_basis_derivative
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -12391,7 +12391,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_10::evaluate_basis_derivative
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -12426,10 +12426,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_10::evaluate_basis_derivative
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -12767,7 +12767,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_0::evaluate_basis_derivati
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -12799,7 +12799,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_0::evaluate_basis_derivati
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -12881,7 +12881,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_0::evaluate_basis_derivati
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -12899,7 +12899,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_0::evaluate_basis_derivati
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -12949,10 +12949,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_0::evaluate_basis_derivati
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -13290,7 +13290,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_1::evaluate_basis_derivati
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -13322,7 +13322,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_1::evaluate_basis_derivati
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -13404,7 +13404,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_1::evaluate_basis_derivati
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -13422,7 +13422,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_1::evaluate_basis_derivati
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -13472,10 +13472,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_1::evaluate_basis_derivati
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -13813,7 +13813,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_2::evaluate_basis_derivati
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -13845,7 +13845,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_2::evaluate_basis_derivati
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -13927,7 +13927,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_2::evaluate_basis_derivati
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -13945,7 +13945,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_2::evaluate_basis_derivati
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -13995,10 +13995,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11_2::evaluate_basis_derivati
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -14440,7 +14440,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -14472,7 +14472,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -14556,7 +14556,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -14574,7 +14574,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -14624,10 +14624,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -14698,7 +14698,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -14716,7 +14716,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -14766,10 +14766,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -14840,7 +14840,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -14858,7 +14858,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -14908,10 +14908,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_11::evaluate_basis_derivative
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -15256,7 +15256,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_12::evaluate_basis_derivative
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -15288,7 +15288,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_12::evaluate_basis_derivative
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -15347,7 +15347,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_12::evaluate_basis_derivative
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -15359,7 +15359,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_12::evaluate_basis_derivative
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -15394,10 +15394,10 @@ void UFC_NavierStokes3DBilinearForm_finite_element_12::evaluate_basis_derivative
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -21985,7 +21985,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_0::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -22017,7 +22017,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_0::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -22099,7 +22099,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_0::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -22117,7 +22117,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_0::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -22167,10 +22167,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_0::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -22508,7 +22508,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_1::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -22540,7 +22540,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_1::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -22622,7 +22622,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_1::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -22640,7 +22640,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_1::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -22690,10 +22690,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_1::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -23031,7 +23031,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_2::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -23063,7 +23063,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_2::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -23145,7 +23145,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_2::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -23163,7 +23163,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_2::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -23213,10 +23213,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_0_2::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -23658,7 +23658,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -23690,7 +23690,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -23774,7 +23774,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -23792,7 +23792,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -23842,10 +23842,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -23916,7 +23916,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -23934,7 +23934,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -23984,10 +23984,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -24058,7 +24058,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -24076,7 +24076,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -24126,10 +24126,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_0::evaluate_basis_derivatives(u
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -24491,7 +24491,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_0::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -24523,7 +24523,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_0::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -24605,7 +24605,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_0::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -24623,7 +24623,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_0::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -24673,10 +24673,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_0::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -25014,7 +25014,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_1::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -25046,7 +25046,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_1::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -25128,7 +25128,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_1::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -25146,7 +25146,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_1::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -25196,10 +25196,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_1::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -25537,7 +25537,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_2::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -25569,7 +25569,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_2::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -25651,7 +25651,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_2::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -25669,7 +25669,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_2::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -25719,10 +25719,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_1_2::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -26164,7 +26164,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -26196,7 +26196,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -26280,7 +26280,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -26298,7 +26298,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -26348,10 +26348,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -26422,7 +26422,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -26440,7 +26440,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -26490,10 +26490,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -26564,7 +26564,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -26582,7 +26582,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -26632,10 +26632,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_1::evaluate_basis_derivatives(u
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -26997,7 +26997,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_0::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -27029,7 +27029,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_0::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -27111,7 +27111,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_0::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -27129,7 +27129,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_0::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -27179,10 +27179,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_0::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -27520,7 +27520,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_1::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -27552,7 +27552,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_1::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -27634,7 +27634,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_1::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -27652,7 +27652,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_1::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -27702,10 +27702,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_1::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -28043,7 +28043,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_2::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -28075,7 +28075,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_2::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -28157,7 +28157,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_2::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -28175,7 +28175,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_2::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -28225,10 +28225,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_2_2::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -28670,7 +28670,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -28702,7 +28702,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -28786,7 +28786,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -28804,7 +28804,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -28854,10 +28854,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -28928,7 +28928,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -28946,7 +28946,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -28996,10 +28996,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -29070,7 +29070,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -29088,7 +29088,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -29138,10 +29138,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_2::evaluate_basis_derivatives(u
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -29486,7 +29486,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_0::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -29518,7 +29518,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_0::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -29577,7 +29577,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_0::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -29589,7 +29589,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_0::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -29624,10 +29624,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_0::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -29948,7 +29948,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_1::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -29980,7 +29980,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_1::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -30039,7 +30039,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_1::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -30051,7 +30051,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_1::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -30086,10 +30086,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_1::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -30410,7 +30410,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_2::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -30442,7 +30442,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_2::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -30501,7 +30501,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_2::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -30513,7 +30513,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_2::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -30548,10 +30548,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_3_2::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -30942,7 +30942,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -30974,7 +30974,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -31035,7 +31035,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -31047,7 +31047,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -31082,10 +31082,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -31133,7 +31133,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -31145,7 +31145,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -31180,10 +31180,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -31231,7 +31231,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -31243,7 +31243,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -31278,10 +31278,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_3::evaluate_basis_derivatives(u
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -31643,7 +31643,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_0::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -31675,7 +31675,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_0::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -31757,7 +31757,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_0::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -31775,7 +31775,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_0::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -31825,10 +31825,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_0::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -32166,7 +32166,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_1::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -32198,7 +32198,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_1::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -32280,7 +32280,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_1::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -32298,7 +32298,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_1::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -32348,10 +32348,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_1::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -32689,7 +32689,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_2::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -32721,7 +32721,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_2::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -32803,7 +32803,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_2::evaluate_basis_derivatives
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -32821,7 +32821,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_2::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -32871,10 +32871,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_4_2::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -33316,7 +33316,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -33348,7 +33348,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -33432,7 +33432,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -33450,7 +33450,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -33500,10 +33500,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -33574,7 +33574,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -33592,7 +33592,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -33642,10 +33642,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -33716,7 +33716,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -33734,7 +33734,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -33784,10 +33784,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_4::evaluate_basis_derivatives(u
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -34132,7 +34132,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_0::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -34164,7 +34164,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_0::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -34223,7 +34223,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_0::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -34235,7 +34235,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_0::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -34270,10 +34270,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_0::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -34594,7 +34594,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_1::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -34626,7 +34626,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_1::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -34685,7 +34685,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_1::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -34697,7 +34697,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_1::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -34732,10 +34732,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_1::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -35056,7 +35056,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_2::evaluate_basis_derivatives
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -35088,7 +35088,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_2::evaluate_basis_derivatives
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -35147,7 +35147,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_2::evaluate_basis_derivatives
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -35159,7 +35159,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_2::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -35194,10 +35194,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_5_2::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -35588,7 +35588,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -35620,7 +35620,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -35681,7 +35681,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -35693,7 +35693,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -35728,10 +35728,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -35779,7 +35779,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -35791,7 +35791,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -35826,10 +35826,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -35877,7 +35877,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -35889,7 +35889,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -35924,10 +35924,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_5::evaluate_basis_derivatives(u
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -36289,7 +36289,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_6::evaluate_basis_derivatives(u
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -36321,7 +36321,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_6::evaluate_basis_derivatives(u
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -36403,7 +36403,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_6::evaluate_basis_derivatives(u
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -36421,7 +36421,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_6::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -36471,10 +36471,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_6::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -36795,7 +36795,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_7::evaluate_basis_derivatives(u
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -36827,7 +36827,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_7::evaluate_basis_derivatives(u
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -36886,7 +36886,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_7::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -36898,7 +36898,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_7::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -36933,10 +36933,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_7::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -37257,7 +37257,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_8::evaluate_basis_derivatives(u
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -37289,7 +37289,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_8::evaluate_basis_derivatives(u
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -37348,7 +37348,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_8::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -37360,7 +37360,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_8::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -37395,10 +37395,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_8::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -37719,7 +37719,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_9::evaluate_basis_derivatives(u
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -37751,7 +37751,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_9::evaluate_basis_derivatives(u
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -37810,7 +37810,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_9::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -37822,7 +37822,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_9::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -37857,10 +37857,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_9::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -38181,7 +38181,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_10::evaluate_basis_derivatives(
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -38213,7 +38213,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_10::evaluate_basis_derivatives(
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -38272,7 +38272,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_10::evaluate_basis_derivatives(
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -38284,7 +38284,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_10::evaluate_basis_derivatives(
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -38319,10 +38319,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_10::evaluate_basis_derivatives(
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -38660,7 +38660,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_0::evaluate_basis_derivative
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -38692,7 +38692,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_0::evaluate_basis_derivative
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -38774,7 +38774,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_0::evaluate_basis_derivative
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -38792,7 +38792,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_0::evaluate_basis_derivative
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -38842,10 +38842,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_0::evaluate_basis_derivative
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -39183,7 +39183,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_1::evaluate_basis_derivative
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -39215,7 +39215,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_1::evaluate_basis_derivative
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -39297,7 +39297,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_1::evaluate_basis_derivative
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -39315,7 +39315,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_1::evaluate_basis_derivative
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -39365,10 +39365,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_1::evaluate_basis_derivative
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -39706,7 +39706,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_2::evaluate_basis_derivative
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -39738,7 +39738,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_2::evaluate_basis_derivative
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -39820,7 +39820,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_2::evaluate_basis_derivative
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -39838,7 +39838,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_2::evaluate_basis_derivative
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -39888,10 +39888,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_11_2::evaluate_basis_derivative
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -40333,7 +40333,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -40365,7 +40365,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -40449,7 +40449,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -40467,7 +40467,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -40517,10 +40517,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -40591,7 +40591,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -40609,7 +40609,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -40659,10 +40659,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -40733,7 +40733,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -40751,7 +40751,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -40801,10 +40801,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_11::evaluate_basis_derivatives(
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -41149,7 +41149,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_12::evaluate_basis_derivatives(
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -41181,7 +41181,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_12::evaluate_basis_derivatives(
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -41240,7 +41240,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_12::evaluate_basis_derivatives(
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -41252,7 +41252,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_12::evaluate_basis_derivatives(
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -41287,10 +41287,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_12::evaluate_basis_derivatives(
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -41611,7 +41611,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_13::evaluate_basis_derivatives(
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -41643,7 +41643,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_13::evaluate_basis_derivatives(
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -41702,7 +41702,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_13::evaluate_basis_derivatives(
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -41714,7 +41714,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_13::evaluate_basis_derivatives(
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -41749,10 +41749,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_13::evaluate_basis_derivatives(
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -42073,7 +42073,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_14::evaluate_basis_derivatives(
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -42105,7 +42105,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_14::evaluate_basis_derivatives(
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -42164,7 +42164,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_14::evaluate_basis_derivatives(
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -42176,7 +42176,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_14::evaluate_basis_derivatives(
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -42211,10 +42211,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_14::evaluate_basis_derivatives(
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -42552,7 +42552,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_0::evaluate_basis_derivative
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -42584,7 +42584,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_0::evaluate_basis_derivative
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -42666,7 +42666,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_0::evaluate_basis_derivative
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -42684,7 +42684,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_0::evaluate_basis_derivative
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -42734,10 +42734,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_0::evaluate_basis_derivative
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -43075,7 +43075,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_1::evaluate_basis_derivative
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -43107,7 +43107,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_1::evaluate_basis_derivative
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -43189,7 +43189,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_1::evaluate_basis_derivative
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -43207,7 +43207,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_1::evaluate_basis_derivative
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -43257,10 +43257,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_1::evaluate_basis_derivative
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -43598,7 +43598,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_2::evaluate_basis_derivative
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -43630,7 +43630,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_2::evaluate_basis_derivative
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -43712,7 +43712,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_2::evaluate_basis_derivative
     {5.16397779494322, 0, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -43730,7 +43730,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_2::evaluate_basis_derivative
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -43780,10 +43780,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_15_2::evaluate_basis_derivative
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -44225,7 +44225,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -44257,7 +44257,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -44341,7 +44341,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -44359,7 +44359,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -44409,10 +44409,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -44483,7 +44483,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -44501,7 +44501,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -44551,10 +44551,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -44625,7 +44625,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
       {5.16397779494322, 0, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -44643,7 +44643,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -44693,10 +44693,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_15::evaluate_basis_derivatives(
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -45041,7 +45041,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_16::evaluate_basis_derivatives(
       num_derivatives *= 3;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -45073,7 +45073,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_16::evaluate_basis_derivatives(
     const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -45132,7 +45132,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_16::evaluate_basis_derivatives(
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -45144,7 +45144,7 @@ void UFC_NavierStokes3DLinearForm_finite_element_16::evaluate_basis_derivatives(
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -45179,10 +45179,10 @@ void UFC_NavierStokes3DLinearForm_finite_element_16::evaluate_basis_derivatives(
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];

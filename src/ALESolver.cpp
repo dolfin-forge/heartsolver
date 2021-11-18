@@ -27,8 +27,8 @@ using namespace dolfin;
 using namespace dolfin::unicorn;
 using namespace std;
 ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
-    Array <BoundaryCondition*>& bc_mom,
-    Array <BoundaryCondition*>& bc_con,
+    std::vector <BoundaryCondition*>& bc_mom,
+    std::vector <BoundaryCondition*>& bc_con,
     Function& f,
     real viscosity, real density,
     real T, real time_step_size,
@@ -632,7 +632,7 @@ void ALESolver::shift()
 //-----------------------------------------------------------------------------
 void ALESolver::computeX(Function& XX)
 {
-  // Copy mesh coordinates into X array/function
+  // Copy mesh coordinates into X std::vector/function
   int d = mesh().topology().dim();
   UFC ufc(a->form(), mesh(), a->dofMaps());
   Cell c(mesh(), 0);
@@ -837,7 +837,7 @@ void ALESolver::preparestep()
   setParameters();
   //shift functions in time
   shift();
-  /*  Array<MeshFunction<real>*> old_coords;
+  /*  std::vector<MeshFunction<real>*> old_coords;
 
       for(size_t i = 0; i < _mesh->topology().dim(); i++){
       old_coords.push_back(new MeshFunction<real>(mesh(),0));

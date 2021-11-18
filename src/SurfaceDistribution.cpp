@@ -159,7 +159,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   //For the new vertices, find the area (inflow, outflow) they belong to  
   dolfin_set("Mesh read in serial", true);
   Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.xml"); 
-  MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); 
+  //MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); //TODO:
   MeshValues<size_t, Vertex, 1> sub_domains_nodes_Org(mesh_surf, 0);
 //  MeshFunction<dolfin::size_t> sub_domains_nodes_Org(mesh_surf);
 //  sub_domains_nodes_Org.init(mesh_surf, 0);
@@ -353,7 +353,7 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
             for(int kk = -1; kk <= 1; kk++)
             {
               Point p(pref[0] + gmarg*ii, pref[1] + gmarg*jj, pref[2] + gmarg*kk);
-              Array<dolfin::size_t> cells;  
+              std::vector<dolfin::size_t> cells;  
               detector.overlap(p, cells);
               if(!found)
               {
@@ -776,7 +776,7 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
             for(int kk = -1; kk <= 1; kk++)
             {
               Point p(pref[0] + gmarg*ii, pref[1] + gmarg*jj, pref[2] + gmarg*kk);
-              Array<dolfin::size_t> cells;  
+              std::vector<dolfin::size_t> cells;  
               detector.overlap(p, cells);
               if(!found)
               {

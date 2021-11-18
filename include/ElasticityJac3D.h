@@ -2027,7 +2027,7 @@ public:
     return __form;
   }
   
-  /// Return array of coefficients
+  /// Return std::vector of coefficients
   virtual const std::vector<dolfin::Function*>& coefficients() const
   {
     return __coefficients;
@@ -2038,7 +2038,7 @@ private:
   // UFC form
   UFC_ElasticityJac3DBilinearForm __form;
 
-  /// Array of coefficients
+  /// std::vector of coefficients
   std::vector<dolfin::Function*> __coefficients;
 
 };

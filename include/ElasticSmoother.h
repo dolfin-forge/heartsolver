@@ -286,7 +286,7 @@ namespace dolfin { namespace unicorn
 	int d = c.dim();
 	int N = 2 * d + d * d;
 
-	EquiAffineMappingping map;
+	EquiAffineMaping map;
 	map.update(c);
 
 	real h = h0.get(c.index());
@@ -376,7 +376,7 @@ namespace dolfin { namespace unicorn
       ElasticityPDE(Form* a, Form* L,
 		    Form* aS, Form* LS,
 		    Mesh& mesh,
-		    Array <BoundaryCondition*>& bc, real T,
+		    std::vector <BoundaryCondition*>& bc, real T,
 		    Function& U,
 		    Function& U0,
 		    Function& B,
@@ -520,7 +520,7 @@ namespace dolfin { namespace unicorn
 // 	int N = mesh().numVertices();
 // 	int M = mesh().numCells();
 
-// 	real* Barr = B.vector().vec().array();
+// 	real* Barr = B.vector().vec().std::vector();
 
 // 	for (CellIterator c(mesh()); !c.end(); ++c)
 // 	{

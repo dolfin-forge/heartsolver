@@ -31,8 +31,8 @@ namespace dolfin {
         Mesh& mesh, 
         Function& velocity,
         Function& initial_velocity,
-            Array <BoundaryCondition*>& bc_mom,
-            Array <BoundaryCondition*>& bc_con,
+            std::vector <BoundaryCondition*>& bc_mom,
+            std::vector <BoundaryCondition*>& bc_con,
             Function& body_force,
             real viscosity, real density,
             real total_time, real time_step_size,
@@ -66,7 +66,7 @@ namespace dolfin {
         void smoothMesh(bool adaptive);
         //Deforming the mesh according LaplacianSmoother
         void deform(Function& X);
-        // Copy mesh coordinates into X array/function
+        // Copy mesh coordinates into X std::vector/function
         void computeX(Function& X);
 
       protected:
@@ -92,8 +92,8 @@ namespace dolfin {
         // Center of mass of the triangles marked as inflow triangles
         void computeInflowCenter(real inflow_center[3]); 
 
-        Array <BoundaryCondition*>& bc_mom;
-        Array <BoundaryCondition*>& bc_con;
+        std::vector <BoundaryCondition*>& bc_mom;
+        std::vector <BoundaryCondition*>& bc_con;
         Function& U; // fluid velocity
         Function W; // mesh velocity
 

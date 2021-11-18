@@ -152,7 +152,7 @@ public:
   {
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -181,7 +181,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -210,7 +210,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -239,7 +239,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -319,7 +319,7 @@ public:
     case 0:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -350,7 +350,7 @@ public:
     case 1:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -381,7 +381,7 @@ public:
     case 2:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -412,7 +412,7 @@ public:
     case 3:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -524,7 +524,7 @@ public:
       num_derivatives *= 3;
     }// end loop over 'r'
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
@@ -555,7 +555,7 @@ public:
     const double Jinv[3][3] = {{K_00, K_01, K_02}, {K_10, K_11, K_12}, {K_20, K_21, K_22}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
     
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -575,7 +575,7 @@ public:
       }
     }
     
-    // Reset values. Assuming that values is always an array.
+    // Reset values. Assuming that values is always an std::vector.
     for (unsigned int r = 0; r < num_derivatives; r++)
     {
       values[r] = 0.0;
@@ -586,7 +586,7 @@ public:
     case 0:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -626,7 +626,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -739,10 +739,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -758,7 +758,7 @@ public:
     case 1:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -798,7 +798,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -911,10 +911,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -930,7 +930,7 @@ public:
     case 2:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -970,7 +970,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -1083,10 +1083,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -1102,7 +1102,7 @@ public:
     case 3:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -1142,7 +1142,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -1255,10 +1255,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -1571,7 +1571,7 @@ public:
   {
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1602,7 +1602,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1633,7 +1633,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1664,7 +1664,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1695,7 +1695,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1726,7 +1726,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1757,7 +1757,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1788,7 +1788,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1819,7 +1819,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1850,7 +1850,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1881,7 +1881,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1912,7 +1912,7 @@ public:
     }
     {
     
-    // Array of basisvalues.
+    // std::vector of basisvalues.
     double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
     
     // Declare helper variables.
@@ -1994,7 +1994,7 @@ public:
     case 0:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2027,7 +2027,7 @@ public:
     case 1:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2060,7 +2060,7 @@ public:
     case 2:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2093,7 +2093,7 @@ public:
     case 3:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2126,7 +2126,7 @@ public:
     case 4:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2159,7 +2159,7 @@ public:
     case 5:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2192,7 +2192,7 @@ public:
     case 6:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2225,7 +2225,7 @@ public:
     case 7:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2258,7 +2258,7 @@ public:
     case 8:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2291,7 +2291,7 @@ public:
     case 9:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2324,7 +2324,7 @@ public:
     case 10:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2357,7 +2357,7 @@ public:
     case 11:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2474,7 +2474,7 @@ public:
       num_derivatives *= 3;
     }// end loop over 'r'
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
@@ -2505,7 +2505,7 @@ public:
     const double Jinv[3][3] = {{K_00, K_01, K_02}, {K_10, K_11, K_12}, {K_20, K_21, K_22}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
     
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -2525,7 +2525,7 @@ public:
       }
     }
     
-    // Reset values. Assuming that values is always an array.
+    // Reset values. Assuming that values is always an std::vector.
     for (unsigned int r = 0; r < 3*num_derivatives; r++)
     {
       values[r] = 0.0;
@@ -2536,7 +2536,7 @@ public:
     case 0:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2576,7 +2576,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -2689,10 +2689,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -2708,7 +2708,7 @@ public:
     case 1:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2748,7 +2748,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -2861,10 +2861,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -2880,7 +2880,7 @@ public:
     case 2:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -2920,7 +2920,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -3033,10 +3033,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -3052,7 +3052,7 @@ public:
     case 3:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -3092,7 +3092,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -3205,10 +3205,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -3224,7 +3224,7 @@ public:
     case 4:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -3264,7 +3264,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -3377,10 +3377,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -3396,7 +3396,7 @@ public:
     case 5:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -3436,7 +3436,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -3549,10 +3549,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -3568,7 +3568,7 @@ public:
     case 6:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -3608,7 +3608,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -3721,10 +3721,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -3740,7 +3740,7 @@ public:
     case 7:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -3780,7 +3780,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -3893,10 +3893,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -3912,7 +3912,7 @@ public:
     case 8:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -3952,7 +3952,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -4065,10 +4065,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -4084,7 +4084,7 @@ public:
     case 9:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -4124,7 +4124,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -4237,10 +4237,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -4256,7 +4256,7 @@ public:
     case 10:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -4296,7 +4296,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -4409,10 +4409,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
@@ -4428,7 +4428,7 @@ public:
     case 11:
       {
         
-      // Array of basisvalues.
+      // std::vector of basisvalues.
       double basisvalues[4] = {0.0, 0.0, 0.0, 0.0};
       
       // Declare helper variables.
@@ -4468,7 +4468,7 @@ public:
       {5.16397779494322, 0.0, 0.0, 0.0}};
       
       // Compute reference derivatives.
-      // Declare pointer to array of derivatives on FIAT element.
+      // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
@@ -4581,10 +4581,10 @@ public:
         }// end loop over 's'
       }// end loop over 'r'
       
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
       
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];

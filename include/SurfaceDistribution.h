@@ -100,7 +100,7 @@ namespace dolfin
 		       std::vector<dolfin::size_t>::iterator& ,
 		       Function&,
 		       Function&,
-		       MeshFunction<size_t, dolfin::Vertex, size_t>&,
+		       MeshFunction<dolfin::size_t>& , //changed
 		       real& z_outflow_apex);
       
       //The information of surface meshes attached to vertices are converted to information attached to surface elements

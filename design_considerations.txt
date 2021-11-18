@@ -1,7 +1,7 @@
 DATA
 - listclinical data should be automatically calculated from input data. There is
 no purpose in keeping this as parameters. Remove it. Assume the data that is now
-graphical is available in array form, or hard code the data for a while. 
+graphical is available in std::vector form, or hard code the data for a while. 
 - keep all enums in one file
 - remove arguments to solver, makefile takes care of the data file and builds
 the data into the solver

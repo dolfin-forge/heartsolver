@@ -52,7 +52,7 @@ namespace dolfin
   private:
     
     void applyMeshBC(Matrix& A, Matrix& As, Vector&, Mesh& mesh, 
-         size_t node, Array<size_t>& nodes);
+         size_t node, std::vector<size_t>& nodes);
     
     // Do: A(row,col) = value   using setblock not setvalue
     inline void Aset(Matrix& A, size_t row, size_t col, real value)
@@ -105,7 +105,7 @@ namespace dolfin
     
     real *row_block;
     real *zero_block;
-    size_t *a1_indices_array;
+    size_t *a1_indices_std::vector;
     
     BoundaryMesh* boundary;
     MeshFunction<size_t> *cell_map, *vertex_map;

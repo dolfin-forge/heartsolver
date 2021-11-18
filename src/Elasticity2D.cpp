@@ -166,7 +166,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -198,7 +198,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -262,7 +262,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -278,7 +278,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -317,10 +317,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -580,7 +580,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -612,7 +612,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -676,7 +676,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -692,7 +692,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -731,10 +731,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -1037,7 +1037,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -1069,7 +1069,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -1135,7 +1135,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -1151,7 +1151,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -1190,10 +1190,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -1246,7 +1246,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -1262,7 +1262,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -1301,10 +1301,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -1579,7 +1579,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -1611,7 +1611,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -1675,7 +1675,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -1691,7 +1691,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -1730,10 +1730,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -1993,7 +1993,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -2025,7 +2025,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -2089,7 +2089,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -2105,7 +2105,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -2144,10 +2144,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -2450,7 +2450,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -2482,7 +2482,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -2548,7 +2548,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -2564,7 +2564,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -2603,10 +2603,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -2659,7 +2659,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -2675,7 +2675,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -2714,10 +2714,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -2982,7 +2982,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -3014,7 +3014,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -3066,7 +3066,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -3078,7 +3078,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -3109,10 +3109,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -3362,7 +3362,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -3394,7 +3394,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -3446,7 +3446,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -3458,7 +3458,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -3489,10 +3489,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -3742,7 +3742,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -3774,7 +3774,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -3826,7 +3826,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -3838,7 +3838,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -3869,10 +3869,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -4122,7 +4122,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -4154,7 +4154,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -4206,7 +4206,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -4218,7 +4218,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -4249,10 +4249,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -4502,7 +4502,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -4534,7 +4534,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -4586,7 +4586,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -4598,7 +4598,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -4629,10 +4629,10 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -6818,7 +6818,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -6850,7 +6850,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -6914,7 +6914,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -6930,7 +6930,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -6969,10 +6969,10 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -7232,7 +7232,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -7264,7 +7264,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -7328,7 +7328,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -7344,7 +7344,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -7383,10 +7383,10 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -7689,7 +7689,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -7721,7 +7721,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -7787,7 +7787,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -7803,7 +7803,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -7842,10 +7842,10 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -7898,7 +7898,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -7914,7 +7914,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -7953,10 +7953,10 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -8231,7 +8231,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -8263,7 +8263,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -8327,7 +8327,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -8343,7 +8343,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -8382,10 +8382,10 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -8645,7 +8645,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -8677,7 +8677,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -8741,7 +8741,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -8757,7 +8757,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -8796,10 +8796,10 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -9102,7 +9102,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -9134,7 +9134,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -9200,7 +9200,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -9216,7 +9216,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -9255,10 +9255,10 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -9311,7 +9311,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -9327,7 +9327,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -9366,10 +9366,10 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -9644,7 +9644,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -9676,7 +9676,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -9740,7 +9740,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -9756,7 +9756,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -9795,10 +9795,10 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -10058,7 +10058,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -10090,7 +10090,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -10154,7 +10154,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -10170,7 +10170,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -10209,10 +10209,10 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -10515,7 +10515,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -10547,7 +10547,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -10613,7 +10613,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -10629,7 +10629,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -10668,10 +10668,10 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -10724,7 +10724,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -10740,7 +10740,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -10779,10 +10779,10 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -11047,7 +11047,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -11079,7 +11079,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -11131,7 +11131,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -11143,7 +11143,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -11174,10 +11174,10 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -11427,7 +11427,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -11459,7 +11459,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -11511,7 +11511,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -11523,7 +11523,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -11554,10 +11554,10 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -11807,7 +11807,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -11839,7 +11839,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -11891,7 +11891,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -11903,7 +11903,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -11934,10 +11934,10 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -12187,7 +12187,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -12219,7 +12219,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -12271,7 +12271,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -12283,7 +12283,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -12314,10 +12314,10 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -12658,7 +12658,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -12690,7 +12690,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -12744,7 +12744,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -12756,7 +12756,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -12787,10 +12787,10 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -12831,7 +12831,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -12843,7 +12843,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -12874,10 +12874,10 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -12918,7 +12918,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -12930,7 +12930,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -12961,10 +12961,10 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -13005,7 +13005,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       {{0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -13017,7 +13017,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
@@ -13048,10 +13048,10 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
           values[3*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -13340,7 +13340,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -13372,7 +13372,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -13436,7 +13436,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -13452,7 +13452,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -13491,10 +13491,10 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -13754,7 +13754,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -13786,7 +13786,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -13850,7 +13850,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
     {4.24264068711928, 0, 0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -13866,7 +13866,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
       new_coeff0_1 = coefficients0[dof][1];
       new_coeff0_2 = coefficients0[dof][2];
@@ -13905,10 +13905,10 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -14211,7 +14211,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -14243,7 +14243,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -14309,7 +14309,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -14325,7 +14325,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -14364,10 +14364,10 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
           values[row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -14420,7 +14420,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       {4.24264068711928, 0, 0}};
     
       // Compute reference derivatives
-      // Declare pointer to array of derivatives on FIAT element
+      // Declare pointer to std::vector of derivatives on FIAT element
       double *derivatives = new double [num_derivatives];
     
       // Declare coefficients
@@ -14436,7 +14436,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
-        // Get values from coefficients array
+        // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
         new_coeff0_1 = coefficients0[dof][1];
         new_coeff0_2 = coefficients0[dof][2];
@@ -14475,10 +14475,10 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
       }
-      // Delete pointer to array of derivatives on FIAT element
+      // Delete pointer to std::vector of derivatives on FIAT element
       delete [] derivatives;
     
-      // Delete pointer to array of combinations of derivatives and transform
+      // Delete pointer to std::vector of combinations of derivatives and transform
       for (unsigned int row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
@@ -14743,7 +14743,7 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -14775,7 +14775,7 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -14827,7 +14827,7 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -14839,7 +14839,7 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -14870,10 +14870,10 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -15123,7 +15123,7 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -15155,7 +15155,7 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -15207,7 +15207,7 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -15219,7 +15219,7 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -15250,10 +15250,10 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -15503,7 +15503,7 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -15535,7 +15535,7 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -15587,7 +15587,7 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -15599,7 +15599,7 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -15630,10 +15630,10 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
@@ -15883,7 +15883,7 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
       num_derivatives *= 2;
     
     
-    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
     unsigned int **combinations = new unsigned int *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -15915,7 +15915,7 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
     const double Jinv[2][2] =  {{J_11 / detJ, -J_01 / detJ}, {-J_10 / detJ, J_00 / detJ}};
     
     // Declare transformation matrix
-    // Declare pointer to two dimensional array and initialise
+    // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
     for (unsigned int j = 0; j < num_derivatives; j++)
@@ -15967,7 +15967,7 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
     {{0}};
     
     // Compute reference derivatives
-    // Declare pointer to array of derivatives on FIAT element
+    // Declare pointer to std::vector of derivatives on FIAT element
     double *derivatives = new double [num_derivatives];
     
     // Declare coefficients
@@ -15979,7 +15979,7 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
-      // Get values from coefficients array
+      // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
@@ -16010,10 +16010,10 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
         values[row] += transform[row][col]*derivatives[col];
       }
     }
-    // Delete pointer to array of derivatives on FIAT element
+    // Delete pointer to std::vector of derivatives on FIAT element
     delete [] derivatives;
     
-    // Delete pointer to array of combinations of derivatives and transform
+    // Delete pointer to std::vector of combinations of derivatives and transform
     for (unsigned int row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];

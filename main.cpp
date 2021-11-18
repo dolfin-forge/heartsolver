@@ -435,7 +435,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Momentum equation (diastole)
    DirichletBC bc_mom_dia_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
  //DirichletBC bc_mom_dia_wall(bcf_mom_inflow, sub_domains_facets, WALL_BOUNDARY); //TODO: use this one to check all boundary facets for inflow
-  // and not only bc_mom_dia_inflow. Currently not pushed to array of BC
+  // and not only bc_mom_dia_inflow. Currently not pushed to std::vector of BC
   DirichletBC bc_mom_dia_outflow(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
   DirichletBC bc_mom_dia_inflow(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);
  
@@ -445,8 +445,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // BC for isovolumetric phase not created in this version. 
   // Thus 2 could be enough instead of 3
-  Array<BoundaryCondition*> bc_mom[3]; 
-  Array<BoundaryCondition*> bc_con[3];
+  std::vector<BoundaryCondition*> bc_mom[3]; 
+  std::vector<BoundaryCondition*> bc_con[3];
 
   // BC for Systole
   bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_wall);

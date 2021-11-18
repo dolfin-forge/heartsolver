@@ -29,7 +29,7 @@ MeshBC::MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain,
   : BoundaryCondition(type, mesh, sub_domain), mesh(mesh),
     sub_domains(0), sub_domain(0), sub_domains_local(false),
     user_sub_domain(&sub_domain), meshf_vertices(meshf_vertices), As(0),
-    row_block(0), zero_block(0), a1_indices_array(0),
+    row_block(0), zero_block(0), a1_indices_std::vector(0),
     boundary(0), cell_map(0), vertex_map(0), node_values(node_values)
 {
  // Initialize sub domain markers
@@ -47,8 +47,8 @@ MeshBC::~MeshBC()
   if( As )
     delete As;
   
-  if(a1_indices_array)
-    delete [] a1_indices_array; 
+  if(a1_indices_std::vector)
+    delete [] a1_indices_std::vector; 
   if(row_block)
     delete [] row_block;
   if(zero_block)
@@ -133,13 +133,13 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 
     row_block = new real[A.size(0)];
     zero_block = new real[A.size(0)]; 
-    a1_indices_array = new size_t[A.size(0)];
+    a1_indices_std::vector = new size_t[A.size(0)];
   }    
   
   // Copy global stiffness matrix into temporary one
   *(As->instance()) =  A;
 
-  Array<size_t> nodes;
+  std::vector<size_t> nodes;
   size_t gdim = mesh.geometry().dim();
   size_t cdim = mesh.type().num_vertices(mesh.topology().dim());
 
@@ -157,7 +157,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 
 	      Cell cell(mesh, (vertex.entities(d))[0]);
 	
-	      Array<size_t> cvi = cell.entities(0);
+	      std::vector<size_t> cvi = cell.entities(0);
 	      size_t ci = 0;
 	      for(ci = 0; ci < cell.num_entities(0); ci++)
 	      if(cvi[ci] == node)
@@ -203,7 +203,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 
 //-----------------------------------------------------------------------------
 void MeshBC::applyMeshBC(Matrix& A, Matrix& As, Vector& b, Mesh& mesh, 
-			 size_t node, Array<size_t>& nodes)
+			 size_t node, std::vector<size_t>& nodes)
 {
 
   int nsdim = mesh.topology().dim();
@@ -223,8 +223,8 @@ void MeshBC::applyMeshBC(Matrix& A, Matrix& As, Vector& b, Mesh& mesh,
   //                      in 2D: 1 - surface; 2 - corner;
   
   size_t a1_ncols, a2_ncols, a3_ncols; 
-  Array<real> a1, a2, a3;
-  Array<size_t> a1_indices, a2_indices, a3_indices;
+  std::vector<real> a1, a2, a3;
+  std::vector<size_t> a1_indices, a2_indices, a3_indices;
   a1_ncols = a2_ncols = a3_ncols = 0;
 
   A.getrow(nodes[0], a1_indices, a1); 
@@ -249,14 +249,14 @@ void MeshBC::applyMeshBC(Matrix& A, Matrix& As, Vector& b, Mesh& mesh,
   if (nsdim == 3)
     l3 = b[nodes[2]];
     
-  std::copy(a1_indices.begin(), a1_indices.end(), a1_indices_array);
+  std::copy(a1_indices.begin(), a1_indices.end(), a1_indices_std::vector);
 
   // Apply no-slip for the node on the corner  in 3D and 2D
   if (true) {
-    As.set(zero_block, 1, &nodes[0], static_cast<size_t>(a1_ncols), a1_indices_array);
-    As.set(zero_block, 1, &nodes[1], static_cast<size_t>(a1_ncols), a1_indices_array);
+    As.set(zero_block, 1, &nodes[0], static_cast<size_t>(a1_ncols), a1_indices_std::vector);
+    As.set(zero_block, 1, &nodes[1], static_cast<size_t>(a1_ncols), a1_indices_std::vector);
     if(nsdim == 3) 
-      As.set(zero_block, 1, &nodes[2], static_cast<size_t>(a1_ncols), a1_indices_array);
+      As.set(zero_block, 1, &nodes[2], static_cast<size_t>(a1_ncols), a1_indices_std::vector);
     
     Aset(As, nodes[0], nodes[0], 1.0);
     Aset(As, nodes[1], nodes[1], 1.0);

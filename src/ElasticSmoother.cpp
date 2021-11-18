@@ -149,7 +149,7 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
   Form* aS = 0;
   Form* LS = 0;
   
-  Array <BoundaryCondition*> bc;
+  std::vector <BoundaryCondition*> bc;
   if(!solid){
     bc.push_back(&bc0);//changed, uncommented for solid part
     bc.push_back(&bc1); 
@@ -382,7 +382,7 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
     }
   }
 
-  Array<unsigned int> cell_vertices(cell_type.numEntities(0));
+  std::vector<unsigned int> cell_vertices(cell_type.numEntities(0));
   for (CellIterator c(mesh); !c.end(); ++c)
   {
     Cell& cell = *c;
