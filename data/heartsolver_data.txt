@@ -10,11 +10,11 @@ CFL                     0.1       # CFL number (TODO: is this CFL or something e
 DensityBlood            1.06e3    # Blood density [kg/m^3]
 TODO: convert! Previously in kg/dm^3 (1.06e-1)
 DiastoleEnd             1.113     # Time point of change from diastole to
-systole [s] (TODO: prev iso_sys_dia[1]) (TODO: should be read from data array)
+systole [s] (TODO: prev iso_sys_dia[1]) (TODO: should be read from data std::vector)
 DiastoleStart           1.020     # Time point of change from systole to
 diastole [s] TODO: bind enum, also for systole (TODO: prev iso_sys_dia[0])
 HeartPhase              0         # Heart phase at time zero, 0 - DIASTOLE, 1 -
-SYSTOLE (TODO: previously called beta, TODO: calculate from data array)
+SYSTOLE (TODO: previously called beta, TODO: calculate from data std::vector)
 NumAdaptiveIterations   1         # Number of iterations in adaptive simulation 
 NumCycles               6         # Number of heart cycles to simulate
 NumDimensions           3         # Spatial dimension number (TODO prev DIM)

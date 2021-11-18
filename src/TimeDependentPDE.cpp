@@ -12,7 +12,6 @@
 #include "TimeDependentPDE.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
 TimeDependentPDE::TimeDependentPDE(
@@ -26,7 +25,7 @@ TimeDependentPDE::TimeDependentPDE(
     Form* aP, 
     Form* LP)
 : _mesh(&mesh),
-  _bcs(&bcs),
+  _bcs(bcs),
   t(0), 
   T(T),
   k(dolfin_get<real>("ODE initial time step")),
@@ -58,7 +57,7 @@ TimeDependentPDE::TimeDependentPDE(
     real T, 
     std::string name) :
   _mesh(&mesh), 
-  _bcs(&bcs),
+  _bcs(bcs),
   t(0), T(T),
   k(dolfin_get<real>("ODE initial time step")),
   solutionfile(dolfin_get<std::string>("solution file name"),t),
@@ -95,7 +94,7 @@ TimeDependentPDE::~TimeDependentPDE()
   free();
 }
 //-----------------------------------------------------------------------------
-dolfin::uint TimeDependentPDE::solve(Function& U, Function& U0)
+std::size_t TimeDependentPDE::solve(Function& U, Function& U0)
 {
   dolfin_assert(_a);
   dolfin_assert(_Lf);
@@ -232,8 +231,8 @@ real TimeDependentPDE::iter()
 
   fu(*x, *dotx, t);
   message("size of bc_mom within time dependent is %d", bc().size());
-  for (uint i = 0; i < bc().size(); i++)
-    bc()[i]->apply(*J, *dotx, a());
+  for (std::size_t i = 0; i < bc().size(); i++)
+    bc()[i][0].apply(*J, *dotx, a()); //TODO: 
 
   if(reset_tensor)
   {
@@ -333,7 +332,7 @@ Mesh& TimeDependentPDE::mesh()
 std::vector<BoundaryCondition*>& TimeDependentPDE::bc()
 {
   dolfin_assert(_bcs);
-  return *_bcs;
+  return _bcs;
 }
 //-----------------------------------------------------------------------------
 void TimeDependentPDE::init(Function& U, Function& U0)
@@ -343,10 +342,8 @@ void TimeDependentPDE::init(Function& U, Function& U0)
   if(!J)
     J = new Matrix;
 
-  x = new Vector;
-  x0 = new Vector;
-  U.init(a(), 0);
-  U0.init(a(), 0);
+  U.init(a().trial_space());
+  U0.init(a().trial_space());
   xp = new Vector(x->local_size());
   dotx = new Vector(x->local_size());
   xtmp = new Vector(x->local_size());
@@ -363,8 +360,6 @@ void TimeDependentPDE::free()
 {
   //cout << "TPDE::free()" << endl;
 
-  delete x;
-  delete x0;
   delete xp;
   delete dotx;
   delete xtmp;

@@ -13,9 +13,7 @@
 //#include <boost/timer.hpp>
 #include <signal.h>
 #include <sys/time.h>
-namespace dolfin { namespace unicorn
-{
-
+namespace dolfin {
   /// This class implements the solution functionality for time dependent PDEs.
 
   class TimeDependentPDE
@@ -39,7 +37,7 @@ namespace dolfin { namespace unicorn
     virtual void init(BilinearForm& a, Form& L, Form* aJac, Form* aP, Form* LP);
 
     /// Solve PDE (in general a mixed system)
-    virtual uint solve(Function& U, Function& U0);
+    virtual std::size_t solve(Function& U, Function& U0);
 
     /// Compute initial value
     virtual void u0(GenericVector& u);
@@ -91,7 +89,7 @@ namespace dolfin { namespace unicorn
     BilinearForm* _a;
     Form* _Lf;
     Mesh* _mesh;
-    std::vector<BoundaryCondition*>* _bcs;
+    std::vector<BoundaryCondition*> _bcs;
 
     int N;
     real t;
@@ -155,5 +153,5 @@ namespace dolfin { namespace unicorn
     real pde_timer2;
   };
 
-}}
+}
 #endif

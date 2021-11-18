@@ -4,10 +4,10 @@
 
 #include <dolfin.h>
 
-namespace dolfin { namespace unicorn {
+namespace dolfin { 
 
 void FormFactory(Mesh& mesh,
-		 Form*& a, Form*& L, 
+		 BilinearForm*& a, Form*& L, 
 		 Form*& aC, Form*& LC, 
 		 //		 Form*& MD, 
 		 Function& U, 
@@ -29,7 +29,7 @@ void FormFactory(Mesh& mesh,
 		 Function& normal, 
 		 Function& alpha);
 		 // Form**& MF,
-		 //		 Array<Function*>& aero_f, 
+		 //		 std::vector<Function*>& aero_f, 
 		 //Function& dtu,
 		 //Form*& E,
 		 //Function& gamma);
@@ -42,6 +42,6 @@ void FormFactory(Mesh& mesh,
 			    Form* MeanP);
  
 
-}}
+}
 
 #endif

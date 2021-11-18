@@ -1,0 +1,119 @@
+# (C) 2005 Johan Jansson (johanjan@math.chalmers.se)
+# Licensed under the GNU GPL Version 2
+#
+# First added:  2005
+# Last changed: 2006-03-28
+# Last modified: 2017-06-25 by Jeannette Spuhler
+
+# The bilinear form for the incompressible Navier-Stokes equations (velocity)
+# Compile this form with FFC: ffc -l dolfin -f split_implementation NavierStokes3.ufl
+
+#import Numeric
+cell = tetrahedron
+
+K1 = VectorElement("Lagrange", cell, 1)
+# Dimension of domain
+d = K1.cell().geometric_dimension()
+K2 = FiniteElement("Lagrange", cell, 1)
+K3 = FiniteElement("Discontinuous Lagrange", cell, 0)
+K4 = VectorElement("Discontinuous Lagrange", cell, 0)
+K5 = VectorElement("Discontinuous Lagrange", cell, 0, d * d)
+vector = VectorElement("Lagrange", cell, 1)
+
+K = K1
+
+v = TestFunction(K)
+U1 = TrialFunction(K)
+UP = Coefficient(K)
+U0 = Coefficient(K)
+
+UPm = Coefficient(K4)
+WP = Coefficient(K)
+WPm = Coefficient(K4)
+P = Coefficient(K2)
+nu = Coefficient(K3)
+d1 = Coefficient(K3)
+d2 = Coefficient(K3)
+rho = Coefficient(K3)
+phi = Coefficient(K3)
+sigma = Coefficient(K5)
+ff = Coefficient(K)
+mu = Coefficient(K3)
+lmbda = Coefficient(K3)
+k = Coefficient(K3)
+n = Coefficient(vector)
+alpha = Coefficient(K3)
+#alpha = Coefficient(K4)
+indicator = Coefficient(K2)
+
+def tomatrix(q):
+    return as_matrix([ [q[d * i + j] for i in range(d)] for j in range(d) ])
+
+def ugradu(u, v):
+    return as_vector([inner(u, grad(v[i])) for i in range(d)])
+
+def epsilon(u):
+    return 0.5 * (grad(u) + (grad(u)).T)
+
+def E(e, mu, lmbda):
+    Ee = 2.0 * mu*e + lmbda * (tr(e) * Identity(d))
+    return Ee
+
+def surface(v,indicator):
+    return [v[i]*indicator for i in range(d) ]
+
+UPale = UP - WP
+UPalem = UPm - WPm
+
+sigmaM = tomatrix(sigma)
+
+Sf = P*Identity(d) - nu*grad(UP)
+Ss = P*Identity(d) - as_matrix(sigmaM)
+S = phi*Sf + (1.0 - phi)*Ss
+
+def f(u, v):
+    return -(inner(ugradu(UPale, u), v) - inner(nu*grad(u), grad(v))) + (P*div(v))\
+        -inner(d2*div(u), div(v)) + \
+	    -(d1*inner(ugradu(UPalem, u), ugradu(UPalem, v))) + inner((1.0 - phi)*ff, v)
+
+
+def dfdu(u, k, v):
+    return -inner(ugradu(UPalem, u), v) + \
+        -(1 - phi)*(k*inner(E(epsilon(u), mu, lmbda), grad(v))) + \
+        -phi*(nu*inner(grad(u), grad(v))) + \
+        -d2*inner(div(u), div(v)) + \
+        -d1*inner(ugradu(UPalem, u), ugradu(UPalem, v))
+
+
+# cG(1)
+def F(u, u0, k, v):
+    uc = 0.5*(u + u0)
+    return (-inner(u, v) + inner(u0, v) + k*f(uc, v))
+
+def dFdu(u, u0, k, v):
+    uc = 0.5*u
+    return (-inner(u, v) + k*dfdu(uc, k, v))
+
+def S(u, u0, k, v):
+    uc = 0.5*(u+u0)
+    return as_vector([inner(n, grad(uc[i])) for i in range(d)])
+
+def dSdu(u, u0, k, v):
+    uc = 0.5*u
+    return as_vector([inner(n, grad(uc[i])) for i in range(d)])
+
+
+SP = P*Identity(d)
+
+Sn = SP*n
+UC=0.5*(U0+UP)
+
+#with pressure on wall
+a = (dFdu(U1, U0, k, v)) * dx+(alpha*(k*(nu*inner(dSdu(U1, U0, k, v),v))))*ds
+#a = (dFdu(U1, U0, k, v)) * dx
+
+#L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
+
+#with pressure on wall
+L = dFdu(UP, U0, k, v)*dx + (alpha*(k*(nu*inner(dSdu(UP, U0, k, v),v))))*ds - F(UP, U0, k, v)*dx + (alpha*(k*inner(Sn,v)))*ds - (alpha*(k*(nu*inner(S(UP, U0, k, v),v))))*ds
+

@@ -10,7 +10,6 @@
 #include <dolfin/function/Function.h>
 #include <dolfin/mesh/Mesh.h>
 #include <dolfin.h>
-#include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
 #include <dolfin.h>
 
@@ -18,22 +17,23 @@
 #define __MBC_FUNCTION_H
 
 namespace dolfin {
-  namespace unicorn {
-    class MBC_Function : public Function
-    {
-    public:
-      
-      MBC_Function(Mesh& mesh);
-      
-      void eval(real* values, const real* p) const;
-      
-      void init(Function& W, Form& form);
-      
-      Function* W;
-      Form* form;
-      uint *mbc_indices; 
-      
-    };
- }
+
+  class MBC_Function : public Function
+  {
+  public:
+    
+    MBC_Function(Mesh& mesh);
+    
+    void eval(real* values, const real* p) const;
+    
+    void init(Function& W, Form& form);
+    
+    Function* W;
+    Form* form;
+    std::size_t *mbc_indices; 
+    Mesh* mesh_ptr;
+    
+  };
+ 
 }
 #endif

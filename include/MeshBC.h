@@ -13,7 +13,7 @@
 
 #include <set>
 #include <dolfin.h>
-#include "NodeNormal.h"
+#include <dolfin/fem/NodeNormal.h>
 
 
 
@@ -31,69 +31,47 @@ namespace dolfin
   public:
     
     /// Create boundary condition for sub domain
-    MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain,
-        MeshFunction<bool>& meshf_vertices, GenericVector* node_values = NULL);
+    MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain, MeshValues<bool,Vertex,1>& meshf_vertices, GenericVector* node_values = NULL);
     
     /// Destructor
     ~MeshBC();
     
     /// Apply boundary condition to linear system
-    void apply(GenericMatrix& A, GenericVector& b, const Form& form);
+    void apply(GenericMatrix& A, GenericVector& b, const BilinearForm& form);
     
     void apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, 
-   const DofMap& dof_map, const ufc::form& form); 
+    const BilinearForm& form);
     
-    void apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, 
-   const Form& form);
-    
-    
+    void sync(Time const& t);
     
     
   private:
     
-    void applyMeshBC(Matrix& A, Matrix& As, Vector&, Mesh& mesh, 
-         uint node, Array<uint>& nodes);
+ 
     
     // Do: A(row,col) = value   using setblock not setvalue
-    inline void Aset(Matrix& A, uint row, uint col, real value)
+    inline void Aset(Matrix& A, std::size_t row, std::size_t col, real value)
     { A.set(&value, 1, &row, 1, &col);};
     
     // Do: b(row) = value   using setblock not setvalue
-    inline void bset(Vector& b, uint row, real value) 
+    inline void bset(Vector& b, std::size_t row, real value) 
     { b.set(&value, 1, &row); };
     
-    
-    // Initialize sub domain markers    
-    void init(SubDomain& sub_domain);
-    
-    
-    void apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map, 
-   const ufc::form& form);
-    
-    
-    void apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map, 
-   const Form& form);
+
     
     // The mesh
     Mesh& mesh;
     
     // Sub domain markers (if any)
-    MeshFunction<uint>* sub_domains;
+    MeshFunction<std::size_t>* sub_domains;
 
     // Sub domain markers (if any)
-    MeshFunction<bool>& meshf_vertices;
+    MeshValues<bool, Vertex, 1>& meshf_vertices;
     
-    // The sub domain
-    uint sub_domain;
     
     // True if sub domain markers are created locally
     bool sub_domains_local;
-    
-    // Sub system
-    SubSystem sub_system;
-    
-    // User defined sub domain
-    SubDomain* user_sub_domain;
+  
     
     int nzm;
     
@@ -101,16 +79,17 @@ namespace dolfin
     
     int N_local;
     int N_offset;
-    std::set<uint> off_proc_rows;
+    std::set<std::size_t> off_proc_rows;
     
     real *row_block;
     real *zero_block;
-    uint *a1_indices_array;
+    size_t *a1_indices_array;
     
     BoundaryMesh* boundary;
-    MeshFunction<uint> *cell_map, *vertex_map;
+    MeshFunction<std::size_t> *cell_map, *vertex_map;
 
     GenericVector* node_values;
+    SubSystem sub_system;
   };
 }
 

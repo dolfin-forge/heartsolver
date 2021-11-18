@@ -15,7 +15,6 @@
 #include "UniParameters.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
 void UniParameters::parse_parameters(std::string fname)
@@ -63,7 +62,7 @@ void UniParameters::parse_parameters(std::string fname)
   {
     getline(param_file, str);
     std::string str_value;
-    uint state = 0;
+    std::size_t state = 0;
     for(token = strtok(const_cast<char *>(str.c_str()), sep); 
 	token; token = strtok(NULL, sep), (++state %= 2))
     {
@@ -135,7 +134,7 @@ bool UniParameters::parse_time_step(std::string fname, real& time_step)
   {
     getline(param_file, str);
     std::string str_value;
-    uint state = 0;
+    std::size_t state = 0;
   
     for(token = strtok(const_cast<char *>(str.c_str()), sep); 
 	    token; token = strtok(NULL, sep), (++state %= 2))

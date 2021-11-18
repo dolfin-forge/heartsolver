@@ -13,32 +13,33 @@
 
 
 using namespace dolfin;
-using namespace unicorn;
 
-MBC_Function::MBC_Function(Mesh& mesh) : Function(mesh){}
+MBC_Function::MBC_Function(Mesh& mesh) : Function(mesh){
+  mesh_ptr = &mesh;
+}
 
 void MBC_Function::eval(real* values, const real* p) const
 {  
-  UFC ufc(form->form(), mesh(), form->dofMaps());
-  uint nsd = mesh().topology().dim(); 
-  Cell non_const_cell(cell());	
+  //UFC ufc(form->form(), mesh(), form->dofmaps()); //TODO: invented index
+  Cell non_const_cell(*mesh_ptr,0);	
+  UFCCell ufc_cell(non_const_cell);
+  size_t nsd = mesh_ptr->topology().dim(); 
   
   int d= non_const_cell.dim();
   for(int i = 0; i < d; i++)
     values[i] = 0.0;
   
-  if((form->dofMaps())[0].local_dimension() != 12)
+  if((form->dofmaps())[0]->ufc().topological_dimension() != 12)
     error("error");
 
-  uint local_dim = non_const_cell.numEntities(0);
+  std::size_t local_dim = non_const_cell.num_entities(0);
   real *w_block = new real[nsd * local_dim];
-  uint *mbc_indices =  new uint[nsd * local_dim];
-  uint *ip = &mbc_indices[0];   
-  ufc.update(non_const_cell, mesh().distdata());            
-  (form->dofMaps())[0].tabulate_dofs(ip, ufc.cell,  non_const_cell.index());            
+  std::size_t *ip = &mbc_indices[0];   
+  ufc_cell.update(non_const_cell);       //TODO:   
+  (form->dofmaps())[0]->tabulate_dofs(ip, ufc_cell, non_const_cell);            
   W->vector().get(w_block, nsd*local_dim , mbc_indices);
-  uint ri = 0;
-  for (uint i = 0; i < nsd; i++) { 
+  std::size_t ri = 0;
+  for (std::size_t i = 0; i < nsd; i++) { 
     for (VertexIterator n(non_const_cell); !n.end(); ++n){
       values[i]+=w_block[ri];
       ri++;
@@ -46,13 +47,12 @@ void MBC_Function::eval(real* values, const real* p) const
     
   }
   
-  for(uint i = 0; i < cell().dim(); i++) {
-    values[i] /= real(non_const_cell.numEntities(0));
+  for(std::size_t i = 0; i < non_const_cell.dim(); i++) {
+    values[i] /= real(non_const_cell.num_entities(0));
   }
   
   
   delete[] w_block;
-  delete[] mbc_indices;
   
 
 }

@@ -19,15 +19,14 @@
 #include "init.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
-void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
+void unicorn_init(int& argc, char* argv[], Mesh& mesh,
 			   Checkpoint& chkp, long& w_limit, int& iter, 
 			   Mesh*& structure_mesh)
 {
   dolfin_set("output destination","silent");
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
     dolfin_set("output destination","terminal");
   dolfin_init(argc, argv);
   message("Initializing Unicorn version %s.", UNICORN_VERSION);
@@ -38,10 +37,10 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
     dolfin_finalize();
     exit(1);    
   }
-  message("Running on %d %s", dolfin::MPI::numProcesses(), 
-	  (dolfin::MPI::numProcesses() > 1 ? "nodes" : "node"));
+  message("Running on %d %s", dolfin::MPI::size(), 
+	  (dolfin::MPI::size() > 1 ? "nodes" : "node"));
   int c;
-  bool readInSerial = dolfin_get("Mesh read in serial");
+  //bool readInSerial = dolfin_get("Mesh read in serial");
   while( -1 != (c = getopt(argc,argv,"p:m:c:i:l:s:o:")))
   {
     switch(c)
@@ -53,8 +52,10 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
       mesh = Mesh(optarg);
       break;
     case 'c':
-      chkp.restart(optarg);  
-      chkp.load(mesh);
+      //Checkpoint::MeshMap meshmap;
+      //mesh = Mesh(optarg);
+      //meshmap.insert({"mesh", &mesh});
+      //chkp.load(optarg,({"mesh", &mesh}));
       break;
     case 'i':
       iter = atoi(optarg);
@@ -68,10 +69,10 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
       // Read in structure geometry (represented as a mesh of manageable size) in serial
       dolfin_set("Mesh read in serial",true);
       structure_mesh = new Mesh(optarg);
-      dolfin_set("Mesh read in serial",readInSerial);
+      //dolfin_set("Mesh read in serial",readInSerial);
       break;
     default:
-      if(dolfin::MPI::processNumber() == 0)
+      if(dolfin::MPI::rank() == 0)
         dolfin_set("output destination","terminal");      
       message("Unknown or missing argument");
       dolfin_finalize();
@@ -80,12 +81,12 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
     }
   }
   
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
     dolfin_set("output destination","terminal");  
   message("Global number of vertices: %d", 
-	  (dolfin::MPI::numProcesses() > 1 ? mesh.distdata().global_numVertices() : mesh.numVertices()));
+	  (dolfin::MPI::size() > 1 ? mesh.num_global_vertices() : mesh.num_vertices()));
   message("Global number of cells: %d", 
-	  (dolfin::MPI::numProcesses() > 1 ? mesh.distdata().global_numCells() : mesh.numCells()));
+	  (dolfin::MPI::size() > 1 ? mesh.num_global_cells() : mesh.num_cells()));
   dolfin_set("output destination","silent"); 
   
 }

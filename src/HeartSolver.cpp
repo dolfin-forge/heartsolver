@@ -11,12 +11,9 @@
 
 #include "Heart_Solver.h"
 
-//using namespace dolfin;
-//using namespace unicorn;
 using namespace std;
 
 namespace dolfin {
-  namespace unicorn {
 
 void getMinimumCellSize(Mesh& mesh, real& hmin)
 {
@@ -40,7 +37,6 @@ void Heart_Solver::preparestep()
   
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM); 
   
-  //ALESolver::computeAlpha(sub_domains_nodes_solver);
 }
 
 int Heart_Solver::check_BC(real t) 
@@ -72,13 +68,13 @@ int Heart_Solver::check_BC(real t)
   _bc_mom.clear();
   _bc_con.clear();
 
-  for (int k =0; k<bc_mom_heart[phase].size(); k++){
-    message("size of bc_mom_heart %d", bc_mom_heart[phase].size());		  
-    _bc_mom.push_back(bc_mom_heart[phase][k]);
+  for (int k =0; k<sizeof(bc_mom_heart[phase]); k++){
+    message("size of bc_mom_heart %d", sizeof(bc_mom_heart[phase]));		  
+    _bc_mom.push_back(&bc_mom_heart[phase][k]); //TODO: check
   }
 
-  for (int k =0; k<bc_con_heart[phase].size(); k++)
-    _bc_con.push_back(bc_con_heart[phase][k]);
+  for (int k =0; k<sizeof(bc_con_heart[phase]); k++)
+    _bc_con.push_back(&bc_con_heart[phase][k]); //TODO: check
 
   // Update InflowProfile with current time and phase
   real time_scale   = 0.001; // Sample times are given in milliseconds
@@ -116,7 +112,7 @@ int Heart_Solver::check_BC(real t)
   message("%.6e %.6e %.6e", ic_axis_center[0], ic_axis_center[1],
   ic_axis_center[2]);
   
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
   {
     FILE *fp;
     fp = fopen("ic_axis_center.txt", "ab");

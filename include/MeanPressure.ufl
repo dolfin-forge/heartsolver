@@ -1,0 +1,13 @@
+cell = tetrahedron
+
+scalar = FiniteElement("Lagrange", cell, 1)
+vector = VectorElement("Lagrange", cell, 1)
+K3 = FiniteElement("Discontinuous Lagrange", cell, 0)
+K4 = VectorElement("Discontinuous Lagrange", cell, 0)
+d = vector.cell().geometric_dimension()
+
+P   = Coefficient(scalar)
+
+volume_inverse  = Coefficient(K3)
+#M = volume_inverse*P*dx
+M = P*dx
