@@ -1,7 +1,7 @@
 // Copyright (C) 2005 Johan Hoffman.
 // Licensed under the GNU GPL Version 2.
 
-//Written by Jeannette Spühler 2010
+//Written by Jeannette Spï¿½hler 2010
 //First added:  2011-07-25
 //Last change: 2017-06-25
 
@@ -32,16 +32,16 @@ using namespace dolfin::unicorn;
 SurfaceDistribution::SurfaceDistribution(Mesh& mesh, 
     std::vector<MeshFunction<double>*>& surf_mesh_funcs, 
     std::vector<MeshFunction<double>*>& velo_mesh_funcs, 
-    MeshFunction<dolfin::uint>& sub_domains_facets,
-    MeshFunction<dolfin::uint>& sub_domains_nodes,
-    dolfin::uint& fix_point,
-    dolfin::uint& fix_point_core,
+    MeshFunction<dolfin::size_t>& sub_domains_facets,
+    MeshFunction<dolfin::size_t>& sub_domains_nodes,
+    dolfin::size_t& fix_point,
+    dolfin::size_t& fix_point_core,
     Function& boolbc, 
     Form& fform, 
     Function& testsurface, 
     real centrum[], 
-    dolfin::uint& mitral_point,
-    dolfin::uint& mitral_point_core, 
+    dolfin::size_t& mitral_point,
+    dolfin::size_t& mitral_point_core, 
     Function& backup, 
     real hmin)
 {
@@ -62,8 +62,8 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Calculating the fix point  
   BoundaryMesh boundary_mesh = mesh.exterior_boundary();
-//  MeshFunction<dolfin::uint>* vertex_map = 0;
-//  MeshFunction<dolfin::uint>* cell_map = 0;
+//  MeshFunction<dolfin::size_t>* vertex_map = 0;
+//  MeshFunction<dolfin::size_t>* cell_map = 0;
   real z_apex = 1000.0;
   //real x_apex = 1000.0;//for tracking the mitral point
   real z_outflow = 0.0;
@@ -112,8 +112,8 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Find facet on the original mesh for the new vertices and defined their position geometrially
   Cell c(mesh, 0);
-  uint local_dim = c.num_entities(0);
-  uint*  indices = new uint[mesh.num_vertices()];
+  size_t local_dim = c.num_entities(0);
+  size_t*  indices = new size_t[mesh.num_vertices()];
   SurfaceDistribution::BoundaryBC(fform, mesh, boolbc, &indices[0]);
 //  MeshFunction<real> vertex_u(mesh, 0);
   MeshValues<real, Vertex, 1> vertex_u(mesh, 0);
@@ -141,7 +141,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   real gmarg = hmin*1.0e-2;//Defines size of detection cube
   MeshValues<size_t, Vertex, 1> sub_domains_nodes_org(mesh_org, 0);
-//  MeshFunction<dolfin::uint> sub_domains_nodes_org(mesh_org);
+//  MeshFunction<dolfin::size_t> sub_domains_nodes_org(mesh_org);
 //  sub_domains_nodes_org.init(mesh_org, 0);
 
   dolfin_set("output destination", "terminal");
@@ -161,7 +161,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.xml"); 
   MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); 
   MeshValues<size_t, Vertex, 1> sub_domains_nodes_Org(mesh_surf, 0);
-//  MeshFunction<dolfin::uint> sub_domains_nodes_Org(mesh_surf);
+//  MeshFunction<dolfin::size_t> sub_domains_nodes_Org(mesh_surf);
 //  sub_domains_nodes_Org.init(mesh_surf, 0);
 
   MeshValues<int, Vertex, 1> cell_refinement_marker(mesh_surf, 0);
@@ -174,7 +174,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   for (CellIterator facet(mesh_surf); !facet.end(); ++facet) 
   {
     int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
-    uint boundary = sub.get(*facet);
+    size_t boundary = sub.get(*facet);
 
     if(boundary > 0)
     {
@@ -292,7 +292,7 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
     Mesh& mesh, 
     BoundaryMesh& boundary_mesh, 
     real gmarg, 
-    std::vector<dolfin::uint>::iterator& Iter,
+    std::vector<dolfin::size_t>::iterator& Iter,
     real points[], 
     real diff_vu[], 
     real diff_wu[], 
@@ -300,11 +300,11 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
     real u, 
     real s_denominator, 
     real s_numerator, 
-    std::vector<dolfin::uint>& missing, 
+    std::vector<dolfin::size_t>& missing, 
     MeshFunction<real>& vertex_s, 
     MeshFunction<real>& vertex_u, 
     MeshFunction<real>& vertex_l, 
-    std::map<dolfin::uint,EdgeVertex>& vertex_tree, 
+    std::map<dolfin::size_t,EdgeVertex>& vertex_tree, 
     Function& boolbc,
     Function& testsurface,
     MeshValues<size_t, Vertex, 1>& sub_domains_nodes_org, 
@@ -315,19 +315,19 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
   real wvalue = real(WALL_BOUNDARY);
   real wovalue = real(WALL_OUTFLOW_BOUNDARY);
 
-//  MeshFunction<dolfin::uint>* vertex_map_org = bmesh.data().meshFunction("vertex map");
-//  MeshFunction<dolfin::uint>* vertex_map = 0;
-//  MeshFunction<dolfin::uint>* cell_map_org_p = bmesh.data().meshFunction("cell map");
-//  MeshFunction<dolfin::uint>* cell_map_p = 0;
+//  MeshFunction<dolfin::size_t>* vertex_map_org = bmesh.data().meshFunction("vertex map");
+//  MeshFunction<dolfin::size_t>* vertex_map = 0;
+//  MeshFunction<dolfin::size_t>* cell_map_org_p = bmesh.data().meshFunction("cell map");
+//  MeshFunction<dolfin::size_t>* cell_map_p = 0;
   real l; 
-//  MeshFunction<dolfin::uint>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
+//  MeshFunction<dolfin::size_t>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
 
   BoundaryMesh ib;
   ib.init_local(mesh);
 //  vertex_map = ib.data().meshFunction("vertex map");   
   real value = 0.0;
-  uint number = 1;
-  uint gi = 0;
+  size_t number = 1;
+  size_t gi = 0;
   real backup_value = 0.0;
   IntersectionDetector detector(mesh_org);
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
@@ -353,7 +353,7 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
             for(int kk = -1; kk <= 1; kk++)
             {
               Point p(pref[0] + gmarg*ii, pref[1] + gmarg*jj, pref[2] + gmarg*kk);
-              Array<dolfin::uint> cells;  
+              Array<dolfin::size_t> cells;  
               detector.overlap(p, cells);
               if(!found)
               {
@@ -411,8 +411,8 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
 
 
 
-                      uint  diff_pv[DIM];
-                      uint diff_pw[DIM];
+                      size_t  diff_pv[DIM];
+                      size_t diff_pw[DIM];
                       Point pp, ppv, ppw;
                       int wzero = 0;
                       int vzero = 0;
@@ -506,27 +506,27 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
 }
 
 //-----------------------------------------------------------------------------
-void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains_nodes, 
-    MeshFunction<dolfin::uint>& sub_domains_facets, 
+void SurfaceDistribution::preparesurface(MeshFunction<dolfin::size_t>& sub_domains_nodes, 
+    MeshFunction<dolfin::size_t>& sub_domains_facets, 
     BoundaryMesh& bmesh, 
     Mesh& mesh, 
-    std::map<dolfin::uint, dolfin::uint >& receive_surface, 
+    std::map<dolfin::size_t, dolfin::size_t >& receive_surface, 
     Function& testsurface)
 {  
   MeshValues<size_t, Vertex, 1> cell_subdomains_marker(mesh, 0);
-//  MeshFunction<dolfin::uint> cell_subdomains_marker(mesh);
+//  MeshFunction<dolfin::size_t> cell_subdomains_marker(mesh);
 //  cell_subdomains_marker.init(mesh.topology().dim());
 //  cell_subdomains_marker = 0;
   // load the boundary marker for the sub domains: inflow, outflow, wall
-  std::map<dolfin::uint, dolfin::uint >::iterator ghost_surface_it;
+  std::map<dolfin::size_t, dolfin::size_t >::iterator ghost_surface_it;
   ghost_surface_it = receive_surface.begin();
   // convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
   if(bmesh.num_cells()){
-//    MeshFunction<dolfin::uint>* vertex_map = bmesh.data().meshFunction("vertex map");
-//    MeshFunction<dolfin::uint>* cell_map = bmesh.data().meshFunction("cell map");
+//    MeshFunction<dolfin::size_t>* vertex_map = bmesh.data().meshFunction("vertex map");
+//    MeshFunction<dolfin::size_t>* cell_map = bmesh.data().meshFunction("cell map");
     real value = 0.0;
-    uint number = 1;
-    uint gi=0;
+    size_t number = 1;
+    size_t gi=0;
 
     for (CellIterator facet(bmesh); !facet.end(); ++facet) {
       int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
@@ -568,7 +568,7 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
     std::vector<MeshFunction<double>* >& surf_mesh_funcs_old,
     std::vector<MeshFunction<double>* >& velo_mesh_funcs_old,
     double intervals[],
-    std::map<dolfin::uint,EdgeVertex>::iterator& MapIterator, 
+    std::map<dolfin::size_t,EdgeVertex>::iterator& MapIterator, 
     real surf_points[],
     real velopoints[],
     real diff_vu[], 
@@ -585,12 +585,12 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
   BoundaryMesh ib;
   ib.init_local(mesh);
   Cell c(mesh, 0);
-  uint local_dim = c.num_entities(0);
+  size_t local_dim = c.num_entities(0);
   real l = 0.0;
   real value = 0.0;
-  uint number = 1;
-  uint gi=0;
-//  MeshFunction<dolfin::uint>* vertex_map = ib.data().meshFunction("vertex map");  
+  size_t number = 1;
+  size_t gi=0;
+//  MeshFunction<dolfin::size_t>* vertex_map = ib.data().meshFunction("vertex map");  
   Point ppv, ppw, a; 
   for (int i = 0; i < NO_SAMPLES; ++i) {
 
@@ -675,33 +675,33 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
 
 }
 //-----------------------------------------------------------------------------
-void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, uint indices[]){
+void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, size_t indices[]){
 
 
   BoundaryMesh bm(mesh);
   Cell c(mesh, 0);
-  uint local_dim = c.num_entities(0);
+  size_t local_dim = c.num_entities(0);
 
   if(bm.num_cells()){
     real *XX_block = new real[(fform.dofMaps())[0].num_facet_dofs()]; 
-    uint *id  = new uint[(fform.dofMaps())[0].num_facet_dofs()];
-    uint *facet_dofs = new uint[(fform.dofMaps())[0].num_facet_dofs()];
-    uint *cell_dofs = new uint[local_dim];
+    size_t *id  = new size_t[(fform.dofMaps())[0].num_facet_dofs()];
+    size_t *facet_dofs = new size_t[(fform.dofMaps())[0].num_facet_dofs()];
+    size_t *cell_dofs = new size_t[local_dim];
 
-//    MeshFunction<dolfin::uint>* cell_map = bm.data().meshFunction("cell map");  
+//    MeshFunction<dolfin::size_t>* cell_map = bm.data().meshFunction("cell map");  
     for (CellIterator facet(bm); !facet.end(); ++facet) {
 //      Facet fc(mesh, cell_map->get((*facet).index()));//local index on the mesh
       Facet fc(mesh, bm.facet_index(*facet));
       Cell cell(mesh, fc.entities(mesh.topology().dim())[0]);
-      uint local_facet = cell.index(fc);      //local facet index 0,1,2,4 
+      size_t local_facet = cell.index(fc);      //local facet index 0,1,2,4 
       UFCCell ufc_cell(cell);
       ufc_cell.update(cell,mesh.distdata()); 
       (fform.dofMaps())[0].tabulate_dofs(cell_dofs, ufc_cell, cell.index());
       (fform.dofMaps())[0].tabulate_facet_dofs(facet_dofs, local_facet);
       int jj = 0;
-      for (uint i = 0; i < (fform.dofMaps())[0].num_facet_dofs(); i++)
+      for (size_t i = 0; i < (fform.dofMaps())[0].num_facet_dofs(); i++)
       {
-        uint dof = cell_dofs[facet_dofs[i]];
+        size_t dof = cell_dofs[facet_dofs[i]];
         XX_block[jj] = 1.0;
         id[jj++] = dof;
       }
@@ -722,32 +722,32 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
     Mesh& mesh, 
     BoundaryMesh& boundary_mesh, 
     real gmarg, 
-    std::vector<dolfin::uint>::iterator& Iter,
+    std::vector<dolfin::size_t>::iterator& Iter,
     Function& boolbc,
     Function& testsurface,
-    MeshFunction<dolfin::uint>& sub_domains_nodes_org,
+    MeshFunction<dolfin::size_t>& sub_domains_nodes_org,
     real& z_outflow_total)
 {
   real ivalue = real(INFLOW_BOUNDARY);
   real ovalue = real(OUTFLOW_BOUNDARY);
   real wvalue = real(WALL_BOUNDARY);
   real wovalue = real(WALL_OUTFLOW_BOUNDARY);
-//  MeshFunction<dolfin::uint>* vertex_map_org = bmesh.data().meshFunction("vertex map");
-//  MeshFunction<dolfin::uint>* vertex_map = 0;
-//  MeshFunction<dolfin::uint>* cell_map_org_p = bmesh.data().meshFunction("cell map");
-//  MeshFunction<dolfin::uint>* cell_map_p = 0;
+//  MeshFunction<dolfin::size_t>* vertex_map_org = bmesh.data().meshFunction("vertex map");
+//  MeshFunction<dolfin::size_t>* vertex_map = 0;
+//  MeshFunction<dolfin::size_t>* cell_map_org_p = bmesh.data().meshFunction("cell map");
+//  MeshFunction<dolfin::size_t>* cell_map_p = 0;
 
-//  MeshFunction<dolfin::uint>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
-//  MeshFunction<dolfin::uint> cell_map_inv;
+//  MeshFunction<dolfin::size_t>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
+//  MeshFunction<dolfin::size_t> cell_map_inv;
 
   BoundaryMesh ib;
   ib.init(mesh);
 //  vertex_map = ib.data().meshFunction("vertex map");   
   real value = 0.0;
-  uint number = 1;
-  uint gi=0;
-  dolfin::uint inflow_counter = 0;
-  dolfin::uint outflow_counter = 0;
+  size_t number = 1;
+  size_t gi=0;
+  dolfin::size_t inflow_counter = 0;
+  dolfin::size_t outflow_counter = 0;
 
   IntersectionDetector detector(mesh_org);
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex)
@@ -776,7 +776,7 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
             for(int kk = -1; kk <= 1; kk++)
             {
               Point p(pref[0] + gmarg*ii, pref[1] + gmarg*jj, pref[2] + gmarg*kk);
-              Array<dolfin::uint> cells;  
+              Array<dolfin::size_t> cells;  
               detector.overlap(p, cells);
               if(!found)
               {

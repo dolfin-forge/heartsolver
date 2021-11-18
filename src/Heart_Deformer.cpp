@@ -13,7 +13,7 @@
 #include <string>
 
 #include <dolfin/mesh/MeshFunction.h>
-#include <dolfin/mesh/Vertex.h>
+#include <dolfin/mesh/entities/Vertex.h>
 #include <dolfin/mesh/BoundaryMesh.h>
 
 
@@ -71,10 +71,10 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
 
   BoundaryMesh ib;
   ib.init_local(mesh);
-  MeshFunction<dolfin::uint>* vertex_map_boundary = ib.data().meshFunction("vertex map");;
+  MeshFunction<dolfin::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");;
   real value = 0.0;
-  uint number = 1;
-  uint gi=0;
+  size_t number = 1;
+  size_t gi=0;
   real vertexvalue = 0.0;
   int k =10;
   

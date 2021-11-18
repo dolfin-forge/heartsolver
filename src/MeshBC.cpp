@@ -119,12 +119,12 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
     }
     
     if(MPI::size() > 1) {
-      std::map<uint, uint> mapping;
+      std::map<size_t, size_t> mapping;
       for(CellIterator c(mesh); !c.end(); ++c) {
 	      ufc.cell.update(*c);
 	      (form.dofmaps())[0].tabulate_dofs(ufc.dofs[0], ufc.cell);
 	
-	      for(uint j = 0; j < (form.dofmaps())[0].local_dimension(); j++) 
+	      for(size_t j = 0; j < (form.dofmaps())[0].local_dimension(); j++) 
 	        off_proc_rows.insert(ufc.dofs[0][j]);
       }
       
@@ -133,32 +133,32 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 
     row_block = new real[A.size(0)];
     zero_block = new real[A.size(0)]; 
-    a1_indices_array = new uint[A.size(0)];
+    a1_indices_array = new size_t[A.size(0)];
   }    
   
   // Copy global stiffness matrix into temporary one
   *(As->instance()) =  A;
 
-  Array<uint> nodes;
-  uint gdim = mesh.geometry().dim();
-  uint cdim = mesh.type().num_vertices(mesh.topology().dim());
+  Array<size_t> nodes;
+  size_t gdim = mesh.geometry().dim();
+  size_t cdim = mesh.type().num_vertices(mesh.topology().dim());
 
   int d = mesh.topology().dim();
 
-  uint count = 0;    
+  size_t count = 0;    
   for (VertexIterator v(mesh); !v.end(); ++v) {
     if(meshf_vertices(*v))
     {
       
       Vertex vertex = *v;
       
-      uint node = vertex.index();     
+      size_t node = vertex.index();     
       if(!mesh.distdata()[0].is_ghost(node) || MPI::size() == 1) {
 
 	      Cell cell(mesh, (vertex.entities(d))[0]);
 	
-	      Array<uint> cvi = cell.entities(0);
-	      uint ci = 0;
+	      Array<size_t> cvi = cell.entities(0);
+	      size_t ci = 0;
 	      for(ci = 0; ci < cell.num_entities(0); ci++)
 	      if(cvi[ci] == node)
 	      break;
@@ -167,7 +167,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 	      (form.dofmaps())[0].tabulate_dofs(ufc.dofs[0], ufc.cell);
 	
 	
-	      for(uint i = 0; i < gdim; i++, ci+=cdim) 
+	      for(size_t i = 0; i < gdim; i++, ci+=cdim) 
 	        nodes.push_back(ufc.dofs[0][ci]); 
 	
 	      applyMeshBC((Matrix&) A, *As, (Vector&) b, mesh, node, nodes); 
@@ -191,7 +191,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 {
   // Create mesh function for sub domain markers on facets
   mesh.init(0);
-  sub_domains = new MeshFunction<uint>(mesh, 0);
+  sub_domains = new MeshFunction<size_t>(mesh, 0);
   sub_domains_local = true;
 
   // Mark everything as sub domain 1
@@ -203,7 +203,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 
 //-----------------------------------------------------------------------------
 void MeshBC::applyMeshBC(Matrix& A, Matrix& As, Vector& b, Mesh& mesh, 
-			 uint node, Array<uint>& nodes)
+			 size_t node, Array<size_t>& nodes)
 {
 
   int nsdim = mesh.topology().dim();
@@ -222,9 +222,9 @@ void MeshBC::applyMeshBC(Matrix& A, Matrix& As, Vector& b, Mesh& mesh,
   // define type of node, in 3D: 1 - surface; 2 - edge; 3 - corner; 
   //                      in 2D: 1 - surface; 2 - corner;
   
-  uint a1_ncols, a2_ncols, a3_ncols; 
+  size_t a1_ncols, a2_ncols, a3_ncols; 
   Array<real> a1, a2, a3;
-  Array<uint> a1_indices, a2_indices, a3_indices;
+  Array<size_t> a1_indices, a2_indices, a3_indices;
   a1_ncols = a2_ncols = a3_ncols = 0;
 
   A.getrow(nodes[0], a1_indices, a1); 
@@ -253,10 +253,10 @@ void MeshBC::applyMeshBC(Matrix& A, Matrix& As, Vector& b, Mesh& mesh,
 
   // Apply no-slip for the node on the corner  in 3D and 2D
   if (true) {
-    As.set(zero_block, 1, &nodes[0], static_cast<uint>(a1_ncols), a1_indices_array);
-    As.set(zero_block, 1, &nodes[1], static_cast<uint>(a1_ncols), a1_indices_array);
+    As.set(zero_block, 1, &nodes[0], static_cast<size_t>(a1_ncols), a1_indices_array);
+    As.set(zero_block, 1, &nodes[1], static_cast<size_t>(a1_ncols), a1_indices_array);
     if(nsdim == 3) 
-      As.set(zero_block, 1, &nodes[2], static_cast<uint>(a1_ncols), a1_indices_array);
+      As.set(zero_block, 1, &nodes[2], static_cast<size_t>(a1_ncols), a1_indices_array);
     
     Aset(As, nodes[0], nodes[0], 1.0);
     Aset(As, nodes[1], nodes[1], 1.0);

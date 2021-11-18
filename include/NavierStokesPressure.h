@@ -4283,7 +4283,7 @@ public:
   }
   
   /// Return array of coefficients
-  virtual const dolfin::Array<dolfin::Function*>& coefficients() const
+  virtual const std::vector<dolfin::Function*>& coefficients() const
   {
     return __coefficients;
   }
@@ -4294,7 +4294,7 @@ private:
   UFC_NavierStokesPressureBilinearForm __form;
 
   /// Array of coefficients
-  dolfin::Array<dolfin::Function*> __coefficients;
+  std::vector<dolfin::Function*> __coefficients;
 
 };
 
@@ -4314,7 +4314,7 @@ public:
   }
   
   /// Return array of coefficients
-  virtual const dolfin::Array<dolfin::Function*>& coefficients() const
+  virtual const std::vector<dolfin::Function*>& coefficients() const
   {
     return __coefficients;
   }
@@ -4325,7 +4325,7 @@ private:
   UFC_NavierStokesPressureLinearForm __form;
 
   /// Array of coefficients
-  dolfin::Array<dolfin::Function*> __coefficients;
+  std::vector<dolfin::Function*> __coefficients;
 
 };
 

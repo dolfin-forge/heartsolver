@@ -5,7 +5,7 @@
 #include <cstring>
 #include <unicorn_config.h>
 #include <EquiAffineMap.h>
-#include <MeshQuality.h>
+#include <dolfin/mesh/utilities/MeshQuality.h>
 #include <TimeDependentPDE.h>
 #include <Project.h>
 #include <dolfin/fem/UFC.h>

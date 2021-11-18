@@ -31,17 +31,17 @@ namespace dolfin {
             MBC_Function& bcf_mom_wall, 
             MBC_Function& bcf_mom_in,
             BoundaryMesh& boundary_mesh, 
-            MeshFunction<dolfin::uint>& sub_domains_nodes,
-            dolfin::uint& fix_point, 
-            dolfin::uint& fix_point_core,
+            MeshFunction<dolfin::size_t>& sub_domains_nodes,
+            dolfin::size_t& fix_point, 
+            dolfin::size_t& fix_point_core,
             Function& boolbc, 
             Function& testsurface, 
             real centrum[],
             Checkpoint& chkp,
             real& mass_flow_rate, 
-            MeshFunction<dolfin::uint>& sub_domains_facets, 
-            dolfin::uint& mitral_point, 
-            dolfin::uint& mitral_point_core, 
+            MeshFunction<dolfin::size_t>& sub_domains_facets, 
+            dolfin::size_t& mitral_point, 
+            dolfin::size_t& mitral_point_core, 
             real& phi, 
             real& theta,
             InflowProfile &inflow_profile, 
@@ -120,7 +120,7 @@ namespace dolfin {
         bool sys_dia_end;
         bool dia_sys_start;
         bool dia_sys_end;
-        MeshFunction<dolfin::uint> sub_domains_nodes_solver;
+        MeshFunction<dolfin::size_t> sub_domains_nodes_solver;
 
     };
   }

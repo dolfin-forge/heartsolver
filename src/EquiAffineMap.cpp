@@ -7,9 +7,9 @@
 // First added:  2005-05-17
 // Last changed: 2010-06-13
 
-#include <dolfin/mesh/Vertex.h>
-#include <dolfin/mesh/Cell.h>
-#include <dolfin/mesh/Edge.h>
+#include <dolfin/mesh/entities/Vertex.h>
+#include <dolfin/mesh/entities/Cell.h>
+#include <dolfin/mesh/entities/Edge.h>
 #include <dolfin/mesh/Face.h>
 #include "EquiAffineMap.h"
 
@@ -66,8 +66,8 @@ Point EquiAffineMap::map(real X, real Y, real Z) const
   P[0] = X; P[1] = Y; P[2] = Z;
 
   //  B.mult(P, p);
-  for (uint i = 0; i < 3; i ++) 
-    for (uint j = 0; j < 3; j++)
+  for (size_t i = 0; i < 3; i ++) 
+    for (size_t j = 0; j < 3; j++)
       p[i] += B[RM(i, j, 3)] * P[j];
 
   p[0] += p0[0]; p[1] += p0[1]; p[2] += p0[2];
@@ -82,8 +82,8 @@ Point EquiAffineMap::mapinv(real X, real Y, real Z) const
 
   p[0] = X - p0[0]; p[1] = Y - p0[1]; p[2] = Z - p0[2];
 
-  for (uint i = 0; i < 3; i ++) 
-    for (uint j = 0; j < 3; j++)
+  for (size_t i = 0; i < 3; i ++) 
+    for (size_t j = 0; j < 3; j++)
       p[i] += C[RM(i, j, 3)] * p[j];
 
   return Point(P[0], P[1], P[2]);

@@ -34,7 +34,7 @@ NodeNormal::NodeNormal(Mesh& mesh):mesh(mesh), normal(0),
   tau_1 = new MeshFunction<real>[mesh.topology().dim()];
   tau_2 = new MeshFunction<real>[mesh.topology().dim()];
 
-  for(uint i = 0; i < mesh.topology().dim(); i++) {
+  for(size_t i = 0; i < mesh.topology().dim(); i++) {
     normal[i].init(mesh, 0);
     tau[i].init(mesh, 0);
     tau_1[i].init(mesh, 0);
@@ -72,7 +72,7 @@ NodeNormal& NodeNormal::operator=(NodeNormal& node_normal)
   tau_1 = new MeshFunction<real>[mesh.topology().dim()];
   tau_2 = new MeshFunction<real>[mesh.topology().dim()];
   
-  for(uint i = 0; i < mesh.topology().dim(); i++) {
+  for(size_t i = 0; i < mesh.topology().dim(); i++) {
     normal[i].init(mesh, 0);
     tau[i].init(mesh, 0);
     tau_1[i].init(mesh, 0);
@@ -97,11 +97,11 @@ NodeNormal& NodeNormal::operator=(NodeNormal& node_normal)
 void NodeNormal::ComputeNormal(Mesh& mesh)
 {
   mesh.renumber();
-  uint rank = MPI::processNumber();
-  uint pe_size = MPI::numProcesses();
+  size_t rank = MPI::processNumber();
+  size_t pe_size = MPI::numProcesses();
   Array<real> *send_buff_type = new Array<real>[pe_size];
-  Array<uint> *send_buff_index = new Array<uint>[pe_size];
-  _map<uint, bool> used_shared;
+  Array<size_t> *send_buff_index = new Array<size_t>[pe_size];
+  _map<size_t, bool> used_shared;
 
   for(MeshSharedIterator s(mesh.distdata(), 0); !s.end(); ++s)
     used_shared[s.index()] = false;
@@ -110,8 +110,8 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
   
   // Iterate over all cells in the boundary mesh
   BoundaryMesh boundary(mesh);
-  MeshFunction<uint>* cell_map = boundary.data().meshFunction("cell map");
-  MeshFunction<uint>* vertex_map = boundary.data().meshFunction("vertex map");
+  MeshFunction<size_t>* cell_map = boundary.data().meshFunction("cell map");
+  MeshFunction<size_t>* vertex_map = boundary.data().meshFunction("vertex map");
   if(boundary.numCells() > 0) 
     Progress p_boundary("Assembling boundary contributions", boundary.numCells());
   
@@ -173,7 +173,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 	// Get cell to which facet belongs (pick first, there is only one)
 	Cell mesh_cell(mesh, mesh_facet.entities(mesh.topology().dim())[0]);	  
 	// Get local index of facet with respect to the cell                      
-	uint local_facet = mesh_cell.index(mesh_facet);
+	size_t local_facet = mesh_cell.index(mesh_facet);
 	
 	// Compute the lenght/area of the cell
 	real area = mesh_cell.volume();
@@ -195,7 +195,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 
       if(MPI::numProcesses() > 1)
 	if(mesh.distdata().is_shared(id, 0)) {
-	  uint glb_index = mesh.distdata().get_global(id, 0);
+	  size_t glb_index = mesh.distdata().get_global(id, 0);
 	  //	  sum_area += shared_area[glb_index];
 	  normal_vec[0] += shared_normal[shared_noffset[glb_index]];
 	  normal_vec[1] += shared_normal[shared_noffset[glb_index]+1];
@@ -380,7 +380,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 	used_shared[id] = true;
       }
       else{
-	uint owner =  mesh.distdata().get_owner(id, 0);
+	size_t owner =  mesh.distdata().get_owner(id, 0);
 	send_buff_type[ owner ].push_back( n_type );
 	for (int in = 0; in < nsdim; in++)
 	  send_buff_type[owner].push_back(normal_vec[in]);
@@ -415,7 +415,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 	  //	  tau_vec_arr[1 * N + l2vidx[id]] = tau_vec[1];
 	}
 	else {
-	  uint owner =  mesh.distdata().get_owner(id, 0);
+	  size_t owner =  mesh.distdata().get_owner(id, 0);
 	  send_buff_type[owner].push_back(tau_vec[0]);
 	  send_buff_type[owner].push_back(tau_vec[1]);
 	}
@@ -504,7 +504,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 	  }	  
 	}
 	else {
-	  uint owner =  mesh.distdata().get_owner(id, 0);
+	  size_t owner =  mesh.distdata().get_owner(id, 0);
 	  send_buff_type[owner].push_back(tau_vec_1[0]);
 	  send_buff_type[owner].push_back(tau_vec_1[1]);
 	  send_buff_type[owner].push_back(tau_vec_1[2]);
@@ -526,10 +526,10 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 
   if(MPI::numProcesses() > 1) {
     MPI_Status status;
-    uint src,dest;
+    size_t src,dest;
     int recv_count, recv_size, send_size, recv_count_data;
     recv_count_data = 0; // == 0
-    for(uint i=0; i<pe_size; i++){
+    for(size_t i=0; i<pe_size; i++){
       send_size = send_buff_index[i].size();
       MPI_Reduce(&send_size, &recv_count, 1, MPI_INT,
 		 MPI_SUM, i, dolfin::MPI::DOLFIN_COMM);
@@ -539,14 +539,14 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 		 MPI_SUM, i, dolfin::MPI::DOLFIN_COMM);
     }
     
-    uint n_tau = nsdim + nsdim;
+    size_t n_tau = nsdim + nsdim;
     if(nsdim == 3)
       n_tau = nsdim * 2 + nsdim;
-    uint *recv_index =  new uint[recv_count];
+    size_t *recv_index =  new size_t[recv_count];
     real *recv_type = new real[recv_count_data];
     
     
-    for(uint i=1; i<pe_size; i++){
+    for(size_t i=1; i<pe_size; i++){
       src = (rank - i + pe_size) % pe_size;
       dest = (rank + i) % pe_size;
       
@@ -559,13 +559,13 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 		   MPI_DOUBLE, src, 1, dolfin::MPI::DOLFIN_COMM, &status);
       MPI_Get_count(&status, MPI_DOUBLE, &recv_size);
       // Insert check if value assigned
-      uint idx = 0;
+      size_t idx = 0;
       for(int j = 0; j<recv_size; j += (n_tau +1)){
-	uint index = mesh.distdata().get_local(recv_index[idx], 0);
+	size_t index = mesh.distdata().get_local(recv_index[idx], 0);
 	if(!used_shared[index]) {
 	  node_type.set(index, (int) recv_type[j]);
 	  //	  node_vec_arr[l2vidx[index]] =  recv_type[j];
-	  uint offset = 0;
+	  size_t offset = 0;
 	  if(nsdim == 2) {
 	    error("nej");
 	    for (int in = 0; in < nsdim; in++){
@@ -592,7 +592,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
     delete[] recv_type;
   }
 
-  for(uint i=0; i<pe_size; i++){
+  for(size_t i=0; i<pe_size; i++){
     send_buff_type[i].clear();
     send_buff_index[i].clear();
   }
@@ -604,10 +604,10 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
   num_cells.clear();
   shared_normal.clear();
   
-  for (std::map<uint, Array<real> >::iterator it = normal_block.begin();
+  for (std::map<size_t, Array<real> >::iterator it = normal_block.begin();
        it != normal_block.end(); it++) 
     it->second.clear();
-  for (std::map<uint, Array<real> >::iterator it = shared_area_block.begin();
+  for (std::map<size_t, Array<real> >::iterator it = shared_area_block.begin();
        it != shared_area_block.end(); it++) 
     it->second.clear();
   
@@ -616,25 +616,25 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
   shared_area_block.clear();
 }
 //-----------------------------------------------------------------------------
-void NodeNormal::cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, uint nsdim, MeshFunction<uint> *vertex_map, MeshFunction<uint> *cell_map) 
+void NodeNormal::cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, size_t nsdim, MeshFunction<size_t> *vertex_map, MeshFunction<size_t> *cell_map) 
 {
   int rank = MPI::processNumber();
   int pe_size = MPI::numProcesses();
 
   // Send buff for global indices
-  Array<uint> send_buff_indices;
+  Array<size_t> send_buff_indices;
   // Send buff for area and normals contribution,
   // stored as area, normal(0..2),
   Array<real> send_buff;
   Array<real> send_buffn;
-  Array<uint> send_ni;
+  Array<size_t> send_ni;
   Array<real> send_area;
 
-  std::map<uint,bool> glb_boundary;
+  std::map<size_t,bool> glb_boundary;
 
   _offset = 0;
-  uint _noffset = 0;
-  uint area_offset = 0;
+  size_t _noffset = 0;
+  size_t area_offset = 0;
   real normal[3];
 
   // Computation of normals to the boundary vertices
@@ -656,7 +656,7 @@ void NodeNormal::cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, uint nsdi
 	num_cells[mesh.distdata().get_global(id, 0)] = Nrow;
       }
       int Ncol = 3;
-      for (uint i = 0; i < nsdim; i++)
+      for (size_t i = 0; i < nsdim; i++)
 	normal[i] = 0.0;
       
       for (CellIterator boundary_cell(*n); !boundary_cell.end(); ++boundary_cell)
@@ -668,7 +668,7 @@ void NodeNormal::cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, uint nsdi
 	  // Get cell to which facet belongs (pick first, there is only one)
 	  Cell mesh_cell(mesh, mesh_facet.entities(mesh.topology().dim())[0]);	  
 	  // Get local index of facet with respect to the cell                 
-	  uint local_facet = mesh_cell.index(mesh_facet);
+	  size_t local_facet = mesh_cell.index(mesh_facet);
 	  
 	  // Compute the lenght/area of the cell
 	  real area = mesh_cell.volume();
@@ -699,7 +699,7 @@ void NodeNormal::cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, uint nsdi
 	
 	// Init datastructures for shared data
 	shared_noffset[mesh.distdata().get_global(id, 0)] = _offset;
-	for(uint k=0; k< nsdim; k++)
+	for(size_t k=0; k< nsdim; k++)
 	  shared_normal.push_back(0.0);
 	_offset += nsdim;
 
@@ -713,7 +713,7 @@ void NodeNormal::cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, uint nsdi
 
   // Exchange values
   MPI_Status status;
-  uint src,dest;
+  size_t src,dest;
   int sh_count = send_buff_indices.size();
   int sh_count_data = send_buff.size();
   int sh_count_ndata = send_buffn.size();
@@ -731,11 +731,11 @@ void NodeNormal::cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, uint nsdi
 
   MPI_Allreduce(&sh_count_ndata, &recv_size_ndata, 
 		1,MPI_INT,MPI_MAX, dolfin::MPI::DOLFIN_COMM);
-  uint *recv_shared = new uint[ recv_size_sh];
+  size_t *recv_shared = new size_t[ recv_size_sh];
   real *recv_data = new real[ recv_size_data ];
   real *recv_ndata = new real[ recv_size_ndata ];
   real *recv_area = new real[ recv_size_area];
-  uint *recv_nidx = new uint[ 3* recv_size_sh ];
+  size_t *recv_nidx = new size_t[ 3* recv_size_sh ];
 
   for(int j=1; j < pe_size; j++){
     
@@ -763,10 +763,10 @@ void NodeNormal::cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, uint nsdi
 		 recv_nidx, 3*recv_size_sh, MPI_UNSIGNED, dest, 1,
 		 dolfin::MPI::DOLFIN_COMM, &status);
     
-    uint data_i = 0;
-    uint data_ni = 0;
+    size_t data_i = 0;
+    size_t data_ni = 0;
     for(int i=0; i<recv_count; i++) {
-      uint glb_index = recv_shared[i];
+      size_t glb_index = recv_shared[i];
       if(mesh.distdata().have_global(glb_index, 0) &&
 	 glb_boundary.count(glb_index) > 0 &&
 	 glb_boundary[glb_index]) {
@@ -777,12 +777,12 @@ void NodeNormal::cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, uint nsdi
 	  shared_normal[shared_noffset[glb_index]+2] += recv_data[data_i+2]; 
 	
 	num_cells[glb_index] += recv_nidx[ data_ni ];
-	uint noffset = recv_nidx[ data_ni + 1];	
-	for(uint k = 0; k < 3 * recv_nidx[data_ni]; k++) 
+	size_t noffset = recv_nidx[ data_ni + 1];	
+	for(size_t k = 0; k < 3 * recv_nidx[data_ni]; k++) 
 	  normal_block[ glb_index ].push_back( recv_ndata[ noffset++ ] );
 
-	uint aoffset = recv_nidx[ data_ni + 2];
-	for(uint k = 0; k < recv_nidx[ data_ni ]; k++)
+	size_t aoffset = recv_nidx[ data_ni + 2];
+	for(size_t k = 0; k < recv_nidx[ data_ni ]; k++)
 	  shared_area_block[glb_index].push_back( recv_area[ aoffset++ ]);
       }
       

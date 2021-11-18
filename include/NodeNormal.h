@@ -51,16 +51,16 @@ namespace dolfin
       
     private:
       
-      void cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, uint nsdim, 
-			     MeshFunction<uint> *vertex_map, 
-			     MeshFunction<uint> *cell_map);
+      void cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, size_t nsdim, 
+			     MeshFunction<size_t> *vertex_map, 
+			     MeshFunction<size_t> *cell_map);
       
-      std::map<uint, uint> shared_noffset;
-      std::map<uint, uint> num_cells;
+      std::map<size_t, size_t> shared_noffset;
+      std::map<size_t, size_t> num_cells;
       Array<real> shared_normal;    
-      std::map<uint, Array<real> > normal_block;
-      std::map<uint, Array<real> > shared_area_block;
-      uint _offset;
+      std::map<size_t, Array<real> > normal_block;
+      std::map<size_t, Array<real> > shared_area_block;
+      size_t _offset;
       
     };    
   }

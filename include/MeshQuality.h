@@ -15,7 +15,7 @@ namespace dolfin { namespace unicorn
     /// Constructor
     MeshQuality(Mesh& mesh);
 
-    bool isInverted(uint& first);
+    bool isInverted(size_t& first);
     real cellQuality(Cell& cell) const;
     real meanRatio(Cell& cell) const;
     void meshQuality();

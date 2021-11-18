@@ -31,7 +31,7 @@ namespace dolfin {
       
       Function* W;
       Form* form;
-      uint *mbc_indices; 
+      size_t *mbc_indices; 
       
     };
  }

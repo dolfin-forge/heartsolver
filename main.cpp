@@ -21,8 +21,8 @@
 #include <dolfin/mesh/Face.h>
 #include <dolfin/fem/DirichletBC.h>
 #include <dolfin/mesh/BoundaryMesh.h>
-#include <dolfin/mesh/Vertex.h>
-#include <dolfin/mesh/Cell.h>
+#include <dolfin/mesh/entities/Vertex.h>
+#include <dolfin/mesh/entities/Cell.h>
 #include <NodeNormal.h>
 #include <ErrorEstimate.h>
 #include <init.h>
@@ -60,9 +60,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   BoundaryMesh boundary_mesh;
   boundary_mesh.init(mesh);
   
-  MeshFunction<dolfin::uint> sub_domains_facets(mesh, 2);
+  MeshFunction<dolfin::size_t> sub_domains_facets(mesh, 2);
   sub_domains_facets=0;
-  MeshFunction<dolfin::uint> sub_domains_nodes(mesh, 0);
+  MeshFunction<dolfin::size_t> sub_domains_nodes(mesh, 0);
   sub_domains_nodes = 0;
   
   std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
@@ -70,8 +70,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   std::vector<MeshFunction<double>* > surf_mesh_funcs_dist_new;
   std::vector<MeshFunction<double>* > velo_mesh_funcs_dist_new;
   
-  dolfin::uint fix_point;
-  dolfin::uint fix_point_core;
+  dolfin::size_t fix_point;
+  dolfin::size_t fix_point_core;
 
   // Define time dependent opening of the mitral valve
   // TODO: update when the simulation is restarted from a checkpoint?
@@ -142,8 +142,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       mesh);
 
   //to measure 
-  dolfin::uint mitral_point;
-  dolfin::uint mitral_point_core;	
+  dolfin::size_t mitral_point;
+  dolfin::size_t mitral_point_core;	
 
   //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
   Function boolbc;
@@ -249,11 +249,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       int m = i+NO_SAMPLES;
       MeshFunction<double> movevertes(mesh, 0);
       real value = 0.0;
-      dolfin::uint number = 1;
-      dolfin::uint gi=0;
+      dolfin::size_t number = 1;
+      dolfin::size_t gi=0;
       BoundaryMesh ib;
       ib.init(mesh);
-      MeshFunction<dolfin::uint>* vertex_map_boundary = ib.data().meshFunction("vertex map");
+      MeshFunction<dolfin::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");
 
       for (int j = 0; j < DIM; ++j) {
         std::stringstream buf_osstr;
@@ -280,7 +280,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     boolbc.sync_ghosts();
 
     // Prepare mesh
-    MeshFunction<dolfin::uint> cell_subdomains_marker(mesh);
+    MeshFunction<dolfin::size_t> cell_subdomains_marker(mesh);
     cell_subdomains_marker.init(mesh.topology().dim());
     cell_subdomains_marker = 0;
     BoundaryMesh bmesh(mesh);
@@ -288,11 +288,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     // Convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
     if(bmesh.numCells())
     {
-      MeshFunction<dolfin::uint>* vertex_map = bmesh.data().meshFunction("vertex map");
-      MeshFunction<dolfin::uint>* cell_map = bmesh.data().meshFunction("cell map");
+      MeshFunction<dolfin::size_t>* vertex_map = bmesh.data().meshFunction("vertex map");
+      MeshFunction<dolfin::size_t>* cell_map = bmesh.data().meshFunction("cell map");
       real value = 0.0;
-      dolfin::uint number = 1;
-      dolfin::uint gi=0;
+      dolfin::size_t number = 1;
+      dolfin::size_t gi=0;
     
     for (CellIterator facet(bmesh); !facet.end(); ++facet) 
     {
@@ -329,7 +329,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // TODO: change order on if and else
   else{
 
-    MeshFunction<dolfin::uint> cellfunction(mesh, 2);
+    MeshFunction<dolfin::size_t> cellfunction(mesh, 2);
 
     SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
     
@@ -490,9 +490,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   }
 
   real value = 0.0;
-  uint number = 1;
-  uint gi=0;
-  uint gi_neighbor; 
+  size_t number = 1;
+  size_t gi=0;
+  size_t gi_neighbor; 
   real vertexvalue = 0.0;
   real vertexnumber = 0.0;
   for (int i = 0; i < NO_SAMPLES; ++i) {
@@ -502,7 +502,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     }
   }
 
-  MeshFunction<dolfin::uint> colors;
+  MeshFunction<dolfin::size_t> colors;
   colors.init(fake,fake.topology().dim());
   colors=dolfin::MPI::processNumber();
   double intervals[NO_SAMPLES];
@@ -723,7 +723,7 @@ int prepare_data()
     std::string line_lbl;
 
     bool comment = true;
-    uint counter = 0; 
+    size_t counter = 0; 
     std::getline(off, line_lbl);
 
     while (!off.eof())
