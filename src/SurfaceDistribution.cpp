@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <mpi.h>
 #include <dolfin/mesh/Mesh.h>
+//#include <dolfin/mesh/MeshValues.h>
 #include <dolfin/mesh/entities/Vertex.h>
 #include <dolfin/mesh/entities/Cell.h>
 #include <dolfin/mesh/entities/Facet.h>
@@ -161,6 +162,9 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   dolfin_set("Mesh read in serial", true);
   Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.xml"); 
   //MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); //TODO:
+  MeshValues<real, Cell> sub(mesh_surf);
+  File(UMU_DATA_DIR + "label.xml") >> sub;
+
   MeshValues<size_t, Vertex, 1> sub_domains_nodes_Org(mesh_surf, 0);
 //  MeshFunction<dolfin::size_t> sub_domains_nodes_Org(mesh_surf);
 //  sub_domains_nodes_Org.init(mesh_surf, 0);
