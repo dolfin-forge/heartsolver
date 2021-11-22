@@ -227,7 +227,7 @@ public:
   virtual ufc::finite_element* create_finite_element(std::size_t i) const;
 
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_dof_map(std::size_t i) const;
 
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(std::size_t i) const;

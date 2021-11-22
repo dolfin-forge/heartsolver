@@ -163,7 +163,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.xml"); 
   //MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); //TODO:
   MeshValues<real, Cell> sub(mesh_surf);
-  File(UMU_DATA_DIR + "label.xml") >> sub;
+  File(UMU_DATA_DIR + "label.bin") >> sub;
 
   MeshValues<size_t, Vertex, 1> sub_domains_nodes_Org(mesh_surf, 0);
 //  MeshFunction<dolfin::size_t> sub_domains_nodes_Org(mesh_surf);
@@ -273,9 +273,9 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
       delete[] recv_buff;
     }
   }
-  for (int i = 0; i < NO_SAMPLES; ++i)
+  for (int i = 0; i < NO_SAMPLES; ++i){
     intervals[i] = (sample_times[i+1] - sample_times[i])/1000.0; // now in seconds
-
+  }
   // calculate velocities (=derivatives) of the boundary nodes at the sample times
   for (int i = 0; i < NO_SAMPLES; ++i) {
     int m = i+NO_SAMPLES;
