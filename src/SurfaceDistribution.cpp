@@ -586,7 +586,7 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
 {
   //BoundaryMesh ib;
   //ib.init_local(mesh); TODO:
-  BoundaryMesh ib(mesh, "full")
+  BoundaryMesh ib(mesh, BoundaryMesh::Type::full);
   Cell c(mesh, 0);
   size_t local_dim = c.num_entities(0);
   real l = 0.0;
@@ -599,8 +599,8 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
 
     int m = i+NO_SAMPLES;
     for (int j = 0; j < DIM; ++j){
-      surf_mesh_funcs.push_back(new MeshValue<double>(mesh, 0));
-      velo_mesh_funcs.push_back(new MeshValue<double>(mesh, 0));
+      surf_mesh_funcs.push_back(new MeshValues<double>(mesh, 0));
+      velo_mesh_funcs.push_back(new MeshValues<double>(mesh, 0));
       *surf_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
       *velo_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
       for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
@@ -681,7 +681,7 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
 void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, size_t indices[]){
 
 
-  BoundaryMesh bm(mesh);
+  BoundaryMesh bm(mesh, BoundaryMesh::Type::exterior ); //TODO: exterior??
   Cell c(mesh, 0);
   size_t local_dim = c.num_entities(0);
 
