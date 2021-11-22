@@ -32,8 +32,8 @@ using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
 SurfaceDistribution::SurfaceDistribution(Mesh& mesh, 
-    std::vector<MeshFunction<double>*>& surf_mesh_funcs, 
-    std::vector<MeshFunction<double>*>& velo_mesh_funcs, 
+    std::vector<MeshValues<double>*>& surf_mesh_funcs, 
+    std::vector<MeshValues<double>*>& velo_mesh_funcs, 
     MeshFunction<dolfin::size_t>& sub_domains_facets,
     MeshFunction<dolfin::size_t>& sub_domains_nodes,
     dolfin::size_t& fix_point,
@@ -220,8 +220,8 @@ SurfaceDistribution::~SurfaceDistribution()
 
 //------------------------------------------------------------------------------------------------------------------------------------------
 void SurfaceDistribution::readsurface(Mesh& mesh, 
-    std::vector<MeshFunction<double>*>& surf_mesh_funcs, 
-    std::vector<MeshFunction<double>*>& velo_mesh_funcs, 
+    std::vector<MeshValues<double>*>& surf_mesh_funcs, 
+    std::vector<MeshValues<double>*>& velo_mesh_funcs, 
     double intervals[])
 {	// load surface meshes from dolfin files
 
@@ -572,10 +572,10 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::size_t>& sub_domai
 //-----------------------------------------------------------------------------
 void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh, 
     Mesh& mesh_org,
-    std::vector<MeshFunction<double>* >& surf_mesh_funcs, 
-    std::vector<MeshFunction<double>* >& velo_mesh_funcs,
-    std::vector<MeshFunction<double>* >& surf_mesh_funcs_old,
-    std::vector<MeshFunction<double>* >& velo_mesh_funcs_old,
+    std::vector<MeshValues<double>* >& surf_mesh_funcs, 
+    std::vector<MeshValues<double>* >& velo_mesh_funcs,
+    std::vector<MeshValues<double>* >& surf_mesh_funcs_old,
+    std::vector<MeshValues<double>* >& velo_mesh_funcs_old,
     double intervals[],
     std::map<dolfin::size_t,EdgeVertex>::iterator& MapIterator, 
     real surf_points[],
@@ -605,8 +605,8 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
 
     int m = i+NO_SAMPLES;
     for (int j = 0; j < DIM; ++j){
-      surf_mesh_funcs.push_back(new MeshFunction<double>(mesh, 0));
-      velo_mesh_funcs.push_back(new MeshFunction<double>(mesh, 0));
+      surf_mesh_funcs.push_back(new MeshValue<double>(mesh, 0));
+      velo_mesh_funcs.push_back(new MeshValue<double>(mesh, 0));
       *surf_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
       *velo_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
       for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
