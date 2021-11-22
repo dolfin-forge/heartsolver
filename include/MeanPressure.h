@@ -260,6 +260,7 @@ public:
   }
   
   /// Return std::vector of coefficients
+  //virtual const std::vector<dolfin::Function*>& coefficients() const TODO:
   virtual const std::vector<dolfin::Function*>& coefficients() const
   {
     return _coefficients;

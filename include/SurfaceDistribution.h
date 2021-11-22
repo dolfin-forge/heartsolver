@@ -44,8 +44,8 @@ namespace dolfin
     {
     public:
       SurfaceDistribution(Mesh& mesh, 
-			  std::vector<MeshFunction<double>*>& ,
-			  std::vector<MeshFunction<double>*>& ,
+			  std::vector<MeshValues<real, Vertex, 1>>& ,
+			  std::vector<MeshValues<real, Vertex, 1>>& ,
 			  MeshFunction<std::size_t>& ,
 			  MeshFunction<std::size_t>& ,
 			  std::size_t&,
@@ -63,8 +63,8 @@ namespace dolfin
 
       //Every core read in all surfaces
       void readsurface(Mesh&, 
-		       std::vector<MeshFunction<double>*>&, 
-		       std::vector<MeshFunction<double>*>& , 
+		       std::vector<MeshValues<real, Vertex, 1>>&, 
+		       std::vector<MeshValues<real, Vertex, 1>>&, 
 		       double*);
 
 
