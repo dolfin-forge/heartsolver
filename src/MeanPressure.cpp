@@ -560,20 +560,6 @@ bool UFC_MeanPressureFunctional_dof_map_0::needs_mesh_entities(unsigned int d) c
     return false;
 }
 
-/// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_MeanPressureFunctional_dof_map_0::init_mesh(const ufc::mesh& m)
-{
-    __global_dimension = m.num_entities[0];
-    return false;
-}
-
-/// Initialize dof map for given cell
-void UFC_MeanPressureFunctional_dof_map_0::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
-{
-    // Do nothing
-}
-
 /// Finish initialization of dof map for cells
 void UFC_MeanPressureFunctional_dof_map_0::init_cell_finalize()
 {
@@ -612,7 +598,6 @@ unsigned int UFC_MeanPressureFunctional_dof_map_0::num_entity_dofs(unsigned int 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_MeanPressureFunctional_dof_map_0::tabulate_dofs(unsigned int* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
