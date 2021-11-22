@@ -244,11 +244,11 @@ public:
 
 #include <dolfin/fem/Form.h>
 
-class MeanPressureFunctional : public dolfin
+class MeanPressureFunctional : public dolfin::Form
 {
 public:
 
-  MeanPressureFunctional(dolfin::Function& w0) : Form //TODO: dolfin::Form(mesh)
+  MeanPressureFunctional(dolfin::Function& w0) : dolfin::Form() //TODO: dolfin::Form(mesh)
   {
     _coefficients.push_back(&w0);
   }
