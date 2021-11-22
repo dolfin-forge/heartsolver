@@ -243,7 +243,11 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       if(dolfin::MPI::rank() == 0)
       {
-        surf_mesh_funcs.push_back(new MeshFunction<double>(mesh, surf_file_name));
+        MeshValues<real, Cell> mesh_fun(mesh);
+        File(surf_file_name) >> mesh_fun;
+        // surf_mesh_funcs.push_back(new MeshFunction<double>(mesh, surf_file_name)); TODO:
+        surf_mesh_funcs.push_back(mesh_fun));
+
         int counter  = 0;
 
         for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
@@ -327,7 +331,7 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
   real l; 
 //  MeshFunction<dolfin::size_t>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
 
-  BoundaryMesh ib;
+  BoundaryMesh ib(mesh,BoundaryMesh::Type::full ); //TODO:
   ib.init_local(mesh);
 //  vertex_map = ib.data().meshFunction("vertex map");   
   real value = 0.0;
