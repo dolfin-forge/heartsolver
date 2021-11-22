@@ -332,7 +332,7 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
 //  MeshFunction<dolfin::size_t>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
 
   BoundaryMesh ib(mesh,BoundaryMesh::Type::full ); //TODO:
-  ib.init_local(mesh);
+// ib.init_local(mesh);
 //  vertex_map = ib.data().meshFunction("vertex map");   
   real value = 0.0;
   size_t number = 1;
@@ -565,10 +565,10 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::size_t>& sub_domai
 //-----------------------------------------------------------------------------
 void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh, 
     Mesh& mesh_org,
-    std::vector<MeshValues<double>* >& surf_mesh_funcs, 
-    std::vector<MeshValues<double>* >& velo_mesh_funcs,
-    std::vector<MeshValues<double>* >& surf_mesh_funcs_old,
-    std::vector<MeshValues<double>* >& velo_mesh_funcs_old,
+    std::vector<MeshFunction<double>* >& surf_mesh_funcs, 
+    std::vector<MeshFunction<double>* >& velo_mesh_funcs,
+    std::vector<MeshFunction<double>* >& surf_mesh_funcs_old,
+    std::vector<MeshFunction<double>* >& velo_mesh_funcs_old,
     double intervals[],
     std::map<dolfin::size_t,EdgeVertex>::iterator& MapIterator, 
     real surf_points[],
