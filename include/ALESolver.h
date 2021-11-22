@@ -40,16 +40,16 @@ namespace dolfin {
             MBC_Function& bcf_mom_wall, 
             MBC_Function& bcf_mom_in, 
             BoundaryMesh& boundary_mesh,
-            dolfin::size_t& fix_point,
-            dolfin::size_t& , 
+            std::size_t& fix_point,
+            std::size_t& , 
             Function& ,
             Function&,
             real*,
             Checkpoint& chkp,
             real& mass_flow_rate, 
-            MeshFunction<dolfin::size_t>& sub_domains_facets, 
-            dolfin::size_t& mitral_point, 
-            dolfin::size_t& mitral_point_core, 
+            MeshFunction<std::size_t>& sub_domains_facets, 
+            std::size_t& mitral_point, 
+            std::size_t& mitral_point_core, 
             real&, 
             real&,
             InflowProfile &inflow_profile);
@@ -81,7 +81,7 @@ namespace dolfin {
         //Defining the dofs map according the forms
         void definedofs(Form& );
         //Computing alpha for marking the domains for different boundary conditions
-        void computeAlpha(MeshFunction<dolfin::size_t>& );
+        void computeAlpha(MeshFunction<std::size_t>& );
         //Computing the time derivative
         void ComputeTimeDerivative(Mesh& mesh, Function& w, Function& w0, real k, Function& dtw);
         //Saving the coordinates for communicatin in parallel
@@ -209,7 +209,7 @@ namespace dolfin {
         NodeNormal node_normal; // TODO: constructor NodeNormal(mesh)
         Mesh_Deformer& mesh_deformer;
         Checkpoint& chkp;
-        std::map<dolfin::size_t, std::vector<dolfin::size_t> > send_ghost;
+        std::map<std::size_t, std::vector<std::size_t> > send_ghost;
         std::vector<Function*> testmesh;
         std::vector<Function *>func;
         std::vector<Vector *> vec;
@@ -237,7 +237,7 @@ namespace dolfin {
         real* mass_flow_rate;
         real* phi; 
         real* theta;
-        MeshFunction<dolfin::size_t> sub_domains_facets_ale;
+        MeshFunction<std::size_t> sub_domains_facets_ale;
         real area;
         real qual_min;
         int no_samples;

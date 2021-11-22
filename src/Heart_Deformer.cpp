@@ -71,7 +71,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
 
   BoundaryMesh ib;
   ib.init_local(mesh);
-  MeshFunction<dolfin::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");;
+  MeshFunction<std::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");;
   real value = 0.0;
   size_t number = 1;
   size_t gi=0;

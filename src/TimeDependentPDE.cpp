@@ -95,7 +95,7 @@ TimeDependentPDE::~TimeDependentPDE()
   free();
 }
 //-----------------------------------------------------------------------------
-dolfin::size_t TimeDependentPDE::solve(Function& U, Function& U0)
+std::size_t TimeDependentPDE::solve(Function& U, Function& U0)
 {
   dolfin_assert(_a);
   dolfin_assert(_Lf);

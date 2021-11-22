@@ -27,7 +27,7 @@ namespace dolfin {
       
       
     private:
-      std::map<dolfin::size_t,std::vector<dolfin::size_t> >::iterator ghost_iterator;
+      std::map<std::size_t,std::vector<std::size_t> >::iterator ghost_iterator;
       double intervals[NO_SAMPLES]; 
       std::vector<MeshFunction<double>*> surf_mesh_funcs;
       std::vector<MeshFunction<double>*> velo_mesh_funcs;

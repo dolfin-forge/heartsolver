@@ -30,9 +30,9 @@ namespace dolfin
     /// This class implements distribution of the surface mesh. 
     
     typedef struct{
-      dolfin::size_t v1;
-      dolfin::size_t v2;
-      dolfin::size_t v3;
+      std::size_t v1;
+      std::size_t v2;
+      std::size_t v3;
     } EdgeVertex;
     
     typedef struct{
@@ -46,16 +46,16 @@ namespace dolfin
       SurfaceDistribution(Mesh& mesh, 
 			  std::vector<MeshFunction<double>*>& ,
 			  std::vector<MeshFunction<double>*>& ,
-			  MeshFunction<dolfin::size_t>& ,
-			  MeshFunction<dolfin::size_t>& ,
-			  dolfin::size_t&,
-			  dolfin::size_t&,
+			  MeshFunction<std::size_t>& ,
+			  MeshFunction<std::size_t>& ,
+			  std::size_t&,
+			  std::size_t&,
 			  Function& boolbc, 
 			  Form& fform, 
 			  Function&,
 			  real* , 
-			  dolfin::size_t& , 
-			  dolfin::size_t&,
+			  std::size_t& , 
+			  std::size_t&,
 			  Function&, 
 			  real);
 
@@ -74,7 +74,7 @@ namespace dolfin
 				Mesh&, 
 				BoundaryMesh& ,
 				real,				
-				std::vector<dolfin::size_t>::iterator& ,
+				std::vector<std::size_t>::iterator& ,
 				real*, 
 				real* , 
 				real* , 
@@ -82,11 +82,11 @@ namespace dolfin
 				real , 
 				real, 
 				real , 
-				std::vector<dolfin::size_t>& , 
+				std::vector<std::size_t>& , 
 				MeshFunction<real>& , 
 				MeshFunction<real>&, 
 				MeshFunction<real>&, 
-				std::map<dolfin::size_t,EdgeVertex>&, 
+				std::map<std::size_t,EdgeVertex>&, 
 				Function&,
 				Function&,
 				MeshValues<size_t, dolfin::Vertex, 1>&,
@@ -97,18 +97,18 @@ namespace dolfin
 		       Mesh&, 
 		       BoundaryMesh& ,
 		       real,				
-		       std::vector<dolfin::size_t>::iterator& ,
+		       std::vector<std::size_t>::iterator& ,
 		       Function&,
 		       Function&,
-		       MeshFunction<dolfin::size_t>& , //changed
+		       MeshFunction<std::size_t>& , //changed
 		       real& z_outflow_apex);
       
       //The information of surface meshes attached to vertices are converted to information attached to surface elements
-      void preparesurface(MeshFunction<dolfin::size_t>&,
-			  MeshFunction<dolfin::size_t>& , 
+      void preparesurface(MeshFunction<std::size_t>&,
+			  MeshFunction<std::size_t>& , 
 			  BoundaryMesh& , 
 			  Mesh&, 
-			  std::map<dolfin::size_t, dolfin::size_t >&,
+			  std::map<std::size_t, std::size_t >&,
 			  Function&);
 
       //Define new surface and velocity functions
@@ -119,7 +119,7 @@ namespace dolfin
 				  std::vector<MeshFunction<double>*>& , 
 				  std::vector<MeshFunction<double>*>& ,
 				  double* ,
-				  std::map<dolfin::size_t,EdgeVertex>::iterator& , 
+				  std::map<std::size_t,EdgeVertex>::iterator& , 
 				  real* ,
 				  real* ,
 				  real* , 
@@ -145,14 +145,14 @@ namespace dolfin
       std::vector<MeshFunction<double>*> surf_mesh_funcs_old;
       std::vector<MeshFunction<double>*> velo_mesh_funcs_old;
            
-      std::map<dolfin::size_t,EdgeVertex> vertex_tree; //saves vertex as key and vertices on original facet are attached
-      std::map<dolfin::size_t,EdgeVertex>::iterator MapIterator;
-      std::vector<dolfin::size_t>::iterator Iter;
+      std::map<std::size_t,EdgeVertex> vertex_tree; //saves vertex as key and vertices on original facet are attached
+      std::map<std::size_t,EdgeVertex>::iterator MapIterator;
+      std::vector<std::size_t>::iterator Iter;
       
-      std::vector<dolfin::size_t> missing;
-      std::vector<dolfin::size_t>::iterator itmissing;
-      std::map<dolfin::size_t, std::vector<dolfin::size_t> > send_to_owner;
-      std::map<dolfin::size_t, dolfin::size_t > receive_surface;
+      std::vector<std::size_t> missing;
+      std::vector<std::size_t>::iterator itmissing;
+      std::map<std::size_t, std::vector<std::size_t> > send_to_owner;
+      std::map<std::size_t, std::size_t > receive_surface;
             
       real points[DIM*DIM];
       real diff_vu[DIM], diff_wu[DIM];

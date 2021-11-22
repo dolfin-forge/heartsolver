@@ -36,16 +36,16 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     MBC_Function& bcf_mom_wall, 
     MBC_Function& bcf_mom_in, 
     BoundaryMesh& boundary_mesh,
-    dolfin::size_t& fix_point, 
-    dolfin::size_t& fix_point_core,
+    std::size_t& fix_point, 
+    std::size_t& fix_point_core,
     Function& boolbc,
     Function& testsurface,
     real centrum[],
     Checkpoint& chkp,
     real& mass_flow_rate,
-    MeshFunction<dolfin::size_t>& sub_domains_facets, 
-    dolfin::size_t& mitral_point, 
-    dolfin::size_t& mitral_point_core, 
+    MeshFunction<std::size_t>& sub_domains_facets, 
+    std::size_t& mitral_point, 
+    std::size_t& mitral_point_core, 
     real& phi, 
     real& theta, 
     InflowProfile &inflow_profile) :
@@ -372,7 +372,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         //check
         BoundaryMesh ib;
         ib.init_local(mesh);
-        MeshFunction<dolfin::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
+        MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
         real value = 0.0;
         size_t number = 1;
         size_t gi=0;
@@ -682,7 +682,7 @@ void ALESolver::deform(Function& XX)
   boundary_vertices = false;
   BoundaryMesh ib;
   ib.init_local(mesh());
-  MeshFunction<dolfin::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
+  MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
   real value = 0.0;
   size_t number = 1;
   size_t gi=0;
@@ -990,7 +990,7 @@ void ALESolver::preparestep()
   real vol_core = 0.0;
   total_area = 0.0;
   BoundaryMesh bmesh(mesh());
-  MeshFunction<dolfin::size_t>* cell_map_bm = bmesh.data().meshFunction("cell map");
+  MeshFunction<std::size_t>* cell_map_bm = bmesh.data().meshFunction("cell map");
   
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
     vol_core += cell->volume();
@@ -1317,7 +1317,7 @@ void ALESolver::definedofs(Form& form){
   }
 }
 // //-----------------------------------------------------------------------------
-// void ALESolver::computeAlpha(MeshFunction<dolfin::size_t>& sub_domains_nodes){
+// void ALESolver::computeAlpha(MeshFunction<std::size_t>& sub_domains_nodes){
 //   BoundaryMesh boundary_mesh_alpha;
 //   boundary_mesh_alpha.init(mesh());
 //   alpha.vector().zero(); 
@@ -1331,8 +1331,8 @@ void ALESolver::definedofs(Form& form){
 //     real value = 0.0;
 //     size_t number = 1;
 //     size_t gi=0;
-//     MeshFunction<dolfin::size_t>* cell_map_alpha = boundary_mesh_alpha.data().meshFunction("cell map");
-//     MeshFunction<dolfin::size_t>* vertex_map_alpha = boundary_mesh_alpha.data().meshFunction("vertex map");
+//     MeshFunction<std::size_t>* cell_map_alpha = boundary_mesh_alpha.data().meshFunction("cell map");
+//     MeshFunction<std::size_t>* vertex_map_alpha = boundary_mesh_alpha.data().meshFunction("vertex map");
 
 //     real *alpha_block= new real[mesh().numCells()];
 //     memset(alpha_block, 0.0, mesh().numCells()*sizeof(real));
@@ -1476,7 +1476,7 @@ void ALESolver::computeInflowCenter(real inflow_center[3])
   BoundaryMesh bmesh(mesh());
   message("ALESolver::computeInflowCenter");
  
-  MeshFunction<dolfin::size_t>* cell_map_bmesh = bmesh.data().meshFunction("cell map");
+  MeshFunction<std::size_t>* cell_map_bmesh = bmesh.data().meshFunction("cell map");
 
   message("ALESolver::computeInflowCenter");
 
@@ -1539,7 +1539,7 @@ void ALESolver::savecoordinates(Mesh& mesh, std::vector<Function*>& testmesh){
 void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], size_t& normal_index, real& total_outflow){
   BoundaryMesh ib;
   ib.init_local(mesh);
-  MeshFunction<dolfin::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
+  MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
   real value = 0.0;
   real bvalue = 0.0;
   size_t number = 1;
