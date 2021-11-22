@@ -57,10 +57,10 @@ enum { UNCHECKED = -2, NO_CHANGE = -1, ISO_PHASE = 0, CONTRACTION_PHASE = 1, EXP
 **************************/
 const int NO_SAMPLES = 25;
 const double sample_times[NO_SAMPLES+1] = {0 ,33.2 ,66.4 ,99.6 ,132.8 ,166 ,199.2 ,232.4 ,265.6 ,298.8 ,332 ,365.2 ,398.4 ,431.6 ,464.8 ,498 ,531.2 ,564.4 ,597.6 ,630.9 ,664.1 ,697.3 ,730.5 ,763.7 ,796.9 ,830.1};
-const unsigned int index_systole_start    = 1; // should be 1, but since the MV
+const std::size_t index_systole_start    = 1; // should be 1, but since the MV
 // matlab script can not handle a split diastole, temporary set to 0
-const unsigned int index_systole_end      = 12;
-const unsigned int index_diastole_start   = 12;
+const std::size_t index_systole_end      = 12;
+const std::size_t index_diastole_start   = 12;
 
 // TODO: temporary initialize here with iso_sys_dia[1] = leaflet_motion.h::time_Es
 // could initialize time_Es etc in this file instead

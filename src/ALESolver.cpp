@@ -550,7 +550,7 @@ void ALESolver::save(Function& U, real t)
         if(value > WALL_BOUNDARY && value < INFLOW_BOUNDARY && check_used){
           {
             used_vertex.set(vertex, false);
-            for(unsigned int i = 0; i < nsd; i++)
+            for(std::size_t i = 0; i < nsd; i++)
             {
               mean = mean+sqr(XX_block[i * local_dim + j]);
             }
@@ -719,7 +719,7 @@ void ALESolver::deform(Function& XX)
 
       if(!boundary_vertices.get(vertex))
       {
-        for(unsigned int i = 0; i < d; i++)
+        for(std::size_t i = 0; i < d; i++)
         {
           geometry.x(vertex.index(), i) = XX_block[i * local_dim + j];
         }

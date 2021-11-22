@@ -24,25 +24,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_0_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0_0::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0_0::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0_0::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0_0::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0_0::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0_0::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -80,7 +80,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis(unsigned in
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -124,8 +124,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_all(double*
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -160,28 +160,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -201,29 +201,29 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -276,7 +276,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -284,7 +284,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -310,9 +310,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -321,7 +321,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -332,7 +332,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -341,7 +341,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_basis_derivatives
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_0_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -401,13 +401,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_0::interpolate_vertex_values(
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0_0::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0_0::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_0_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_0_0::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_finite_element_0_0();
 }
@@ -438,25 +438,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_0_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0_1::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0_1::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0_1::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0_1::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0_1::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0_1::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -494,7 +494,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis(unsigned in
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -538,8 +538,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_all(double*
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -574,28 +574,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -615,29 +615,29 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -690,7 +690,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -698,7 +698,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -724,9 +724,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -735,7 +735,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -746,7 +746,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -755,7 +755,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_basis_derivatives
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_0_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -815,13 +815,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_0_1::interpolate_vertex_values(
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0_1::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0_1::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_0_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_0_1::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_finite_element_0_1();
 }
@@ -852,25 +852,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0::space_dimension() const
 {
     return 6;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0::value_rank() const
 {
     return 1;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0::value_dimension(std::size_t i) const
 {
     return 2;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -911,7 +911,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis(unsigned int 
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -949,7 +949,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis(unsigned int 
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -995,8 +995,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -1031,28 +1031,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -1072,31 +1072,31 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 2*num_derivatives; j++)
+    for (std::size_t j = 0; j < 2*num_derivatives; j++)
       values[j] = 0;
     
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -1149,7 +1149,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -1157,7 +1157,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -1183,9 +1183,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[row] += transform[row][col]*derivatives[col];
         }
@@ -1194,7 +1194,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -1207,7 +1207,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -1260,7 +1260,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -1268,7 +1268,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -1294,9 +1294,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -1305,7 +1305,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -1318,7 +1318,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -1327,7 +1327,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -1391,13 +1391,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_0::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_0::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_0::num_sub_elements() const
 {
     return 2;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_0::create_sub_element(std::size_t i) const
 {
     switch ( i )
     {
@@ -1437,25 +1437,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_1_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1_0::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1_0::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1_0::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1_0::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1_0::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1_0::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -1493,7 +1493,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis(unsigned in
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -1537,8 +1537,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_all(double*
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -1573,28 +1573,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -1614,29 +1614,29 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -1689,7 +1689,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -1697,7 +1697,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -1723,9 +1723,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -1734,7 +1734,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -1745,7 +1745,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -1754,7 +1754,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_basis_derivatives
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_1_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -1814,13 +1814,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_0::interpolate_vertex_values(
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1_0::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1_0::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_1_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_1_0::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_finite_element_1_0();
 }
@@ -1851,25 +1851,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_1_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1_1::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1_1::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1_1::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1_1::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1_1::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1_1::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -1907,7 +1907,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis(unsigned in
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -1951,8 +1951,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_all(double*
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -1987,28 +1987,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -2028,29 +2028,29 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -2103,7 +2103,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -2111,7 +2111,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -2137,9 +2137,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -2148,7 +2148,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -2159,7 +2159,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -2168,7 +2168,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_basis_derivatives
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_1_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -2228,13 +2228,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_1_1::interpolate_vertex_values(
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1_1::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1_1::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_1_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_1_1::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_finite_element_1_1();
 }
@@ -2265,25 +2265,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1::space_dimension() const
 {
     return 6;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1::value_rank() const
 {
     return 1;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1::value_dimension(std::size_t i) const
 {
     return 2;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -2324,7 +2324,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis(unsigned int 
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -2362,7 +2362,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis(unsigned int 
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -2408,8 +2408,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -2444,28 +2444,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -2485,31 +2485,31 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 2*num_derivatives; j++)
+    for (std::size_t j = 0; j < 2*num_derivatives; j++)
       values[j] = 0;
     
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -2562,7 +2562,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -2570,7 +2570,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -2596,9 +2596,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[row] += transform[row][col]*derivatives[col];
         }
@@ -2607,7 +2607,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -2620,7 +2620,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -2673,7 +2673,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -2681,7 +2681,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -2707,9 +2707,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -2718,7 +2718,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -2731,7 +2731,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -2740,7 +2740,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -2804,13 +2804,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_1::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_1::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_1::num_sub_elements() const
 {
     return 2;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_1::create_sub_element(std::size_t i) const
 {
     switch ( i )
     {
@@ -2850,25 +2850,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_2::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_2::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_2::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_2::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_2::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_2::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_2::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -2906,7 +2906,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -2940,8 +2940,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -2976,28 +2976,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -3017,29 +3017,29 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -3076,13 +3076,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -3102,9 +3102,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -3113,7 +3113,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -3124,7 +3124,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -3133,7 +3133,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_2::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -3193,13 +3193,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_2::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_2::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_2::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_2::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_2::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_finite_element_2();
 }
@@ -3230,25 +3230,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_3::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_3::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_3::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_3::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_3::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_3::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_3::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -3286,7 +3286,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -3320,8 +3320,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -3356,28 +3356,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -3397,29 +3397,29 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -3456,13 +3456,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -3482,9 +3482,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -3493,7 +3493,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -3504,7 +3504,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -3513,7 +3513,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_3::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -3573,13 +3573,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_3::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_3::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_3::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_3::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_3::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_finite_element_3();
 }
@@ -3610,25 +3610,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_4::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_4::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_4::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_4::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_4::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_4::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_4::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -3666,7 +3666,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -3700,8 +3700,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -3736,28 +3736,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -3777,29 +3777,29 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -3836,13 +3836,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -3862,9 +3862,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -3873,7 +3873,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -3884,7 +3884,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -3893,7 +3893,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_4::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -3953,13 +3953,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_4::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_4::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_4::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_4::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_4::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_finite_element_4();
 }
@@ -3990,25 +3990,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_5::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_5::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_5::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_5::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_5::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_5::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_5::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -4046,7 +4046,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -4080,8 +4080,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -4116,28 +4116,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -4157,29 +4157,29 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -4216,13 +4216,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -4242,9 +4242,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -4253,7 +4253,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -4264,7 +4264,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -4273,7 +4273,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_5::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -4333,13 +4333,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_5::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_5::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_5::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_5::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_5::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_finite_element_5();
 }
@@ -4370,25 +4370,25 @@ ufc::shape UFC_Elasticity2DBilinearForm_finite_element_6::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_6::space_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_6::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_6::value_rank() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_6::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_6::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_6::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -4426,7 +4426,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -4460,8 +4460,8 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -4496,28 +4496,28 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -4537,29 +4537,29 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -4596,13 +4596,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -4622,9 +4622,9 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -4633,7 +4633,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -4644,7 +4644,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -4653,7 +4653,7 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DBilinearForm_finite_element_6::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -4713,13 +4713,13 @@ void UFC_Elasticity2DBilinearForm_finite_element_6::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_finite_element_6::num_sub_elements() const
+std::size_t UFC_Elasticity2DBilinearForm_finite_element_6::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_6::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_6::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_finite_element_6();
 }
@@ -4743,7 +4743,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_0_0::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_0_0::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_0_0::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -4781,37 +4781,37 @@ void UFC_Elasticity2DBilinearForm_dof_map_0_0::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_0::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_0::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_0::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_0::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_0::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_0::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_0::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_0::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_0::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_0::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_0_0::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_0_0::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -4821,8 +4821,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_0_0::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_0_0::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_0_0::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -4842,8 +4842,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_0_0::tabulate_facet_dofs(unsigned int*
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_0_0::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_0_0::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -4862,13 +4862,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_0_0::tabulate_coordinates(double** coo
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_0::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_0::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_0_0::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_0_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_0_0();
 }
@@ -4893,7 +4893,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_0_1::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_0_1::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_0_1::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -4931,37 +4931,37 @@ void UFC_Elasticity2DBilinearForm_dof_map_0_1::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_1::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_1::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_1::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_1::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_1::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_1::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_1::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_1::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_1::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_1::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_0_1::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_0_1::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -4971,8 +4971,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_0_1::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_0_1::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_0_1::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -4992,8 +4992,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_0_1::tabulate_facet_dofs(unsigned int*
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_0_1::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_0_1::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -5012,13 +5012,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_0_1::tabulate_coordinates(double** coo
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0_1::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_1::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_0_1::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_0_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_0_1();
 }
@@ -5043,7 +5043,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_0::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_0::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_0::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -5081,52 +5081,52 @@ void UFC_Elasticity2DBilinearForm_dof_map_0::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0::local_dimension() const
 {
     return 6;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0::num_facet_dofs() const
 {
     return 4;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_0::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_0::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    unsigned int offset = m.num_entities[0];
+    std::size_t offset = m.num_entities[0];
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_0::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_0::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -5152,8 +5152,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_0::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_0::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_0::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -5178,13 +5178,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_0::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_0::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_0::num_sub_dof_maps() const
 {
     return 2;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_0::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_0::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -5218,7 +5218,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_1_0::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_1_0::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_1_0::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -5256,37 +5256,37 @@ void UFC_Elasticity2DBilinearForm_dof_map_1_0::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_0::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_0::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_0::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_0::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_0::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_0::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_0::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_0::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_0::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_0::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_1_0::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_1_0::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -5296,8 +5296,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_1_0::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_1_0::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_1_0::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -5317,8 +5317,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_1_0::tabulate_facet_dofs(unsigned int*
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_1_0::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_1_0::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -5337,13 +5337,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_1_0::tabulate_coordinates(double** coo
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_0::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_0::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_1_0::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_1_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_1_0();
 }
@@ -5368,7 +5368,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_1_1::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_1_1::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_1_1::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -5406,37 +5406,37 @@ void UFC_Elasticity2DBilinearForm_dof_map_1_1::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_1::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_1::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_1::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_1::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_1::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_1::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_1::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_1::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_1::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_1::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_1_1::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_1_1::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -5446,8 +5446,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_1_1::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_1_1::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_1_1::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -5467,8 +5467,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_1_1::tabulate_facet_dofs(unsigned int*
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_1_1::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_1_1::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -5487,13 +5487,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_1_1::tabulate_coordinates(double** coo
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1_1::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_1::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_1_1::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_1_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_1_1();
 }
@@ -5518,7 +5518,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_1::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_1::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_1::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -5556,52 +5556,52 @@ void UFC_Elasticity2DBilinearForm_dof_map_1::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1::local_dimension() const
 {
     return 6;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1::num_facet_dofs() const
 {
     return 4;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_1::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_1::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    unsigned int offset = m.num_entities[0];
+    std::size_t offset = m.num_entities[0];
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_1::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_1::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -5627,8 +5627,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_1::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_1::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_1::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -5653,13 +5653,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_1::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_1::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_1::num_sub_dof_maps() const
 {
     return 2;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_1::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_1::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -5693,7 +5693,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_2::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_2::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_2::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -5731,37 +5731,37 @@ void UFC_Elasticity2DBilinearForm_dof_map_2::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_2::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_2::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_2::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_2::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_2::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_2::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_2::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_2::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_2::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_2::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_2::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_2::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -5769,8 +5769,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_2::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_2::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_2::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -5787,8 +5787,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_2::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_2::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_2::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -5803,13 +5803,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_2::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_2::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_2::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_2::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_2::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_2();
 }
@@ -5834,7 +5834,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_3::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_3::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_3::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -5872,37 +5872,37 @@ void UFC_Elasticity2DBilinearForm_dof_map_3::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_3::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_3::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_3::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_3::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_3::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_3::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_3::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_3::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_3::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_3::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_3::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_3::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -5910,8 +5910,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_3::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_3::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_3::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -5928,8 +5928,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_3::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_3::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_3::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -5944,13 +5944,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_3::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_3::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_3::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_3::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_3::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_3();
 }
@@ -5975,7 +5975,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_4::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_4::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_4::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -6013,37 +6013,37 @@ void UFC_Elasticity2DBilinearForm_dof_map_4::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_4::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_4::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_4::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_4::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_4::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_4::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_4::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_4::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_4::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_4::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_4::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_4::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -6051,8 +6051,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_4::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_4::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_4::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -6069,8 +6069,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_4::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_4::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_4::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -6085,13 +6085,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_4::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_4::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_4::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_4::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_4::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_4();
 }
@@ -6116,7 +6116,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_5::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_5::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_5::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -6154,37 +6154,37 @@ void UFC_Elasticity2DBilinearForm_dof_map_5::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_5::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_5::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_5::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_5::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_5::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_5::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_5::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_5::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_5::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_5::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_5::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_5::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -6192,8 +6192,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_5::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_5::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_5::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -6210,8 +6210,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_5::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_5::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_5::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -6226,13 +6226,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_5::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_5::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_5::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_5::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_5::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_5();
 }
@@ -6257,7 +6257,7 @@ const char* UFC_Elasticity2DBilinearForm_dof_map_6::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DBilinearForm_dof_map_6::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DBilinearForm_dof_map_6::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -6295,37 +6295,37 @@ void UFC_Elasticity2DBilinearForm_dof_map_6::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_6::global_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_6::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_6::local_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_6::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_6::geometric_dimension() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_6::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_6::num_facet_dofs() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_6::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_6::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_6::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DBilinearForm_dof_map_6::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DBilinearForm_dof_map_6::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -6333,8 +6333,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_6::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DBilinearForm_dof_map_6::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DBilinearForm_dof_map_6::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -6351,8 +6351,8 @@ void UFC_Elasticity2DBilinearForm_dof_map_6::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DBilinearForm_dof_map_6::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DBilinearForm_dof_map_6::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -6367,13 +6367,13 @@ void UFC_Elasticity2DBilinearForm_dof_map_6::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DBilinearForm_dof_map_6::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DBilinearForm_dof_map_6::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_6::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_6::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_6();
 }
@@ -6543,37 +6543,37 @@ const char* UFC_Elasticity2DBilinearForm::signature() const
 }
 
 /// Return the rank of the global tensor (r)
-unsigned int UFC_Elasticity2DBilinearForm::rank() const
+std::size_t UFC_Elasticity2DBilinearForm::rank() const
 {
     return 2;
 }
 
 /// Return the number of coefficients (n)
-unsigned int UFC_Elasticity2DBilinearForm::num_coefficients() const
+std::size_t UFC_Elasticity2DBilinearForm::num_coefficients() const
 {
     return 5;
 }
 
 /// Return the number of cell integrals
-unsigned int UFC_Elasticity2DBilinearForm::num_cell_integrals() const
+std::size_t UFC_Elasticity2DBilinearForm::num_cell_integrals() const
 {
     return 1;
 }
   
 /// Return the number of exterior facet integrals
-unsigned int UFC_Elasticity2DBilinearForm::num_exterior_facet_integrals() const
+std::size_t UFC_Elasticity2DBilinearForm::num_exterior_facet_integrals() const
 {
     return 0;
 }
   
 /// Return the number of interior facet integrals
-unsigned int UFC_Elasticity2DBilinearForm::num_interior_facet_integrals() const
+std::size_t UFC_Elasticity2DBilinearForm::num_interior_facet_integrals() const
 {
     return 0;
 }
 
 /// Create a new finite element for argument function i
-ufc::finite_element* UFC_Elasticity2DBilinearForm::create_finite_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DBilinearForm::create_finite_element(std::size_t i) const
 {
     switch ( i )
     {
@@ -6603,7 +6603,7 @@ ufc::finite_element* UFC_Elasticity2DBilinearForm::create_finite_element(unsigne
 }
 
 /// Create a new dof map for argument function i
-ufc::dof_map* UFC_Elasticity2DBilinearForm::create_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DBilinearForm::create_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -6633,19 +6633,19 @@ ufc::dof_map* UFC_Elasticity2DBilinearForm::create_dof_map(unsigned int i) const
 }
 
 /// Create a new cell integral on sub domain i
-ufc::cell_integral* UFC_Elasticity2DBilinearForm::create_cell_integral(unsigned int i) const
+ufc::cell_integral* UFC_Elasticity2DBilinearForm::create_cell_integral(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_cell_integral_0();
 }
 
 /// Create a new exterior facet integral on sub domain i
-ufc::exterior_facet_integral* UFC_Elasticity2DBilinearForm::create_exterior_facet_integral(unsigned int i) const
+ufc::exterior_facet_integral* UFC_Elasticity2DBilinearForm::create_exterior_facet_integral(std::size_t i) const
 {
     return 0;
 }
 
 /// Create a new interior facet integral on sub domain i
-ufc::interior_facet_integral* UFC_Elasticity2DBilinearForm::create_interior_facet_integral(unsigned int i) const
+ufc::interior_facet_integral* UFC_Elasticity2DBilinearForm::create_interior_facet_integral(std::size_t i) const
 {
     return 0;
 }
@@ -6676,25 +6676,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_0_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0_0::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0_0::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0_0::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0_0::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0_0::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0_0::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -6732,7 +6732,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -6776,8 +6776,8 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -6812,28 +6812,28 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -6853,29 +6853,29 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -6928,7 +6928,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -6936,7 +6936,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -6962,9 +6962,9 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -6973,7 +6973,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -6984,7 +6984,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -6993,7 +6993,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_0_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -7053,13 +7053,13 @@ void UFC_Elasticity2DLinearForm_finite_element_0_0::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0_0::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0_0::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_0_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_0_0::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_0_0();
 }
@@ -7090,25 +7090,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_0_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0_1::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0_1::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0_1::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0_1::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0_1::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0_1::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -7146,7 +7146,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -7190,8 +7190,8 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -7226,28 +7226,28 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -7267,29 +7267,29 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -7342,7 +7342,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -7350,7 +7350,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -7376,9 +7376,9 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -7387,7 +7387,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -7398,7 +7398,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -7407,7 +7407,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_0_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -7467,13 +7467,13 @@ void UFC_Elasticity2DLinearForm_finite_element_0_1::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0_1::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0_1::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_0_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_0_1::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_0_1();
 }
@@ -7504,25 +7504,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0::space_dimension() const
 {
     return 6;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0::value_rank() const
 {
     return 1;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0::value_dimension(std::size_t i) const
 {
     return 2;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -7563,7 +7563,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis(unsigned int i,
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -7601,7 +7601,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis(unsigned int i,
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -7647,8 +7647,8 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_all(double* val
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -7683,28 +7683,28 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -7724,31 +7724,31 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 2*num_derivatives; j++)
+    for (std::size_t j = 0; j < 2*num_derivatives; j++)
       values[j] = 0;
     
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -7801,7 +7801,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -7809,7 +7809,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -7835,9 +7835,9 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[row] += transform[row][col]*derivatives[col];
         }
@@ -7846,7 +7846,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -7859,7 +7859,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -7912,7 +7912,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -7920,7 +7920,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -7946,9 +7946,9 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -7957,7 +7957,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -7970,7 +7970,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives(uns
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -7979,7 +7979,7 @@ void UFC_Elasticity2DLinearForm_finite_element_0::evaluate_basis_derivatives_all
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_0::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -8043,13 +8043,13 @@ void UFC_Elasticity2DLinearForm_finite_element_0::interpolate_vertex_values(doub
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_0::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_0::num_sub_elements() const
 {
     return 2;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_0::create_sub_element(std::size_t i) const
 {
     switch ( i )
     {
@@ -8089,25 +8089,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_1_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1_0::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1_0::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1_0::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1_0::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1_0::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1_0::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -8145,7 +8145,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -8189,8 +8189,8 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -8225,28 +8225,28 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -8266,29 +8266,29 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -8341,7 +8341,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -8349,7 +8349,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -8375,9 +8375,9 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -8386,7 +8386,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -8397,7 +8397,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -8406,7 +8406,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_1_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -8466,13 +8466,13 @@ void UFC_Elasticity2DLinearForm_finite_element_1_0::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1_0::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1_0::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_1_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_1_0::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_1_0();
 }
@@ -8503,25 +8503,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_1_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1_1::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1_1::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1_1::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1_1::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1_1::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1_1::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -8559,7 +8559,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -8603,8 +8603,8 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -8639,28 +8639,28 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -8680,29 +8680,29 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -8755,7 +8755,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -8763,7 +8763,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -8789,9 +8789,9 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -8800,7 +8800,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -8811,7 +8811,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -8820,7 +8820,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_1_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -8880,13 +8880,13 @@ void UFC_Elasticity2DLinearForm_finite_element_1_1::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1_1::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1_1::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_1_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_1_1::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_1_1();
 }
@@ -8917,25 +8917,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1::space_dimension() const
 {
     return 6;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1::value_rank() const
 {
     return 1;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1::value_dimension(std::size_t i) const
 {
     return 2;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -8976,7 +8976,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis(unsigned int i,
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -9014,7 +9014,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis(unsigned int i,
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -9060,8 +9060,8 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_all(double* val
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -9096,28 +9096,28 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -9137,31 +9137,31 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 2*num_derivatives; j++)
+    for (std::size_t j = 0; j < 2*num_derivatives; j++)
       values[j] = 0;
     
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -9214,7 +9214,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -9222,7 +9222,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -9248,9 +9248,9 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[row] += transform[row][col]*derivatives[col];
         }
@@ -9259,7 +9259,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -9272,7 +9272,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -9325,7 +9325,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -9333,7 +9333,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -9359,9 +9359,9 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -9370,7 +9370,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -9383,7 +9383,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives(uns
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -9392,7 +9392,7 @@ void UFC_Elasticity2DLinearForm_finite_element_1::evaluate_basis_derivatives_all
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_1::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -9456,13 +9456,13 @@ void UFC_Elasticity2DLinearForm_finite_element_1::interpolate_vertex_values(doub
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_1::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_1::num_sub_elements() const
 {
     return 2;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_1::create_sub_element(std::size_t i) const
 {
     switch ( i )
     {
@@ -9502,25 +9502,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_2_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2_0::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2_0::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2_0::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2_0::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2_0::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2_0::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -9558,7 +9558,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -9602,8 +9602,8 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -9638,28 +9638,28 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -9679,29 +9679,29 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -9754,7 +9754,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -9762,7 +9762,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -9788,9 +9788,9 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -9799,7 +9799,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -9810,7 +9810,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -9819,7 +9819,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_2_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -9879,13 +9879,13 @@ void UFC_Elasticity2DLinearForm_finite_element_2_0::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2_0::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2_0::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_2_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_2_0::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_2_0();
 }
@@ -9916,25 +9916,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_2_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2_1::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2_1::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2_1::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2_1::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2_1::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2_1::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -9972,7 +9972,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -10016,8 +10016,8 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -10052,28 +10052,28 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -10093,29 +10093,29 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -10168,7 +10168,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -10176,7 +10176,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -10202,9 +10202,9 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -10213,7 +10213,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -10224,7 +10224,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -10233,7 +10233,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_2_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -10293,13 +10293,13 @@ void UFC_Elasticity2DLinearForm_finite_element_2_1::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2_1::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2_1::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_2_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_2_1::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_2_1();
 }
@@ -10330,25 +10330,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_2::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2::space_dimension() const
 {
     return 6;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2::value_rank() const
 {
     return 1;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2::value_dimension(std::size_t i) const
 {
     return 2;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -10389,7 +10389,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis(unsigned int i,
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -10427,7 +10427,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis(unsigned int i,
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -10473,8 +10473,8 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_all(double* val
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -10509,28 +10509,28 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -10550,31 +10550,31 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 2*num_derivatives; j++)
+    for (std::size_t j = 0; j < 2*num_derivatives; j++)
       values[j] = 0;
     
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -10627,7 +10627,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -10635,7 +10635,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -10661,9 +10661,9 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[row] += transform[row][col]*derivatives[col];
         }
@@ -10672,7 +10672,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -10685,7 +10685,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -10738,7 +10738,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -10746,7 +10746,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -10772,9 +10772,9 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -10783,7 +10783,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -10796,7 +10796,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives(uns
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -10805,7 +10805,7 @@ void UFC_Elasticity2DLinearForm_finite_element_2::evaluate_basis_derivatives_all
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_2::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_2::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -10869,13 +10869,13 @@ void UFC_Elasticity2DLinearForm_finite_element_2::interpolate_vertex_values(doub
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_2::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_2::num_sub_elements() const
 {
     return 2;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_2::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_2::create_sub_element(std::size_t i) const
 {
     switch ( i )
     {
@@ -10915,25 +10915,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_3_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_0::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_0::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_0::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_0::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_0::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_0::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -10971,7 +10971,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -11005,8 +11005,8 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -11041,28 +11041,28 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -11082,29 +11082,29 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -11141,13 +11141,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -11167,9 +11167,9 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -11178,7 +11178,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -11189,7 +11189,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -11198,7 +11198,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_3_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -11258,13 +11258,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3_0::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_0::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_0::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_3_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_3_0::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_3_0();
 }
@@ -11295,25 +11295,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_3_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_1::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_1::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_1::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_1::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_1::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_1::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -11351,7 +11351,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -11385,8 +11385,8 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -11421,28 +11421,28 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -11462,29 +11462,29 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -11521,13 +11521,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -11547,9 +11547,9 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -11558,7 +11558,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -11569,7 +11569,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -11578,7 +11578,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_3_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -11638,13 +11638,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3_1::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_1::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_1::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_3_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_3_1::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_3_1();
 }
@@ -11675,25 +11675,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_3_2::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_2::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_2::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_2::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_2::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_2::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_2::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -11731,7 +11731,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -11765,8 +11765,8 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -11801,28 +11801,28 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -11842,29 +11842,29 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -11901,13 +11901,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -11927,9 +11927,9 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -11938,7 +11938,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -11949,7 +11949,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -11958,7 +11958,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_3_2::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -12018,13 +12018,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3_2::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_2::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_2::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_3_2::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_3_2::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_3_2();
 }
@@ -12055,25 +12055,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_3_3::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_3::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_3::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_3::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_3::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_3::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_3::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -12111,7 +12111,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -12145,8 +12145,8 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -12181,28 +12181,28 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -12222,29 +12222,29 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -12281,13 +12281,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -12307,9 +12307,9 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -12318,7 +12318,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -12329,7 +12329,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -12338,7 +12338,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_3_3::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -12398,13 +12398,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3_3::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3_3::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3_3::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_3_3::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_3_3::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_3_3();
 }
@@ -12435,25 +12435,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_3::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3::space_dimension() const
 {
     return 4;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3::value_rank() const
 {
     return 1;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3::value_dimension(std::size_t i) const
 {
     return 4;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -12496,7 +12496,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis(unsigned int i,
     if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -12524,7 +12524,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis(unsigned int i,
     if (1 <= i && i <= 1)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 1;
+      const std::size_t dof = i - 1;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -12552,7 +12552,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis(unsigned int i,
     if (2 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 2;
+      const std::size_t dof = i - 2;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -12580,7 +12580,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis(unsigned int i,
     if (3 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -12616,8 +12616,8 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_all(double* val
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -12652,28 +12652,28 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -12693,31 +12693,31 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 4*num_derivatives; j++)
+    for (std::size_t j = 0; j < 4*num_derivatives; j++)
       values[j] = 0;
     
     if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -12754,13 +12754,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       double new_coeff0_0 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -12780,9 +12780,9 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[row] += transform[row][col]*derivatives[col];
         }
@@ -12791,7 +12791,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -12804,7 +12804,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
     if (1 <= i && i <= 1)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 1;
+      const std::size_t dof = i - 1;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -12841,13 +12841,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       double new_coeff0_0 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -12867,9 +12867,9 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -12878,7 +12878,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -12891,7 +12891,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
     if (2 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 2;
+      const std::size_t dof = i - 2;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -12928,13 +12928,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       double new_coeff0_0 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -12954,9 +12954,9 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -12965,7 +12965,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -12978,7 +12978,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
     if (3 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -13015,13 +13015,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       double new_coeff0_0 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -13041,9 +13041,9 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[3*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -13052,7 +13052,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -13065,7 +13065,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives(uns
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -13074,7 +13074,7 @@ void UFC_Elasticity2DLinearForm_finite_element_3::evaluate_basis_derivatives_all
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_3::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_3::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -13146,13 +13146,13 @@ void UFC_Elasticity2DLinearForm_finite_element_3::interpolate_vertex_values(doub
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_3::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_3::num_sub_elements() const
 {
     return 4;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_3::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_3::create_sub_element(std::size_t i) const
 {
     switch ( i )
     {
@@ -13198,25 +13198,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_4_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4_0::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4_0::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4_0::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4_0::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4_0::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4_0::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -13254,7 +13254,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -13298,8 +13298,8 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -13334,28 +13334,28 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -13375,29 +13375,29 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -13450,7 +13450,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -13458,7 +13458,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -13484,9 +13484,9 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -13495,7 +13495,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -13506,7 +13506,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -13515,7 +13515,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_4_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -13575,13 +13575,13 @@ void UFC_Elasticity2DLinearForm_finite_element_4_0::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4_0::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4_0::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_4_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_4_0::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_4_0();
 }
@@ -13612,25 +13612,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_4_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4_1::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4_1::space_dimension() const
 {
     return 3;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4_1::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4_1::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4_1::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4_1::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -13668,7 +13668,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis(unsigned int 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -13712,8 +13712,8 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_all(double* v
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -13748,28 +13748,28 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -13789,29 +13789,29 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -13864,7 +13864,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -13872,7 +13872,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -13898,9 +13898,9 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -13909,7 +13909,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -13920,7 +13920,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives(u
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -13929,7 +13929,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_basis_derivatives_a
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_4_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -13989,13 +13989,13 @@ void UFC_Elasticity2DLinearForm_finite_element_4_1::interpolate_vertex_values(do
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4_1::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4_1::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_4_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_4_1::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_4_1();
 }
@@ -14026,25 +14026,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_4::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4::space_dimension() const
 {
     return 6;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4::value_rank() const
 {
     return 1;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4::value_dimension(std::size_t i) const
 {
     return 2;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -14085,7 +14085,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis(unsigned int i,
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -14123,7 +14123,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis(unsigned int i,
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -14169,8 +14169,8 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_all(double* val
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -14205,28 +14205,28 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -14246,31 +14246,31 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 2*num_derivatives; j++)
+    for (std::size_t j = 0; j < 2*num_derivatives; j++)
       values[j] = 0;
     
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -14323,7 +14323,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -14331,7 +14331,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -14357,9 +14357,9 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[row] += transform[row][col]*derivatives[col];
         }
@@ -14368,7 +14368,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -14381,7 +14381,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -14434,7 +14434,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -14442,7 +14442,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -14468,9 +14468,9 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -14479,7 +14479,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -14492,7 +14492,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives(uns
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -14501,7 +14501,7 @@ void UFC_Elasticity2DLinearForm_finite_element_4::evaluate_basis_derivatives_all
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_4::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_4::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -14565,13 +14565,13 @@ void UFC_Elasticity2DLinearForm_finite_element_4::interpolate_vertex_values(doub
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_4::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_4::num_sub_elements() const
 {
     return 2;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_4::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_4::create_sub_element(std::size_t i) const
 {
     switch ( i )
     {
@@ -14611,25 +14611,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_5::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_5::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_5::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_5::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_5::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_5::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_5::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -14667,7 +14667,7 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis(unsigned int i,
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -14701,8 +14701,8 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_all(double* val
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -14737,28 +14737,28 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -14778,29 +14778,29 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -14837,13 +14837,13 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -14863,9 +14863,9 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -14874,7 +14874,7 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -14885,7 +14885,7 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives(uns
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -14894,7 +14894,7 @@ void UFC_Elasticity2DLinearForm_finite_element_5::evaluate_basis_derivatives_all
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_5::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_5::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -14954,13 +14954,13 @@ void UFC_Elasticity2DLinearForm_finite_element_5::interpolate_vertex_values(doub
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_5::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_5::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_5::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_5::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_5();
 }
@@ -14991,25 +14991,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_6::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_6::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_6::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_6::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_6::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_6::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_6::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -15047,7 +15047,7 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis(unsigned int i,
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -15081,8 +15081,8 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_all(double* val
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -15117,28 +15117,28 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -15158,29 +15158,29 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -15217,13 +15217,13 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -15243,9 +15243,9 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -15254,7 +15254,7 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -15265,7 +15265,7 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives(uns
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -15274,7 +15274,7 @@ void UFC_Elasticity2DLinearForm_finite_element_6::evaluate_basis_derivatives_all
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_6::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_6::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -15334,13 +15334,13 @@ void UFC_Elasticity2DLinearForm_finite_element_6::interpolate_vertex_values(doub
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_6::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_6::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_6::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_6::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_6();
 }
@@ -15371,25 +15371,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_7::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_7::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_7::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_7::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_7::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_7::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_7::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -15427,7 +15427,7 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis(unsigned int i,
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -15461,8 +15461,8 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_all(double* val
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -15497,28 +15497,28 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -15538,29 +15538,29 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -15597,13 +15597,13 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -15623,9 +15623,9 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -15634,7 +15634,7 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -15645,7 +15645,7 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives(uns
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -15654,7 +15654,7 @@ void UFC_Elasticity2DLinearForm_finite_element_7::evaluate_basis_derivatives_all
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_7::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_7::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -15714,13 +15714,13 @@ void UFC_Elasticity2DLinearForm_finite_element_7::interpolate_vertex_values(doub
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_7::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_7::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_7::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_7::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_7();
 }
@@ -15751,25 +15751,25 @@ ufc::shape UFC_Elasticity2DLinearForm_finite_element_8::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_8::space_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_8::space_dimension() const
 {
     return 1;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_Elasticity2DLinearForm_finite_element_8::value_rank() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_8::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_Elasticity2DLinearForm_finite_element_8::value_dimension(unsigned int i) const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_8::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis(unsigned int i,
+void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -15807,7 +15807,7 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis(unsigned int i,
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -15841,8 +15841,8 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_all(double* val
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -15877,28 +15877,28 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -15918,29 +15918,29 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -15977,13 +15977,13 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -16003,9 +16003,9 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -16014,7 +16014,7 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -16025,7 +16025,7 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives(uns
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -16034,7 +16034,7 @@ void UFC_Elasticity2DLinearForm_finite_element_8::evaluate_basis_derivatives_all
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_Elasticity2DLinearForm_finite_element_8::evaluate_dof(unsigned int i,
+double UFC_Elasticity2DLinearForm_finite_element_8::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -16094,13 +16094,13 @@ void UFC_Elasticity2DLinearForm_finite_element_8::interpolate_vertex_values(doub
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_finite_element_8::num_sub_elements() const
+std::size_t UFC_Elasticity2DLinearForm_finite_element_8::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_8::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_8::create_sub_element(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_finite_element_8();
 }
@@ -16124,7 +16124,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_0_0::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_0_0::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_0_0::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -16162,37 +16162,37 @@ void UFC_Elasticity2DLinearForm_dof_map_0_0::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_0::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_0::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_0::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_0::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_0::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_0::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_0::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_0::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_0::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_0::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_0_0::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_0_0::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -16202,8 +16202,8 @@ void UFC_Elasticity2DLinearForm_dof_map_0_0::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_0_0::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_0_0::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -16223,8 +16223,8 @@ void UFC_Elasticity2DLinearForm_dof_map_0_0::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_0_0::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_0_0::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -16243,13 +16243,13 @@ void UFC_Elasticity2DLinearForm_dof_map_0_0::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_0::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_0::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_0_0::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_0_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_0_0();
 }
@@ -16274,7 +16274,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_0_1::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_0_1::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_0_1::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -16312,37 +16312,37 @@ void UFC_Elasticity2DLinearForm_dof_map_0_1::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_1::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_1::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_1::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_1::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_1::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_1::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_1::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_1::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_1::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_1::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_0_1::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_0_1::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -16352,8 +16352,8 @@ void UFC_Elasticity2DLinearForm_dof_map_0_1::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_0_1::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_0_1::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -16373,8 +16373,8 @@ void UFC_Elasticity2DLinearForm_dof_map_0_1::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_0_1::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_0_1::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -16393,13 +16393,13 @@ void UFC_Elasticity2DLinearForm_dof_map_0_1::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0_1::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0_1::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_0_1::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_0_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_0_1();
 }
@@ -16424,7 +16424,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_0::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_0::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_0::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -16462,52 +16462,52 @@ void UFC_Elasticity2DLinearForm_dof_map_0::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0::local_dimension() const
 {
     return 6;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0::num_facet_dofs() const
 {
     return 4;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_0::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_0::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    unsigned int offset = m.num_entities[0];
+    std::size_t offset = m.num_entities[0];
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_0::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_0::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -16533,8 +16533,8 @@ void UFC_Elasticity2DLinearForm_dof_map_0::tabulate_facet_dofs(unsigned int* dof
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_0::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_0::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -16559,13 +16559,13 @@ void UFC_Elasticity2DLinearForm_dof_map_0::tabulate_coordinates(double** coordin
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_0::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_0::num_sub_dof_maps() const
 {
     return 2;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_0::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_0::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -16599,7 +16599,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_1_0::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_1_0::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_1_0::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -16637,37 +16637,37 @@ void UFC_Elasticity2DLinearForm_dof_map_1_0::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_0::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_0::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_0::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_0::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_0::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_0::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_0::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_0::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_0::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_0::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_1_0::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_1_0::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -16677,8 +16677,8 @@ void UFC_Elasticity2DLinearForm_dof_map_1_0::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_1_0::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_1_0::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -16698,8 +16698,8 @@ void UFC_Elasticity2DLinearForm_dof_map_1_0::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_1_0::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_1_0::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -16718,13 +16718,13 @@ void UFC_Elasticity2DLinearForm_dof_map_1_0::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_0::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_0::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_1_0::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_1_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_1_0();
 }
@@ -16749,7 +16749,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_1_1::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_1_1::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_1_1::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -16787,37 +16787,37 @@ void UFC_Elasticity2DLinearForm_dof_map_1_1::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_1::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_1::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_1::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_1::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_1::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_1::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_1::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_1::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_1::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_1::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_1_1::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_1_1::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -16827,8 +16827,8 @@ void UFC_Elasticity2DLinearForm_dof_map_1_1::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_1_1::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_1_1::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -16848,8 +16848,8 @@ void UFC_Elasticity2DLinearForm_dof_map_1_1::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_1_1::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_1_1::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -16868,13 +16868,13 @@ void UFC_Elasticity2DLinearForm_dof_map_1_1::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1_1::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1_1::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_1_1::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_1_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_1_1();
 }
@@ -16899,7 +16899,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_1::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_1::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_1::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -16937,52 +16937,52 @@ void UFC_Elasticity2DLinearForm_dof_map_1::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1::local_dimension() const
 {
     return 6;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1::num_facet_dofs() const
 {
     return 4;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_1::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_1::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    unsigned int offset = m.num_entities[0];
+    std::size_t offset = m.num_entities[0];
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_1::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_1::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -17008,8 +17008,8 @@ void UFC_Elasticity2DLinearForm_dof_map_1::tabulate_facet_dofs(unsigned int* dof
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_1::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_1::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -17034,13 +17034,13 @@ void UFC_Elasticity2DLinearForm_dof_map_1::tabulate_coordinates(double** coordin
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_1::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_1::num_sub_dof_maps() const
 {
     return 2;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_1::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_1::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -17074,7 +17074,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_2_0::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_2_0::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_2_0::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -17112,37 +17112,37 @@ void UFC_Elasticity2DLinearForm_dof_map_2_0::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_0::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_0::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_0::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_0::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_0::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_0::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_0::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_0::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_0::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_0::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_2_0::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_2_0::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -17152,8 +17152,8 @@ void UFC_Elasticity2DLinearForm_dof_map_2_0::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_2_0::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_2_0::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -17173,8 +17173,8 @@ void UFC_Elasticity2DLinearForm_dof_map_2_0::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_2_0::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_2_0::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -17193,13 +17193,13 @@ void UFC_Elasticity2DLinearForm_dof_map_2_0::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_0::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_0::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_2_0::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_2_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_2_0();
 }
@@ -17224,7 +17224,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_2_1::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_2_1::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_2_1::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -17262,37 +17262,37 @@ void UFC_Elasticity2DLinearForm_dof_map_2_1::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_1::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_1::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_1::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_1::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_1::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_1::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_1::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_1::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_1::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_1::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_2_1::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_2_1::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -17302,8 +17302,8 @@ void UFC_Elasticity2DLinearForm_dof_map_2_1::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_2_1::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_2_1::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -17323,8 +17323,8 @@ void UFC_Elasticity2DLinearForm_dof_map_2_1::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_2_1::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_2_1::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -17343,13 +17343,13 @@ void UFC_Elasticity2DLinearForm_dof_map_2_1::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2_1::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2_1::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_2_1::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_2_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_2_1();
 }
@@ -17374,7 +17374,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_2::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_2::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_2::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -17412,52 +17412,52 @@ void UFC_Elasticity2DLinearForm_dof_map_2::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2::local_dimension() const
 {
     return 6;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2::num_facet_dofs() const
 {
     return 4;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_2::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_2::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    unsigned int offset = m.num_entities[0];
+    std::size_t offset = m.num_entities[0];
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_2::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_2::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -17483,8 +17483,8 @@ void UFC_Elasticity2DLinearForm_dof_map_2::tabulate_facet_dofs(unsigned int* dof
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_2::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_2::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -17509,13 +17509,13 @@ void UFC_Elasticity2DLinearForm_dof_map_2::tabulate_coordinates(double** coordin
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_2::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_2::num_sub_dof_maps() const
 {
     return 2;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_2::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_2::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -17549,7 +17549,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_3_0::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_3_0::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_3_0::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -17587,37 +17587,37 @@ void UFC_Elasticity2DLinearForm_dof_map_3_0::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_0::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_0::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_0::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_0::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_0::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_0::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_0::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_0::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_0::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_0::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_3_0::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_3_0::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -17625,8 +17625,8 @@ void UFC_Elasticity2DLinearForm_dof_map_3_0::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_3_0::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_3_0::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -17643,8 +17643,8 @@ void UFC_Elasticity2DLinearForm_dof_map_3_0::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_3_0::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_3_0::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -17659,13 +17659,13 @@ void UFC_Elasticity2DLinearForm_dof_map_3_0::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_0::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_0::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_0::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_3_0();
 }
@@ -17690,7 +17690,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_3_1::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_3_1::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_3_1::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -17728,37 +17728,37 @@ void UFC_Elasticity2DLinearForm_dof_map_3_1::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_1::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_1::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_1::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_1::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_1::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_1::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_1::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_1::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_1::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_1::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_3_1::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_3_1::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -17766,8 +17766,8 @@ void UFC_Elasticity2DLinearForm_dof_map_3_1::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_3_1::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_3_1::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -17784,8 +17784,8 @@ void UFC_Elasticity2DLinearForm_dof_map_3_1::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_3_1::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_3_1::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -17800,13 +17800,13 @@ void UFC_Elasticity2DLinearForm_dof_map_3_1::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_1::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_1::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_1::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_3_1();
 }
@@ -17831,7 +17831,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_3_2::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_3_2::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_3_2::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -17869,37 +17869,37 @@ void UFC_Elasticity2DLinearForm_dof_map_3_2::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_2::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_2::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_2::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_2::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_2::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_2::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_2::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_2::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_2::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_2::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_3_2::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_3_2::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -17907,8 +17907,8 @@ void UFC_Elasticity2DLinearForm_dof_map_3_2::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_3_2::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_3_2::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -17925,8 +17925,8 @@ void UFC_Elasticity2DLinearForm_dof_map_3_2::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_3_2::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_3_2::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -17941,13 +17941,13 @@ void UFC_Elasticity2DLinearForm_dof_map_3_2::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_2::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_2::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_2::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_2::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_3_2();
 }
@@ -17972,7 +17972,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_3_3::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_3_3::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_3_3::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -18010,37 +18010,37 @@ void UFC_Elasticity2DLinearForm_dof_map_3_3::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_3::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_3::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_3::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_3::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_3::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_3::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_3::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_3::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_3::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_3::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_3_3::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_3_3::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -18048,8 +18048,8 @@ void UFC_Elasticity2DLinearForm_dof_map_3_3::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_3_3::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_3_3::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -18066,8 +18066,8 @@ void UFC_Elasticity2DLinearForm_dof_map_3_3::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_3_3::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_3_3::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -18082,13 +18082,13 @@ void UFC_Elasticity2DLinearForm_dof_map_3_3::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3_3::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3_3::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_3::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_3::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_3_3();
 }
@@ -18113,7 +18113,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_3::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_3::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_3::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -18151,42 +18151,42 @@ void UFC_Elasticity2DLinearForm_dof_map_3::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3::local_dimension() const
 {
     return 4;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_3::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_3::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
-    unsigned int offset = m.num_entities[2];
+    std::size_t offset = m.num_entities[2];
     dofs[1] = offset + c.entity_indices[2][0];
     offset = offset + m.num_entities[2];
     dofs[2] = offset + c.entity_indices[2][0];
@@ -18195,8 +18195,8 @@ void UFC_Elasticity2DLinearForm_dof_map_3::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_3::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_3::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -18213,8 +18213,8 @@ void UFC_Elasticity2DLinearForm_dof_map_3::tabulate_facet_dofs(unsigned int* dof
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_3::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_3::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -18235,13 +18235,13 @@ void UFC_Elasticity2DLinearForm_dof_map_3::tabulate_coordinates(double** coordin
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_3::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_3::num_sub_dof_maps() const
 {
     return 4;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -18281,7 +18281,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_4_0::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_4_0::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_4_0::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -18319,37 +18319,37 @@ void UFC_Elasticity2DLinearForm_dof_map_4_0::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_0::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_0::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_0::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_0::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_0::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_0::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_0::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_0::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_0::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_0::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_4_0::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_4_0::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -18359,8 +18359,8 @@ void UFC_Elasticity2DLinearForm_dof_map_4_0::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_4_0::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_4_0::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -18380,8 +18380,8 @@ void UFC_Elasticity2DLinearForm_dof_map_4_0::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_4_0::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_4_0::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -18400,13 +18400,13 @@ void UFC_Elasticity2DLinearForm_dof_map_4_0::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_0::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_0::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_4_0::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_4_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_4_0();
 }
@@ -18431,7 +18431,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_4_1::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_4_1::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_4_1::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -18469,37 +18469,37 @@ void UFC_Elasticity2DLinearForm_dof_map_4_1::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_1::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_1::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_1::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_1::local_dimension() const
 {
     return 3;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_1::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_1::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_1::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_1::num_facet_dofs() const
 {
     return 2;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_1::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_1::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_4_1::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_4_1::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -18509,8 +18509,8 @@ void UFC_Elasticity2DLinearForm_dof_map_4_1::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_4_1::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_4_1::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -18530,8 +18530,8 @@ void UFC_Elasticity2DLinearForm_dof_map_4_1::tabulate_facet_dofs(unsigned int* d
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_4_1::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_4_1::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -18550,13 +18550,13 @@ void UFC_Elasticity2DLinearForm_dof_map_4_1::tabulate_coordinates(double** coord
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4_1::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4_1::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_4_1::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_4_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_4_1();
 }
@@ -18581,7 +18581,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_4::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_4::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_4::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -18619,52 +18619,52 @@ void UFC_Elasticity2DLinearForm_dof_map_4::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4::local_dimension() const
 {
     return 6;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4::num_facet_dofs() const
 {
     return 4;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_4::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_4::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    unsigned int offset = m.num_entities[0];
+    std::size_t offset = m.num_entities[0];
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_4::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_4::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -18690,8 +18690,8 @@ void UFC_Elasticity2DLinearForm_dof_map_4::tabulate_facet_dofs(unsigned int* dof
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_4::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_4::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -18716,13 +18716,13 @@ void UFC_Elasticity2DLinearForm_dof_map_4::tabulate_coordinates(double** coordin
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_4::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_4::num_sub_dof_maps() const
 {
     return 2;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_4::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_4::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -18756,7 +18756,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_5::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_5::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_5::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -18794,37 +18794,37 @@ void UFC_Elasticity2DLinearForm_dof_map_5::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_5::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_5::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_5::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_5::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_5::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_5::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_5::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_5::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_5::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_5::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_5::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_5::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -18832,8 +18832,8 @@ void UFC_Elasticity2DLinearForm_dof_map_5::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_5::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_5::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -18850,8 +18850,8 @@ void UFC_Elasticity2DLinearForm_dof_map_5::tabulate_facet_dofs(unsigned int* dof
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_5::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_5::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -18866,13 +18866,13 @@ void UFC_Elasticity2DLinearForm_dof_map_5::tabulate_coordinates(double** coordin
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_5::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_5::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_5::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_5::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_5();
 }
@@ -18897,7 +18897,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_6::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_6::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_6::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -18935,37 +18935,37 @@ void UFC_Elasticity2DLinearForm_dof_map_6::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_6::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_6::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_6::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_6::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_6::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_6::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_6::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_6::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_6::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_6::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_6::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_6::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -18973,8 +18973,8 @@ void UFC_Elasticity2DLinearForm_dof_map_6::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_6::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_6::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -18991,8 +18991,8 @@ void UFC_Elasticity2DLinearForm_dof_map_6::tabulate_facet_dofs(unsigned int* dof
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_6::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_6::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -19007,13 +19007,13 @@ void UFC_Elasticity2DLinearForm_dof_map_6::tabulate_coordinates(double** coordin
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_6::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_6::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_6::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_6::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_6();
 }
@@ -19038,7 +19038,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_7::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_7::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_7::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -19076,37 +19076,37 @@ void UFC_Elasticity2DLinearForm_dof_map_7::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_7::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_7::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_7::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_7::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_7::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_7::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_7::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_7::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_7::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_7::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_7::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_7::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -19114,8 +19114,8 @@ void UFC_Elasticity2DLinearForm_dof_map_7::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_7::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_7::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -19132,8 +19132,8 @@ void UFC_Elasticity2DLinearForm_dof_map_7::tabulate_facet_dofs(unsigned int* dof
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_7::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_7::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -19148,13 +19148,13 @@ void UFC_Elasticity2DLinearForm_dof_map_7::tabulate_coordinates(double** coordin
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_7::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_7::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_7::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_7::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_7();
 }
@@ -19179,7 +19179,7 @@ const char* UFC_Elasticity2DLinearForm_dof_map_8::signature() const
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
-bool UFC_Elasticity2DLinearForm_dof_map_8::needs_mesh_entities(unsigned int d) const
+bool UFC_Elasticity2DLinearForm_dof_map_8::needs_mesh_entities(std::size_t d) const
 {
     switch ( d )
     {
@@ -19217,37 +19217,37 @@ void UFC_Elasticity2DLinearForm_dof_map_8::init_cell_finalize()
 }
 
 /// Return the dimension of the global finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_8::global_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_8::global_dimension() const
 {
     return __global_dimension;
 }
 
 /// Return the dimension of the local finite element function space
-unsigned int UFC_Elasticity2DLinearForm_dof_map_8::local_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_8::local_dimension() const
 {
     return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
-unsigned int UFC_Elasticity2DLinearForm_dof_map_8::geometric_dimension() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_8::geometric_dimension() const
 {
     return 2;
 }
 
 /// Return the number of dofs on each cell facet
-unsigned int UFC_Elasticity2DLinearForm_dof_map_8::num_facet_dofs() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_8::num_facet_dofs() const
 {
     return 0;
 }
 
 /// Return the number of dofs associated with each cell entity of dimension d
-unsigned int UFC_Elasticity2DLinearForm_dof_map_8::num_entity_dofs(unsigned int d) const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_8::num_entity_dofs(std::size_t d) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
 
 /// Tabulate the local-to-global mapping of dofs on a cell
-void UFC_Elasticity2DLinearForm_dof_map_8::tabulate_dofs(unsigned int* dofs,
+void UFC_Elasticity2DLinearForm_dof_map_8::tabulate_dofs(std::size_t* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
@@ -19255,8 +19255,8 @@ void UFC_Elasticity2DLinearForm_dof_map_8::tabulate_dofs(unsigned int* dofs,
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-void UFC_Elasticity2DLinearForm_dof_map_8::tabulate_facet_dofs(unsigned int* dofs,
-                                        unsigned int facet) const
+void UFC_Elasticity2DLinearForm_dof_map_8::tabulate_facet_dofs(std::size_t* dofs,
+                                        std::size_t facet) const
 {
     switch ( facet )
     {
@@ -19273,8 +19273,8 @@ void UFC_Elasticity2DLinearForm_dof_map_8::tabulate_facet_dofs(unsigned int* dof
 }
 
 /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-void UFC_Elasticity2DLinearForm_dof_map_8::tabulate_entity_dofs(unsigned int* dofs,
-                                  unsigned int d, unsigned int i) const
+void UFC_Elasticity2DLinearForm_dof_map_8::tabulate_entity_dofs(std::size_t* dofs,
+                                  std::size_t d, std::size_t i) const
 {
     throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
 }
@@ -19289,13 +19289,13 @@ void UFC_Elasticity2DLinearForm_dof_map_8::tabulate_coordinates(double** coordin
 }
 
 /// Return the number of sub dof maps (for a mixed element)
-unsigned int UFC_Elasticity2DLinearForm_dof_map_8::num_sub_dof_maps() const
+std::size_t UFC_Elasticity2DLinearForm_dof_map_8::num_sub_dof_maps() const
 {
     return 1;
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_8::create_sub_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_8::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_8();
 }
@@ -19531,37 +19531,37 @@ const char* UFC_Elasticity2DLinearForm::signature() const
 }
 
 /// Return the rank of the global tensor (r)
-unsigned int UFC_Elasticity2DLinearForm::rank() const
+std::size_t UFC_Elasticity2DLinearForm::rank() const
 {
     return 1;
 }
 
 /// Return the number of coefficients (n)
-unsigned int UFC_Elasticity2DLinearForm::num_coefficients() const
+std::size_t UFC_Elasticity2DLinearForm::num_coefficients() const
 {
     return 8;
 }
 
 /// Return the number of cell integrals
-unsigned int UFC_Elasticity2DLinearForm::num_cell_integrals() const
+std::size_t UFC_Elasticity2DLinearForm::num_cell_integrals() const
 {
     return 1;
 }
   
 /// Return the number of exterior facet integrals
-unsigned int UFC_Elasticity2DLinearForm::num_exterior_facet_integrals() const
+std::size_t UFC_Elasticity2DLinearForm::num_exterior_facet_integrals() const
 {
     return 0;
 }
   
 /// Return the number of interior facet integrals
-unsigned int UFC_Elasticity2DLinearForm::num_interior_facet_integrals() const
+std::size_t UFC_Elasticity2DLinearForm::num_interior_facet_integrals() const
 {
     return 0;
 }
 
 /// Create a new finite element for argument function i
-ufc::finite_element* UFC_Elasticity2DLinearForm::create_finite_element(unsigned int i) const
+ufc::finite_element* UFC_Elasticity2DLinearForm::create_finite_element(std::size_t i) const
 {
     switch ( i )
     {
@@ -19597,7 +19597,7 @@ ufc::finite_element* UFC_Elasticity2DLinearForm::create_finite_element(unsigned 
 }
 
 /// Create a new dof map for argument function i
-ufc::dof_map* UFC_Elasticity2DLinearForm::create_dof_map(unsigned int i) const
+ufc::dof_map* UFC_Elasticity2DLinearForm::create_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -19633,19 +19633,19 @@ ufc::dof_map* UFC_Elasticity2DLinearForm::create_dof_map(unsigned int i) const
 }
 
 /// Create a new cell integral on sub domain i
-ufc::cell_integral* UFC_Elasticity2DLinearForm::create_cell_integral(unsigned int i) const
+ufc::cell_integral* UFC_Elasticity2DLinearForm::create_cell_integral(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_cell_integral_0();
 }
 
 /// Create a new exterior facet integral on sub domain i
-ufc::exterior_facet_integral* UFC_Elasticity2DLinearForm::create_exterior_facet_integral(unsigned int i) const
+ufc::exterior_facet_integral* UFC_Elasticity2DLinearForm::create_exterior_facet_integral(std::size_t i) const
 {
     return 0;
 }
 
 /// Create a new interior facet integral on sub domain i
-ufc::interior_facet_integral* UFC_Elasticity2DLinearForm::create_interior_facet_integral(unsigned int i) const
+ufc::interior_facet_integral* UFC_Elasticity2DLinearForm::create_interior_facet_integral(std::size_t i) const
 {
     return 0;
 }

@@ -66,31 +66,31 @@ public:
   }
 
   /// Return the topological dimension of the cell shape
-  inline unsigned int topological_dimension() const
+  inline std::size_t topological_dimension() const
   {
     return 3;
   }
 
   /// Return the geometric dimension of the cell shape
-  inline unsigned int geometric_dimension() const
+  inline std::size_t geometric_dimension() const
   {
     return 3;
   }
 
   /// Return the dimension of the finite element function space
-  inline unsigned int space_dimension() const
+  inline std::size_t space_dimension() const
   {
     return 4;
   }
 
   /// Return the rank of the value space
-  inline unsigned int value_rank() const
+  inline std::size_t value_rank() const
   {
     return 0;
   }
 
   /// Return the dimension of the value space for axis i
-  unsigned int value_dimension(unsigned int i) const
+  std::size_t value_dimension(std::size_t i) const
   {
     return 1;
   }
@@ -174,7 +174,7 @@ public:
     
     // Compute value(s).
     values[0][0] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[0][0] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -203,7 +203,7 @@ public:
     
     // Compute value(s).
     values[1][0] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[1][0] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -232,7 +232,7 @@ public:
     
     // Compute value(s).
     values[2][0] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[2][0] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -261,7 +261,7 @@ public:
     
     // Compute value(s).
     values[3][0] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[3][0] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -269,7 +269,7 @@ public:
   }
 
   /// Evaluate basis function i at given point in cell
-  void evaluate_basis(unsigned int i,
+  void evaluate_basis(std::size_t i,
                       double* values,
                       const double* coordinates,
                       const ufc::cell& c) const
@@ -341,7 +341,7 @@ public:
       
       // Compute value(s).
       values[0] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[0] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -372,7 +372,7 @@ public:
       
       // Compute value(s).
       values[0] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[0] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -403,7 +403,7 @@ public:
       
       // Compute value(s).
       values[0] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[0] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -434,7 +434,7 @@ public:
       
       // Compute value(s).
       values[0] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[0] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -453,7 +453,7 @@ public:
     double dof_values = 0.0;
     
     // Loop dofs and call evaluate_basis.
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       evaluate_basis(r, &dof_values, coordinates, c);
       values[r] = dof_values;
@@ -461,8 +461,8 @@ public:
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  void evaluate_basis_derivatives(unsigned int i,
-                                  unsigned int n,
+  void evaluate_basis_derivatives(std::size_t i,
+                                  std::size_t n,
                                   double* values,
                                   const double* coordinates,
                                   const ufc::cell& c) const
@@ -518,27 +518,27 @@ public:
     
     
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
-    for (unsigned int r = 0; r < n; r++)
+    std::size_t num_derivatives = 1;
+    for (std::size_t r = 0; r < n; r++)
     {
       num_derivatives *= 3;
     }// end loop over 'r'
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    std::size_t **combinations = new std::size_t *[num_derivatives];
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      combinations[row] = new unsigned int [n];
-      for (unsigned int col = 0; col < n; col++)
+      combinations[row] = new std::size_t [n];
+      for (std::size_t col = 0; col < n; col++)
         combinations[row][col] = 0;
     }
     
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 2)
             combinations[row][col] = 0;
@@ -558,25 +558,25 @@ public:
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
     
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values. Assuming that values is always an std::vector.
-    for (unsigned int r = 0; r < num_derivatives; r++)
+    for (std::size_t r = 0; r < num_derivatives; r++)
     {
       values[r] = 0.0;
     }// end loop over 'r'
@@ -628,7 +628,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -648,12 +648,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -665,12 +665,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -680,11 +680,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -694,11 +694,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -708,11 +708,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -721,9 +721,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -731,9 +731,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -743,12 +743,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -800,7 +800,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -820,12 +820,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -837,12 +837,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -852,11 +852,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -866,11 +866,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -880,11 +880,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -893,9 +893,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -903,9 +903,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -915,12 +915,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -972,7 +972,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -992,12 +992,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -1009,12 +1009,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -1024,11 +1024,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -1038,11 +1038,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -1052,11 +1052,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -1065,9 +1065,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -1075,9 +1075,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -1087,12 +1087,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -1144,7 +1144,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -1164,12 +1164,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -1181,12 +1181,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -1196,11 +1196,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -1210,11 +1210,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -1224,11 +1224,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -1237,9 +1237,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -1247,9 +1247,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -1259,12 +1259,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -1276,30 +1276,30 @@ public:
   }
 
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  void evaluate_basis_derivatives_all(unsigned int n,
+  void evaluate_basis_derivatives_all(std::size_t n,
                                       double* values,
                                       const double* coordinates,
                                       const ufc::cell& c) const
   {
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
-    for (unsigned int r = 0; r < n; r++)
+    std::size_t num_derivatives = 1;
+    for (std::size_t r = 0; r < n; r++)
     {
       num_derivatives *= 3;
     }// end loop over 'r'
     
     // Helper variable to hold values of a single dof.
     double *dof_values = new double[num_derivatives];
-    for (unsigned int r = 0; r < num_derivatives; r++)
+    for (std::size_t r = 0; r < num_derivatives; r++)
     {
       dof_values[r] = 0.0;
     }// end loop over 'r'
     
     // Loop dofs and call evaluate_basis_derivatives.
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       evaluate_basis_derivatives(r, n, dof_values, coordinates, c);
-      for (unsigned int s = 0; s < num_derivatives; s++)
+      for (std::size_t s = 0; s < num_derivatives; s++)
       {
         values[r*num_derivatives + s] = dof_values[s];
       }// end loop over 's'
@@ -1310,7 +1310,7 @@ public:
   }
 
   /// Evaluate linear functional for dof i on the function f
-  double evaluate_dof(unsigned int i,
+  double evaluate_dof(std::size_t i,
                       const ufc::function& f,
                       const ufc::cell& c) const
   {
@@ -1425,13 +1425,13 @@ public:
   }
 
   /// Return the number of sub elements (for a mixed element)
-  inline unsigned int num_sub_elements() const
+  inline std::size_t num_sub_elements() const
   {
     return 0;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
-  ufc::finite_element* create_sub_element(unsigned int i) const
+  ufc::finite_element* create_sub_element(std::size_t i) const
   {
     return 0;
   }
@@ -1476,31 +1476,31 @@ public:
   }
 
   /// Return the topological dimension of the cell shape
-  inline unsigned int topological_dimension() const
+  inline std::size_t topological_dimension() const
   {
     return 3;
   }
 
   /// Return the geometric dimension of the cell shape
-  inline unsigned int geometric_dimension() const
+  inline std::size_t geometric_dimension() const
   {
     return 3;
   }
 
   /// Return the dimension of the finite element function space
-  inline unsigned int space_dimension() const
+  inline std::size_t space_dimension() const
   {
     return 12;
   }
 
   /// Return the rank of the value space
-  inline unsigned int value_rank() const
+  inline std::size_t value_rank() const
   {
     return 1;
   }
 
   /// Return the dimension of the value space for axis i
-  unsigned int value_dimension(unsigned int i) const
+  std::size_t value_dimension(std::size_t i) const
   {
     switch (i)
     {
@@ -1595,7 +1595,7 @@ public:
     values[0][0] = 0.0;
     values[0][1] = 0.0;
     values[0][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[0][0] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1626,7 +1626,7 @@ public:
     values[1][0] = 0.0;
     values[1][1] = 0.0;
     values[1][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[1][0] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1657,7 +1657,7 @@ public:
     values[2][0] = 0.0;
     values[2][1] = 0.0;
     values[2][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[2][0] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1688,7 +1688,7 @@ public:
     values[3][0] = 0.0;
     values[3][1] = 0.0;
     values[3][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[3][0] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1719,7 +1719,7 @@ public:
     values[4][0] = 0.0;
     values[4][1] = 0.0;
     values[4][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[4][1] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1750,7 +1750,7 @@ public:
     values[5][0] = 0.0;
     values[5][1] = 0.0;
     values[5][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[5][1] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1781,7 +1781,7 @@ public:
     values[6][0] = 0.0;
     values[6][1] = 0.0;
     values[6][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[6][1] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1812,7 +1812,7 @@ public:
     values[7][0] = 0.0;
     values[7][1] = 0.0;
     values[7][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[7][1] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1843,7 +1843,7 @@ public:
     values[8][0] = 0.0;
     values[8][1] = 0.0;
     values[8][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[8][2] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1874,7 +1874,7 @@ public:
     values[9][0] = 0.0;
     values[9][1] = 0.0;
     values[9][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[9][2] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1905,7 +1905,7 @@ public:
     values[10][0] = 0.0;
     values[10][1] = 0.0;
     values[10][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[10][2] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1936,7 +1936,7 @@ public:
     values[11][0] = 0.0;
     values[11][1] = 0.0;
     values[11][2] = 0.0;
-    for (unsigned int r = 0; r < 4; r++)
+    for (std::size_t r = 0; r < 4; r++)
     {
       values[11][2] += coefficients0[r]*basisvalues[r];
     }// end loop over 'r'
@@ -1944,7 +1944,7 @@ public:
   }
 
   /// Evaluate basis function i at given point in cell
-  void evaluate_basis(unsigned int i,
+  void evaluate_basis(std::size_t i,
                       double* values,
                       const double* coordinates,
                       const ufc::cell& c) const
@@ -2018,7 +2018,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[0] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2051,7 +2051,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[0] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2084,7 +2084,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[0] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2117,7 +2117,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[0] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2150,7 +2150,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[1] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2183,7 +2183,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[1] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2216,7 +2216,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[1] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2249,7 +2249,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[1] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2282,7 +2282,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[2] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2315,7 +2315,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[2] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2348,7 +2348,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[2] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2381,7 +2381,7 @@ public:
       values[0] = 0.0;
       values[1] = 0.0;
       values[2] = 0.0;
-      for (unsigned int r = 0; r < 4; r++)
+      for (std::size_t r = 0; r < 4; r++)
       {
         values[2] += coefficients0[r]*basisvalues[r];
       }// end loop over 'r'
@@ -2400,10 +2400,10 @@ public:
     double dof_values[3] = {0.0, 0.0, 0.0};
     
     // Loop dofs and call evaluate_basis.
-    for (unsigned int r = 0; r < 12; r++)
+    for (std::size_t r = 0; r < 12; r++)
     {
       evaluate_basis(r, dof_values, coordinates, c);
-      for (unsigned int s = 0; s < 3; s++)
+      for (std::size_t s = 0; s < 3; s++)
       {
         values[r*3 + s] = dof_values[s];
       }// end loop over 's'
@@ -2411,8 +2411,8 @@ public:
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  void evaluate_basis_derivatives(unsigned int i,
-                                  unsigned int n,
+  void evaluate_basis_derivatives(std::size_t i,
+                                  std::size_t n,
                                   double* values,
                                   const double* coordinates,
                                   const ufc::cell& c) const
@@ -2468,27 +2468,27 @@ public:
     
     
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
-    for (unsigned int r = 0; r < n; r++)
+    std::size_t num_derivatives = 1;
+    for (std::size_t r = 0; r < n; r++)
     {
       num_derivatives *= 3;
     }// end loop over 'r'
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    std::size_t **combinations = new std::size_t *[num_derivatives];
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      combinations[row] = new unsigned int [n];
-      for (unsigned int col = 0; col < n; col++)
+      combinations[row] = new std::size_t [n];
+      for (std::size_t col = 0; col < n; col++)
         combinations[row][col] = 0;
     }
     
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 2)
             combinations[row][col] = 0;
@@ -2508,25 +2508,25 @@ public:
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
     
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values. Assuming that values is always an std::vector.
-    for (unsigned int r = 0; r < 3*num_derivatives; r++)
+    for (std::size_t r = 0; r < 3*num_derivatives; r++)
     {
       values[r] = 0.0;
     }// end loop over 'r'
@@ -2578,7 +2578,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -2598,12 +2598,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -2615,12 +2615,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -2630,11 +2630,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -2644,11 +2644,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -2658,11 +2658,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -2671,9 +2671,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -2681,9 +2681,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -2693,12 +2693,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -2750,7 +2750,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -2770,12 +2770,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -2787,12 +2787,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -2802,11 +2802,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -2816,11 +2816,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -2830,11 +2830,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -2843,9 +2843,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -2853,9 +2853,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -2865,12 +2865,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -2922,7 +2922,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -2942,12 +2942,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -2959,12 +2959,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -2974,11 +2974,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -2988,11 +2988,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3002,11 +3002,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3015,9 +3015,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -3025,9 +3025,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -3037,12 +3037,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -3094,7 +3094,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -3114,12 +3114,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -3131,12 +3131,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -3146,11 +3146,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3160,11 +3160,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3174,11 +3174,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3187,9 +3187,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -3197,9 +3197,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -3209,12 +3209,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -3266,7 +3266,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -3286,12 +3286,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -3303,12 +3303,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -3318,11 +3318,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3332,11 +3332,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3346,11 +3346,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3359,9 +3359,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -3369,9 +3369,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[num_derivatives + r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -3381,12 +3381,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -3438,7 +3438,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -3458,12 +3458,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -3475,12 +3475,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -3490,11 +3490,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3504,11 +3504,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3518,11 +3518,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3531,9 +3531,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -3541,9 +3541,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[num_derivatives + r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -3553,12 +3553,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -3610,7 +3610,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -3630,12 +3630,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -3647,12 +3647,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -3662,11 +3662,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3676,11 +3676,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3690,11 +3690,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3703,9 +3703,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -3713,9 +3713,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[num_derivatives + r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -3725,12 +3725,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -3782,7 +3782,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -3802,12 +3802,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -3819,12 +3819,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -3834,11 +3834,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3848,11 +3848,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3862,11 +3862,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -3875,9 +3875,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -3885,9 +3885,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[num_derivatives + r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -3897,12 +3897,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -3954,7 +3954,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -3974,12 +3974,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -3991,12 +3991,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -4006,11 +4006,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4020,11 +4020,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4034,11 +4034,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4047,9 +4047,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -4057,9 +4057,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[2*num_derivatives + r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -4069,12 +4069,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -4126,7 +4126,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -4146,12 +4146,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -4163,12 +4163,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -4178,11 +4178,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4192,11 +4192,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4206,11 +4206,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4219,9 +4219,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -4229,9 +4229,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[2*num_derivatives + r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -4241,12 +4241,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -4298,7 +4298,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -4318,12 +4318,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -4335,12 +4335,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -4350,11 +4350,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4364,11 +4364,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4378,11 +4378,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4391,9 +4391,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -4401,9 +4401,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[2*num_derivatives + r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -4413,12 +4413,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -4470,7 +4470,7 @@ public:
       // Compute reference derivatives.
       // Declare pointer to std::vector of derivatives on FIAT element.
       double *derivatives = new double[num_derivatives];
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         derivatives[r] = 0.0;
       }// end loop over 'r'
@@ -4490,12 +4490,12 @@ public:
       {0.0, 0.0, 0.0, 1.0}};
       
       // Loop possible derivatives.
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         // Resetting dmats values to compute next derivative.
-        for (unsigned int t = 0; t < 4; t++)
+        for (std::size_t t = 0; t < 4; t++)
         {
-          for (unsigned int u = 0; u < 4; u++)
+          for (std::size_t u = 0; u < 4; u++)
           {
             dmats[t][u] = 0.0;
             if (t == u)
@@ -4507,12 +4507,12 @@ public:
         }// end loop over 't'
         
         // Looping derivative order to generate dmats.
-        for (unsigned int s = 0; s < n; s++)
+        for (std::size_t s = 0; s < n; s++)
         {
           // Updating dmats_old with new values and resetting dmats.
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
               dmats_old[t][u] = dmats[t][u];
               dmats[t][u] = 0.0;
@@ -4522,11 +4522,11 @@ public:
           // Update dmats using an inner product.
           if (combinations[r][s] == 0)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats0[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4536,11 +4536,11 @@ public:
           
           if (combinations[r][s] == 1)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats1[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4550,11 +4550,11 @@ public:
           
           if (combinations[r][s] == 2)
           {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
-            for (unsigned int u = 0; u < 4; u++)
+            for (std::size_t u = 0; u < 4; u++)
             {
-              for (unsigned int tu = 0; tu < 4; tu++)
+              for (std::size_t tu = 0; tu < 4; tu++)
               {
                 dmats[t][u] += dmats2[t][tu]*dmats_old[tu][u];
               }// end loop over 'tu'
@@ -4563,9 +4563,9 @@ public:
           }
           
         }// end loop over 's'
-        for (unsigned int s = 0; s < 4; s++)
+        for (std::size_t s = 0; s < 4; s++)
         {
-          for (unsigned int t = 0; t < 4; t++)
+          for (std::size_t t = 0; t < 4; t++)
           {
             derivatives[r] += coefficients0[s]*dmats[s][t]*basisvalues[t];
           }// end loop over 't'
@@ -4573,9 +4573,9 @@ public:
       }// end loop over 'r'
       
       // Transform derivatives back to physical element
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
-        for (unsigned int s = 0; s < num_derivatives; s++)
+        for (std::size_t s = 0; s < num_derivatives; s++)
         {
           values[2*num_derivatives + r] += transform[r][s]*derivatives[s];
         }// end loop over 's'
@@ -4585,12 +4585,12 @@ public:
       delete [] derivatives;
       
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] combinations[r];
       }// end loop over 'r'
       delete [] combinations;
-      for (unsigned int r = 0; r < num_derivatives; r++)
+      for (std::size_t r = 0; r < num_derivatives; r++)
       {
         delete [] transform[r];
       }// end loop over 'r'
@@ -4602,30 +4602,30 @@ public:
   }
 
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  void evaluate_basis_derivatives_all(unsigned int n,
+  void evaluate_basis_derivatives_all(std::size_t n,
                                       double* values,
                                       const double* coordinates,
                                       const ufc::cell& c) const
   {
     // Compute number of derivatives.
-    unsigned int num_derivatives = 1;
-    for (unsigned int r = 0; r < n; r++)
+    std::size_t num_derivatives = 1;
+    for (std::size_t r = 0; r < n; r++)
     {
       num_derivatives *= 3;
     }// end loop over 'r'
     
     // Helper variable to hold values of a single dof.
     double *dof_values = new double[3*num_derivatives];
-    for (unsigned int r = 0; r < 3*num_derivatives; r++)
+    for (std::size_t r = 0; r < 3*num_derivatives; r++)
     {
       dof_values[r] = 0.0;
     }// end loop over 'r'
     
     // Loop dofs and call evaluate_basis_derivatives.
-    for (unsigned int r = 0; r < 12; r++)
+    for (std::size_t r = 0; r < 12; r++)
     {
       evaluate_basis_derivatives(r, n, dof_values, coordinates, c);
-      for (unsigned int s = 0; s < 3*num_derivatives; s++)
+      for (std::size_t s = 0; s < 3*num_derivatives; s++)
       {
         values[r*3*num_derivatives + s] = dof_values[s];
       }// end loop over 's'
@@ -4636,7 +4636,7 @@ public:
   }
 
   /// Evaluate linear functional for dof i on the function f
-  double evaluate_dof(unsigned int i,
+  double evaluate_dof(std::size_t i,
                       const ufc::function& f,
                       const ufc::cell& c) const
   {
@@ -4873,13 +4873,13 @@ public:
   }
 
   /// Return the number of sub elements (for a mixed element)
-  inline unsigned int num_sub_elements() const
+  inline std::size_t num_sub_elements() const
   {
     return 3;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
-  ufc::finite_element* create_sub_element(unsigned int i) const
+  ufc::finite_element* create_sub_element(std::size_t i) const
   {
     switch (i)
     {
@@ -4918,7 +4918,7 @@ class laplacian3d_dofmap_0: public ufc::dofmap
 {
 private:
 
-  unsigned int _global_dimension;
+  std::size_t _global_dimension;
 public:
 
   /// Constructor
@@ -4941,7 +4941,7 @@ public:
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
-  inline bool needs_mesh_entities(unsigned int d) const
+  inline bool needs_mesh_entities(std::size_t d) const
   {
     switch (d)
     {
@@ -4991,37 +4991,37 @@ public:
   }
 
   /// Return the topological dimension of the associated cell shape
-  inline unsigned int topological_dimension() const
+  inline std::size_t topological_dimension() const
   {
     return 3;
   }
 
   /// Return the geometric dimension of the associated cell shape
-  inline unsigned int geometric_dimension() const
+  inline std::size_t geometric_dimension() const
   {
     return 3;
   }
 
   /// Return the dimension of the global finite element function space
-  inline unsigned int global_dimension() const
+  inline std::size_t global_dimension() const
   {
     return _global_dimension;
   }
 
   /// Return the dimension of the local finite element function space for a cell
-  inline unsigned int local_dimension() const
+  inline std::size_t local_dimension() const
   {
     return 4;
   }
 
   /// Return the number of dofs on each cell facet
-  inline unsigned int num_facet_dofs() const
+  inline std::size_t num_facet_dofs() const
   {
     return 3;
   }
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  inline unsigned int num_entity_dofs(unsigned int d) const
+  inline std::size_t num_entity_dofs(std::size_t d) const
   {
     switch (d)
     {
@@ -5051,7 +5051,7 @@ public:
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  inline void tabulate_dofs(unsigned int* dofs,
+  inline void tabulate_dofs(std::size_t* dofs,
                             const ufc::mesh& m,
                             const ufc::cell& c) const
   {
@@ -5062,8 +5062,8 @@ public:
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
+  void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const
   {
     switch (facet)
     {
@@ -5100,8 +5100,8 @@ public:
   }
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const
+  void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const
   {
     if (d > 3)
     {
@@ -5183,13 +5183,13 @@ public:
   }
 
   /// Return the number of sub dofmaps (for a mixed element)
-  inline unsigned int num_sub_dofmaps() const
+  inline std::size_t num_sub_dofmaps() const
   {
     return 0;
   }
 
   /// Create a new dofmap for sub dofmap i (for a mixed element)
-  inline ufc::dofmap* create_sub_dofmap(unsigned int i) const
+  inline ufc::dofmap* create_sub_dofmap(std::size_t i) const
   {
     return 0;
   }
@@ -5209,7 +5209,7 @@ class laplacian3d_dofmap_1: public ufc::dofmap
 {
 private:
 
-  unsigned int _global_dimension;
+  std::size_t _global_dimension;
 public:
 
   /// Constructor
@@ -5232,7 +5232,7 @@ public:
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
-  inline bool needs_mesh_entities(unsigned int d) const
+  inline bool needs_mesh_entities(std::size_t d) const
   {
     switch (d)
     {
@@ -5282,37 +5282,37 @@ public:
   }
 
   /// Return the topological dimension of the associated cell shape
-  inline unsigned int topological_dimension() const
+  inline std::size_t topological_dimension() const
   {
     return 3;
   }
 
   /// Return the geometric dimension of the associated cell shape
-  inline unsigned int geometric_dimension() const
+  inline std::size_t geometric_dimension() const
   {
     return 3;
   }
 
   /// Return the dimension of the global finite element function space
-  inline unsigned int global_dimension() const
+  inline std::size_t global_dimension() const
   {
     return _global_dimension;
   }
 
   /// Return the dimension of the local finite element function space for a cell
-  inline unsigned int local_dimension() const
+  inline std::size_t local_dimension() const
   {
     return 12;
   }
 
   /// Return the number of dofs on each cell facet
-  inline unsigned int num_facet_dofs() const
+  inline std::size_t num_facet_dofs() const
   {
     return 9;
   }
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  inline unsigned int num_entity_dofs(unsigned int d) const
+  inline std::size_t num_entity_dofs(std::size_t d) const
   {
     switch (d)
     {
@@ -5342,11 +5342,11 @@ public:
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  inline void tabulate_dofs(unsigned int* dofs,
+  inline void tabulate_dofs(std::size_t* dofs,
                             const ufc::mesh& m,
                             const ufc::cell& c) const
   {
-    unsigned int offset = 0;
+    std::size_t offset = 0;
     dofs[0] = offset + c.entity_indices[0][0];
     dofs[1] = offset + c.entity_indices[0][1];
     dofs[2] = offset + c.entity_indices[0][2];
@@ -5365,8 +5365,8 @@ public:
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
+  void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const
   {
     switch (facet)
     {
@@ -5427,8 +5427,8 @@ public:
   }
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const
+  void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const
   {
     if (d > 3)
     {
@@ -5542,13 +5542,13 @@ public:
   }
 
   /// Return the number of sub dofmaps (for a mixed element)
-  inline unsigned int num_sub_dofmaps() const
+  inline std::size_t num_sub_dofmaps() const
   {
     return 3;
   }
 
   /// Create a new dofmap for sub dofmap i (for a mixed element)
-  inline ufc::dofmap* create_sub_dofmap(unsigned int i) const
+  inline ufc::dofmap* create_sub_dofmap(std::size_t i) const
   {
     switch (i)
     {
@@ -6020,37 +6020,37 @@ public:
   }
 
   /// Return the rank of the global tensor (r)
-  inline unsigned int rank() const
+  inline std::size_t rank() const
   {
     return 2;
   }
 
   /// Return the number of coefficients (n)
-  inline unsigned int num_coefficients() const
+  inline std::size_t num_coefficients() const
   {
     return 0;
   }
 
   /// Return the number of cell domains
-  inline unsigned int num_cell_integrals() const
+  inline std::size_t num_cell_integrals() const
   {
     return 1;
   }
 
   /// Return the number of exterior facet domains
-  inline unsigned int num_exterior_facet_integrals() const
+  inline std::size_t num_exterior_facet_integrals() const
   {
     return 0;
   }
 
   /// Return the number of interior facet domains
-  inline unsigned int num_interior_facet_integrals() const
+  inline std::size_t num_interior_facet_integrals() const
   {
     return 0;
   }
 
   /// Create a new finite element for argument function i
-  ufc::finite_element* create_finite_element(unsigned int i) const
+  ufc::finite_element* create_finite_element(std::size_t i) const
   {
     switch (i)
     {
@@ -6070,7 +6070,7 @@ public:
   }
 
   /// Create a new dofmap for argument function i
-  ufc::dofmap* create_dofmap(unsigned int i) const
+  ufc::dofmap* create_dofmap(std::size_t i) const
   {
     switch (i)
     {
@@ -6090,7 +6090,7 @@ public:
   }
 
   /// Create a new cell integral on sub domain i
-  inline ufc::cell_integral* create_cell_integral(unsigned int i) const
+  inline ufc::cell_integral* create_cell_integral(std::size_t i) const
   {
     switch (i)
     {
@@ -6105,13 +6105,13 @@ public:
   }
 
   /// Create a new exterior facet integral on sub domain i
-  inline ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const
+  inline ufc::exterior_facet_integral* create_exterior_facet_integral(std::size_t i) const
   {
     return 0;
   }
 
   /// Create a new interior facet integral on sub domain i
-  inline ufc::interior_facet_integral* create_interior_facet_integral(unsigned int i) const
+  inline ufc::interior_facet_integral* create_interior_facet_integral(std::size_t i) const
   {
     return 0;
   }
@@ -6157,37 +6157,37 @@ public:
   }
 
   /// Return the rank of the global tensor (r)
-  inline unsigned int rank() const
+  inline std::size_t rank() const
   {
     return 1;
   }
 
   /// Return the number of coefficients (n)
-  inline unsigned int num_coefficients() const
+  inline std::size_t num_coefficients() const
   {
     return 1;
   }
 
   /// Return the number of cell domains
-  inline unsigned int num_cell_integrals() const
+  inline std::size_t num_cell_integrals() const
   {
     return 1;
   }
 
   /// Return the number of exterior facet domains
-  inline unsigned int num_exterior_facet_integrals() const
+  inline std::size_t num_exterior_facet_integrals() const
   {
     return 0;
   }
 
   /// Return the number of interior facet domains
-  inline unsigned int num_interior_facet_integrals() const
+  inline std::size_t num_interior_facet_integrals() const
   {
     return 0;
   }
 
   /// Create a new finite element for argument function i
-  ufc::finite_element* create_finite_element(unsigned int i) const
+  ufc::finite_element* create_finite_element(std::size_t i) const
   {
     switch (i)
     {
@@ -6207,7 +6207,7 @@ public:
   }
 
   /// Create a new dofmap for argument function i
-  ufc::dofmap* create_dofmap(unsigned int i) const
+  ufc::dofmap* create_dofmap(std::size_t i) const
   {
     switch (i)
     {
@@ -6227,7 +6227,7 @@ public:
   }
 
   /// Create a new cell integral on sub domain i
-  inline ufc::cell_integral* create_cell_integral(unsigned int i) const
+  inline ufc::cell_integral* create_cell_integral(std::size_t i) const
   {
     switch (i)
     {
@@ -6242,13 +6242,13 @@ public:
   }
 
   /// Create a new exterior facet integral on sub domain i
-  inline ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const
+  inline ufc::exterior_facet_integral* create_exterior_facet_integral(std::size_t i) const
   {
     return 0;
   }
 
   /// Create a new interior facet integral on sub domain i
-  inline ufc::interior_facet_integral* create_interior_facet_integral(unsigned int i) const
+  inline ufc::interior_facet_integral* create_interior_facet_integral(std::size_t i) const
   {
     return 0;
   }

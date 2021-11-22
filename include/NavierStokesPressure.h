@@ -43,25 +43,25 @@ public:
   }
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const
+  virtual std::size_t space_dimension() const
   {
     return 3;
   }
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const
+  virtual std::size_t value_rank() const
   {
     return 0;
   }
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const
+  virtual std::size_t value_dimension(std::size_t i) const
   {
     return 1;
   }
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const
@@ -99,7 +99,7 @@ public:
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -135,8 +135,8 @@ public:
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const
@@ -171,28 +171,28 @@ public:
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -212,29 +212,29 @@ public:
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -287,7 +287,7 @@ public:
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -295,7 +295,7 @@ public:
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -321,9 +321,9 @@ public:
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -332,7 +332,7 @@ public:
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -343,7 +343,7 @@ public:
   }
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
@@ -354,7 +354,7 @@ public:
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};
     
     // Components for each dof
-    static unsigned int components[3] = {0, 0, 0};
+    static std::size_t components[3] = {0, 0, 0};
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -387,13 +387,13 @@ public:
   }
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const
+  virtual std::size_t num_sub_elements() const
   {
     return 1;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const
   {
     return new UFC_NavierStokesPressureBilinearForm_finite_element_0();
   }
@@ -431,25 +431,25 @@ public:
   }
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const
+  virtual std::size_t space_dimension() const
   {
     return 3;
   }
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const
+  virtual std::size_t value_rank() const
   {
     return 0;
   }
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const
+  virtual std::size_t value_dimension(std::size_t i) const
   {
     return 1;
   }
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const
@@ -487,7 +487,7 @@ public:
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -523,8 +523,8 @@ public:
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const
@@ -559,28 +559,28 @@ public:
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -600,29 +600,29 @@ public:
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -675,7 +675,7 @@ public:
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -683,7 +683,7 @@ public:
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -709,9 +709,9 @@ public:
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -720,7 +720,7 @@ public:
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -731,7 +731,7 @@ public:
   }
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
@@ -742,7 +742,7 @@ public:
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};
     
     // Components for each dof
-    static unsigned int components[3] = {0, 0, 0};
+    static std::size_t components[3] = {0, 0, 0};
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -775,13 +775,13 @@ public:
   }
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const
+  virtual std::size_t num_sub_elements() const
   {
     return 1;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const
   {
     return new UFC_NavierStokesPressureBilinearForm_finite_element_1();
   }
@@ -819,25 +819,25 @@ public:
   }
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const
+  virtual std::size_t space_dimension() const
   {
     return 1;
   }
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const
+  virtual std::size_t value_rank() const
   {
     return 0;
   }
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const
+  virtual std::size_t value_dimension(std::size_t i) const
   {
     return 1;
   }
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const
@@ -875,7 +875,7 @@ public:
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -901,8 +901,8 @@ public:
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const
@@ -937,28 +937,28 @@ public:
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -978,29 +978,29 @@ public:
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -1037,13 +1037,13 @@ public:
     double new_coeff0_0 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -1063,9 +1063,9 @@ public:
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -1074,7 +1074,7 @@ public:
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -1085,7 +1085,7 @@ public:
   }
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
@@ -1096,7 +1096,7 @@ public:
     static double X[1][2] = {{0.333333333333333, 0.333333333333333}};
     
     // Components for each dof
-    static unsigned int components[1] = {0};
+    static std::size_t components[1] = {0};
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -1129,13 +1129,13 @@ public:
   }
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const
+  virtual std::size_t num_sub_elements() const
   {
     return 1;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const
   {
     return new UFC_NavierStokesPressureBilinearForm_finite_element_2();
   }
@@ -1149,7 +1149,7 @@ class UFC_NavierStokesPressureBilinearForm_dof_map_0: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -1172,7 +1172,7 @@ public:
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const
+  virtual bool needs_mesh_entities(std::size_t d) const
   {
     switch ( d )
     {
@@ -1210,25 +1210,25 @@ public:
   }
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const
+  virtual std::size_t global_dimension() const
   {
     return __global_dimension;
   }
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const
+  virtual std::size_t local_dimension() const
   {
     return 3;
   }
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const
+  virtual std::size_t num_facet_dofs() const
   {
     return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
@@ -1238,8 +1238,8 @@ public:
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const
   {
     switch ( facet )
     {
@@ -1272,13 +1272,13 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual std::size_t num_sub_dof_maps() const
   {
     return 1;
   }
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const
   {
     return new UFC_NavierStokesPressureBilinearForm_dof_map_0();
   }
@@ -1292,7 +1292,7 @@ class UFC_NavierStokesPressureBilinearForm_dof_map_1: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -1315,7 +1315,7 @@ public:
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const
+  virtual bool needs_mesh_entities(std::size_t d) const
   {
     switch ( d )
     {
@@ -1353,25 +1353,25 @@ public:
   }
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const
+  virtual std::size_t global_dimension() const
   {
     return __global_dimension;
   }
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const
+  virtual std::size_t local_dimension() const
   {
     return 3;
   }
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const
+  virtual std::size_t num_facet_dofs() const
   {
     return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
@@ -1381,8 +1381,8 @@ public:
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const
   {
     switch ( facet )
     {
@@ -1415,13 +1415,13 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual std::size_t num_sub_dof_maps() const
   {
     return 1;
   }
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const
   {
     return new UFC_NavierStokesPressureBilinearForm_dof_map_1();
   }
@@ -1435,7 +1435,7 @@ class UFC_NavierStokesPressureBilinearForm_dof_map_2: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -1458,7 +1458,7 @@ public:
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const
+  virtual bool needs_mesh_entities(std::size_t d) const
   {
     switch ( d )
     {
@@ -1496,25 +1496,25 @@ public:
   }
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const
+  virtual std::size_t global_dimension() const
   {
     return __global_dimension;
   }
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const
+  virtual std::size_t local_dimension() const
   {
     return 1;
   }
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const
+  virtual std::size_t num_facet_dofs() const
   {
     return 0;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
@@ -1522,8 +1522,8 @@ public:
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const
   {
     switch ( facet )
     {
@@ -1549,13 +1549,13 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual std::size_t num_sub_dof_maps() const
   {
     return 1;
   }
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const
   {
     return new UFC_NavierStokesPressureBilinearForm_dof_map_2();
   }
@@ -1669,37 +1669,37 @@ public:
   }
 
   /// Return the rank of the global tensor (r)
-  virtual unsigned int rank() const
+  virtual std::size_t rank() const
   {
     return 2;
   }
 
   /// Return the number of coefficients (n)
-  virtual unsigned int num_coefficients() const
+  virtual std::size_t num_coefficients() const
   {
     return 1;
   }
 
   /// Return the number of cell integrals
-  virtual unsigned int num_cell_integrals() const
+  virtual std::size_t num_cell_integrals() const
   {
     return 1;
   }
   
   /// Return the number of exterior facet integrals
-  virtual unsigned int num_exterior_facet_integrals() const
+  virtual std::size_t num_exterior_facet_integrals() const
   {
     return 0;
   }
   
   /// Return the number of interior facet integrals
-  virtual unsigned int num_interior_facet_integrals() const
+  virtual std::size_t num_interior_facet_integrals() const
   {
     return 0;
   }
     
   /// Create a new finite element for argument function i
-  virtual ufc::finite_element* create_finite_element(unsigned int i) const
+  virtual ufc::finite_element* create_finite_element(std::size_t i) const
   {
     switch ( i )
     {
@@ -1717,7 +1717,7 @@ public:
   }
   
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(unsigned int i) const
+  virtual ufc::dof_map* create_dof_map(std::size_t i) const
   {
     switch ( i )
     {
@@ -1735,19 +1735,19 @@ public:
   }
 
   /// Create a new cell integral on sub domain i
-  virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
+  virtual ufc::cell_integral* create_cell_integral(std::size_t i) const
   {
     return new UFC_NavierStokesPressureBilinearForm_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i
-  virtual ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const
+  virtual ufc::exterior_facet_integral* create_exterior_facet_integral(std::size_t i) const
   {
     return 0;
   }
 
   /// Create a new interior facet integral on sub domain i
-  virtual ufc::interior_facet_integral* create_interior_facet_integral(unsigned int i) const
+  virtual ufc::interior_facet_integral* create_interior_facet_integral(std::size_t i) const
   {
     return 0;
   }
@@ -1785,25 +1785,25 @@ public:
   }
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const
+  virtual std::size_t space_dimension() const
   {
     return 3;
   }
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const
+  virtual std::size_t value_rank() const
   {
     return 0;
   }
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const
+  virtual std::size_t value_dimension(std::size_t i) const
   {
     return 1;
   }
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const
@@ -1841,7 +1841,7 @@ public:
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -1877,8 +1877,8 @@ public:
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const
@@ -1913,28 +1913,28 @@ public:
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -1954,29 +1954,29 @@ public:
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -2029,7 +2029,7 @@ public:
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -2037,7 +2037,7 @@ public:
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -2063,9 +2063,9 @@ public:
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -2074,7 +2074,7 @@ public:
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -2085,7 +2085,7 @@ public:
   }
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
@@ -2096,7 +2096,7 @@ public:
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};
     
     // Components for each dof
-    static unsigned int components[3] = {0, 0, 0};
+    static std::size_t components[3] = {0, 0, 0};
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -2129,13 +2129,13 @@ public:
   }
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const
+  virtual std::size_t num_sub_elements() const
   {
     return 1;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const
   {
     return new UFC_NavierStokesPressureLinearForm_finite_element_0();
   }
@@ -2173,25 +2173,25 @@ public:
   }
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const
+  virtual std::size_t space_dimension() const
   {
     return 3;
   }
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const
+  virtual std::size_t value_rank() const
   {
     return 0;
   }
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const
+  virtual std::size_t value_dimension(std::size_t i) const
   {
     return 1;
   }
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const
@@ -2229,7 +2229,7 @@ public:
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -2265,8 +2265,8 @@ public:
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const
@@ -2301,28 +2301,28 @@ public:
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -2342,29 +2342,29 @@ public:
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -2417,7 +2417,7 @@ public:
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -2425,7 +2425,7 @@ public:
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -2451,9 +2451,9 @@ public:
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -2462,7 +2462,7 @@ public:
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -2473,7 +2473,7 @@ public:
   }
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
@@ -2484,7 +2484,7 @@ public:
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};
     
     // Components for each dof
-    static unsigned int components[3] = {0, 0, 0};
+    static std::size_t components[3] = {0, 0, 0};
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -2517,13 +2517,13 @@ public:
   }
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const
+  virtual std::size_t num_sub_elements() const
   {
     return 1;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const
   {
     return new UFC_NavierStokesPressureLinearForm_finite_element_1_0();
   }
@@ -2561,25 +2561,25 @@ public:
   }
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const
+  virtual std::size_t space_dimension() const
   {
     return 3;
   }
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const
+  virtual std::size_t value_rank() const
   {
     return 0;
   }
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const
+  virtual std::size_t value_dimension(std::size_t i) const
   {
     return 1;
   }
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const
@@ -2617,7 +2617,7 @@ public:
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -2653,8 +2653,8 @@ public:
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const
@@ -2689,28 +2689,28 @@ public:
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -2730,29 +2730,29 @@ public:
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -2805,7 +2805,7 @@ public:
     double new_coeff0_2 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -2813,7 +2813,7 @@ public:
       new_coeff0_2 = coefficients0[dof][2];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -2839,9 +2839,9 @@ public:
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -2850,7 +2850,7 @@ public:
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -2861,7 +2861,7 @@ public:
   }
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
@@ -2872,7 +2872,7 @@ public:
     static double X[3][2] = {{0, 0}, {1, 0}, {0, 1}};
     
     // Components for each dof
-    static unsigned int components[3] = {0, 0, 0};
+    static std::size_t components[3] = {0, 0, 0};
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -2905,13 +2905,13 @@ public:
   }
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const
+  virtual std::size_t num_sub_elements() const
   {
     return 1;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const
   {
     return new UFC_NavierStokesPressureLinearForm_finite_element_1_1();
   }
@@ -2949,25 +2949,25 @@ public:
   }
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const
+  virtual std::size_t space_dimension() const
   {
     return 6;
   }
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const
+  virtual std::size_t value_rank() const
   {
     return 1;
   }
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const
+  virtual std::size_t value_dimension(std::size_t i) const
   {
     return 2;
   }
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const
@@ -3008,7 +3008,7 @@ public:
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -3046,7 +3046,7 @@ public:
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -3084,8 +3084,8 @@ public:
   }
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const
@@ -3120,28 +3120,28 @@ public:
     y = 2.0*y - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 2;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 1)
             combinations[row][col] = 0;
@@ -3161,31 +3161,31 @@ public:
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 2*num_derivatives; j++)
+    for (std::size_t j = 0; j < 2*num_derivatives; j++)
       values[j] = 0;
     
     if (0 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -3238,7 +3238,7 @@ public:
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -3246,7 +3246,7 @@ public:
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -3272,9 +3272,9 @@ public:
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[row] += transform[row][col]*derivatives[col];
         }
@@ -3283,7 +3283,7 @@ public:
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -3296,7 +3296,7 @@ public:
     if (3 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 3;
+      const std::size_t dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -3349,7 +3349,7 @@ public:
       double new_coeff0_2 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -3357,7 +3357,7 @@ public:
         new_coeff0_2 = coefficients0[dof][2];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -3383,9 +3383,9 @@ public:
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -3394,7 +3394,7 @@ public:
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -3407,7 +3407,7 @@ public:
   }
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const
   {
@@ -3418,7 +3418,7 @@ public:
     static double X[6][2] = {{0, 0}, {1, 0}, {0, 1}, {0, 0}, {1, 0}, {0, 1}};
     
     // Components for each dof
-    static unsigned int components[6] = {0, 0, 0, 1, 1, 1};
+    static std::size_t components[6] = {0, 0, 0, 1, 1, 1};
     
     // Extract vertex coordinates
     const double * const * x = c.coordinates;
@@ -3455,13 +3455,13 @@ public:
   }
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const
+  virtual std::size_t num_sub_elements() const
   {
     return 2;
   }
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const
   {
     switch ( i )
     {
@@ -3484,7 +3484,7 @@ class UFC_NavierStokesPressureLinearForm_dof_map_0: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -3507,7 +3507,7 @@ public:
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const
+  virtual bool needs_mesh_entities(std::size_t d) const
   {
     switch ( d )
     {
@@ -3545,25 +3545,25 @@ public:
   }
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const
+  virtual std::size_t global_dimension() const
   {
     return __global_dimension;
   }
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const
+  virtual std::size_t local_dimension() const
   {
     return 3;
   }
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const
+  virtual std::size_t num_facet_dofs() const
   {
     return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
@@ -3573,8 +3573,8 @@ public:
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const
   {
     switch ( facet )
     {
@@ -3607,13 +3607,13 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual std::size_t num_sub_dof_maps() const
   {
     return 1;
   }
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const
   {
     return new UFC_NavierStokesPressureLinearForm_dof_map_0();
   }
@@ -3627,7 +3627,7 @@ class UFC_NavierStokesPressureLinearForm_dof_map_1_0: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -3650,7 +3650,7 @@ public:
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const
+  virtual bool needs_mesh_entities(std::size_t d) const
   {
     switch ( d )
     {
@@ -3688,25 +3688,25 @@ public:
   }
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const
+  virtual std::size_t global_dimension() const
   {
     return __global_dimension;
   }
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const
+  virtual std::size_t local_dimension() const
   {
     return 3;
   }
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const
+  virtual std::size_t num_facet_dofs() const
   {
     return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
@@ -3716,8 +3716,8 @@ public:
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const
   {
     switch ( facet )
     {
@@ -3750,13 +3750,13 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual std::size_t num_sub_dof_maps() const
   {
     return 1;
   }
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const
   {
     return new UFC_NavierStokesPressureLinearForm_dof_map_1_0();
   }
@@ -3770,7 +3770,7 @@ class UFC_NavierStokesPressureLinearForm_dof_map_1_1: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -3793,7 +3793,7 @@ public:
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const
+  virtual bool needs_mesh_entities(std::size_t d) const
   {
     switch ( d )
     {
@@ -3831,25 +3831,25 @@ public:
   }
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const
+  virtual std::size_t global_dimension() const
   {
     return __global_dimension;
   }
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const
+  virtual std::size_t local_dimension() const
   {
     return 3;
   }
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const
+  virtual std::size_t num_facet_dofs() const
   {
     return 2;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
@@ -3859,8 +3859,8 @@ public:
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const
   {
     switch ( facet )
     {
@@ -3893,13 +3893,13 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual std::size_t num_sub_dof_maps() const
   {
     return 1;
   }
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const
   {
     return new UFC_NavierStokesPressureLinearForm_dof_map_1_1();
   }
@@ -3913,7 +3913,7 @@ class UFC_NavierStokesPressureLinearForm_dof_map_1: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -3936,7 +3936,7 @@ public:
   }
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const
+  virtual bool needs_mesh_entities(std::size_t d) const
   {
     switch ( d )
     {
@@ -3974,40 +3974,40 @@ public:
   }
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const
+  virtual std::size_t global_dimension() const
   {
     return __global_dimension;
   }
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const
+  virtual std::size_t local_dimension() const
   {
     return 6;
   }
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const
+  virtual std::size_t num_facet_dofs() const
   {
     return 4;
   }
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const
   {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    unsigned int offset = m.num_entities[0];
+    std::size_t offset = m.num_entities[0];
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
   }
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const
   {
     switch ( facet )
     {
@@ -4052,13 +4052,13 @@ public:
   }
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const
+  virtual std::size_t num_sub_dof_maps() const
   {
     return 2;
   }
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const
   {
     switch ( i )
     {
@@ -4184,37 +4184,37 @@ public:
   }
 
   /// Return the rank of the global tensor (r)
-  virtual unsigned int rank() const
+  virtual std::size_t rank() const
   {
     return 1;
   }
 
   /// Return the number of coefficients (n)
-  virtual unsigned int num_coefficients() const
+  virtual std::size_t num_coefficients() const
   {
     return 1;
   }
 
   /// Return the number of cell integrals
-  virtual unsigned int num_cell_integrals() const
+  virtual std::size_t num_cell_integrals() const
   {
     return 1;
   }
   
   /// Return the number of exterior facet integrals
-  virtual unsigned int num_exterior_facet_integrals() const
+  virtual std::size_t num_exterior_facet_integrals() const
   {
     return 0;
   }
   
   /// Return the number of interior facet integrals
-  virtual unsigned int num_interior_facet_integrals() const
+  virtual std::size_t num_interior_facet_integrals() const
   {
     return 0;
   }
     
   /// Create a new finite element for argument function i
-  virtual ufc::finite_element* create_finite_element(unsigned int i) const
+  virtual ufc::finite_element* create_finite_element(std::size_t i) const
   {
     switch ( i )
     {
@@ -4229,7 +4229,7 @@ public:
   }
   
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(unsigned int i) const
+  virtual ufc::dof_map* create_dof_map(std::size_t i) const
   {
     switch ( i )
     {
@@ -4244,19 +4244,19 @@ public:
   }
 
   /// Create a new cell integral on sub domain i
-  virtual ufc::cell_integral* create_cell_integral(unsigned int i) const
+  virtual ufc::cell_integral* create_cell_integral(std::size_t i) const
   {
     return new UFC_NavierStokesPressureLinearForm_cell_integral_0();
   }
 
   /// Create a new exterior facet integral on sub domain i
-  virtual ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const
+  virtual ufc::exterior_facet_integral* create_exterior_facet_integral(std::size_t i) const
   {
     return 0;
   }
 
   /// Create a new interior facet integral on sub domain i
-  virtual ufc::interior_facet_integral* create_interior_facet_integral(unsigned int i) const
+  virtual ufc::interior_facet_integral* create_interior_facet_integral(std::size_t i) const
   {
     return 0;
   }

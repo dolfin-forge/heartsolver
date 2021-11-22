@@ -24,25 +24,25 @@ ufc::shape UFC_NavierStokes3DBilinearForm_finite_element_0_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_0::space_dimension() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_0::space_dimension() const
 {
     return 4;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_0::value_rank() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_0::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_0::value_dimension(unsigned int i) const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_0::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis(unsigned int i,
+void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -112,7 +112,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis(unsigned 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -167,8 +167,8 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_all(doubl
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -235,28 +235,28 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
     z = 2.0 * z - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 3;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 2)
             combinations[row][col] = 0;
@@ -276,29 +276,29 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -371,7 +371,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
     double new_coeff0_3 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -380,7 +380,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
       new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -416,9 +416,9 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -427,7 +427,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -438,7 +438,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -447,7 +447,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_basis_derivativ
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_dof(unsigned int i,
+double UFC_NavierStokes3DBilinearForm_finite_element_0_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -510,13 +510,13 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_0::interpolate_vertex_value
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_0::num_sub_elements() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_0::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_0_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_0_0::create_sub_element(std::size_t i) const
 {
     return new UFC_NavierStokes3DBilinearForm_finite_element_0_0();
 }
@@ -547,25 +547,25 @@ ufc::shape UFC_NavierStokes3DBilinearForm_finite_element_0_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_1::space_dimension() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_1::space_dimension() const
 {
     return 4;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_1::value_rank() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_1::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_1::value_dimension(unsigned int i) const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_1::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis(unsigned int i,
+void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -635,7 +635,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis(unsigned 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -690,8 +690,8 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_all(doubl
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -758,28 +758,28 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
     z = 2.0 * z - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 3;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 2)
             combinations[row][col] = 0;
@@ -799,29 +799,29 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -894,7 +894,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
     double new_coeff0_3 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -903,7 +903,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
       new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -939,9 +939,9 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -950,7 +950,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -961,7 +961,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -970,7 +970,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_basis_derivativ
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_dof(unsigned int i,
+double UFC_NavierStokes3DBilinearForm_finite_element_0_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -1033,13 +1033,13 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_1::interpolate_vertex_value
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_1::num_sub_elements() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_1::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_0_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_0_1::create_sub_element(std::size_t i) const
 {
     return new UFC_NavierStokes3DBilinearForm_finite_element_0_1();
 }
@@ -1070,25 +1070,25 @@ ufc::shape UFC_NavierStokes3DBilinearForm_finite_element_0_2::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_2::space_dimension() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_2::space_dimension() const
 {
     return 4;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_2::value_rank() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_2::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_2::value_dimension(unsigned int i) const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_2::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis(unsigned int i,
+void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -1158,7 +1158,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis(unsigned 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -1213,8 +1213,8 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_all(doubl
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -1281,28 +1281,28 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
     z = 2.0 * z - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 3;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 2)
             combinations[row][col] = 0;
@@ -1322,29 +1322,29 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -1417,7 +1417,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
     double new_coeff0_3 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -1426,7 +1426,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
       new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -1462,9 +1462,9 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -1473,7 +1473,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -1484,7 +1484,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -1493,7 +1493,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_basis_derivativ
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_dof(unsigned int i,
+double UFC_NavierStokes3DBilinearForm_finite_element_0_2::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -1556,13 +1556,13 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0_2::interpolate_vertex_value
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0_2::num_sub_elements() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0_2::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_0_2::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_0_2::create_sub_element(std::size_t i) const
 {
     return new UFC_NavierStokes3DBilinearForm_finite_element_0_2();
 }
@@ -1593,25 +1593,25 @@ ufc::shape UFC_NavierStokes3DBilinearForm_finite_element_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0::space_dimension() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0::space_dimension() const
 {
     return 12;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0::value_rank() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0::value_rank() const
 {
     return 1;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0::value_dimension(unsigned int i) const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0::value_dimension(std::size_t i) const
 {
     return 3;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis(unsigned int i,
+void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -1685,7 +1685,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis(unsigned in
     if (0 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -1734,7 +1734,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis(unsigned in
     if (4 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 4;
+      const std::size_t dof = i - 4;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -1783,7 +1783,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis(unsigned in
     if (8 <= i && i <= 11)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 8;
+      const std::size_t dof = i - 8;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -1840,8 +1840,8 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_all(double*
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -1908,28 +1908,28 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
     z = 2.0 * z - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 3;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 2)
             combinations[row][col] = 0;
@@ -1949,31 +1949,31 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 3*num_derivatives; j++)
+    for (std::size_t j = 0; j < 3*num_derivatives; j++)
       values[j] = 0;
     
     if (0 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i;
+      const std::size_t dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -2046,7 +2046,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       double new_coeff0_3 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -2055,7 +2055,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
         new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -2091,9 +2091,9 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[row] += transform[row][col]*derivatives[col];
         }
@@ -2102,7 +2102,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -2115,7 +2115,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
     if (4 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 4;
+      const std::size_t dof = i - 4;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -2188,7 +2188,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       double new_coeff0_3 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -2197,7 +2197,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
         new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -2233,9 +2233,9 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -2244,7 +2244,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -2257,7 +2257,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
     if (8 <= i && i <= 11)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 8;
+      const std::size_t dof = i - 8;
     
       // Generate scalings
       const double scalings_y_0 = 1;
@@ -2330,7 +2330,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       double new_coeff0_3 = 0;
     
       // Loop possible derivatives
-      for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+      for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients std::vector
         new_coeff0_0 = coefficients0[dof][0];
@@ -2339,7 +2339,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
         new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
-        for (unsigned int j = 0; j < n; j++)
+        for (std::size_t j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
@@ -2375,9 +2375,9 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       }
     
       // Transform derivatives back to physical element
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
-        for (unsigned int col = 0; col < num_derivatives; col++)
+        for (std::size_t col = 0; col < num_derivatives; col++)
         {
           values[2*num_derivatives + row] += transform[row][col]*derivatives[col];
         }
@@ -2386,7 +2386,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
       delete [] derivatives;
     
       // Delete pointer to std::vector of combinations of derivatives and transform
-      for (unsigned int row = 0; row < num_derivatives; row++)
+      for (std::size_t row = 0; row < num_derivatives; row++)
       {
         delete [] combinations[row];
         delete [] transform[row];
@@ -2399,7 +2399,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -2408,7 +2408,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_basis_derivatives
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_dof(unsigned int i,
+double UFC_NavierStokes3DBilinearForm_finite_element_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -2481,13 +2481,13 @@ void UFC_NavierStokes3DBilinearForm_finite_element_0::interpolate_vertex_values(
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_0::num_sub_elements() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_0::num_sub_elements() const
 {
     return 3;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_0::create_sub_element(std::size_t i) const
 {
     switch ( i )
     {
@@ -2530,25 +2530,25 @@ ufc::shape UFC_NavierStokes3DBilinearForm_finite_element_1_0::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_0::space_dimension() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_0::space_dimension() const
 {
     return 4;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_0::value_rank() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_0::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_0::value_dimension(unsigned int i) const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_0::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis(unsigned int i,
+void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -2618,7 +2618,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis(unsigned 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -2673,8 +2673,8 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_all(doubl
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -2741,28 +2741,28 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
     z = 2.0 * z - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 3;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 2)
             combinations[row][col] = 0;
@@ -2782,29 +2782,29 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -2877,7 +2877,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
     double new_coeff0_3 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -2886,7 +2886,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
       new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -2922,9 +2922,9 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -2933,7 +2933,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -2944,7 +2944,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -2953,7 +2953,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_basis_derivativ
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_dof(unsigned int i,
+double UFC_NavierStokes3DBilinearForm_finite_element_1_0::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -3016,13 +3016,13 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_0::interpolate_vertex_value
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_0::num_sub_elements() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_0::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_1_0::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_1_0::create_sub_element(std::size_t i) const
 {
     return new UFC_NavierStokes3DBilinearForm_finite_element_1_0();
 }
@@ -3053,25 +3053,25 @@ ufc::shape UFC_NavierStokes3DBilinearForm_finite_element_1_1::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_1::space_dimension() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_1::space_dimension() const
 {
     return 4;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_1::value_rank() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_1::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_1::value_dimension(unsigned int i) const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_1::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis(unsigned int i,
+void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -3141,7 +3141,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis(unsigned 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -3196,8 +3196,8 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_all(doubl
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -3264,28 +3264,28 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
     z = 2.0 * z - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 3;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 2)
             combinations[row][col] = 0;
@@ -3305,29 +3305,29 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -3400,7 +3400,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
     double new_coeff0_3 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -3409,7 +3409,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
       new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -3445,9 +3445,9 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
         values[row] += transform[row][col]*derivatives[col];
       }
@@ -3456,7 +3456,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
     delete [] derivatives;
     
     // Delete pointer to std::vector of combinations of derivatives and transform
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       delete [] combinations[row];
       delete [] transform[row];
@@ -3467,7 +3467,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
 }
 
 /// Evaluate order n derivatives of all basis functions at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivatives_all(unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivatives_all(std::size_t n,
                                                    double* values,
                                                    const double* coordinates,
                                                    const ufc::cell& c) const
@@ -3476,7 +3476,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_basis_derivativ
 }
 
 /// Evaluate linear functional for dof i on the function f
-double UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_dof(unsigned int i,
+double UFC_NavierStokes3DBilinearForm_finite_element_1_1::evaluate_dof(std::size_t i,
                                    const ufc::function& f,
                                    const ufc::cell& c) const
 {
@@ -3539,13 +3539,13 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_1::interpolate_vertex_value
 }
 
 /// Return the number of sub elements (for a mixed element)
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_1::num_sub_elements() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_1::num_sub_elements() const
 {
     return 1;
 }
 
 /// Create a new finite element for sub element i (for a mixed element)
-ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_1_1::create_sub_element(unsigned int i) const
+ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_1_1::create_sub_element(std::size_t i) const
 {
     return new UFC_NavierStokes3DBilinearForm_finite_element_1_1();
 }
@@ -3576,25 +3576,25 @@ ufc::shape UFC_NavierStokes3DBilinearForm_finite_element_1_2::cell_shape() const
 }
 
 /// Return the dimension of the finite element function space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_2::space_dimension() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_2::space_dimension() const
 {
     return 4;
 }
 
 /// Return the rank of the value space
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_2::value_rank() const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_2::value_rank() const
 {
     return 0;
 }
 
 /// Return the dimension of the value space for axis i
-unsigned int UFC_NavierStokes3DBilinearForm_finite_element_1_2::value_dimension(unsigned int i) const
+std::size_t UFC_NavierStokes3DBilinearForm_finite_element_1_2::value_dimension(std::size_t i) const
 {
     return 1;
 }
 
 /// Evaluate basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis(unsigned int i,
+void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis(std::size_t i,
                                    double* values,
                                    const double* coordinates,
                                    const ufc::cell& c) const
@@ -3664,7 +3664,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis(unsigned 
     *values = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -3719,8 +3719,8 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_all(doubl
 }
 
 /// Evaluate order n derivatives of basis function i at given point in cell
-void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivatives(unsigned int i,
-                                               unsigned int n,
+void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivatives(std::size_t i,
+                                               std::size_t n,
                                                double* values,
                                                const double* coordinates,
                                                const ufc::cell& c) const
@@ -3787,28 +3787,28 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivativ
     z = 2.0 * z - 1.0;
     
     // Compute number of derivatives
-    unsigned int num_derivatives = 1;
+    std::size_t num_derivatives = 1;
     
-    for (unsigned int j = 0; j < n; j++)
+    for (std::size_t j = 0; j < n; j++)
       num_derivatives *= 3;
     
     
     // Declare pointer to two dimensional std::vector that holds combinations of derivatives and initialise
-    unsigned int **combinations = new unsigned int *[num_derivatives];
+    std::size_t **combinations = new std::size_t *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
-      combinations[j] = new unsigned int [n];
-      for (unsigned int k = 0; k < n; k++)
+      combinations[j] = new std::size_t [n];
+      for (std::size_t k = 0; k < n; k++)
         combinations[j][k] = 0;
     }
         
     // Generate combinations of derivatives
-    for (unsigned int row = 1; row < num_derivatives; row++)
+    for (std::size_t row = 1; row < num_derivatives; row++)
     {
-      for (unsigned int num = 0; num < row; num++)
+      for (std::size_t num = 0; num < row; num++)
       {
-        for (unsigned int col = n-1; col+1 > 0; col--)
+        for (std::size_t col = n-1; col+1 > 0; col--)
         {
           if (combinations[row][col] + 1 > 2)
             combinations[row][col] = 0;
@@ -3828,29 +3828,29 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivativ
     // Declare pointer to two dimensional std::vector and initialise
     double **transform = new double *[num_derivatives];
         
-    for (unsigned int j = 0; j < num_derivatives; j++)
+    for (std::size_t j = 0; j < num_derivatives; j++)
     {
       transform[j] = new double [num_derivatives];
-      for (unsigned int k = 0; k < num_derivatives; k++)
+      for (std::size_t k = 0; k < num_derivatives; k++)
         transform[j][k] = 1;
     }
     
     // Construct transformation matrix
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
-      for (unsigned int col = 0; col < num_derivatives; col++)
+      for (std::size_t col = 0; col < num_derivatives; col++)
       {
-        for (unsigned int k = 0; k < n; k++)
+        for (std::size_t k = 0; k < n; k++)
           transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
       }
     }
     
     // Reset values
-    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+    for (std::size_t j = 0; j < 1*num_derivatives; j++)
       values[j] = 0;
     
     // Map degree of freedom to element degree of freedom
-    const unsigned int dof = i;
+    const std::size_t dof = i;
     
     // Generate scalings
     const double scalings_y_0 = 1;
@@ -3923,7 +3923,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivativ
     double new_coeff0_3 = 0;
     
     // Loop possible derivatives
-    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    for (std::size_t deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients std::vector
       new_coeff0_0 = coefficients0[dof][0];
@@ -3932,7 +3932,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivativ
       new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
-      for (unsigned int j = 0; j < n; j++)
+      for (std::size_t j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
@@ -3968,7 +3968,7 @@ void UFC_NavierStokes3DBilinearForm_finite_element_1_2::evaluate_basis_derivativ
     }
     
     // Transform derivatives back to physical element
-    for (unsigned int row = 0; row < num_derivatives; row++)
+    for (std::size_t row = 0; row < num_derivatives; row++)
     {
       for (unsigned int col = 0; col < num_derivatives; col++)
       {

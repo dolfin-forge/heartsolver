@@ -31,16 +31,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -51,20 +51,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -79,10 +79,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -105,16 +105,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -125,20 +125,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -153,10 +153,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -179,16 +179,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -199,20 +199,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -227,10 +227,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -253,16 +253,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -273,20 +273,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -301,10 +301,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -327,16 +327,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -347,20 +347,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -375,10 +375,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -401,16 +401,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -421,20 +421,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -449,10 +449,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -475,16 +475,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -495,20 +495,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -523,10 +523,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -537,7 +537,7 @@ class UFC_Laplacian2DBilinearForm_dof_map_0_0: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -551,7 +551,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -564,42 +564,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -610,7 +610,7 @@ class UFC_Laplacian2DBilinearForm_dof_map_0_1: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -624,7 +624,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -637,42 +637,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -683,7 +683,7 @@ class UFC_Laplacian2DBilinearForm_dof_map_0: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -697,7 +697,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -710,42 +710,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -756,7 +756,7 @@ class UFC_Laplacian2DBilinearForm_dof_map_1_0: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -770,7 +770,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -783,42 +783,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -829,7 +829,7 @@ class UFC_Laplacian2DBilinearForm_dof_map_1_1: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -843,7 +843,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -856,42 +856,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -902,7 +902,7 @@ class UFC_Laplacian2DBilinearForm_dof_map_1: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -916,7 +916,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -929,42 +929,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -975,7 +975,7 @@ class UFC_Laplacian2DBilinearForm_dof_map_2: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -989,7 +989,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -1002,42 +1002,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -1091,34 +1091,34 @@ public:
   virtual const char* signature() const;
 
   /// Return the rank of the global tensor (r)
-  virtual unsigned int rank() const;
+  virtual std::size_t rank() const;
 
   /// Return the number of coefficients (n)
-  virtual unsigned int num_coefficients() const;
+  virtual std::size_t num_coefficients() const;
 
   /// Return the number of cell integrals
-  virtual unsigned int num_cell_integrals() const;
+  virtual std::size_t num_cell_integrals() const;
   
   /// Return the number of exterior facet integrals
-  virtual unsigned int num_exterior_facet_integrals() const;
+  virtual std::size_t num_exterior_facet_integrals() const;
   
   /// Return the number of interior facet integrals
-  virtual unsigned int num_interior_facet_integrals() const;
+  virtual std::size_t num_interior_facet_integrals() const;
 
   /// Create a new finite element for argument function i
-  virtual ufc::finite_element* create_finite_element(unsigned int i) const;
+  virtual ufc::finite_element* create_finite_element(std::size_t i) const;
 
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_dof_map(std::size_t i) const;
 
   /// Create a new cell integral on sub domain i
-  virtual ufc::cell_integral* create_cell_integral(unsigned int i) const;
+  virtual ufc::cell_integral* create_cell_integral(std::size_t i) const;
 
   /// Create a new exterior facet integral on sub domain i
-  virtual ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const;
+  virtual ufc::exterior_facet_integral* create_exterior_facet_integral(std::size_t i) const;
 
   /// Create a new interior facet integral on sub domain i
-  virtual ufc::interior_facet_integral* create_interior_facet_integral(unsigned int i) const;
+  virtual ufc::interior_facet_integral* create_interior_facet_integral(std::size_t i) const;
 
 };
 
@@ -1141,16 +1141,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -1161,20 +1161,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -1189,10 +1189,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -1215,16 +1215,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -1235,20 +1235,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -1263,10 +1263,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -1289,16 +1289,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -1309,20 +1309,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -1337,10 +1337,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -1363,16 +1363,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -1383,20 +1383,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -1411,10 +1411,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -1437,16 +1437,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -1457,20 +1457,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -1485,10 +1485,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -1511,16 +1511,16 @@ public:
   virtual ufc::shape cell_shape() const;
 
   /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
+  virtual std::size_t space_dimension() const;
 
   /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
+  virtual std::size_t value_rank() const;
 
   /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
+  virtual std::size_t value_dimension(std::size_t i) const;
 
   /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
+  virtual void evaluate_basis(std::size_t i,
                               double* values,
                               const double* coordinates,
                               const ufc::cell& c) const;
@@ -1531,20 +1531,20 @@ public:
                                   const ufc::cell& c) const;
 
   /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
+  virtual void evaluate_basis_derivatives(std::size_t i,
+                                          std::size_t n,
                                           double* values,
                                           const double* coordinates,
                                           const ufc::cell& c) const;
   
   /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
+  virtual void evaluate_basis_derivatives_all(std::size_t n,
                                               double* values,
                                               const double* coordinates,
                                               const ufc::cell& c) const;
 
   /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
+  virtual double evaluate_dof(std::size_t i,
                               const ufc::function& f,
                               const ufc::cell& c) const;
 
@@ -1559,10 +1559,10 @@ public:
                                          const ufc::cell& c) const;
 
   /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
+  virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+  virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
 
@@ -1573,7 +1573,7 @@ class UFC_Laplacian2DLinearForm_dof_map_0_0: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -1587,7 +1587,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -1600,42 +1600,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -1646,7 +1646,7 @@ class UFC_Laplacian2DLinearForm_dof_map_0_1: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -1660,7 +1660,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -1673,42 +1673,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -1719,7 +1719,7 @@ class UFC_Laplacian2DLinearForm_dof_map_0: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -1733,7 +1733,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -1746,42 +1746,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -1792,7 +1792,7 @@ class UFC_Laplacian2DLinearForm_dof_map_1_0: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -1806,7 +1806,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -1819,42 +1819,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -1865,7 +1865,7 @@ class UFC_Laplacian2DLinearForm_dof_map_1_1: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -1879,7 +1879,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -1892,42 +1892,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -1938,7 +1938,7 @@ class UFC_Laplacian2DLinearForm_dof_map_1: public ufc::dof_map
 {
 private:
 
-  unsigned int __global_dimension;
+  std::size_t __global_dimension;
 
 public:
 
@@ -1952,7 +1952,7 @@ public:
   virtual const char* signature() const;
 
   /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
+  virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
@@ -1965,42 +1965,42 @@ public:
   virtual void init_cell_finalize();
 
   /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
+  virtual std::size_t global_dimension() const;
 
   /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
+  virtual std::size_t local_dimension() const;
 
   // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
+  virtual std::size_t geometric_dimension() const;
 
   /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
+  virtual std::size_t num_facet_dofs() const;
 
   /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
+  virtual std::size_t num_entity_dofs(std::size_t d) const;
 
   /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
+  virtual void tabulate_dofs(std::size_t* dofs,
                              const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
+  virtual void tabulate_facet_dofs(std::size_t* dofs,
+                                   std::size_t facet) const;
 
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
+  virtual void tabulate_entity_dofs(std::size_t* dofs,
+                                    std::size_t d, std::size_t i) const;
 
   /// Tabulate the coordinates of all dofs on a cell
   virtual void tabulate_coordinates(double** coordinates,
                                     const ufc::cell& c) const;
 
   /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
+  virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -2054,34 +2054,34 @@ public:
   virtual const char* signature() const;
 
   /// Return the rank of the global tensor (r)
-  virtual unsigned int rank() const;
+  virtual std::size_t rank() const;
 
   /// Return the number of coefficients (n)
-  virtual unsigned int num_coefficients() const;
+  virtual std::size_t num_coefficients() const;
 
   /// Return the number of cell integrals
-  virtual unsigned int num_cell_integrals() const;
+  virtual std::size_t num_cell_integrals() const;
   
   /// Return the number of exterior facet integrals
-  virtual unsigned int num_exterior_facet_integrals() const;
+  virtual std::size_t num_exterior_facet_integrals() const;
   
   /// Return the number of interior facet integrals
-  virtual unsigned int num_interior_facet_integrals() const;
+  virtual std::size_t num_interior_facet_integrals() const;
 
   /// Create a new finite element for argument function i
-  virtual ufc::finite_element* create_finite_element(unsigned int i) const;
+  virtual ufc::finite_element* create_finite_element(std::size_t i) const;
 
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(unsigned int i) const;
+  virtual ufc::dof_map* create_dof_map(std::size_t i) const;
 
   /// Create a new cell integral on sub domain i
-  virtual ufc::cell_integral* create_cell_integral(unsigned int i) const;
+  virtual ufc::cell_integral* create_cell_integral(std::size_t i) const;
 
   /// Create a new exterior facet integral on sub domain i
-  virtual ufc::exterior_facet_integral* create_exterior_facet_integral(unsigned int i) const;
+  virtual ufc::exterior_facet_integral* create_exterior_facet_integral(std::size_t i) const;
 
   /// Create a new interior facet integral on sub domain i
-  virtual ufc::interior_facet_integral* create_interior_facet_integral(unsigned int i) const;
+  virtual ufc::interior_facet_integral* create_interior_facet_integral(std::size_t i) const;
 
 };
 
