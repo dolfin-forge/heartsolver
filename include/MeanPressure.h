@@ -248,7 +248,7 @@ class MeanPressureFunctional : public dolfin::Form
 {
 public:
 
-  MeanPressureFunctional(dolfin::Function& w0) : dolfin::Form() //TODO: dolfin::Form(mesh)
+  MeanPressureFunctional(dolfin::Function& w0) : dolfin::Form(w0.mesh_) //TODO: dolfin::Form(mesh)
   {
     _coefficients.push_back(&w0);
   }
