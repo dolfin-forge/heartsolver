@@ -420,16 +420,12 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
 
 
 
-                      size_t  diff_pv[DIM];
-                      size_t diff_pw[DIM];
                       Point pp, ppv, ppw;
                       int wzero = 0;
                       int vzero = 0;
-                      int ind1, ind2, ind3;
                       std::vector<int> indw;
                       std::vector<int> indv;
                       real pivo=0.0;
-                      std::vector<int>::iterator indit;
 
                       for (int j=0;j<DIM; j++){
                         diff_vu[j] = (points[j+DIM]-points[j]);
@@ -447,9 +443,6 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
                       real A[DIM*DIM];
                       real I[DIM*DIM];
                       real B[DIM];
-                      real a11, a12, a13, a21, a22, a23, a31, a32, a33, b1, b2, b3;
-                      int NRHS = 1;//number of right hand side
-                      int N = DIM; //same as LDB
                       int INFO;
                       int IPIV[DIM];
                       A[0] = a[0];//lanpack works in columns 
