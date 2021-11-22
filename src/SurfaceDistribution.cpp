@@ -246,7 +246,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
         MeshValues<real, Cell> mesh_fun(mesh);
         File(surf_file_name) >> mesh_fun;
         // surf_mesh_funcs.push_back(new MeshFunction<double>(mesh, surf_file_name)); TODO:
-        surf_mesh_funcs.push_back(mesh_fun));
+        surf_mesh_funcs.push_back(&mesh_fun));
 
         int counter  = 0;
 
@@ -584,8 +584,9 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
     MeshFunction<real>& vertex_l,	 
     Function& boolbc)
 {
-  BoundaryMesh ib;
-  ib.init_local(mesh);
+  //BoundaryMesh ib;
+  //ib.init_local(mesh); TODO:
+  BoundaryMesh ib(mesh, "full")
   Cell c(mesh, 0);
   size_t local_dim = c.num_entities(0);
   real l = 0.0;
