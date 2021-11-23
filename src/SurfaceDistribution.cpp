@@ -220,8 +220,8 @@ SurfaceDistribution::~SurfaceDistribution()
 
 //------------------------------------------------------------------------------------------------------------------------------------------
 void SurfaceDistribution::readsurface(Mesh& mesh, 
-    std::vector<MeshValues<real, Vertex, 1>>& surf_mesh_funcs, 
-    std::vector<MeshValues<real, Vertex, 1>>& velo_mesh_funcs, 
+    std::vector<MeshValues<real, Cell>>& surf_mesh_funcs, 
+    std::vector<MeshValues<real, Cell>>& velo_mesh_funcs, 
     double intervals[])
 {	// load surface meshes from dolfin files
 
