@@ -77,7 +77,7 @@ public:
     return 0;
   }
 
-  std::size_t value_dimension(std::size_t i) const final override
+  std::size_t value_dimension() const final override
   {
     return 1;
   }
@@ -353,11 +353,7 @@ public:
                                              std::size_t order,
                                              std::size_t num_points,
                                              const double * reference_values,
-                                             const double * X,
-                                             const double * J,
-                                             const double * detJ,
-                                             const double * K,
-                                             int cell_orientation) const final override
+                                             const double * K) const final override
   {
     const std::size_t num_derivatives = std::pow(3, order);
     // Precomputed combinations
@@ -1663,11 +1659,7 @@ public:
                                              std::size_t order,
                                              std::size_t num_points,
                                              const double * reference_values,
-                                             const double * X,
-                                             const double * J,
-                                             const double * detJ,
-                                             const double * K,
-                                             int cell_orientation) const final override
+                                             const double * K) const final override
   {
     const std::size_t num_derivatives = std::pow(3, order);
     // Precomputed combinations
