@@ -92,7 +92,7 @@ public:
     return 0;
   }
 
-  std::size_t reference_value_dimension(std::size_t i) const final override
+  std::size_t reference_value_dimension() const final override
   {
     return 1;
   }
@@ -436,9 +436,7 @@ public:
   void evaluate_basis_all(double * values,
                           const double * x,
                           const double * coordinate_dofs,
-                          int cell_orientation,
-                          const ufc::coordinate_mapping * cm=nullptr
-                          ) const final override
+                          int cell_orientation) const final override
   {
     // Helper variable to hold value of a single dof.
     double dof_values = 0.0;
@@ -455,9 +453,7 @@ public:
                                   double * values,
                                   const double * x,
                                   const double * coordinate_dofs,
-                                  int cell_orientation,
-                                  const ufc::coordinate_mapping * cm=nullptr
-                                  ) const final override
+                                  int cell_orientation) const final override
   {
     std::size_t num_derivatives = std::pow(3, n);
     std::fill_n(values, num_derivatives, 0.0);
@@ -966,9 +962,7 @@ public:
                              const ufc::function& f,
                              const double * coordinate_dofs,
                              int cell_orientation,
-                             const ufc::cell& c,
-                             const ufc::coordinate_mapping * cm=nullptr
-                             ) const final override
+                             const ufc::cell& c) const final override
   {
     // Declare variables for result of evaluation
     double vals[1];

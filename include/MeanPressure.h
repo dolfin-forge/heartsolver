@@ -11,6 +11,8 @@
 #include <stdexcept>
 #include <fstream>
 #include <ufc.h>
+#include <dolfin/fem/Coefficient.h>
+
 
 /// This class defines the interface for a finite element.
 
