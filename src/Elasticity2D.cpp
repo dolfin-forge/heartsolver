@@ -4725,7 +4725,7 @@ ufc::finite_element* UFC_Elasticity2DBilinearForm_finite_element_6::create_sub_e
 }
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_0_0::UFC_Elasticity2DBilinearForm_dof_map_0_0() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_0_0::UFC_Elasticity2DBilinearForm_dof_map_0_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -4761,15 +4761,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_0_0::needs_mesh_entities(std::size_t d
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_0_0::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_0_0::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_0_0::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_0_0::init_cell()
 {
     // Do nothing
 }
@@ -4812,7 +4811,6 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_0::num_entity_dofs(std::size_
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_0_0::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -4868,14 +4866,14 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_0_0::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_0_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_0_0();
 }
 
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_0_1::UFC_Elasticity2DBilinearForm_dof_map_0_1() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_0_1::UFC_Elasticity2DBilinearForm_dof_map_0_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -4911,15 +4909,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_0_1::needs_mesh_entities(std::size_t d
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_0_1::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_0_1::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_0_1::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_0_1::init_cell()
 {
     // Do nothing
 }
@@ -4962,7 +4959,6 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_1::num_entity_dofs(std::size_
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_0_1::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -5018,14 +5014,14 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_0_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_0_1::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_0_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_0_1();
 }
 
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_0::UFC_Elasticity2DBilinearForm_dof_map_0() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_0::UFC_Elasticity2DBilinearForm_dof_map_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -5061,15 +5057,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_0::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_0::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_0::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = 2*m.num_entities[0];
+    __global_dimension = 2*mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_0::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_0::init_cell()
 {
     // Do nothing
 }
@@ -5112,13 +5107,13 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_0::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_0::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
+                                  const mesh_num_entities_0,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    std::size_t offset = m.num_entities[0];
+    std::size_t offset = mesh_num_entities_0;
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
@@ -5184,7 +5179,7 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_0::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_0::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -5200,7 +5195,7 @@ ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_0::create_sub_dof_map(std::si
 
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_1_0::UFC_Elasticity2DBilinearForm_dof_map_1_0() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_1_0::UFC_Elasticity2DBilinearForm_dof_map_1_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -5236,15 +5231,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_1_0::needs_mesh_entities(std::size_t d
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_1_0::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_1_0::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_1_0::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_1_0::init_cell()
 {
     // Do nothing
 }
@@ -5287,7 +5281,6 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_0::num_entity_dofs(std::size_
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_1_0::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -5343,14 +5336,14 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_1_0::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_1_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_1_0();
 }
 
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_1_1::UFC_Elasticity2DBilinearForm_dof_map_1_1() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_1_1::UFC_Elasticity2DBilinearForm_dof_map_1_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -5386,15 +5379,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_1_1::needs_mesh_entities(std::size_t d
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_1_1::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_1_1::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_1_1::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_1_1::init_cell()
 {
     // Do nothing
 }
@@ -5437,7 +5429,6 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_1::num_entity_dofs(std::size_
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_1_1::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -5493,14 +5484,14 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_1_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_1_1::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_1_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_1_1();
 }
 
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_1::UFC_Elasticity2DBilinearForm_dof_map_1() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_1::UFC_Elasticity2DBilinearForm_dof_map_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -5536,15 +5527,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_1::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_1::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_1::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = 2*m.num_entities[0];
+    __global_dimension = 2*mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_1::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_1::init_cell()
 {
     // Do nothing
 }
@@ -5587,13 +5577,13 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_1::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_1::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
+                                  const mesh_num_entities_0,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    std::size_t offset = m.num_entities[0];
+    std::size_t offset = mesh_num_entities_0;
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
@@ -5659,7 +5649,7 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_1::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_1::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -5675,7 +5665,7 @@ ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_1::create_sub_dof_map(std::si
 
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_2::UFC_Elasticity2DBilinearForm_dof_map_2() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_2::UFC_Elasticity2DBilinearForm_dof_map_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -5711,15 +5701,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_2::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_2::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_2::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_2::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_2::init_cell()
 {
     // Do nothing
 }
@@ -5762,7 +5751,6 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_2::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_2::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -5809,14 +5797,14 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_2::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_2::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_2();
 }
 
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_3::UFC_Elasticity2DBilinearForm_dof_map_3() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_3::UFC_Elasticity2DBilinearForm_dof_map_3() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -5852,15 +5840,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_3::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_3::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_3::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_3::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_3::init_cell()
 {
     // Do nothing
 }
@@ -5903,7 +5890,6 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_3::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_3::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -5950,14 +5936,14 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_3::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_3::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_3::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_3();
 }
 
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_4::UFC_Elasticity2DBilinearForm_dof_map_4() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_4::UFC_Elasticity2DBilinearForm_dof_map_4() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -5993,15 +5979,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_4::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_4::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_4::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2];
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_4::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_4::init_cell()
 {
     // Do nothing
 }
@@ -6044,7 +6029,6 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_4::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_4::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -6091,14 +6075,14 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_4::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_4::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_4::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_4();
 }
 
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_5::UFC_Elasticity2DBilinearForm_dof_map_5() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_5::UFC_Elasticity2DBilinearForm_dof_map_5() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -6134,15 +6118,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_5::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_5::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_5::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_5::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_5::init_cell()
 {
     // Do nothing
 }
@@ -6185,7 +6168,6 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_5::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_5::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -6232,14 +6214,14 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_5::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_5::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_5::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_5();
 }
 
 
 /// Constructor
-UFC_Elasticity2DBilinearForm_dof_map_6::UFC_Elasticity2DBilinearForm_dof_map_6() : ufc::dof_map()
+UFC_Elasticity2DBilinearForm_dof_map_6::UFC_Elasticity2DBilinearForm_dof_map_6() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -6275,15 +6257,14 @@ bool UFC_Elasticity2DBilinearForm_dof_map_6::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DBilinearForm_dof_map_6::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DBilinearForm_dof_map_6::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DBilinearForm_dof_map_6::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DBilinearForm_dof_map_6::init_cell()
 {
     // Do nothing
 }
@@ -6326,7 +6307,6 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_6::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DBilinearForm_dof_map_6::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -6373,7 +6353,7 @@ std::size_t UFC_Elasticity2DBilinearForm_dof_map_6::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DBilinearForm_dof_map_6::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm_dof_map_6::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DBilinearForm_dof_map_6();
 }
@@ -6603,7 +6583,7 @@ ufc::finite_element* UFC_Elasticity2DBilinearForm::create_finite_element(std::si
 }
 
 /// Create a new dof map for argument function i
-ufc::dof_map* UFC_Elasticity2DBilinearForm::create_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DBilinearForm::create_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -16106,7 +16086,7 @@ ufc::finite_element* UFC_Elasticity2DLinearForm_finite_element_8::create_sub_ele
 }
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_0_0::UFC_Elasticity2DLinearForm_dof_map_0_0() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_0_0::UFC_Elasticity2DLinearForm_dof_map_0_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16142,15 +16122,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_0_0::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_0_0::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_0_0::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_0_0::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_0_0::init_cell()
 {
     // Do nothing
 }
@@ -16193,7 +16172,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_0_0::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_0_0::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -16249,14 +16227,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_0_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_0_0::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_0_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_0_0();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_0_1::UFC_Elasticity2DLinearForm_dof_map_0_1() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_0_1::UFC_Elasticity2DLinearForm_dof_map_0_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16292,15 +16270,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_0_1::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_0_1::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_0_1::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_0_1::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_0_1::init_cell()
 {
     // Do nothing
 }
@@ -16343,7 +16320,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_0_1::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_0_1::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -16399,14 +16375,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_0_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_0_1::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_0_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_0_1();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_0::UFC_Elasticity2DLinearForm_dof_map_0() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_0::UFC_Elasticity2DLinearForm_dof_map_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16442,15 +16418,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_0::needs_mesh_entities(std::size_t d) co
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_0::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_0::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = 2*m.num_entities[0];
+    __global_dimension = 2*mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_0::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_0::init_cell()
 {
     // Do nothing
 }
@@ -16493,13 +16468,13 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_0::num_entity_dofs(std::size_t d)
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_0::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
+                                  const mesh_num_entities_0,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    std::size_t offset = m.num_entities[0];
+    std::size_t offset = mesh_num_entities_0;
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
@@ -16565,7 +16540,7 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_0::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_0::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -16581,7 +16556,7 @@ ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_0::create_sub_dof_map(std::size
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_1_0::UFC_Elasticity2DLinearForm_dof_map_1_0() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_1_0::UFC_Elasticity2DLinearForm_dof_map_1_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16617,15 +16592,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_1_0::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_1_0::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_1_0::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_1_0::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_1_0::init_cell()
 {
     // Do nothing
 }
@@ -16668,7 +16642,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_1_0::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_1_0::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -16724,14 +16697,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_1_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_1_0::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_1_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_1_0();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_1_1::UFC_Elasticity2DLinearForm_dof_map_1_1() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_1_1::UFC_Elasticity2DLinearForm_dof_map_1_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16767,15 +16740,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_1_1::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_1_1::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_1_1::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_1_1::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_1_1::init_cell()
 {
     // Do nothing
 }
@@ -16818,7 +16790,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_1_1::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_1_1::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -16874,14 +16845,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_1_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_1_1::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_1_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_1_1();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_1::UFC_Elasticity2DLinearForm_dof_map_1() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_1::UFC_Elasticity2DLinearForm_dof_map_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16917,15 +16888,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_1::needs_mesh_entities(std::size_t d) co
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_1::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_1::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = 2*m.num_entities[0];
+    __global_dimension = 2*mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_1::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_1::init_cell()
 {
     // Do nothing
 }
@@ -16968,13 +16938,13 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_1::num_entity_dofs(std::size_t d)
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_1::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
+                                  const mesh_num_entities_0,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    std::size_t offset = m.num_entities[0];
+    std::size_t offset = mesh_num_entities_0;
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
@@ -17040,7 +17010,7 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_1::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_1::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -17056,7 +17026,7 @@ ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_1::create_sub_dof_map(std::size
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_2_0::UFC_Elasticity2DLinearForm_dof_map_2_0() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_2_0::UFC_Elasticity2DLinearForm_dof_map_2_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17092,15 +17062,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_2_0::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_2_0::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_2_0::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_2_0::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_2_0::init_cell()
 {
     // Do nothing
 }
@@ -17143,7 +17112,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_2_0::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_2_0::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -17199,14 +17167,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_2_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_2_0::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_2_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_2_0();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_2_1::UFC_Elasticity2DLinearForm_dof_map_2_1() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_2_1::UFC_Elasticity2DLinearForm_dof_map_2_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17242,15 +17210,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_2_1::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_2_1::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_2_1::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_2_1::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_2_1::init_cell()
 {
     // Do nothing
 }
@@ -17293,7 +17260,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_2_1::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_2_1::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -17349,14 +17315,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_2_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_2_1::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_2_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_2_1();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_2::UFC_Elasticity2DLinearForm_dof_map_2() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_2::UFC_Elasticity2DLinearForm_dof_map_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17392,15 +17358,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_2::needs_mesh_entities(std::size_t d) co
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_2::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_2::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = 2*m.num_entities[0];
+    __global_dimension = 2*mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_2::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_2::init_cell()
 {
     // Do nothing
 }
@@ -17443,13 +17408,13 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_2::num_entity_dofs(std::size_t d)
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_2::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
+                                  const mesh_num_entities_0,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    std::size_t offset = m.num_entities[0];
+    std::size_t offset = mesh_num_entities_0;
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
@@ -17515,7 +17480,7 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_2::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_2::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -17531,7 +17496,7 @@ ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_2::create_sub_dof_map(std::size
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_3_0::UFC_Elasticity2DLinearForm_dof_map_3_0() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_3_0::UFC_Elasticity2DLinearForm_dof_map_3_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17567,15 +17532,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_3_0::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_3_0::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_3_0::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2];
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_3_0::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_3_0::init_cell()
 {
     // Do nothing
 }
@@ -17618,7 +17582,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_3_0::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_3_0::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -17665,14 +17628,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_3_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_0::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_3_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_3_0();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_3_1::UFC_Elasticity2DLinearForm_dof_map_3_1() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_3_1::UFC_Elasticity2DLinearForm_dof_map_3_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17708,15 +17671,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_3_1::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_3_1::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_3_1::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_3_1::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_3_1::init_cell()
 {
     // Do nothing
 }
@@ -17759,7 +17721,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_3_1::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_3_1::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -17806,14 +17767,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_3_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_1::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_3_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_3_1();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_3_2::UFC_Elasticity2DLinearForm_dof_map_3_2() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_3_2::UFC_Elasticity2DLinearForm_dof_map_3_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17849,15 +17810,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_3_2::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_3_2::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_3_2::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2];
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_3_2::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_3_2::init_cell()
 {
     // Do nothing
 }
@@ -17900,7 +17860,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_3_2::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_3_2::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -17947,14 +17906,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_3_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_2::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_3_2::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_3_2();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_3_3::UFC_Elasticity2DLinearForm_dof_map_3_3() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_3_3::UFC_Elasticity2DLinearForm_dof_map_3_3() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17990,15 +17949,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_3_3::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_3_3::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_3_3::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_3_3::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_3_3::init_cell()
 {
     // Do nothing
 }
@@ -18041,7 +17999,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_3_3::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_3_3::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -18088,14 +18045,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_3_3::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3_3::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_3_3::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_3_3();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_3::UFC_Elasticity2DLinearForm_dof_map_3() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_3::UFC_Elasticity2DLinearForm_dof_map_3() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18131,15 +18088,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_3::needs_mesh_entities(std::size_t d) co
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_3::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_3::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = 4*m.num_entities[2];
+    __global_dimension = 4*mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_3::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_3::init_cell()
 {
     // Do nothing
 }
@@ -18182,15 +18138,15 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_3::num_entity_dofs(std::size_t d)
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_3::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
+                                  const mesh_num_entities_2,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
-    std::size_t offset = m.num_entities[2];
+    std::size_t offset = mesh_num_entities_2;
     dofs[1] = offset + c.entity_indices[2][0];
-    offset = offset + m.num_entities[2];
+    offset = offset + mesh_num_entities_2;
     dofs[2] = offset + c.entity_indices[2][0];
-    offset = offset + m.num_entities[2];
+    offset = offset + mesh_num_entities_2;
     dofs[3] = offset + c.entity_indices[2][0];
 }
 
@@ -18241,7 +18197,7 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_3::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_3::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -18263,7 +18219,7 @@ ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_3::create_sub_dof_map(std::size
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_4_0::UFC_Elasticity2DLinearForm_dof_map_4_0() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_4_0::UFC_Elasticity2DLinearForm_dof_map_4_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18299,15 +18255,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_4_0::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_4_0::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_4_0::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_4_0::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_4_0::init_cell()
 {
     // Do nothing
 }
@@ -18350,7 +18305,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_4_0::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_4_0::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -18406,14 +18360,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_4_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_4_0::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_4_0::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_4_0();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_4_1::UFC_Elasticity2DLinearForm_dof_map_4_1() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_4_1::UFC_Elasticity2DLinearForm_dof_map_4_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18449,15 +18403,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_4_1::needs_mesh_entities(std::size_t d) 
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_4_1::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_4_1::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = m.num_entities[0];
+    __global_dimension = mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_4_1::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_4_1::init_cell()
 {
     // Do nothing
 }
@@ -18500,7 +18453,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_4_1::num_entity_dofs(std::size_t 
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_4_1::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
@@ -18556,14 +18508,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_4_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_4_1::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_4_1::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_4_1();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_4::UFC_Elasticity2DLinearForm_dof_map_4() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_4::UFC_Elasticity2DLinearForm_dof_map_4() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18599,15 +18551,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_4::needs_mesh_entities(std::size_t d) co
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_4::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_4::init_mesh(const mesh_num_entities_0)
 {
-    __global_dimension = 2*m.num_entities[0];
+    __global_dimension = 2*mesh_num_entities_0;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_4::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_4::init_cell()
 {
     // Do nothing
 }
@@ -18650,13 +18601,13 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_4::num_entity_dofs(std::size_t d)
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_4::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
+                                  const mesh_num_entities_0,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[0][0];
     dofs[1] = c.entity_indices[0][1];
     dofs[2] = c.entity_indices[0][2];
-    std::size_t offset = m.num_entities[0];
+    std::size_t offset = mesh_num_entities_0;
     dofs[3] = offset + c.entity_indices[0][0];
     dofs[4] = offset + c.entity_indices[0][1];
     dofs[5] = offset + c.entity_indices[0][2];
@@ -18722,7 +18673,7 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_4::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_4::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_4::create_sub_dof_map(std::size_t i) const
 {
     switch ( i )
     {
@@ -18738,7 +18689,7 @@ ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_4::create_sub_dof_map(std::size
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_5::UFC_Elasticity2DLinearForm_dof_map_5() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_5::UFC_Elasticity2DLinearForm_dof_map_5() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18774,15 +18725,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_5::needs_mesh_entities(std::size_t d) co
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_5::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_5::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_5::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_5::init_cell()
 {
     // Do nothing
 }
@@ -18825,7 +18775,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_5::num_entity_dofs(std::size_t d)
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_5::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -18872,14 +18821,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_5::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_5::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_5::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_5();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_6::UFC_Elasticity2DLinearForm_dof_map_6() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_6::UFC_Elasticity2DLinearForm_dof_map_6() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18915,15 +18864,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_6::needs_mesh_entities(std::size_t d) co
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_6::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_6::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_6::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_6::init_cell()
 {
     // Do nothing
 }
@@ -18966,7 +18914,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_6::num_entity_dofs(std::size_t d)
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_6::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -19013,14 +18960,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_6::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_6::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_6::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_6();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_7::UFC_Elasticity2DLinearForm_dof_map_7() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_7::UFC_Elasticity2DLinearForm_dof_map_7() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -19056,15 +19003,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_7::needs_mesh_entities(std::size_t d) co
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_7::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_7::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_7::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_7::init_cell()
 {
     // Do nothing
 }
@@ -19107,7 +19053,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_7::num_entity_dofs(std::size_t d)
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_7::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -19154,14 +19099,14 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_7::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_7::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_7::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_7();
 }
 
 
 /// Constructor
-UFC_Elasticity2DLinearForm_dof_map_8::UFC_Elasticity2DLinearForm_dof_map_8() : ufc::dof_map()
+UFC_Elasticity2DLinearForm_dof_map_8::UFC_Elasticity2DLinearForm_dof_map_8() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -19197,15 +19142,14 @@ bool UFC_Elasticity2DLinearForm_dof_map_8::needs_mesh_entities(std::size_t d) co
 }
 
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
-bool UFC_Elasticity2DLinearForm_dof_map_8::init_mesh(const ufc::mesh& m)
+bool UFC_Elasticity2DLinearForm_dof_map_8::init_mesh(const mesh_num_entities_2)
 {
-    __global_dimension = m.num_entities[2];
+    __global_dimension = mesh_num_entities_2;
     return false;
 }
 
 /// Initialize dof map for given cell
-void UFC_Elasticity2DLinearForm_dof_map_8::init_cell(const ufc::mesh& m,
-                              const ufc::cell& c)
+void UFC_Elasticity2DLinearForm_dof_map_8::init_cell()
 {
     // Do nothing
 }
@@ -19248,7 +19192,6 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_8::num_entity_dofs(std::size_t d)
 
 /// Tabulate the local-to-global mapping of dofs on a cell
 void UFC_Elasticity2DLinearForm_dof_map_8::tabulate_dofs(std::size_t* dofs,
-                                  const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
     dofs[0] = c.entity_indices[2][0];
@@ -19295,7 +19238,7 @@ std::size_t UFC_Elasticity2DLinearForm_dof_map_8::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_Elasticity2DLinearForm_dof_map_8::create_sub_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm_dof_map_8::create_sub_dof_map(std::size_t i) const
 {
     return new UFC_Elasticity2DLinearForm_dof_map_8();
 }
@@ -19597,7 +19540,7 @@ ufc::finite_element* UFC_Elasticity2DLinearForm::create_finite_element(std::size
 }
 
 /// Create a new dof map for argument function i
-ufc::dof_map* UFC_Elasticity2DLinearForm::create_dof_map(std::size_t i) const
+ufc::dofmap* UFC_Elasticity2DLinearForm::create_dof_map(std::size_t i) const
 {
     switch ( i )
     {

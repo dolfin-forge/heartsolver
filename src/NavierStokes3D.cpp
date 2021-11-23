@@ -15493,7 +15493,7 @@ ufc::finite_element* UFC_NavierStokes3DBilinearForm_finite_element_12::create_su
 }
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_0_0::UFC_NavierStokes3DBilinearForm_dof_map_0_0() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_0_0::UFC_NavierStokes3DBilinearForm_dof_map_0_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -15654,14 +15654,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_0_0::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_0_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_0_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_0_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_0_1::UFC_NavierStokes3DBilinearForm_dof_map_0_1() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_0_1::UFC_NavierStokes3DBilinearForm_dof_map_0_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -15822,14 +15822,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_0_1::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_0_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_0_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_0_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_0_2::UFC_NavierStokes3DBilinearForm_dof_map_0_2() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_0_2::UFC_NavierStokes3DBilinearForm_dof_map_0_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -15990,14 +15990,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_0_2::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_0_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_0_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_0_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_0::UFC_NavierStokes3DBilinearForm_dof_map_0() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_0::UFC_NavierStokes3DBilinearForm_dof_map_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16216,7 +16216,7 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_0::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -16235,7 +16235,7 @@ ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_0::create_sub_dof_map(unsig
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_1_0::UFC_NavierStokes3DBilinearForm_dof_map_1_0() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_1_0::UFC_NavierStokes3DBilinearForm_dof_map_1_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16396,14 +16396,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_1_0::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_1_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_1_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_1_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_1_1::UFC_NavierStokes3DBilinearForm_dof_map_1_1() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_1_1::UFC_NavierStokes3DBilinearForm_dof_map_1_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16564,14 +16564,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_1_1::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_1_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_1_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_1_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_1_2::UFC_NavierStokes3DBilinearForm_dof_map_1_2() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_1_2::UFC_NavierStokes3DBilinearForm_dof_map_1_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16732,14 +16732,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_1_2::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_1_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_1_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_1_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_1::UFC_NavierStokes3DBilinearForm_dof_map_1() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_1::UFC_NavierStokes3DBilinearForm_dof_map_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -16958,7 +16958,7 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_1::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -16977,7 +16977,7 @@ ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_1::create_sub_dof_map(unsig
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_2_0::UFC_NavierStokes3DBilinearForm_dof_map_2_0() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_2_0::UFC_NavierStokes3DBilinearForm_dof_map_2_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17118,14 +17118,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_2_0::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_2_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_2_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_2_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_2_1::UFC_NavierStokes3DBilinearForm_dof_map_2_1() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_2_1::UFC_NavierStokes3DBilinearForm_dof_map_2_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17266,14 +17266,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_2_1::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_2_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_2_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_2_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_2_2::UFC_NavierStokes3DBilinearForm_dof_map_2_2() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_2_2::UFC_NavierStokes3DBilinearForm_dof_map_2_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17414,14 +17414,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_2_2::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_2_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_2_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_2_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_2::UFC_NavierStokes3DBilinearForm_dof_map_2() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_2::UFC_NavierStokes3DBilinearForm_dof_map_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17572,7 +17572,7 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_2::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -17591,7 +17591,7 @@ ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_2::create_sub_dof_map(unsig
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_3_0::UFC_NavierStokes3DBilinearForm_dof_map_3_0() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_3_0::UFC_NavierStokes3DBilinearForm_dof_map_3_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17732,14 +17732,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_3_0::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_3_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_3_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_3_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_3_1::UFC_NavierStokes3DBilinearForm_dof_map_3_1() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_3_1::UFC_NavierStokes3DBilinearForm_dof_map_3_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -17880,14 +17880,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_3_1::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_3_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_3_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_3_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_3_2::UFC_NavierStokes3DBilinearForm_dof_map_3_2() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_3_2::UFC_NavierStokes3DBilinearForm_dof_map_3_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18028,14 +18028,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_3_2::num_sub_dof_maps() cons
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_3_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_3_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_3_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_3::UFC_NavierStokes3DBilinearForm_dof_map_3() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_3::UFC_NavierStokes3DBilinearForm_dof_map_3() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18186,7 +18186,7 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_3::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_3::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_3::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -18205,7 +18205,7 @@ ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_3::create_sub_dof_map(unsig
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_4::UFC_NavierStokes3DBilinearForm_dof_map_4() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_4::UFC_NavierStokes3DBilinearForm_dof_map_4() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18346,14 +18346,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_4::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_4::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_4::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_4();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_5::UFC_NavierStokes3DBilinearForm_dof_map_5() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_5::UFC_NavierStokes3DBilinearForm_dof_map_5() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18494,14 +18494,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_5::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_5::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_5::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_5();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_6::UFC_NavierStokes3DBilinearForm_dof_map_6() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_6::UFC_NavierStokes3DBilinearForm_dof_map_6() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18642,14 +18642,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_6::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_6::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_6::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_6();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_7::UFC_NavierStokes3DBilinearForm_dof_map_7() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_7::UFC_NavierStokes3DBilinearForm_dof_map_7() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18790,14 +18790,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_7::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_7::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_7::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_7();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_8::UFC_NavierStokes3DBilinearForm_dof_map_8() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_8::UFC_NavierStokes3DBilinearForm_dof_map_8() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -18938,14 +18938,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_8::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_8::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_8::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_8();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_9::UFC_NavierStokes3DBilinearForm_dof_map_9() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_9::UFC_NavierStokes3DBilinearForm_dof_map_9() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -19086,14 +19086,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_9::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_9::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_9::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_9();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_10::UFC_NavierStokes3DBilinearForm_dof_map_10() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_10::UFC_NavierStokes3DBilinearForm_dof_map_10() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -19234,14 +19234,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_10::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_10::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_10::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_10();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_11_0::UFC_NavierStokes3DBilinearForm_dof_map_11_0() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_11_0::UFC_NavierStokes3DBilinearForm_dof_map_11_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -19402,14 +19402,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_11_0::num_sub_dof_maps() con
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_11_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_11_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_11_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_11_1::UFC_NavierStokes3DBilinearForm_dof_map_11_1() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_11_1::UFC_NavierStokes3DBilinearForm_dof_map_11_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -19570,14 +19570,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_11_1::num_sub_dof_maps() con
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_11_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_11_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_11_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_11_2::UFC_NavierStokes3DBilinearForm_dof_map_11_2() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_11_2::UFC_NavierStokes3DBilinearForm_dof_map_11_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -19738,14 +19738,14 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_11_2::num_sub_dof_maps() con
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_11_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_11_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_11_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_11::UFC_NavierStokes3DBilinearForm_dof_map_11() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_11::UFC_NavierStokes3DBilinearForm_dof_map_11() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -19964,7 +19964,7 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_11::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_11::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_11::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -19983,7 +19983,7 @@ ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_11::create_sub_dof_map(unsi
 
 
 /// Constructor
-UFC_NavierStokes3DBilinearForm_dof_map_12::UFC_NavierStokes3DBilinearForm_dof_map_12() : ufc::dof_map()
+UFC_NavierStokes3DBilinearForm_dof_map_12::UFC_NavierStokes3DBilinearForm_dof_map_12() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -20124,7 +20124,7 @@ unsigned int UFC_NavierStokes3DBilinearForm_dof_map_12::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DBilinearForm_dof_map_12::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm_dof_map_12::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DBilinearForm_dof_map_12();
 }
@@ -21677,7 +21677,7 @@ ufc::finite_element* UFC_NavierStokes3DBilinearForm::create_finite_element(unsig
 }
 
 /// Create a new dof map for argument function i
-ufc::dof_map* UFC_NavierStokes3DBilinearForm::create_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DBilinearForm::create_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -45278,7 +45278,7 @@ ufc::finite_element* UFC_NavierStokes3DLinearForm_finite_element_16::create_sub_
 }
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_0_0::UFC_NavierStokes3DLinearForm_dof_map_0_0() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_0_0::UFC_NavierStokes3DLinearForm_dof_map_0_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -45439,14 +45439,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_0_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_0_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_0_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_0_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_0_1::UFC_NavierStokes3DLinearForm_dof_map_0_1() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_0_1::UFC_NavierStokes3DLinearForm_dof_map_0_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -45607,14 +45607,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_0_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_0_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_0_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_0_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_0_2::UFC_NavierStokes3DLinearForm_dof_map_0_2() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_0_2::UFC_NavierStokes3DLinearForm_dof_map_0_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -45775,14 +45775,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_0_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_0_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_0_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_0_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_0::UFC_NavierStokes3DLinearForm_dof_map_0() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_0::UFC_NavierStokes3DLinearForm_dof_map_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -46001,7 +46001,7 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_0::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -46020,7 +46020,7 @@ ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_0::create_sub_dof_map(unsigne
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_1_0::UFC_NavierStokes3DLinearForm_dof_map_1_0() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_1_0::UFC_NavierStokes3DLinearForm_dof_map_1_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -46181,14 +46181,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_1_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_1_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_1_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_1_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_1_1::UFC_NavierStokes3DLinearForm_dof_map_1_1() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_1_1::UFC_NavierStokes3DLinearForm_dof_map_1_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -46349,14 +46349,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_1_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_1_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_1_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_1_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_1_2::UFC_NavierStokes3DLinearForm_dof_map_1_2() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_1_2::UFC_NavierStokes3DLinearForm_dof_map_1_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -46517,14 +46517,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_1_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_1_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_1_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_1_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_1::UFC_NavierStokes3DLinearForm_dof_map_1() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_1::UFC_NavierStokes3DLinearForm_dof_map_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -46743,7 +46743,7 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_1::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -46762,7 +46762,7 @@ ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_1::create_sub_dof_map(unsigne
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_2_0::UFC_NavierStokes3DLinearForm_dof_map_2_0() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_2_0::UFC_NavierStokes3DLinearForm_dof_map_2_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -46923,14 +46923,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_2_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_2_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_2_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_2_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_2_1::UFC_NavierStokes3DLinearForm_dof_map_2_1() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_2_1::UFC_NavierStokes3DLinearForm_dof_map_2_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -47091,14 +47091,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_2_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_2_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_2_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_2_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_2_2::UFC_NavierStokes3DLinearForm_dof_map_2_2() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_2_2::UFC_NavierStokes3DLinearForm_dof_map_2_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -47259,14 +47259,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_2_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_2_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_2_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_2_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_2::UFC_NavierStokes3DLinearForm_dof_map_2() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_2::UFC_NavierStokes3DLinearForm_dof_map_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -47485,7 +47485,7 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_2::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -47504,7 +47504,7 @@ ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_2::create_sub_dof_map(unsigne
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_3_0::UFC_NavierStokes3DLinearForm_dof_map_3_0() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_3_0::UFC_NavierStokes3DLinearForm_dof_map_3_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -47645,14 +47645,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_3_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_3_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_3_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_3_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_3_1::UFC_NavierStokes3DLinearForm_dof_map_3_1() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_3_1::UFC_NavierStokes3DLinearForm_dof_map_3_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -47793,14 +47793,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_3_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_3_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_3_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_3_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_3_2::UFC_NavierStokes3DLinearForm_dof_map_3_2() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_3_2::UFC_NavierStokes3DLinearForm_dof_map_3_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -47941,14 +47941,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_3_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_3_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_3_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_3_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_3::UFC_NavierStokes3DLinearForm_dof_map_3() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_3::UFC_NavierStokes3DLinearForm_dof_map_3() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -48099,7 +48099,7 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_3::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_3::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_3::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -48118,7 +48118,7 @@ ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_3::create_sub_dof_map(unsigne
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_4_0::UFC_NavierStokes3DLinearForm_dof_map_4_0() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_4_0::UFC_NavierStokes3DLinearForm_dof_map_4_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -48279,14 +48279,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_4_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_4_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_4_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_4_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_4_1::UFC_NavierStokes3DLinearForm_dof_map_4_1() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_4_1::UFC_NavierStokes3DLinearForm_dof_map_4_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -48447,14 +48447,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_4_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_4_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_4_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_4_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_4_2::UFC_NavierStokes3DLinearForm_dof_map_4_2() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_4_2::UFC_NavierStokes3DLinearForm_dof_map_4_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -48615,14 +48615,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_4_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_4_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_4_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_4_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_4::UFC_NavierStokes3DLinearForm_dof_map_4() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_4::UFC_NavierStokes3DLinearForm_dof_map_4() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -48841,7 +48841,7 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_4::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_4::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_4::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -48860,7 +48860,7 @@ ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_4::create_sub_dof_map(unsigne
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_5_0::UFC_NavierStokes3DLinearForm_dof_map_5_0() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_5_0::UFC_NavierStokes3DLinearForm_dof_map_5_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -49001,14 +49001,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_5_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_5_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_5_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_5_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_5_1::UFC_NavierStokes3DLinearForm_dof_map_5_1() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_5_1::UFC_NavierStokes3DLinearForm_dof_map_5_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -49149,14 +49149,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_5_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_5_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_5_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_5_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_5_2::UFC_NavierStokes3DLinearForm_dof_map_5_2() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_5_2::UFC_NavierStokes3DLinearForm_dof_map_5_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -49297,14 +49297,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_5_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_5_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_5_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_5_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_5::UFC_NavierStokes3DLinearForm_dof_map_5() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_5::UFC_NavierStokes3DLinearForm_dof_map_5() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -49455,7 +49455,7 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_5::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_5::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_5::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -49474,7 +49474,7 @@ ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_5::create_sub_dof_map(unsigne
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_6::UFC_NavierStokes3DLinearForm_dof_map_6() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_6::UFC_NavierStokes3DLinearForm_dof_map_6() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -49635,14 +49635,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_6::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_6::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_6::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_6();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_7::UFC_NavierStokes3DLinearForm_dof_map_7() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_7::UFC_NavierStokes3DLinearForm_dof_map_7() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -49783,14 +49783,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_7::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_7::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_7::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_7();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_8::UFC_NavierStokes3DLinearForm_dof_map_8() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_8::UFC_NavierStokes3DLinearForm_dof_map_8() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -49931,14 +49931,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_8::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_8::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_8::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_8();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_9::UFC_NavierStokes3DLinearForm_dof_map_9() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_9::UFC_NavierStokes3DLinearForm_dof_map_9() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -50079,14 +50079,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_9::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_9::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_9::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_9();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_10::UFC_NavierStokes3DLinearForm_dof_map_10() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_10::UFC_NavierStokes3DLinearForm_dof_map_10() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -50227,14 +50227,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_10::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_10::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_10::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_10();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_11_0::UFC_NavierStokes3DLinearForm_dof_map_11_0() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_11_0::UFC_NavierStokes3DLinearForm_dof_map_11_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -50395,14 +50395,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_11_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_11_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_11_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_11_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_11_1::UFC_NavierStokes3DLinearForm_dof_map_11_1() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_11_1::UFC_NavierStokes3DLinearForm_dof_map_11_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -50563,14 +50563,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_11_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_11_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_11_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_11_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_11_2::UFC_NavierStokes3DLinearForm_dof_map_11_2() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_11_2::UFC_NavierStokes3DLinearForm_dof_map_11_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -50731,14 +50731,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_11_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_11_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_11_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_11_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_11::UFC_NavierStokes3DLinearForm_dof_map_11() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_11::UFC_NavierStokes3DLinearForm_dof_map_11() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -50957,7 +50957,7 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_11::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_11::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_11::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -50976,7 +50976,7 @@ ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_11::create_sub_dof_map(unsign
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_12::UFC_NavierStokes3DLinearForm_dof_map_12() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_12::UFC_NavierStokes3DLinearForm_dof_map_12() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -51117,14 +51117,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_12::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_12::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_12::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_12();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_13::UFC_NavierStokes3DLinearForm_dof_map_13() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_13::UFC_NavierStokes3DLinearForm_dof_map_13() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -51265,14 +51265,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_13::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_13::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_13::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_13();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_14::UFC_NavierStokes3DLinearForm_dof_map_14() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_14::UFC_NavierStokes3DLinearForm_dof_map_14() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -51413,14 +51413,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_14::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_14::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_14::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_14();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_15_0::UFC_NavierStokes3DLinearForm_dof_map_15_0() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_15_0::UFC_NavierStokes3DLinearForm_dof_map_15_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -51581,14 +51581,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_15_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_15_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_15_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_15_0();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_15_1::UFC_NavierStokes3DLinearForm_dof_map_15_1() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_15_1::UFC_NavierStokes3DLinearForm_dof_map_15_1() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -51749,14 +51749,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_15_1::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_15_1::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_15_1::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_15_1();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_15_2::UFC_NavierStokes3DLinearForm_dof_map_15_2() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_15_2::UFC_NavierStokes3DLinearForm_dof_map_15_2() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -51917,14 +51917,14 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_15_2::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_15_2::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_15_2::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_15_2();
 }
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_15::UFC_NavierStokes3DLinearForm_dof_map_15() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_15::UFC_NavierStokes3DLinearForm_dof_map_15() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -52143,7 +52143,7 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_15::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_15::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_15::create_sub_dof_map(unsigned int i) const
 {
     switch ( i )
     {
@@ -52162,7 +52162,7 @@ ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_15::create_sub_dof_map(unsign
 
 
 /// Constructor
-UFC_NavierStokes3DLinearForm_dof_map_16::UFC_NavierStokes3DLinearForm_dof_map_16() : ufc::dof_map()
+UFC_NavierStokes3DLinearForm_dof_map_16::UFC_NavierStokes3DLinearForm_dof_map_16() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -52303,7 +52303,7 @@ unsigned int UFC_NavierStokes3DLinearForm_dof_map_16::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_NavierStokes3DLinearForm_dof_map_16::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm_dof_map_16::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_NavierStokes3DLinearForm_dof_map_16();
 }
@@ -55596,7 +55596,7 @@ ufc::finite_element* UFC_NavierStokes3DLinearForm::create_finite_element(unsigne
 }
 
 /// Create a new dof map for argument function i
-ufc::dof_map* UFC_NavierStokes3DLinearForm::create_dof_map(unsigned int i) const
+ufc::dofmap* UFC_NavierStokes3DLinearForm::create_dof_map(unsigned int i) const
 {
     switch ( i )
     {

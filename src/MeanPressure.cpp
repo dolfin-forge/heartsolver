@@ -522,7 +522,7 @@ ufc::finite_element* UFC_MeanPressureFunctional_finite_element_0::create_sub_ele
 }
 
 /// Constructor
-UFC_MeanPressureFunctional_dof_map_0::UFC_MeanPressureFunctional_dof_map_0() : ufc::dof_map()
+UFC_MeanPressureFunctional_dof_map_0::UFC_MeanPressureFunctional_dof_map_0() : ufc::dofmap()
 {
     __global_dimension = 0;
 }
@@ -668,7 +668,7 @@ unsigned int UFC_MeanPressureFunctional_dof_map_0::num_sub_dof_maps() const
 }
 
 /// Create a new dof_map for sub dof map i (for a mixed element)
-ufc::dof_map* UFC_MeanPressureFunctional_dof_map_0::create_sub_dof_map(unsigned int i) const
+ufc::dofmap* UFC_MeanPressureFunctional_dof_map_0::create_sub_dof_map(unsigned int i) const
 {
     return new UFC_MeanPressureFunctional_dof_map_0();
 }
@@ -794,7 +794,7 @@ ufc::finite_element* UFC_MeanPressureFunctional::create_finite_element(unsigned 
 }
 
 /// Create a new dof map for argument function i
-ufc::dof_map* UFC_MeanPressureFunctional::create_dof_map(unsigned int i) const
+ufc::dofmap* UFC_MeanPressureFunctional::create_dof_map(unsigned int i) const
 {
     return new UFC_MeanPressureFunctional_dof_map_0();
 }

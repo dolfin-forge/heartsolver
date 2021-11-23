@@ -2087,7 +2087,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_0_0: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_0_0: public ufc::dofmap
 {
 private:
 
@@ -2153,14 +2153,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_0_1: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_0_1: public ufc::dofmap
 {
 private:
 
@@ -2226,14 +2226,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_0_2: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_0_2: public ufc::dofmap
 {
 private:
 
@@ -2299,14 +2299,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_0: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_0: public ufc::dofmap
 {
 private:
 
@@ -2372,14 +2372,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_1_0: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_1_0: public ufc::dofmap
 {
 private:
 
@@ -2445,14 +2445,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_1_1: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_1_1: public ufc::dofmap
 {
 private:
 
@@ -2518,14 +2518,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_1_2: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_1_2: public ufc::dofmap
 {
 private:
 
@@ -2591,14 +2591,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_1: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_1: public ufc::dofmap
 {
 private:
 
@@ -2664,14 +2664,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_2_0: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_2_0: public ufc::dofmap
 {
 private:
 
@@ -2737,14 +2737,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_2_1: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_2_1: public ufc::dofmap
 {
 private:
 
@@ -2810,14 +2810,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_2_2: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_2_2: public ufc::dofmap
 {
 private:
 
@@ -2883,14 +2883,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_2: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_2: public ufc::dofmap
 {
 private:
 
@@ -2956,14 +2956,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_3_0: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_3_0: public ufc::dofmap
 {
 private:
 
@@ -3029,14 +3029,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_3_1: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_3_1: public ufc::dofmap
 {
 private:
 
@@ -3102,14 +3102,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_3_2: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_3_2: public ufc::dofmap
 {
 private:
 
@@ -3175,14 +3175,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_3: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_3: public ufc::dofmap
 {
 private:
 
@@ -3248,14 +3248,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_4: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_4: public ufc::dofmap
 {
 private:
 
@@ -3321,14 +3321,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_5: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_5: public ufc::dofmap
 {
 private:
 
@@ -3394,14 +3394,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_6: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_6: public ufc::dofmap
 {
 private:
 
@@ -3467,14 +3467,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_7: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_7: public ufc::dofmap
 {
 private:
 
@@ -3540,14 +3540,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_8: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_8: public ufc::dofmap
 {
 private:
 
@@ -3613,14 +3613,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_9: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_9: public ufc::dofmap
 {
 private:
 
@@ -3686,14 +3686,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_10: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_10: public ufc::dofmap
 {
 private:
 
@@ -3759,14 +3759,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_11_0: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_11_0: public ufc::dofmap
 {
 private:
 
@@ -3832,14 +3832,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_11_1: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_11_1: public ufc::dofmap
 {
 private:
 
@@ -3905,14 +3905,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_11_2: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_11_2: public ufc::dofmap
 {
 private:
 
@@ -3978,14 +3978,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_11: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_11: public ufc::dofmap
 {
 private:
 
@@ -4051,14 +4051,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DBilinearForm_dof_map_12: public ufc::dof_map
+class UFC_NavierStokes3DBilinearForm_dof_map_12: public ufc::dofmap
 {
 private:
 
@@ -4124,7 +4124,7 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -4218,7 +4218,7 @@ public:
   virtual ufc::finite_element* create_finite_element(std::size_t i) const;
 
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_dof_map(std::size_t i) const;
 
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(std::size_t i) const;
@@ -7268,7 +7268,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_0_0: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_0_0: public ufc::dofmap
 {
 private:
 
@@ -7334,14 +7334,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_0_1: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_0_1: public ufc::dofmap
 {
 private:
 
@@ -7407,14 +7407,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_0_2: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_0_2: public ufc::dofmap
 {
 private:
 
@@ -7480,14 +7480,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_0: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_0: public ufc::dofmap
 {
 private:
 
@@ -7553,14 +7553,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_1_0: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_1_0: public ufc::dofmap
 {
 private:
 
@@ -7626,14 +7626,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_1_1: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_1_1: public ufc::dofmap
 {
 private:
 
@@ -7699,14 +7699,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_1_2: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_1_2: public ufc::dofmap
 {
 private:
 
@@ -7772,14 +7772,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_1: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_1: public ufc::dofmap
 {
 private:
 
@@ -7845,14 +7845,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_2_0: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_2_0: public ufc::dofmap
 {
 private:
 
@@ -7918,14 +7918,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_2_1: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_2_1: public ufc::dofmap
 {
 private:
 
@@ -7991,14 +7991,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_2_2: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_2_2: public ufc::dofmap
 {
 private:
 
@@ -8064,14 +8064,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_2: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_2: public ufc::dofmap
 {
 private:
 
@@ -8137,14 +8137,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_3_0: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_3_0: public ufc::dofmap
 {
 private:
 
@@ -8210,14 +8210,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_3_1: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_3_1: public ufc::dofmap
 {
 private:
 
@@ -8283,14 +8283,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_3_2: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_3_2: public ufc::dofmap
 {
 private:
 
@@ -8356,14 +8356,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_3: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_3: public ufc::dofmap
 {
 private:
 
@@ -8429,14 +8429,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_4_0: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_4_0: public ufc::dofmap
 {
 private:
 
@@ -8502,14 +8502,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_4_1: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_4_1: public ufc::dofmap
 {
 private:
 
@@ -8575,14 +8575,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_4_2: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_4_2: public ufc::dofmap
 {
 private:
 
@@ -8648,14 +8648,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_4: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_4: public ufc::dofmap
 {
 private:
 
@@ -8721,14 +8721,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_5_0: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_5_0: public ufc::dofmap
 {
 private:
 
@@ -8794,14 +8794,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_5_1: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_5_1: public ufc::dofmap
 {
 private:
 
@@ -8867,14 +8867,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_5_2: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_5_2: public ufc::dofmap
 {
 private:
 
@@ -8940,14 +8940,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_5: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_5: public ufc::dofmap
 {
 private:
 
@@ -9013,14 +9013,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_6: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_6: public ufc::dofmap
 {
 private:
 
@@ -9086,14 +9086,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_7: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_7: public ufc::dofmap
 {
 private:
 
@@ -9159,14 +9159,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_8: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_8: public ufc::dofmap
 {
 private:
 
@@ -9232,14 +9232,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_9: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_9: public ufc::dofmap
 {
 private:
 
@@ -9305,14 +9305,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_10: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_10: public ufc::dofmap
 {
 private:
 
@@ -9378,14 +9378,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_11_0: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_11_0: public ufc::dofmap
 {
 private:
 
@@ -9451,14 +9451,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_11_1: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_11_1: public ufc::dofmap
 {
 private:
 
@@ -9524,14 +9524,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_11_2: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_11_2: public ufc::dofmap
 {
 private:
 
@@ -9597,14 +9597,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_11: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_11: public ufc::dofmap
 {
 private:
 
@@ -9670,14 +9670,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_12: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_12: public ufc::dofmap
 {
 private:
 
@@ -9743,14 +9743,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_13: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_13: public ufc::dofmap
 {
 private:
 
@@ -9816,14 +9816,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_14: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_14: public ufc::dofmap
 {
 private:
 
@@ -9889,14 +9889,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_15_0: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_15_0: public ufc::dofmap
 {
 private:
 
@@ -9962,14 +9962,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_15_1: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_15_1: public ufc::dofmap
 {
 private:
 
@@ -10035,14 +10035,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_15_2: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_15_2: public ufc::dofmap
 {
 private:
 
@@ -10108,14 +10108,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_15: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_15: public ufc::dofmap
 {
 private:
 
@@ -10181,14 +10181,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_16: public ufc::dof_map
+class UFC_NavierStokes3DLinearForm_dof_map_16: public ufc::dofmap
 {
 private:
 
@@ -10254,7 +10254,7 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -10348,7 +10348,7 @@ public:
   virtual ufc::finite_element* create_finite_element(std::size_t i) const;
 
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_dof_map(std::size_t i) const;
 
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(std::size_t i) const;

@@ -829,7 +829,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_0_0: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_0_0: public ufc::dofmap
 {
 private:
 
@@ -850,11 +850,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -876,7 +875,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -895,14 +893,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_0_1: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_0_1: public ufc::dofmap
 {
 private:
 
@@ -923,11 +921,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -949,7 +946,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -968,14 +964,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_0: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_0: public ufc::dofmap
 {
 private:
 
@@ -996,11 +992,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -1022,7 +1017,7 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
+                             const mesh_num_entities_0,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -1041,14 +1036,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_1_0: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_1_0: public ufc::dofmap
 {
 private:
 
@@ -1069,11 +1064,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -1095,7 +1089,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -1114,14 +1107,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_1_1: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_1_1: public ufc::dofmap
 {
 private:
 
@@ -1142,11 +1135,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -1168,7 +1160,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -1187,14 +1178,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_1: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_1: public ufc::dofmap
 {
 private:
 
@@ -1215,11 +1206,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -1241,7 +1231,7 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
+                             const mesh_num_entities_0,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -1260,14 +1250,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_2: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_2: public ufc::dofmap
 {
 private:
 
@@ -1288,11 +1278,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -1314,7 +1303,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -1333,14 +1321,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_3: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_3: public ufc::dofmap
 {
 private:
 
@@ -1361,11 +1349,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -1387,7 +1374,7 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
+                             const mesh_num_entities_2,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -1406,14 +1393,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_4: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_4: public ufc::dofmap
 {
 private:
 
@@ -1434,11 +1421,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -1460,7 +1446,7 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
+                             const mesh_num_entities_0,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -1479,14 +1465,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_5: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_5: public ufc::dofmap
 {
 private:
 
@@ -1507,11 +1493,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -1533,7 +1518,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -1552,14 +1536,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DBilinearForm_dof_map_6: public ufc::dof_map
+class UFC_Elasticity2DBilinearForm_dof_map_6: public ufc::dofmap
 {
 private:
 
@@ -1580,11 +1564,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -1606,7 +1589,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -1625,7 +1607,7 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -1697,7 +1679,7 @@ public:
   virtual ufc::finite_element* create_finite_element(std::size_t i) const;
 
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_dof_map(std::size_t i) const;
 
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(std::size_t i) const;
@@ -3267,7 +3249,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_0_0: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_0_0: public ufc::dofmap
 {
 private:
 
@@ -3288,11 +3270,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -3314,7 +3295,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -3333,14 +3313,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_0_1: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_0_1: public ufc::dofmap
 {
 private:
 
@@ -3361,11 +3341,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -3387,7 +3366,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -3406,14 +3384,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_0: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_0: public ufc::dofmap
 {
 private:
 
@@ -3434,11 +3412,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -3460,7 +3437,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -3479,14 +3455,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_1_0: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_1_0: public ufc::dofmap
 {
 private:
 
@@ -3507,11 +3483,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -3533,7 +3508,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -3552,14 +3526,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_1_1: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_1_1: public ufc::dofmap
 {
 private:
 
@@ -3580,11 +3554,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -3606,7 +3579,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -3625,14 +3597,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_1: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_1: public ufc::dofmap
 {
 private:
 
@@ -3653,11 +3625,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -3679,7 +3650,7 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
+                             const mesh_num_entities_0,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -3698,14 +3669,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_2_0: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_2_0: public ufc::dofmap
 {
 private:
 
@@ -3726,11 +3697,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -3752,7 +3722,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -3771,14 +3740,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_2_1: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_2_1: public ufc::dofmap
 {
 private:
 
@@ -3799,11 +3768,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -3825,7 +3793,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -3844,14 +3811,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_2: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_2: public ufc::dofmap
 {
 private:
 
@@ -3872,11 +3839,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -3898,7 +3864,7 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
+                             const mesh_num_entities_0,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -3917,14 +3883,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_3_0: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_3_0: public ufc::dofmap
 {
 private:
 
@@ -3945,11 +3911,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -3971,7 +3936,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -3990,14 +3954,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_3_1: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_3_1: public ufc::dofmap
 {
 private:
 
@@ -4018,11 +3982,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4044,7 +4007,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4063,14 +4025,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_3_2: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_3_2: public ufc::dofmap
 {
 private:
 
@@ -4091,11 +4053,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4117,7 +4078,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4136,14 +4096,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_3_3: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_3_3: public ufc::dofmap
 {
 private:
 
@@ -4164,11 +4124,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4190,7 +4149,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4209,14 +4167,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_3: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_3: public ufc::dofmap
 {
 private:
 
@@ -4237,11 +4195,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4263,7 +4220,7 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
+                             const mesh_num_entities_2,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4282,14 +4239,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_4_0: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_4_0: public ufc::dofmap
 {
 private:
 
@@ -4310,11 +4267,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4336,7 +4292,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4355,14 +4310,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_4_1: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_4_1: public ufc::dofmap
 {
 private:
 
@@ -4383,11 +4338,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4409,7 +4363,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4428,14 +4381,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_4: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_4: public ufc::dofmap
 {
 private:
 
@@ -4456,11 +4409,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_0);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4482,7 +4434,7 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
+                             const mesh_num_entities_0,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4501,14 +4453,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_5: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_5: public ufc::dofmap
 {
 private:
 
@@ -4529,11 +4481,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4555,7 +4506,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4574,14 +4524,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_6: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_6: public ufc::dofmap
 {
 private:
 
@@ -4602,11 +4552,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4628,7 +4577,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4647,14 +4595,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_7: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_7: public ufc::dofmap
 {
 private:
 
@@ -4675,11 +4623,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4701,7 +4648,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4720,14 +4666,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Elasticity2DLinearForm_dof_map_8: public ufc::dof_map
+class UFC_Elasticity2DLinearForm_dof_map_8: public ufc::dofmap
 {
 private:
 
@@ -4748,11 +4694,10 @@ public:
   virtual bool needs_mesh_entities(std::size_t d) const;
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
+  virtual bool init_mesh(const mesh_num_entities_2);
 
   /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
+  virtual void init_cell();
 
   /// Finish initialization of dof map for cells
   virtual void init_cell_finalize();
@@ -4774,7 +4719,6 @@ public:
 
   /// Tabulate the local-to-global mapping of dofs on a cell
   virtual void tabulate_dofs(std::size_t* dofs,
-                             const ufc::mesh& m,
                              const ufc::cell& c) const;
 
   /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -4793,7 +4737,7 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -4865,7 +4809,7 @@ public:
   virtual ufc::finite_element* create_finite_element(std::size_t i) const;
 
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_dof_map(std::size_t i) const;
 
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(std::size_t i) const;

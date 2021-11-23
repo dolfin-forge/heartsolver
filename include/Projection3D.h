@@ -2975,7 +2975,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_0_0_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_0_0_0: public ufc::dofmap
 {
 private:
 
@@ -3041,14 +3041,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_0_0_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_0_0_1: public ufc::dofmap
 {
 private:
 
@@ -3114,14 +3114,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_0_0_2: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_0_0_2: public ufc::dofmap
 {
 private:
 
@@ -3187,14 +3187,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_0_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_0_0: public ufc::dofmap
 {
 private:
 
@@ -3260,14 +3260,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_0_1_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_0_1_0: public ufc::dofmap
 {
 private:
 
@@ -3333,14 +3333,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_0_1_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_0_1_1: public ufc::dofmap
 {
 private:
 
@@ -3406,14 +3406,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_0_1_2: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_0_1_2: public ufc::dofmap
 {
 private:
 
@@ -3479,14 +3479,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_0_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_0_1: public ufc::dofmap
 {
 private:
 
@@ -3552,14 +3552,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_0: public ufc::dofmap
 {
 private:
 
@@ -3625,14 +3625,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_1_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_1_0: public ufc::dofmap
 {
 private:
 
@@ -3698,14 +3698,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_1_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_1_1: public ufc::dofmap
 {
 private:
 
@@ -3771,14 +3771,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_1_2: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_1_2: public ufc::dofmap
 {
 private:
 
@@ -3844,14 +3844,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_1_3: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_1_3: public ufc::dofmap
 {
 private:
 
@@ -3917,14 +3917,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_1_4: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_1_4: public ufc::dofmap
 {
 private:
 
@@ -3990,14 +3990,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_1_5: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_1_5: public ufc::dofmap
 {
 private:
 
@@ -4063,14 +4063,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_1_6: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_1_6: public ufc::dofmap
 {
 private:
 
@@ -4136,14 +4136,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_1_7: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_1_7: public ufc::dofmap
 {
 private:
 
@@ -4209,14 +4209,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_1_8: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_1_8: public ufc::dofmap
 {
 private:
 
@@ -4282,14 +4282,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0_1: public ufc::dofmap
 {
 private:
 
@@ -4355,14 +4355,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_0: public ufc::dofmap
 {
 private:
 
@@ -4428,14 +4428,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_0_0_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_0_0_0: public ufc::dofmap
 {
 private:
 
@@ -4501,14 +4501,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_0_0_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_0_0_1: public ufc::dofmap
 {
 private:
 
@@ -4574,14 +4574,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_0_0_2: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_0_0_2: public ufc::dofmap
 {
 private:
 
@@ -4647,14 +4647,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_0_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_0_0: public ufc::dofmap
 {
 private:
 
@@ -4720,14 +4720,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_0_1_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_0_1_0: public ufc::dofmap
 {
 private:
 
@@ -4793,14 +4793,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_0_1_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_0_1_1: public ufc::dofmap
 {
 private:
 
@@ -4866,14 +4866,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_0_1_2: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_0_1_2: public ufc::dofmap
 {
 private:
 
@@ -4939,14 +4939,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_0_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_0_1: public ufc::dofmap
 {
 private:
 
@@ -5012,14 +5012,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_0: public ufc::dofmap
 {
 private:
 
@@ -5085,14 +5085,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_1_0: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_1_0: public ufc::dofmap
 {
 private:
 
@@ -5158,14 +5158,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_1_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_1_1: public ufc::dofmap
 {
 private:
 
@@ -5231,14 +5231,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_1_2: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_1_2: public ufc::dofmap
 {
 private:
 
@@ -5304,14 +5304,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_1_3: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_1_3: public ufc::dofmap
 {
 private:
 
@@ -5377,14 +5377,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_1_4: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_1_4: public ufc::dofmap
 {
 private:
 
@@ -5450,14 +5450,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_1_5: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_1_5: public ufc::dofmap
 {
 private:
 
@@ -5523,14 +5523,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_1_6: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_1_6: public ufc::dofmap
 {
 private:
 
@@ -5596,14 +5596,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_1_7: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_1_7: public ufc::dofmap
 {
 private:
 
@@ -5669,14 +5669,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_1_8: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_1_8: public ufc::dofmap
 {
 private:
 
@@ -5742,14 +5742,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1_1: public ufc::dofmap
 {
 private:
 
@@ -5815,14 +5815,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DBilinearForm_dof_map_1: public ufc::dof_map
+class UFC_Projection3DBilinearForm_dof_map_1: public ufc::dofmap
 {
 private:
 
@@ -5888,7 +5888,7 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -5960,7 +5960,7 @@ public:
   virtual ufc::finite_element* create_finite_element(std::size_t i) const;
 
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_dof_map(std::size_t i) const;
 
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(std::size_t i) const;
@@ -8936,7 +8936,7 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_0_0_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_0_0_0: public ufc::dofmap
 {
 private:
 
@@ -9002,14 +9002,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_0_0_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_0_0_1: public ufc::dofmap
 {
 private:
 
@@ -9075,14 +9075,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_0_0_2: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_0_0_2: public ufc::dofmap
 {
 private:
 
@@ -9148,14 +9148,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_0_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_0_0: public ufc::dofmap
 {
 private:
 
@@ -9221,14 +9221,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_0_1_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_0_1_0: public ufc::dofmap
 {
 private:
 
@@ -9294,14 +9294,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_0_1_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_0_1_1: public ufc::dofmap
 {
 private:
 
@@ -9367,14 +9367,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_0_1_2: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_0_1_2: public ufc::dofmap
 {
 private:
 
@@ -9440,14 +9440,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_0_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_0_1: public ufc::dofmap
 {
 private:
 
@@ -9513,14 +9513,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_0: public ufc::dofmap
 {
 private:
 
@@ -9586,14 +9586,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_1_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_1_0: public ufc::dofmap
 {
 private:
 
@@ -9659,14 +9659,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_1_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_1_1: public ufc::dofmap
 {
 private:
 
@@ -9732,14 +9732,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_1_2: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_1_2: public ufc::dofmap
 {
 private:
 
@@ -9805,14 +9805,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_1_3: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_1_3: public ufc::dofmap
 {
 private:
 
@@ -9878,14 +9878,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_1_4: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_1_4: public ufc::dofmap
 {
 private:
 
@@ -9951,14 +9951,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_1_5: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_1_5: public ufc::dofmap
 {
 private:
 
@@ -10024,14 +10024,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_1_6: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_1_6: public ufc::dofmap
 {
 private:
 
@@ -10097,14 +10097,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_1_7: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_1_7: public ufc::dofmap
 {
 private:
 
@@ -10170,14 +10170,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_1_8: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_1_8: public ufc::dofmap
 {
 private:
 
@@ -10243,14 +10243,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0_1: public ufc::dofmap
 {
 private:
 
@@ -10316,14 +10316,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_0: public ufc::dofmap
 {
 private:
 
@@ -10389,14 +10389,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_0_0_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_0_0_0: public ufc::dofmap
 {
 private:
 
@@ -10462,14 +10462,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_0_0_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_0_0_1: public ufc::dofmap
 {
 private:
 
@@ -10535,14 +10535,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_0_0_2: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_0_0_2: public ufc::dofmap
 {
 private:
 
@@ -10608,14 +10608,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_0_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_0_0: public ufc::dofmap
 {
 private:
 
@@ -10681,14 +10681,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_0_1_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_0_1_0: public ufc::dofmap
 {
 private:
 
@@ -10754,14 +10754,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_0_1_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_0_1_1: public ufc::dofmap
 {
 private:
 
@@ -10827,14 +10827,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_0_1_2: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_0_1_2: public ufc::dofmap
 {
 private:
 
@@ -10900,14 +10900,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_0_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_0_1: public ufc::dofmap
 {
 private:
 
@@ -10973,14 +10973,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_0: public ufc::dofmap
 {
 private:
 
@@ -11046,14 +11046,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_1_0: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_1_0: public ufc::dofmap
 {
 private:
 
@@ -11119,14 +11119,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_1_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_1_1: public ufc::dofmap
 {
 private:
 
@@ -11192,14 +11192,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_1_2: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_1_2: public ufc::dofmap
 {
 private:
 
@@ -11265,14 +11265,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_1_3: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_1_3: public ufc::dofmap
 {
 private:
 
@@ -11338,14 +11338,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_1_4: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_1_4: public ufc::dofmap
 {
 private:
 
@@ -11411,14 +11411,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_1_5: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_1_5: public ufc::dofmap
 {
 private:
 
@@ -11484,14 +11484,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_1_6: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_1_6: public ufc::dofmap
 {
 private:
 
@@ -11557,14 +11557,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_1_7: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_1_7: public ufc::dofmap
 {
 private:
 
@@ -11630,14 +11630,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_1_8: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_1_8: public ufc::dofmap
 {
 private:
 
@@ -11703,14 +11703,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1_1: public ufc::dofmap
 {
 private:
 
@@ -11776,14 +11776,14 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_Projection3DLinearForm_dof_map_1: public ufc::dof_map
+class UFC_Projection3DLinearForm_dof_map_1: public ufc::dofmap
 {
 private:
 
@@ -11849,7 +11849,7 @@ public:
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
 
 };
 
@@ -11921,7 +11921,7 @@ public:
   virtual ufc::finite_element* create_finite_element(std::size_t i) const;
 
   /// Create a new dof map for argument function i
-  virtual ufc::dof_map* create_dof_map(std::size_t i) const;
+  virtual ufc::dofmap* create_dof_map(std::size_t i) const;
 
   /// Create a new cell integral on sub domain i
   virtual ufc::cell_integral* create_cell_integral(std::size_t i) const;
