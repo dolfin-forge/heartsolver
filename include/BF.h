@@ -42,7 +42,7 @@ public:
     // Do nothing
   }
 
-  ~bf_finite_element_0() override
+  ~bf_finite_element_0() 
   {
     // Do nothing
   }
@@ -77,7 +77,7 @@ public:
     return 0;
   }
 
-  std::size_t value_dimension() const final override
+  std::size_t value_dimension(std::size_t i) const final override
   {
     return 1;
   }
@@ -92,7 +92,7 @@ public:
     return 0;
   }
 
-  std::size_t reference_value_dimension() const final override
+  std::size_t reference_value_dimension(std::size_t i) const final override
   {
     return 1;
   }
@@ -353,7 +353,11 @@ public:
                                              std::size_t order,
                                              std::size_t num_points,
                                              const double * reference_values,
-                                             const double * K) const final override
+                                             const double * X,
+                                             const double * J,
+                                             const double * detJ,
+                                             const double * K,
+                                             int cell_orientation) const final override
   {
     const std::size_t num_derivatives = std::pow(3, order);
     // Precomputed combinations
@@ -436,7 +440,9 @@ public:
   void evaluate_basis_all(double * values,
                           const double * x,
                           const double * coordinate_dofs,
-                          int cell_orientation) const final override
+                          int cell_orientation,
+                          const ufc::coordinate_mapping * cm=nullptr
+                          ) const final override
   {
     // Helper variable to hold value of a single dof.
     double dof_values = 0.0;
@@ -453,7 +459,9 @@ public:
                                   double * values,
                                   const double * x,
                                   const double * coordinate_dofs,
-                                  int cell_orientation) const final override
+                                  int cell_orientation,
+                                  const ufc::coordinate_mapping * cm=nullptr
+                                  ) const final override
   {
     std::size_t num_derivatives = std::pow(3, n);
     std::fill_n(values, num_derivatives, 0.0);
@@ -529,7 +537,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -622,7 +630,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -715,7 +723,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -808,7 +816,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -887,7 +895,7 @@ public:
         evaluate_basis_all(values, x, coordinate_dofs, cell_orientation);
         return;
     }
-    std::size_t num_derivatives = std::pow(3, n);
+    unsigned int num_derivatives = std::pow(3, n);
     // Set values equal to zero.
     std::fill_n(values, num_derivatives * 4, 0.0);
     // If order of derivatives is greater than the maximum polynomial degree, return zeros.
@@ -962,7 +970,9 @@ public:
                              const ufc::function& f,
                              const double * coordinate_dofs,
                              int cell_orientation,
-                             const ufc::cell& c) const final override
+                             const ufc::cell& c,
+                             const ufc::coordinate_mapping * cm=nullptr
+                             ) const final override
   {
     // Declare variables for result of evaluation
     double vals[1];
@@ -1653,7 +1663,11 @@ public:
                                              std::size_t order,
                                              std::size_t num_points,
                                              const double * reference_values,
-                                             const double * K) const final override
+                                             const double * X,
+                                             const double * J,
+                                             const double * detJ,
+                                             const double * K,
+                                             int cell_orientation) const final override
   {
     const std::size_t num_derivatives = std::pow(3, order);
     // Precomputed combinations
@@ -1834,7 +1848,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -1927,7 +1941,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2020,7 +2034,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2113,7 +2127,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2206,7 +2220,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2299,7 +2313,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2392,7 +2406,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2485,7 +2499,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2578,7 +2592,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2671,7 +2685,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2764,7 +2778,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2857,7 +2871,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare std::vector of derivatives on FIAT element.
+            // Declare array of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2936,7 +2950,7 @@ public:
         evaluate_basis_all(values, x, coordinate_dofs, cell_orientation);
         return;
     }
-    std::size_t num_derivatives = std::pow(3, n);
+    unsigned int num_derivatives = std::pow(3, n);
     // Set values equal to zero.
     std::fill_n(values, 3 * num_derivatives * 12, 0.0);
     // If order of derivatives is greater than the maximum polynomial degree, return zeros.
