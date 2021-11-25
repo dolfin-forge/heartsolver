@@ -27,6 +27,7 @@
 char DATA_DIR[256] = "/home/joelkro/repos/heart/heartsolver/patient_directory/v0/"; 
 // char UMU_DATA_DIR[256];  
 
+using namespace dolfin;
 
 int main(int argc, char* argv[])
 {
