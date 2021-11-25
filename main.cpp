@@ -36,28 +36,28 @@ int main(int argc, char* argv[])
   
   // Setup DOLFIN
   // we assume label.xml exists. RefinedSurfaceMesh.xml vertices' index with a marker (1=wall, 2=outflow, 3=inflow)
-  dolfin_init(argc, argv); 
+  // dolfin_init(argc, argv); 
   
-  timeval s_time;
-  gettimeofday(&s_time, NULL);
-  Checkpoint chkp;
-  int iter = 0;
-  long w_limit = 0;
-  dolfin_set("Mesh read in serial", false);
+  // timeval s_time;
+  // gettimeofday(&s_time, NULL);
+  // Checkpoint chkp;
+  // int iter = 0;
+  // long w_limit = 0;
+  // dolfin_set("Mesh read in serial", false);
 
-  Mesh mesh;
-  Mesh* structure_mesh;
-  unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
+  // Mesh mesh;
+  // Mesh* structure_mesh;
+  // unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
-  const std::string output_format = dolfin_get<std::string>("output_format");  
+  // const std::string output_format = dolfin_get<std::string>("output_format");  
   
-  if(output_format == "vtk")
-    dolfin_set("solution file name","solution.pvd");
-  else if(output_format == "binary")
-    dolfin_set("solution file name","solution.bin"); 
+  // if(output_format == "vtk")
+  //   dolfin_set("solution file name","solution.pvd");
+  // else if(output_format == "binary")
+  //   dolfin_set("solution file name","solution.bin"); 
 
-  //unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve);
+  // //unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve);
 
-  dolfin_finalize();
+  // dolfin_finalize();
   return 0;
 }
