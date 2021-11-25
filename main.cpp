@@ -21,7 +21,7 @@
 
 #include <dolfin/mesh/Mesh.h>
 #include <dolfin/io/Checkpoint.h>
-#include <dolfin/la/Scalar.h>
+#include <dolfin/parameter/parameters.h>>
 
 #include "init.h"
 
@@ -46,7 +46,7 @@ int main(int argc, char* argv[])
   dolfin_set("Mesh read in serial", false);
 
   Mesh mesh;
-  Mesh& structure_mesh;
+  Mesh* structure_mesh;
   unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
   std::string output_format = dolfin_get("output_format");  
