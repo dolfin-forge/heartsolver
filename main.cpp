@@ -22,9 +22,9 @@
 //#include <dolfin/mesh/Mesh.h>
 //#include <dolfin/io/Checkpoint.h>
 //#include <dolfin/parameter/parameters.h>
-#include <dolfin.h>
+//#include <dolfin.h>
 
-//#include "init.h"
+#include "init.h"
 
 
 char DATA_DIR[256] = "/home/joelkro/repos/heart/heartsolver/patient_directory/v0/"; 
