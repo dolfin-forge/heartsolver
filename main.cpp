@@ -49,7 +49,7 @@ int main(int argc, char* argv[])
   Mesh* structure_mesh;
   unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
-  std::string output_format = dolfin_get("output_format");  
+  const std::string output_format = dolfin_get("output_format");  
   
   if(output_format == "vtk")
     dolfin_set("solution file name","solution.pvd");
