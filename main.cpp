@@ -21,6 +21,8 @@
 
 #include <dolfin/mesh/Mesh.h>
 #include <dolfin/io/Checkpoint.h>
+#include <dolfin/la/Scalar.h>
+
 #include "init.h"
 
 
@@ -38,7 +40,7 @@ int main(int argc, char* argv[])
   
   timeval s_time;
   gettimeofday(&s_time, NULL);
-  Checkpoint chkp();
+  Checkpoint chkp;
   int iter = 0;
   long w_limit = 0;
   dolfin_set("Mesh read in serial", false);
