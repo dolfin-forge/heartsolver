@@ -7,7 +7,7 @@
 #ifndef __UNICORN_INIT_H
 #define __UNICORN_INIT_H
 
-#include <dolfin/mesh/utilities/MeshQuality.h>
+#include <dolfin.h>
 
 namespace dolfin
 {
