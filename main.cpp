@@ -19,7 +19,7 @@
 #include <stdlib.h>
 #include <sys/time.h>
 
-#include <dolfin/mesh/Mesh.h>
+//#include <dolfin/mesh/Mesh.h>
 #include <dolfin/io/Checkpoint.h>
 #include <dolfin/parameter/parameters.h>
 
