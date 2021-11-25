@@ -21,7 +21,7 @@
 
 #include <dolfin/mesh/Mesh.h>
 #include <dolfin/io/Checkpoint.h>
-#include <dolfin/parameter/parameters.h>>
+#include <dolfin/parameter/parameters.h>
 
 #include "init.h"
 
