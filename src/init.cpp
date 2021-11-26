@@ -37,7 +37,7 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
       mesh = Mesh(optarg);
       break;
     case 'c':
-      chkp.load(optarg, mesh);
+      chkp.load(optarg, *mesh);
       break;
     case 'i':
       iter = atoi(optarg);
