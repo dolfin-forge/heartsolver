@@ -8,7 +8,6 @@
 
 #include <string>
 #include <sstream>
-#include <dolfin.h>
 
 namespace dolfin
 {
