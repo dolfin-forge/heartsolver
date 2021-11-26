@@ -3,6 +3,7 @@
 
 
 using namespace dolfin;
+using namespace dolfin::MPI;
 
 void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
 			   Checkpoint& chkp, long& w_limit, int& iter, 
@@ -22,6 +23,7 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
   message("Running on %d %s",  MPI::size(), 
 	  ( MPI::size() > 1 ? "nodes" : "node"));
   int c;
+  std::string optarg;
   bool readInSerial = dolfin_get("Mesh read in serial");
   while( -1 != (c = getopt(argc,argv,"p:m:c:i:l:s:o:")))
   {
@@ -64,9 +66,9 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
   if( MPI::rank() == 0)
     dolfin_set("output destination","terminal");  
   message("Global number of vertices: %d", 
-	  ( MPI::size() > 1 ? mesh.distdata().global_numVertices() : mesh.numVertices()));
+	  ( MPI::size() > 1 ? mesh. distribute().global_numVertices() : mesh.numVertices()));
   message("Global number of cells: %d", 
-	  ( MPI::size() > 1 ? mesh.distdata().global_numCells() : mesh.numCells()));
+	  ( MPI::size() > 1 ? mesh. distribute().global_numCells() : mesh.numCells()));
   dolfin_set("output destination","silent"); 
   
 }
