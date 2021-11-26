@@ -1,13 +1,7 @@
-// Copyright (C) 2010 Niclas Jansson.
-// Licensed under the GNU LGPL Version 2.1.
-//
-// First added:  2010-03-23
-// Last changed: 2010-03-23
-
 #ifndef __INIT_H
 #define __INIT_H
 
-#include <dolfin>
+#include <dolfin.h>
 
 namespace dolfin
 {
