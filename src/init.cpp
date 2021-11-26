@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <unistd.h>
 
 #include "init.h"
 #include "UniParameters.h"
@@ -66,9 +67,9 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
   if( dolfin::MPI::rank() == 0)
     dolfin_set("output destination","terminal");  
   message("Global number of vertices: %d", 
-	  ( dolfin::MPI::size() > 1 ? mesh.distribute().num_global_vertices() : mesh.num_vertices()));
+	  ( dolfin::MPI::size() > 1 ? mesh.distdata().num_global_vertices() : mesh.num_vertices()));
   message("Global number of cells: %d", 
-	  ( dolfin::MPI::size() > 1 ? mesh.distribute().num_global_cells() : mesh.num_cells()));
+	  ( dolfin::MPI::size() > 1 ? mesh.distdata().num_global_cells() : mesh.num_cells()));
   dolfin_set("output destination","silent"); 
   
 }
