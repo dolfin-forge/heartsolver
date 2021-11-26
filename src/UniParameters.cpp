@@ -5,8 +5,7 @@
 #include <map>
 
 
-#include <dolfin/parameter/parameters.h>
-
+#include "init.h"
 #include "UniParameters.h"
 
 using namespace dolfin;
