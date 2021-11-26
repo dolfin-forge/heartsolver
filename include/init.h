@@ -4,17 +4,17 @@
 // First added:  2010-03-23
 // Last changed: 2010-03-23
 
-#ifndef __UNICORN_INIT_H
-#define __UNICORN_INIT_H
+#ifndef __INIT_H
+#define __INIT_H
 
 #include <dolfin.h>
 
 namespace dolfin
 {
     
-  // void unicorn_init(int& argc, char* argv[], Mesh& mesh, 
-	// 	      Checkpoint& chkp, long& w_limit, 
-	// 	      int& iter, Mesh*& structure_mesh);
+  void heartsolver_init(int& argc, char* argv[], Mesh& mesh, 
+		      Checkpoint& chkp, long& w_limit, 
+		      int& iter, Mesh*& structure_mesh);
 
 }
 #endif
