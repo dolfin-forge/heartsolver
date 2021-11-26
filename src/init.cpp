@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <unistd.h>
 
+#include "init.h"
 
 using namespace dolfin;
 
