@@ -10,7 +10,7 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
 			   Mesh*& structure_mesh)
 {
   dolfin_set("output destination","silent");
-  if( MPI::rank() == 0)
+  if( rank() == 0)
     dolfin_set("output destination","terminal");
   dolfin_init(argc, argv);
 
@@ -20,8 +20,8 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
     dolfin_finalize();
     exit(1);    
   }
-  message("Running on %d %s",  MPI::size(), 
-	  ( MPI::size() > 1 ? "nodes" : "node"));
+  message("Running on %d %s", size(), 
+	  (size() > 1 ? "nodes" : "node"));
   int c;
   std::string optarg;
   bool readInSerial = dolfin_get("Mesh read in serial");
@@ -30,7 +30,7 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
     switch(c)
     {
     case 'p': 
-      UniParameters::parse_parameters(optarg);
+      parse_parameters(optarg);
       break;
     case 'm':
       mesh = Mesh(optarg);
@@ -54,7 +54,7 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
       dolfin_set("Mesh read in serial",readInSerial);
       break;
     default:
-      if( MPI::rank() == 0)
+      if( rank() == 0)
         dolfin_set("output destination","terminal");      
       message("Unknown or missing argument");
       dolfin_finalize();
@@ -63,12 +63,12 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
     }
   }
   
-  if( MPI::rank() == 0)
+  if( rank() == 0)
     dolfin_set("output destination","terminal");  
   message("Global number of vertices: %d", 
-	  ( MPI::size() > 1 ? mesh. distribute().global_numVertices() : mesh.numVertices()));
+	  ( size() > 1 ? mesh. distribute().global_numVertices() : mesh.numVertices()));
   message("Global number of cells: %d", 
-	  ( MPI::size() > 1 ? mesh. distribute().global_numCells() : mesh.numCells()));
+	  ( size() > 1 ? mesh. distribute().global_numCells() : mesh.numCells()));
   dolfin_set("output destination","silent"); 
   
 }

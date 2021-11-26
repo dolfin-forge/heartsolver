@@ -10,11 +10,8 @@
 #include <sstream>
 #include <dolfin.h>
 
-
 namespace dolfin
 {
-  namespace unicorn 
-  {
     class UniParameters 
     {
     public:
@@ -37,7 +34,7 @@ namespace dolfin
 	  return false;
       }        
     };
-  }
+
 }
 
 #endif
