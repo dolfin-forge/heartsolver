@@ -2,8 +2,6 @@
 #include <stdio.h>
 #include <unistd.h>
 
-#include "init.h"
-#include "UniParameters.h"
 
 using namespace dolfin;
 

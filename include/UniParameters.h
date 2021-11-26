@@ -9,7 +9,7 @@
 #include <string>
 #include <sstream>
 
-#include "init.h"
+#include <dolfin>
 
 namespace dolfin
 {

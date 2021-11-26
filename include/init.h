@@ -7,7 +7,7 @@
 #ifndef __INIT_H
 #define __INIT_H
 
-#include <dolfin/dolfin.h>
+#include <dolfin>
 
 namespace dolfin
 {
