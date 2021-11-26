@@ -9,6 +9,8 @@
 #include <string>
 #include <sstream>
 
+#include "init.h"
+
 namespace dolfin
 {
     class UniParameters 
