@@ -3,7 +3,7 @@
 
 
 using namespace dolfin;
-using namespace dolfin::MPI;
+using namespace MPI;
 
 void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
 			   Checkpoint& chkp, long& w_limit, int& iter, 
@@ -66,9 +66,9 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
   if( rank() == 0)
     dolfin_set("output destination","terminal");  
   message("Global number of vertices: %d", 
-	  ( size() > 1 ? mesh. distribute().global_numVertices() : mesh.numVertices()));
+	  ( size() > 1 ? mesh. distribute().global_ num_vertices() : mesh. num_vertices()));
   message("Global number of cells: %d", 
-	  ( size() > 1 ? mesh. distribute().global_numCells() : mesh.numCells()));
+	  ( size() > 1 ? mesh. distribute().global_ num_cells() : mesh. num_cells()));
   dolfin_set("output destination","silent"); 
   
 }
