@@ -1,7 +1,8 @@
-#include "init.h"
 #include <stdlib.h>
-#include "UniParameters.h"
+#include <stdio.h>
 
+#include "init.h"
+#include "UniParameters.h"
 
 using namespace dolfin;
 
@@ -20,7 +21,7 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
     dolfin_finalize();
     exit(1);    
   }
-  message("Running on %d %s", size(), 
+  message("Running on %d %s", dolfin::MPI::size(), 
 	  (dolfin::MPI::size() > 1 ? "nodes" : "node"));
   int c;
   //std::string optarg;
