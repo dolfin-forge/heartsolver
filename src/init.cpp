@@ -24,9 +24,8 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
   }
   message("Running on %d %s", dolfin::MPI::size(), 
 	  (dolfin::MPI::size() > 1 ? "nodes" : "node"));
+
   int c;
-  //std::string optarg;
-  bool readInSerial = dolfin_get("Mesh read in serial");
   while( -1 != (c = getopt(argc,argv,"p:m:c:i:l:s:o:")))
   {
     switch(c)
@@ -52,7 +51,6 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
       // Read in structure geometry (represented as a mesh of manageable size) in serial
       dolfin_set("Mesh read in serial",true);
       structure_mesh = new Mesh(optarg);
-      dolfin_set("Mesh read in serial",readInSerial);
       break;
     default:
       if( dolfin::MPI::rank() == 0)
@@ -66,10 +64,8 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
   
   if( dolfin::MPI::rank() == 0)
     dolfin_set("output destination","terminal");  
-  message("Global number of vertices: %d", 
-	  ( dolfin::MPI::size() > 1 ? mesh.distdata().num_global_vertices() : mesh.num_vertices()));
-  message("Global number of cells: %d", 
-	  ( dolfin::MPI::size() > 1 ? mesh.distdata().num_global_cells() : mesh.num_cells()));
+  message("Global number of vertices: %d", mesh.num_vertices());
+  message("Global number of cells: %d", mesh.num_cells());
   dolfin_set("output destination","silent"); 
   
 }
