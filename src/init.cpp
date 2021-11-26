@@ -1,4 +1,5 @@
 #include "init.h"
+#include <stdlib.h>
 #include "UniParameters.h"
 
 
@@ -22,7 +23,7 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
   message("Running on %d %s", size(), 
 	  (dolfin::MPI::size() > 1 ? "nodes" : "node"));
   int c;
-  std::string optarg;
+  //std::string optarg;
   bool readInSerial = dolfin_get("Mesh read in serial");
   while( -1 != (c = getopt(argc,argv,"p:m:c:i:l:s:o:")))
   {
@@ -35,8 +36,7 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
       mesh = Mesh(optarg);
       break;
     case 'c':
-      chkp.restart(optarg);  
-      chkp.load(mesh);
+      chkp.load(optarg, mesh);
       break;
     case 'i':
       iter = atoi(optarg);
