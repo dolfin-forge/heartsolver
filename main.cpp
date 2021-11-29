@@ -45,11 +45,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Define the heart (geometry)  
   /////////////////////////////////////////////////////////////////////////////
 
-  BoundaryMesh boundary_mesh(mesh, Type::exterior);
+  BoundaryMesh boundary_mesh(mesh, BoundaryMesh::Type::exterior);
   //boundary_mesh.init(mesh);
   
   //MeshFunction<std::size_t> sub_domains_facets(mesh, 2);
-  MeshValues<size_t> sub_domains_facets(mesh, 2)
+  MeshValues<size_t> sub_domains_facets(mesh, 2);
   sub_domains_facets=0;
   MeshFunction<std::size_t> sub_domains_nodes(mesh, 0);
   sub_domains_nodes = 0;
