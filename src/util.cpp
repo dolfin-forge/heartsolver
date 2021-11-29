@@ -29,7 +29,7 @@ void unicorn::unicorn_solve(Mesh& mesh, Checkpoint& chkp,
 			    Mesh* structure_mesh)
 {
   char itername[80];
-  int adapt_iter = iter+100;
+  int adapt_iter = <int>dolfin_get("adapt_iter");
   for(int i = iter; i < adapt_iter ; i++) 
     {
       if(dolfin::MPI::rank() == 0)
@@ -39,9 +39,8 @@ void unicorn::unicorn_solve(Mesh& mesh, Checkpoint& chkp,
       snprintf(itername, sizeof(itername), "iter_%d", i);
       
       if (dolfin::MPI::rank() == 0) 
-	if(mkdir(itername, S_IRWXU) < 0)
-	  perror("mkdir failed");
-      
+	      mkdir(itername);
+	
       MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
       
       if(chdir(itername) < 0)
