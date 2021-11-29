@@ -50,15 +50,15 @@ int main(int argc, char* argv[])
   Mesh* structure_mesh;
   unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
-  // const std::string output_format = dolfin_get<std::string>("output_format");  
+  const std::string output_format = dolfin_get<std::string>("output_format");  
   
-  // if(output_format == "vtk")
-  //   dolfin_set("solution file name","solution.pvd");
-  // else if(output_format == "binary")
-  //   dolfin_set("solution file name","solution.bin"); 
+  if(output_format == "vtk")
+    dolfin_set("solution file name","solution.pvd");
+  else if(output_format == "binary")
+    dolfin_set("solution file name","solution.bin"); 
 
-  // //unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve);
+  //unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve);
 
-  // dolfin_finalize();
+  dolfin_finalize();
   return 0;
 }
