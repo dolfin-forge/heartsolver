@@ -32,6 +32,12 @@ char DATA_DIR[256] = "/home/joelkro/repos/heart/heartsolver/patient_directory/v0
 
 using namespace dolfin;
 
+void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit, 
+    timeval& s_time, Mesh* structure_mesh)
+{
+  // do nothing
+}
+
 int main(int argc, char* argv[])
 {
   
