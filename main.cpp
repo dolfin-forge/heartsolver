@@ -48,7 +48,7 @@ int main(int argc, char* argv[])
 
   Mesh mesh;
   Mesh* structure_mesh;
-  unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
+  heartsolver_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
   const std::string output_format = dolfin_get<std::string>("output_format");  
   
