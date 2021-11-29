@@ -30,7 +30,7 @@ void heartsolver_init(int& argc, char* argv[], Mesh& mesh,
     switch(c)
     {
     case 'p': 
-      dolfin::UniParameters::parse_parameters(optarg);
+      parse_parameters(optarg);
       break;
     case 'm':
       mesh = Mesh(optarg);
