@@ -46,9 +46,9 @@ int main(int argc, char* argv[])
   long w_limit = 0;
   dolfin_set("Mesh read in serial", false);
 
-  // Mesh mesh;
-  // Mesh* structure_mesh;
-  // unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
+  Mesh mesh;
+  Mesh* structure_mesh;
+  unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
   // const std::string output_format = dolfin_get<std::string>("output_format");  
   
