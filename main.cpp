@@ -25,6 +25,8 @@
 //#include <dolfin.h>
 
 #include "init.h"
+#include "data/leaflet_motion_pat02_30fps.h"
+#include "Leaflet.h"
 
 
 char DATA_DIR[256] = "/home/joelkro/repos/heart/heartsolver/patient_directory/v0/"; 
@@ -51,7 +53,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   //MeshFunction<std::size_t> sub_domains_facets(mesh, 2);
   MeshValues<size_t, Face, 1> sub_domains_facets(mesh, 0); // TODO: size_t?
   sub_domains_facets=0;
-  MeshFunction<std::size_t> sub_domains_nodes(mesh, 0);
+  //MeshFunction<std::size_t> sub_domains_nodes(mesh, 0);
+  MeshValues<size_t, Vertex, 1> sub_domains_nodes(mesh, 0); // TODO: size_t?
   sub_domains_nodes = 0;
   
   std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
