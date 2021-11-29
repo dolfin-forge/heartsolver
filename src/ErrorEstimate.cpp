@@ -16,7 +16,7 @@ using namespace unicorn;
 //-----------------------------------------------------------------------------
 ErrorEstimate::ErrorEstimate(Mesh& mesh, Form* Lres, Form* Lgradphi) :
   mesh(mesh), Lres_1(0), Lres_2(Lres), Lres_3(0), Lgradphi(Lgradphi),
-  e_indx(mesh.numCells()), assembler(mesh),
+  e_indx(mesh.num_cells()), assembler(mesh),
   Rf(mesh), eif(mesh)
 {
   init(mesh, Lres_1, Lres_2, Lres_3, Lgradphi, Rf, eif);
@@ -25,7 +25,7 @@ ErrorEstimate::ErrorEstimate(Mesh& mesh, Form* Lres, Form* Lgradphi) :
 ErrorEstimate::ErrorEstimate(Mesh& mesh, Form* Lres_1, Form* Lres_2, 
 			     Form* Lres_3, Form* Lgradphi) :
   mesh(mesh), Lres_1(Lres_1), Lres_2(Lres_2), Lres_3(Lres_3), Lgradphi(Lgradphi),
-  e_indx(mesh.numCells()), assembler(mesh),
+  e_indx(mesh.num_cells()), assembler(mesh),
   Rf(mesh), eif(mesh)
 {
   init(mesh, Lres_1, Lres_2, Lres_3, Lgradphi, Rf, eif);
@@ -52,7 +52,7 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
   }
   else
   {
-    gradphix.init(mesh.numCells());
+    gradphix.init(mesh.num_cells());
   }
 
   Rf.init(mesh.topology().dim());
@@ -82,8 +82,8 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
 void ErrorEstimate::ComputeError(real& error)
 {
   real sum = 0.0;
-  real* eindarr = new real[mesh.numCells()];
-  size_t* rows = new size_t[mesh.numCells()];
+  real* eindarr = new real[mesh.num_cells()];
+  size_t* rows = new size_t[mesh.num_cells()];
 
   size_t ii = 0;
   for(CellIterator cell(mesh); !cell.end(); ++cell) 
@@ -92,7 +92,7 @@ void ErrorEstimate::ComputeError(real& error)
     else
       rows[ii++] = cell->index();
 
-  e_indx.get(eindarr, mesh.numCells(), rows);
+  e_indx.get(eindarr, mesh.num_cells(), rows);
   ii = 0;
 
   for(CellIterator cell(mesh); !cell.end(); ++cell)
@@ -116,7 +116,7 @@ void ErrorEstimate::ComputeError(real& error)
 void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
 {
   // Fixme: Right now we assume gradient is matrix
-  //  int M = mesh.numCells();
+  //  int M = mesh.num_cells();
 
   int d = mesh.topology().dim();
 
@@ -150,17 +150,17 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     ufc_2 = new UFC(Lres_2->form(), mesh, Lres_2->dofmaps());
   }
   if(Lres_3 != 0)
-    res_3arr = new real[d * mesh.numCells()];
+    res_3arr = new real[d * mesh.num_cells()];
 
-  size_t *eindi = new size_t[mesh.numCells()];
-  real* eindarr = new real[mesh.numCells()];
+  size_t *eindi = new size_t[mesh.num_cells()];
+  real* eindarr = new real[mesh.num_cells()];
   size_t i = 0;
   for(CellIterator c(mesh); !c.end(); ++c)
     if(MPI::numProcesses() > 1)
       eindi[i++] = mesh.distdata().get_cell_global(c->index());
     else
       eindi[i++] = c->index();
-  e_indx.get(eindarr, mesh.numCells(), eindi);
+  e_indx.get(eindarr, mesh.num_cells(), eindi);
 
 
   size_t *gphii = new size_t[d*d];
@@ -244,7 +244,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     eif.set(*c, eindarr[ii++]);
   }
 
-  e_indx.set(eindarr, mesh.numCells(), eindi);
+  e_indx.set(eindarr, mesh.num_cells(), eindi);
   e_indx.apply();
   
 
@@ -276,7 +276,7 @@ void ErrorEstimate::ComputeLargestIndicators(std::vector<int>& cells,
 void ErrorEstimate::ComputeLargestIndicators_eind(std::vector<int>& cells,
 						  real percentage)
 {
-  int N = mesh.numCells();
+  int N = mesh.num_cells();
   real eind, sum_e, sum_e_local, max_e, max_e_local, min_e, min_e_local;
   sum_e = sum_e_local = max_e_local = 0.0;
   min_e_local = 1e6;
@@ -344,11 +344,11 @@ void ErrorEstimate::ComputeLargestIndicators_eind(std::vector<int>& cells,
 void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
 					 real percentage)
 {
-  int N = mesh.numCells();
+  int N = mesh.num_cells();
   int M = std::min((int)(N), 
 		   (int)((real) 
-			 (dolfin::MPI::numProcesses() > 1 ? 
-			  mesh.distdata().global_numCells() : mesh.numCells()) * percentage * 0.01));
+			 (dolfin::MPI::size() > 1 ? 
+			  mesh.distdata().global_num_cells() : mesh.num_cells()) * percentage * 0.01));
   
   if(MPI::processNumber() == 1)
     dolfin_set("output destination","terminal");
@@ -426,8 +426,8 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
 
   //  std::sort(global_eind.begin(), global_eind.end());
   cells.clear();
-  int MM = (int)((real) (dolfin::MPI::numProcesses() > 1 ? 
-			 mesh.distdata().global_numCells() : mesh.numCells()) * percentage * 0.01);
+  int MM = (int)((real) (dolfin::MPI::size() > 1 ? 
+			 mesh.distdata().global_num_cells() : mesh.num_cells()) * percentage * 0.01);
   int i = 0;
   for(int j = 0; j < MM; j++) {
     if( local_eind[M - 1 - i] >= global_eind[M_tot - 1 - j] ) {

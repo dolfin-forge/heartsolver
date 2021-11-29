@@ -179,8 +179,8 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
   //pde.timer1.restart();
   mu.init(mesh, mux, *a, 2); 
   mu.vector().zero();
-  real *mu_block= new real[mesh.numCells()];
-  memset(mu_block, 0.0, mesh.numCells()*sizeof(real));
+  real *mu_block= new real[mesh.num_cells()];
+  memset(mu_block, 0.0, mesh.num_cells()*sizeof(real));
   MeshFunction<bool> mu_cells(mesh, d); 
   for (CellIterator c(mesh); !c.end(); ++c)
     {
@@ -436,7 +436,7 @@ void ElasticSmoother::ElasticityPDE::deform(Mesh& mesh, real k, Function& W)
 
   MeshGeometry& geometry = mesh.geometry();
   
-  int N = mesh.numVertices();
+  int N = mesh.num_vertices();
   
   real* Warr = new real[W.vector().local_size()];
   W.vector().get(Warr);

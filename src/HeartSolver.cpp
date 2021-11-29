@@ -116,7 +116,7 @@ int Heart_Solver::check_BC(real t)
   message("%.6e %.6e %.6e", ic_axis_center[0], ic_axis_center[1],
   ic_axis_center[2]);
   
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
   {
     FILE *fp;
     fp = fopen("ic_axis_center.txt", "ab");

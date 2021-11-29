@@ -416,7 +416,7 @@ namespace dolfin { namespace unicorn
 
 	int d = mesh.topology().dim();
 	
-	vxvalues = new real[d * mesh.numVertices()];
+	vxvalues = new real[d * mesh.num_vertices()];
 	qual = new MeshQuality(mesh);
 
 	init(*a, *L, 0, 0, 0);
@@ -443,7 +443,7 @@ namespace dolfin { namespace unicorn
       
       void ComputeInvCellVolume(Vector& icell_vol)
       {
-	//icell_vol.init(mesh.numCells());
+	//icell_vol.init(mesh.num_cells());
 	
 	real* icvarr = new real[icell_vol.local_size()];
 	
@@ -644,7 +644,7 @@ namespace dolfin { namespace unicorn
 	int N = mesh().numVertices();
 	if(MPI::numProcesses() > 1)
 	  N = mesh().distdata().global_numVertices();
-	int M = mesh().numCells();
+	int M = mesh().num_cells();
 	if(MPI::numProcesses() > 1)
 	  M = mesh().distdata().global_numCells();
 

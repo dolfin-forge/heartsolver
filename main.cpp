@@ -48,7 +48,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     timeval& s_time, Mesh* structure_mesh)
 
 {
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
     dolfin_set("output destination", "terminal");
   else
     dolfin_set("output destination", "silent");
@@ -106,7 +106,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       &sin_alpha);
 
  
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
   {
     // Test implementation of leaflet short axis length TODO: remove
     double time_init    = 0.3906;                                                  
@@ -172,7 +172,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);  
 
   MPI_Allreduce(&hminlocal, &hmin, 1, MPI_DOUBLE,MPI_MIN, dolfin::MPI::DOLFIN_COMM);
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
     dolfin_set("output destination", "terminal");
   else
     dolfin_set("output destination", "silent");
@@ -227,7 +227,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     mitral_point_core = (int)*it;
     it++;
     
-    if (dolfin::MPI::processNumber() == 0)
+    if (dolfin::MPI::rank() == 0)
     {
       message("fix_point %d", fix_point);
       message("fix_point_core %d", fix_point_core);
@@ -286,7 +286,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     BoundaryMesh bmesh(mesh);
     
     // Convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
-    if(bmesh.numCells())
+    if(bmesh.num_cells())
     {
       MeshFunction<std::size_t>* vertex_map = bmesh.data().meshFunction("vertex map");
       MeshFunction<std::size_t>* cell_map = bmesh.data().meshFunction("cell map");
@@ -333,7 +333,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
     
-    if (dolfin::MPI::processNumber() == 0)
+    if (dolfin::MPI::rank() == 0)
     {
       message("fix_point %d", fix_point);
       message("fix_point_core %d", fix_point_core);
@@ -390,7 +390,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   MPI_Allreduce(&hminlocal, &hmin, 1, MPI_DOUBLE,MPI_MIN, dolfin::MPI::DOLFIN_COMM);
 
 
-  if (dolfin::MPI::processNumber() == 0)
+  if (dolfin::MPI::rank() == 0)
     message("fix point set in main %d", fix_point);
 
   /////////////////////////////////////////////////////////////////////////////
@@ -504,7 +504,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   MeshFunction<std::size_t> colors;
   colors.init(fake,fake.topology().dim());
-  colors=dolfin::MPI::processNumber();
+  colors=dolfin::MPI::rank();
   double intervals[NO_SAMPLES];
 
   for (int i = 0; i < NO_SAMPLES; ++i)
@@ -637,7 +637,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Write initial time step to file to be able to read it at restart from chkp (Frida) 
   if(!chkp.restart())
   {
-     if(dolfin::MPI::processNumber() == 0)
+     if(dolfin::MPI::rank() == 0)
      {
        message("adding fixed time step to parameters file");
        FILE *fp;
@@ -730,7 +730,7 @@ int prepare_data()
     {
       std::getline(off, line_lbl);
       
-      if(counter < surface_mesh.numCells()) // FIXME: improve (frida)
+      if(counter < surface_mesh.num_cells()) // FIXME: improve (frida)
         cellfunction.set(counter, atoi(line_lbl.c_str())); 
       
       counter ++;
@@ -753,7 +753,7 @@ int main(int argc, char* argv[])
   //strcat(UMU_DATA_DIR, "/data");
 
   // Mark mesh surface elements (wall = 1, outflow = 2, inflow = 3)
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
   {
     prepare_data();
   }
