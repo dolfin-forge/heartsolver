@@ -3,7 +3,7 @@
 #include <unistd.h>
 
 #include "init.h"
-#include "niParameters.h"
+#include "UniParameters.h"
 
 using namespace dolfin;
 
