@@ -6,6 +6,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <unistd.h>
 #include <errno.h>
 #include <sys/types.h>
@@ -26,11 +27,11 @@ void unicorn::unicorn_solve(Mesh& mesh, Checkpoint& chkp,
 			    Mesh* structure_mesh)
 {
   char itername[80];
-  for(int i = iter; i < (int) dolfin_get("adapt_iter") ; i++) 
+  for(int i = iter; i < (int)dolfin_get("adapt_iter") ; i++) 
     {
       if(dolfin::MPI::rank() == 0)
 	dolfin_set("output destination", "terminal");
-      message("Running iteration %d of %d", i, (int) dolfin_get("adapt_iter"));
+      message("Running iteration %d of %d", i, (int)dolfin_get("adapt_iter"));
       dolfin_set("output destination", "silent");
       snprintf(itername, sizeof(itername), "iter_%d", i);
       
