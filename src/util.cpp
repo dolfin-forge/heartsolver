@@ -29,7 +29,7 @@ void unicorn::unicorn_solve(Mesh& mesh, Checkpoint& chkp,
 			    Mesh* structure_mesh)
 {
   char itername[80];
-  int adapt_iter = dolfin_get("adapt_iter")
+  int adapt_iter = iter+100;
   for(int i = iter; i < adapt_iter ; i++) 
     {
       if(dolfin::MPI::rank() == 0)
