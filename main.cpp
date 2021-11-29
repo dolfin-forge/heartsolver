@@ -37,14 +37,14 @@ int main(int argc, char* argv[])
   
   // Setup DOLFIN
   // we assume label.xml exists. RefinedSurfaceMesh.xml vertices' index with a marker (1=wall, 2=outflow, 3=inflow)
-  // dolfin_init(argc, argv); 
+  dolfin_init(argc, argv); 
   
-  // timeval s_time;
-  // gettimeofday(&s_time, NULL);
-  // Checkpoint chkp;
-  // int iter = 0;
-  // long w_limit = 0;
-  // dolfin_set("Mesh read in serial", false);
+  timeval s_time;
+  gettimeofday(&s_time, NULL);
+  Checkpoint chkp;
+  int iter = 0;
+  long w_limit = 0;
+  dolfin_set("Mesh read in serial", false);
 
   // Mesh mesh;
   // Mesh* structure_mesh;
