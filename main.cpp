@@ -49,7 +49,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   //boundary_mesh.init(mesh);
   
   //MeshFunction<std::size_t> sub_domains_facets(mesh, 2);
-  MeshValues sub_domains_facets(mesh, 2);
+  MeshValues<size_t, Face, 1> sub_domains_facets(mesh, 0); // TODO: size_t?
   sub_domains_facets=0;
   MeshFunction<std::size_t> sub_domains_nodes(mesh, 0);
   sub_domains_nodes = 0;
