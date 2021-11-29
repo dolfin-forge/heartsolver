@@ -142,17 +142,17 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   Form* fform = new BFBilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
   Vector mf;
   boolbc.init(mesh, mf, *fform, 0);
-  boolbc.sync()()()();
+  boolbc.sync();
 
   //testsurface sets a value to the vertex according to which domain the vertex belongs to
   Function testsurface;
   Vector testsurfacevec;
   testsurface.init(mesh, testsurfacevec, *fform, 0);
-  testsurface.sync()()()();
+  testsurface.sync();
   Function backup;
   Vector backupvec;
   backup.init(mesh, backupvec, *fform, 0);
-  backup.sync()()()();
+  backup.sync();
 
   real centrum[DIM];
   for(int i = 0;i<DIM; i++)
@@ -550,7 +550,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     for (int l = 0; l<DIM; l++){
       testmeshNEW[l]->vector().apply();
-      testmeshNEW[l]->sync()()()();
+      testmeshNEW[l]->sync();
     }  
 
     for (VertexIterator v(fake); !v.end(); ++v){
