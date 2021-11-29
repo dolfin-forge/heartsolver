@@ -239,7 +239,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     for (int i = 0; i < NO_SAMPLES; ++i) {
       int m = i+NO_SAMPLES;
-      MeshFunction<double> movevertes(mesh, 0);
+      MeshValues<double, Vertex, 1> movevertex(mesh, 0); 
+      //MeshFunction<double> movevertex(mesh, 0);
       real value = 0.0;
       std::size_t number = 1;
       std::size_t gi=0;
@@ -256,7 +257,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
         File surfbin(surf_file_name.str());
         *surf_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j] = 0.0;
-        surfbin >> (*surf_mesh_funcs_dist[k]);//movevertes;//
+        surfbin >> (*surf_mesh_funcs_dist[k]);//movevertex;//
         std::stringstream velo_file_name;
         velo_file_name<< "velo_nodes_mesh_func" <<buf_osstr.str() <<".bin";
         File velobin(velo_file_name.str());
@@ -275,7 +276,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     MeshFunction<std::size_t> cell_subdomains_marker(mesh);
     cell_subdomains_marker.init(mesh.topology().dim());
     cell_subdomains_marker = 0;
-    BoundaryMesh bmesh(mesh);
+    BoundaryMesh bmesh(mesh, BoundaryMesh::Type::exterior);
     
     // Convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
     if(bmesh.num_cells())
