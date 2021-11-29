@@ -36,6 +36,12 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     timeval& s_time, Mesh* structure_mesh)
 {
   // do nothing
+  BoundaryMesh boundary_mesh;
+  boundary_mesh.init(mesh);
+  MeshValues<size_t> sub_domains_facets(mesh, 2);
+  sub_domains_facets=0;
+  MeshValues<size_t> sub_domains_nodes(mesh, 0);
+  sub_domains_nodes = 0;
 }
 
 int main(int argc, char* argv[])
