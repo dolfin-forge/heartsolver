@@ -29,11 +29,12 @@ void unicorn::unicorn_solve(Mesh& mesh, Checkpoint& chkp,
 			    Mesh* structure_mesh)
 {
   char itername[80];
-  for(int i = iter; i < (int) dolfin_get("adapt_iter") ; i++) 
+  int adapt_iter = dolfin_get("adapt_iter")
+  for(int i = iter; i < adapt_iter ; i++) 
     {
       if(dolfin::MPI::rank() == 0)
 	dolfin_set("output destination", "terminal");
-      message("Running iteration %d of %d", i, (int) dolfin_get("adapt_iter"));
+      message("Running iteration %d of %d", i, adapt_iter);
       dolfin_set("output destination", "silent");
       snprintf(itername, sizeof(itername), "iter_%d", i);
       
