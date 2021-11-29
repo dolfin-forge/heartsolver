@@ -142,17 +142,17 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   Form* fform = new BFBilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
   Vector mf;
   boolbc.init(mesh, mf, *fform, 0);
-  boolbc.sync_ghosts();
+  boolbc.sync()();
 
   //testsurface sets a value to the vertex according to which domain the vertex belongs to
   Function testsurface;
   Vector testsurfacevec;
   testsurface.init(mesh, testsurfacevec, *fform, 0);
-  testsurface.sync_ghosts();
+  testsurface.sync()();
   Function backup;
   Vector backupvec;
   backup.init(mesh, backupvec, *fform, 0);
-  backup.sync_ghosts();
+  backup.sync()();
 
   real centrum[DIM];
   for(int i = 0;i<DIM; i++)
@@ -243,8 +243,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       real value = 0.0;
       std::size_t number = 1;
       std::size_t gi=0;
-      BoundaryMesh ib;
-      ib.init(mesh);
+      BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
+      //ib.init(mesh);
       MeshFunction<std::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");
 
       for (int j = 0; j < DIM; ++j) {
@@ -266,10 +266,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     }
     File surface_file("surface000000.bin");
     surface_file>>testsurface;
-    testsurface.sync_ghosts();
+    testsurface.sync()(); // TODO: is sync() same as sync_ghosts()?
     File boolbc_file("boundary000000.bin");
     boolbc_file>>boolbc;
-    boolbc.sync_ghosts();
+    boolbc.sync()();
 
     // Prepare mesh
     MeshFunction<std::size_t> cell_subdomains_marker(mesh);
@@ -470,7 +470,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     testvec.push_back(new Vector);
     testmesh[l]->init(fake, *testvec[l], *fform, 0);
     testmesh[l]->vector().zero();
-    testmesh[l]->sync_ghosts();
+    testmesh[l]->sync()();
   }
 
   for (int l = 0; l<DIM+1; l++){
@@ -478,7 +478,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     testvecNEW.push_back(new Vector);
     testmeshNEW[l]->init(fake, *testvecNEW[l], *fform, 0);
     testmeshNEW[l]->vector().zero();
-    testmeshNEW[l]->sync_ghosts();
+    testmeshNEW[l]->sync()();
   }
 
   real value = 0.0;
@@ -529,7 +529,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     for (int l = 0; l<DIM+1; l++){
       testmeshNEW[l]->vector().apply();
-      testmeshNEW[l]->sync_ghosts();
+      testmeshNEW[l]->sync()();
     }
 
     for (VertexIterator v(fake); !v.end(); ++v){
@@ -549,7 +549,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     for (int l = 0; l<DIM; l++){
       testmeshNEW[l]->vector().apply();
-      testmeshNEW[l]->sync_ghosts();
+      testmeshNEW[l]->sync()();
     }  
 
     for (VertexIterator v(fake); !v.end(); ++v){
