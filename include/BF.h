@@ -537,7 +537,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -630,7 +630,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -723,7 +723,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -816,7 +816,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -1848,7 +1848,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -1941,7 +1941,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2034,7 +2034,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2127,7 +2127,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2220,7 +2220,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2313,7 +2313,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2406,7 +2406,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2499,7 +2499,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2592,7 +2592,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2685,7 +2685,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2778,7 +2778,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =
@@ -2871,7 +2871,7 @@ public:
                   { 1.8257418583505542, 0.0, 0.0, 0.0 },
                   { 5.163977794943223, 0.0, 0.0, 0.0 } };
             // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
+            // Declare std::vector of derivatives on FIAT element.
             double derivatives[3] = {};
             // Declare derivative matrix (of polynomial basis).
             double dmats[4][4] =

@@ -3,7 +3,7 @@
 
 #include <dolfin.h>
 #include <cstring>
-#include <unicorn_config.h>
+//#include <unicorn_config.h>
 #include <dolfin/mesh/mappings/EquiAffineMapping.h>
 #include <dolfin/mesh/utilities/MeshQuality.h>
 #include <TimeDependentPDE.h>

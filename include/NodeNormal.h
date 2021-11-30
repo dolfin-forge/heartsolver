@@ -56,9 +56,9 @@ namespace dolfin
       
       std::map<uint, uint> shared_noffset;
       std::map<uint, uint> num_cells;
-      Array<real> shared_normal;    
-      std::map<uint, Array<real> > normal_block;
-      std::map<uint, Array<real> > shared_area_block;
+      std::vector<real> shared_normal;    
+      std::map<uint, std::vector<real> > normal_block;
+      std::map<uint, std::vector<real> > shared_area_block;
       uint _offset;
       
     };    
