@@ -9,6 +9,7 @@
 #include <TimeDependentPDE.h>
 #include <Project.h>
 //#include <dolfin/fem/UFC.h>
+#include <ufc.h>
 
 #if HAVE_SUNPERF_H
 #include <sunperf.h>
@@ -132,7 +133,7 @@ namespace dolfin { namespace unicorn
     class Quality : public Function
     {
     public:
-    Quality(Mesh& mesh, MeshFunction<real>& h0) :
+    Quality(Mesh& mesh, MeshValues<size_t, Vertex, 1>& h0) : //TODO:  assume vertex
       Function(mesh), q(mesh), hq(mesh), maxqual(0.0),
 	minqual(1.0e12), mqual(mesh)
       {
