@@ -28,7 +28,7 @@
 #include "data/leaflet_motion_pat02_30fps.h"
 #include "Leaflet.h"
 #include "MitralValve.h"
-#include "HeartSolver.h"
+#include "Heart_Solver.h"
 
 
 
