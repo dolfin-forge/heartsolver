@@ -10,7 +10,7 @@
 #include <dolfin/function/Function.h>
 #include <dolfin/mesh/Mesh.h>
 #include <dolfin.h>
-#include <dolfin/fem/UFC.h>
+//#include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
 #include <dolfin.h>
 

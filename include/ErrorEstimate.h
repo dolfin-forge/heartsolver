@@ -4,7 +4,7 @@
 #include <dolfin.h>
 
 namespace dolfin {
-  namespace unicorn {
+  // namespace unicorn {
     class ErrorEstimate
     {
     public:
@@ -84,6 +84,7 @@ namespace dolfin {
       void merge(real *a,real *b,real *res,int an,int bn);
     };
     
-  }}
+  // }
+  }
 
 #endif
