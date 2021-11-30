@@ -60,7 +60,7 @@ namespace dolfin { namespace unicorn
 
     void smooth(MeshFunction<bool>& smoothed_cells,
 		MeshFunction<bool>& masked_vertices,
-		MeshFunction<real>& h0,
+		MeshValues<real, Vertex, 1>& h0,
 		Function& f, 
 		MeshFunction<bool>& solid_cells,
 		//Function& f_bc,
@@ -69,7 +69,7 @@ namespace dolfin { namespace unicorn
 		bool solid = false); 
 
     void maph0(Mesh& mesh, Mesh& sub, MeshFunction<int>& cell_map,
-	       MeshFunction<real>& h0, MeshFunction<real>& subh0);
+	       MeshValues<real, Vertex, 1>& h0, MeshValues<real, Vertex, 1>& subh0);
 
     static bool onBoundary(Cell& cell);
     
@@ -155,7 +155,7 @@ namespace dolfin { namespace unicorn
 	  real h = cc.diameter();
 	  real hh0 = h0.get(cc);
 	  //real qual = 0.25 * (h * h) / cc.volume();
-	  real qq = mqual.cellQuality(cc);
+	  real qq = mqual.mean_ratio(cc);
 	  //qual = 1.0 / pow(qual, 2.0);
 	  real qual = 1.0;
 
@@ -190,7 +190,7 @@ namespace dolfin { namespace unicorn
 
 	real val = 1.0;
 
-	real qq = mqual.cellQuality(c);
+	real qq = mqual.mean_ratio(c);
 	real qual = 1.0 / pow(qq, p);
 	//real qual = q.get(cell().index());
 	//real scale = 1.0 * maxqual / minqual;
@@ -202,14 +202,14 @@ namespace dolfin { namespace unicorn
 	//values[0] = 1.0;
       }
 
-      MeshFunction<real> q;
-      MeshFunction<real> hq;
+      MeshValues<real, Vertex, 1> q;
+      MeshValues<real, Vertex, 1> hq;
       real maxqual;
       real minqual;
       MeshQuality mqual;
     };
 
-    static real initial_B(Cell& cell, MeshFunction<real>& h0, int i, bool solid)
+    static real initial_B(Cell& cell, MeshValues<real, Vertex, 1>& h0, int i, bool solid)
     {
       EquiAffineMapping map;
       map.update(cell);
@@ -272,7 +272,7 @@ namespace dolfin { namespace unicorn
     class InitialValue : public Function
     {
     public:
-      InitialValue(Mesh& mesh, MeshFunction<real>& h0) :
+      InitialValue(Mesh& mesh, MeshValues<real, Vertex, 1>& h0) :
 	Function(mesh), h0(h0)
       {
       }
@@ -287,7 +287,7 @@ namespace dolfin { namespace unicorn
 	int d = c.dim();
 	int N = 2 * d + d * d;
 
-	EquiAffineMaping map;
+	EquiAfineMapping map;
 	map.update(c);
 
 	real h = h0.get(c.index());
@@ -345,7 +345,7 @@ namespace dolfin { namespace unicorn
 
       real mu;
       real lmbda;
-      MeshFunction<real>& h0;
+      MeshValues<real, Vertex, 1>& h0;
     };
     
     class MyBC : public Function
@@ -385,7 +385,7 @@ namespace dolfin { namespace unicorn
 		    TimeStep_Function& kf,
 		    Function& icv,
 		    real kk,
-		    MeshFunction<real>& h0, 
+		    MeshValues<real, Vertex, 1>& h0, 
 		    bool solid) :
       TimeDependentPDE(mesh, bc, T, "ElasticSmoother"),
 	aS(aS), LS(LS),
@@ -768,7 +768,7 @@ namespace dolfin { namespace unicorn
 	for(CellIterator ci(mesh()); !ci.end(); ++ci)
 	{
 	  real h = pow(ci->volume(), 1.0 / ci->dim());
-	  real qi = qual->cellQuality(*ci);
+	  real qi = qual->mean_ratio(*ci);
 
 	  hhmin = std::min(hhmin, h);
 	}
@@ -839,7 +839,7 @@ namespace dolfin { namespace unicorn
       real hmin;
       real kk;
       real uhmin0;
-      MeshFunction<real>& h0;
+      MeshValues<real, Vertex, 1>& h0;
 
       MeshQuality* qual;
 
