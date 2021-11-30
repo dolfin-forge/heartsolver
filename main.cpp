@@ -27,12 +27,17 @@
 #include "init.h"
 #include "data/leaflet_motion_pat02_30fps.h"
 #include "Leaflet.h"
+#include "MitralValve.h"
+#include "HeartSolver.h"
+
+
 
 
 char DATA_DIR[256] = "/home/joelkro/repos/heart/heartsolver/patient_directory/v0/"; 
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;
+using namespace dolfin::unicorn
 
 void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit, 
     timeval& s_time, Mesh* structure_mesh)
