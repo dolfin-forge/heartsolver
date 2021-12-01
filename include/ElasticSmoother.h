@@ -58,30 +58,30 @@ namespace dolfin { namespace unicorn
     {
     };
 
-    void smooth(MeshFunction<bool>& smoothed_cells,
+    void smooth(MeshFunction<bool>& smoothed_Cells,
 		MeshFunction<bool>& masked_vertices,
 		MeshValues<real, Vertex, 1>& h0,
 		Function& f, 
-		MeshFunction<bool>& solid_cells,
+		MeshFunction<bool>& solid_Cells,
 		//Function& f_bc,
 		//Function&,
 		//SubDomain& diriboundary,
 		bool solid = false); 
 
-    void maph0(Mesh& mesh, Mesh& sub, MeshFunction<int>& cell_map,
+    void maph0(Mesh& mesh, Mesh& sub, MeshFunction<int>& Cell_map,
 	       MeshValues<real, Vertex, 1>& h0, MeshValues<real, Vertex, 1>& subh0);
 
-    static bool onBoundary(Cell& cell);
+    static bool onBoundary(Cell& Cell);
     
     static void worstElement(Mesh& mesh, int& index,
-			     MeshFunction<bool>& masked_cells);
+			     MeshFunction<bool>& masked_Cells);
     static void elementNhood(Mesh& mesh, Cell& element,
 			     MeshFunction<bool>& elements,
 			     int depth);
     static void submesh(Mesh& mesh, Mesh& sub,
-			MeshFunction<bool>& smoothed_cells,
+			MeshFunction<bool>& smoothed_Cells,
 			MeshFunction<int>& old2new_vertex,
-			MeshFunction<int>& old2new_cell);
+			MeshFunction<int>& old2new_Cell);
     
     Mesh& mesh;
     
@@ -107,7 +107,7 @@ namespace dolfin { namespace unicorn
       
       void eval(real* values, const real* x) const
       {
-	int d = cell().dim();
+	int d = Cell().dim();
 
 	for(int i = 0; i < d; i++)
 	{
@@ -146,7 +146,7 @@ namespace dolfin { namespace unicorn
 	//MeshQuality mqual(mesh);
 	//mqual = new MeshQuality(mesh);
 
-	for (CellIterator c(mesh); !c.end(); ++c)
+	for (Cell()Iterator c(mesh); !c.end(); ++c)
 	{
 	  Cell& cc = *c;
 
@@ -181,9 +181,9 @@ namespace dolfin { namespace unicorn
       void eval(real* values, const real* x) const
       {
 	//FIXME: should we have to cast?
-	Cell& c = const_cast<Cell&>(cell());
+	Cell& c = const_cast<Cell&>(Cell());
 
-	//int d = cell().dim();
+	//int d = Cell().dim();
 
 	real p = 2.0;
 	//	real p = 1.0;
@@ -192,7 +192,7 @@ namespace dolfin { namespace unicorn
 
 	real qq = mqual.mean_ratio(c);
 	real qual = 1.0 / pow(qq, p);
-	//real qual = q.get(cell().index());
+	//real qual = q.get(Cell().index());
 	//real scale = 1.0 * maxqual / minqual;
 	real scale = 1.0;
 	val = qual / scale;
@@ -209,19 +209,19 @@ namespace dolfin { namespace unicorn
       MeshQuality mqual;
     };
 
-    static real initial_B(Cell& cell, MeshValues<real, Vertex, 1>& h0, int i, bool solid)
+    static real initial_B(Cell& Cell, MeshValues<real, Vertex, 1>& h0, int i, bool solid)
     {
       EquiAffineMapping map;
-      map.update(cell);
+      map.update(Cell);
       
-      real h = h0.get(cell.index());
-      //real scale = pow(cell.volume(), 1.0 / cell.dim());
-      //real vscale = cell.volume() / pow(cell.diameter(), cell.dim());
+      real h = h0.get(Cell.index());
+      //real scale = pow(Cell.volume(), 1.0 / Cell.dim());
+      //real vscale = Cell.volume() / pow(Cell.diameter(), Cell.dim());
       //real scale = h * vscale;
-      //real scale = cell.volume() / pow(cell.diameter(), cell.dim());
+      //real scale = Cell.volume() / pow(Cell.diameter(), Cell.dim());
       //real scale = h;
-      //real scale = pow(cell.volume(), 1.0 / cell.dim()) / cell.diameter() * h;
-      real scale = h / sqrt((real)cell.dim());
+      //real scale = pow(Cell.volume(), 1.0 / Cell.dim()) / Cell.diameter() * h;
+      real scale = h / sqrt((real)Cell.dim());
 
       real Finv[3*3];
       for (size_t ii = 0; ii < 3; ii++)
@@ -261,7 +261,7 @@ namespace dolfin { namespace unicorn
                 }   
 	    }
 	
-      int d = cell.dim();
+      int d = Cell.dim();
 
       int ii = i % d;
       int jj = i / d;
@@ -282,12 +282,12 @@ namespace dolfin { namespace unicorn
 	real val = 0.0;
 
 	//FIXME: should we have to cast?
-	Cell& c = const_cast<Cell&>(cell());
+	Cell& c = const_cast<Cell&>(Cell());
 
 	int d = c.dim();
 	int N = 2 * d + d * d;
 
-	EquiAfineMapping map;
+	EquiAffineMapping map;
 	map.update(c);
 
 	real h = h0.get(c.index());
@@ -397,11 +397,16 @@ namespace dolfin { namespace unicorn
 	kf.k = &k;
 	//sampleperiod = T / 10.0;
 	sampleperiod = kk;
-	B.init(mesh, Bx, *aS, 0);
-	B0.init(mesh, B0x, *aS, 0);
+	//TODO:
+	//B.init(mesh, Bx, *aS, 0);
+	//B0.init(mesh, B0x, *aS, 0);
+    B.init(*aS, 0);
+	B0.init(*aS, 0);
 	Btmp.init(B.vector().local_size());
 
-	icv.init(mesh, icell_vol, *LS, 3);
+	//icv.init(mesh, iCell_vol, *LS, 3);
+	icv.init( *LS, 3);
+
 	
 
 	//     B.init(mesh, Bx, *L, 2);
@@ -442,18 +447,18 @@ namespace dolfin { namespace unicorn
 	X.sync_ghosts();
       }
       
-      void ComputeInvCellVolume(Vector& icell_vol)
+      void ComputeInvCellVolume(Vector& iCell_vol)
       {
-	//icell_vol.init(mesh.numCells());
+	//iCell_vol.init(mesh.numCells());
 	
-	real* icvarr = new real[icell_vol.local_size()];
+	real* icvarr = new real[iCell_vol.local_size()];
 	
-	for (CellIterator cell(mesh()); !cell.end(); ++cell) 
+	for (CellIterator Cell(mesh()); !Cell.end(); ++Cell) 
 	{
-	  icvarr[cell->index()] = 1.0 / (cell->volume());
+	  icvarr[Cell->index()] = 1.0 / (Cell->volume());
 	}
-	icell_vol.set(icvarr);
-	icell_vol.apply();
+	iCell_vol.set(icvarr);
+	iCell_vol.apply();
 
 	delete[] icvarr;
       }
@@ -465,7 +470,7 @@ namespace dolfin { namespace unicorn
 	//assembler.assemble(BM, *aS);
 	//BM.mat().lump(Bm.vec());
 
-	ComputeInvCellVolume(icell_vol);
+	ComputeInvCellVolume(iCell_vol);
 
 	Btmp.zero();
 	assembler->assemble(Btmp, *LS);
@@ -555,7 +560,7 @@ namespace dolfin { namespace unicorn
 	/*if(!solid)
 	  deform_x(X);
 	  else*/ 
-	//deform_x(X, smoothed_cells, solid);
+	//deform_x(X, smoothed_Cells, solid);
 
 //  	cout << "X0 1: " << endl;
 //  	X0.vector().disp();
@@ -625,10 +630,10 @@ namespace dolfin { namespace unicorn
       
 	  for (CellIterator c(mesh()); !c.end(); ++c)
 	  {
-	    Cell& cell = *c;
+	    Cell& Cell = *c;
 	
-	    vol_min = std::min(vol_min, cell.volume());
-	    vol_max = std::max(vol_max, cell.volume());
+	    vol_min = std::min(vol_min, Cell.volume());
+	    vol_max = std::max(vol_max, Cell.volume());
 	  }
       
       
@@ -657,15 +662,15 @@ namespace dolfin { namespace unicorn
 	  size_t *id  = new size_t[d * d * local_dim];
 	  real *B_block = new real[d * d * local_dim];  
 
-	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
+	  for (CellIterator Cell(mesh()); !Cell.end(); ++Cell)
 	  {
-	    ufc.update(*cell, mesh().distdata());
-	    (aS->dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+	    ufc.update(*Cell, mesh().distdata());
+	    (aS->dofmaps())[0].tabulate_dofs(idx, ufc.Cell, Cell->index());
 
 	    size_t jj = 0;    
 	    for(int ii = 0; ii < d * d; ii++)
 	    {
-	      real val = initial_B(*cell, h0, ii, solid);
+	      real val = initial_B(*Cell, h0, ii, solid);
 	      B_block[jj] = val;
 	      id[jj++] = idx[ii];
 	    }
@@ -687,16 +692,16 @@ namespace dolfin { namespace unicorn
 	  size_t *id  = new size_t[d * local_dim];
 	  real *X_block = new real[d * local_dim];  
 	  
-	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
+	  for (CellIterator Cell(mesh()); !Cell.end(); ++Cell)
 	  {
-	    ufc.update(*cell, mesh().distdata());
-	    (a().dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+	    ufc.update(*Cell, mesh().distdata());
+	    (a().dofmaps())[0].tabulate_dofs(idx, ufc.Cell, Cell->index());
 	    
 	    size_t ii = 0;
 	    size_t jj = 0;    
 	    for(size_t i = 0; i < d; i++) 
 	    {
-	      for(VertexIterator v(*cell); !v.end(); ++v, ii++) 
+	      for(VertexIterator v(*Cell); !v.end(); ++v, ii++) 
 	      {
 		if (!mesh().distdata().is_ghost(v->index(), 0)) 
 		{
@@ -746,10 +751,10 @@ namespace dolfin { namespace unicorn
 	qual->meshQuality();
 	//qual.disp();
 	cout << "smoother_mu_min_: " << qual->mu_min << endl;
-	size_t inverted_cell;
+	size_t inverted_Cell;
 	
-	if(qual->isInverted(inverted_cell)) {
-	  cout << "inverted cell: " << inverted_cell << endl;
+	if(qual->isInverted(inverted_Cell)) {
+	  cout << "inverted Cell: " << inverted_Cell << endl;
 	}
 
 	int d = mesh().topology().dim();
@@ -830,7 +835,7 @@ namespace dolfin { namespace unicorn
       Matrix BM;
       Vector Bm;
       Vector X0x, Xx;
-      Vector icell_vol;
+      Vector iCell_vol;
       
       Vector xx0, xxtmp;
       
