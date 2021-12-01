@@ -211,7 +211,7 @@ namespace dolfin { namespace unicorn
 
     static real initial_B(Cell& Cell, MeshValues<real, Vertex, 1>& h0, int i, bool solid)
     {
-      EquiAffineMapping map;
+      EquiAffineMapping map(mesh);
       map.update(Cell);
       
       real h = h0.get(Cell.index());
@@ -287,7 +287,7 @@ namespace dolfin { namespace unicorn
 	int d = c.dim();
 	int N = 2 * d + d * d;
 
-	EquiAffineMapping map;
+	EquiAffineMapping map(mesh);
 	map.update(c);
 
 	real h = h0.get(c.index());
@@ -413,9 +413,13 @@ namespace dolfin { namespace unicorn
 	//     B0.init(mesh, B0x, *L, 2);
 	
 	// X is compatible with U
-	X.init(mesh, Xx, *a, 0);
-	//X0x.init(X.vector().size());
-	X0.init(mesh, X0x, *a, 0);
+	// X.init(mesh, Xx, *a, 0);
+	// //X0x.init(X.vector().size());
+	// X0.init(mesh, X0x, *a, 0);
+
+	//TODO:
+	X.init( *a, 0);
+	X0.init( *a, 0);
 
 	X.sync_ghosts();
 	X0.sync_ghosts();
