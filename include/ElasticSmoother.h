@@ -146,7 +146,7 @@ namespace dolfin { namespace unicorn
 	//MeshQuality mqual(mesh);
 	//mqual = new MeshQuality(mesh);
 
-	for (Cell()Iterator c(mesh); !c.end(); ++c)
+	for (CellIterator c(mesh); !c.end(); ++c)
 	{
 	  Cell& cc = *c;
 
