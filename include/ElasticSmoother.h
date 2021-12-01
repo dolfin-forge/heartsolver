@@ -421,8 +421,8 @@ namespace dolfin { namespace unicorn
 	X.init( *a, 0);
 	X0.init( *a, 0);
 
-	X.sync_ghosts();
-	X0.sync_ghosts();
+	X.sync();
+	X0.sync();
 
 	int d = mesh.topology().dim();
 	
@@ -444,11 +444,11 @@ namespace dolfin { namespace unicorn
 	X.vector() = U.vector();
 	//	X.vector().copy(U.vector(), 0, 0, X.vector().size());
 	X.vector().apply();
-	X.sync_ghosts();
+	X.sync();
 	X.vector() *= k;
 	X.vector() += X0x;
 	X.vector().apply();
-	X.sync_ghosts();
+	X.sync();
       }
       
       void ComputeInvCellVolume(Vector& iCell_vol)
@@ -481,7 +481,7 @@ namespace dolfin { namespace unicorn
 		
 	B.vector() = Btmp;
 	B.vector().apply();
-	B.sync_ghosts();
+	B.sync();
 	B.vector() *= k;
 	B.vector()+= B0.vector();
 	message("computeB took %g seconds",toc());
@@ -502,7 +502,7 @@ namespace dolfin { namespace unicorn
 //  	icv.vector().disp();
 
 	B.vector().apply();
-	B.sync_ghosts();
+	B.sync();
       }
       
       void shift()
@@ -518,9 +518,9 @@ namespace dolfin { namespace unicorn
 	X0.vector().apply();
 	U0.vector().apply();
 	B0.vector().apply();
-	B0.sync_ghosts();
-	X0.sync_ghosts();
-	U0.sync_ghosts();
+	B0.sync();
+	X0.sync();
+	U0.sync();
       }
       
       void preparestep()
@@ -682,7 +682,7 @@ namespace dolfin { namespace unicorn
 	  }
 	  
 	  B.vector().apply();
-	  B.sync_ghosts();
+	  B.sync();
 	  delete[] idx;
 	  delete[] id;
 	  delete[] B_block;
@@ -720,7 +720,7 @@ namespace dolfin { namespace unicorn
 	    X.vector().set(X_block, jj, id);
 	  }
 	  X.vector().apply();
-	  X.sync_ghosts();
+	  X.sync();
 	  delete[] X_block;
 	  delete[] idx;
 	  delete[] id;
