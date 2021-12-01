@@ -674,9 +674,9 @@ void ALESolver::deform(Function& XX)
 
   MeshGeometry& geometry = mesh().geometry();
   size_t d = mesh().topology().dim();
-  size_t N = mesh().numVertices();
+  size_t N = mesh().num_vertices();
   if(MPI::numProcesses() > 1)
-    N = mesh().distdata().global_numVertices();
+    N = mesh().distdata().global_num_vertices();
 
   MeshFunction<bool> boundary_vertices(mesh(), 0);
   boundary_vertices = false;
@@ -1327,15 +1327,15 @@ void ALESolver::definedofs(Form& form){
 //       alpha_marker.set(cell, 0.0);
 //     }
 
-//   if(boundary_mesh_alpha.numCells()){
+//   if(boundary_mesh_alpha.num_cells()){
 //     real value = 0.0;
 //     size_t number = 1;
 //     size_t gi=0;
 //     MeshFunction<std::size_t>* cell_map_alpha = boundary_mesh_alpha.data().meshFunction("cell map");
 //     MeshFunction<std::size_t>* vertex_map_alpha = boundary_mesh_alpha.data().meshFunction("vertex map");
 
-//     real *alpha_block= new real[mesh().numCells()];
-//     memset(alpha_block, 0.0, mesh().numCells()*sizeof(real));
+//     real *alpha_block= new real[mesh().num_cells()];
+//     memset(alpha_block, 0.0, mesh().num_cells()*sizeof(real));
 
 //     if(phase == CONTRACTION_PHASE) {
 //       for (VertexIterator v(boundary_mesh_alpha); !v.end(); ++v){

@@ -154,7 +154,7 @@ namespace dolfin { namespace unicorn
 	  real h = cc.diameter();
 	  real hh0 = h0.get(cc);
 	  //real qual = 0.25 * (h * h) / cc.volume();
-	  real qq = mqual.cellQuality(cc);
+	  real qq = mqual.mean_ratio(cc);
 	  //qual = 1.0 / pow(qual, 2.0);
 	  real qual = 1.0;
 
@@ -189,7 +189,7 @@ namespace dolfin { namespace unicorn
 
 	real val = 1.0;
 
-	real qq = mqual.cellQuality(c);
+	real qq = mqual.mean_ratio(c);
 	real qual = 1.0 / pow(qq, p);
 	//real qual = q.get(cell().index());
 	//real scale = 1.0 * maxqual / minqual;
@@ -286,7 +286,7 @@ namespace dolfin { namespace unicorn
 	int d = c.dim();
 	int N = 2 * d + d * d;
 
-	EquiAffineMaping map;
+	EquiAffineMapping map;
 	map.update(c);
 
 	real h = h0.get(c.index());
@@ -517,8 +517,8 @@ namespace dolfin { namespace unicorn
       {
 	//	MPI::startTimer(timer0);
 // 	int d = mesh().topology().dim();
-// 	int N = mesh().numVertices();
-// 	int M = mesh().numCells();
+// 	int N = mesh().num_vertices();
+// 	int M = mesh().num_cells();
 
 // 	real* Barr = B.vector().vec().std::vector();
 
@@ -641,12 +641,12 @@ namespace dolfin { namespace unicorn
       {
 	// MPI::startTimer(timer2);
 	int d = mesh().topology().dim();
-	int N = mesh().numVertices();
+	int N = mesh().num_vertices();
 	if(MPI::numProcesses() > 1)
-	  N = mesh().distdata().global_numVertices();
+	  N = mesh().distdata().global_num_vertices();
 	int M = mesh().num_cells();
 	if(MPI::numProcesses() > 1)
-	  M = mesh().distdata().global_numCells();
+	  M = mesh().distdata().global_num_cells();
 
 	{
 	  UFC ufc(aS->form(), mesh(), aS->dofmaps());
@@ -752,7 +752,7 @@ namespace dolfin { namespace unicorn
 	}
 
 	int d = mesh().topology().dim();
-	int N = mesh().numVertices();
+	int N = mesh().num_vertices();
 
 	real sstate_tol = 1.0e-9;
 
@@ -767,7 +767,7 @@ namespace dolfin { namespace unicorn
 	for(CellIterator ci(mesh()); !ci.end(); ++ci)
 	{
 	  real h = pow(ci->volume(), 1.0 / ci->dim());
-	  real qi = qual->cellQuality(*ci);
+	  real qi = qual->mean_ratio(*ci);
 
 	  hhmin = std::min(hhmin, h);
 	}

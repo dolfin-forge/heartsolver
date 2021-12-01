@@ -255,7 +255,7 @@ void ElasticSmoother::worstElement(Mesh& mesh, int& index,
   {
     Cell& cell = *c;
 
-    real qual = mqual.cellQuality(cell);
+    real qual = mqual.mean_ratio(cell);
     if(qual < mu_min && !onBoundary(cell) && !masked_cells.get(cell))
       //if(qual < mu_min)
     {
@@ -460,9 +460,9 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
   MeshGeometry& geometry = mesh().geometry();
   
   size_t d = mesh().topology().dim();
-  size_t N = mesh().numVertices();
+  size_t N = mesh().num_vertices();
   if(MPI::numProcesses() > 1)
-    N = mesh().distdata().global_numVertices();
+    N = mesh().distdata().global_num_vertices();
   
   UFC ufc(a().form(), mesh(), a().dofmaps());
   Cell c(mesh(), 0);
