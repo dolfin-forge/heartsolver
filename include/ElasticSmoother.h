@@ -36,17 +36,7 @@ extern "C" {
 namespace dolfin { namespace unicorn
 {
 //-----------------------------------------------------------------------------
-  class TimeStep_Function : public Function
-  {
-  public:
-  TimeStep_Function(Mesh& mesh) : Function(mesh) {}
-    void eval(real* values, const real* p) const
-    {
-      values[0] = *k;
-    }
-    
-    real* k;
-  };
+
 //-----------------------------------------------------------------------------
   class ElasticSmoother
   {
@@ -58,17 +48,14 @@ namespace dolfin { namespace unicorn
     {
     };
 
-    void smooth(MeshFunction<bool>& smoothed_Cells,
-		MeshFunction<bool>& masked_vertices,
+    void smooth(MeshValues<bool, Vertex, 1>& smoothed_Cells,
+		MeshValues<bool, Vertex, 1>& masked_vertices,
 		MeshValues<real, Vertex, 1>& h0,
 		Function& f, 
-		MeshFunction<bool>& solid_Cells,
-		//Function& f_bc,
-		//Function&,
-		//SubDomain& diriboundary,
+		MeshValues<bool, Vertex, 1>& solid_Cells,
 		bool solid = false); 
 
-    void maph0(Mesh& mesh, Mesh& sub, MeshFunction<int>& Cell_map,
+    void maph0(Mesh& mesh, Mesh& sub, MeshValues<int, Vertex, 1>& Cell_map,
 	       MeshValues<real, Vertex, 1>& h0, MeshValues<real, Vertex, 1>& subh0);
 
     static bool onBoundary(Cell& Cell);
@@ -83,8 +70,9 @@ namespace dolfin { namespace unicorn
 			MeshFunction<int>& old2new_vertex,
 			MeshFunction<int>& old2new_Cell);
     
-    Mesh& mesh;
-    
+    private:
+		Mesh& mesh;
+  }
     // Sub domain for Dirichlet boundary condition
     class DirichletBoundary : public SubDomain
     {
@@ -130,247 +118,7 @@ namespace dolfin { namespace unicorn
       }
     };
     
-    class Quality : public Function
-    {
-    public:
-    Quality(Mesh& mesh, MeshValues<size_t, Vertex, 1>& h0) : //TODO:  assume vertex
-      Function(mesh), q(mesh), hq(mesh), maxqual(0.0),
-	minqual(1.0e12), mqual(mesh)
-      {
-	real p = 2.0;//1.0
 
-	// Compute h
-	q.init(mesh.topology().dim());
-	hq.init(mesh.topology().dim());
-      
-	//MeshQuality mqual(mesh);
-	//mqual = new MeshQuality(mesh);
-
-	for (CellIterator c(mesh); !c.end(); ++c)
-	{
-	  Cell& cc = *c;
-
-	  // 	EquiAffineMapping map;
-	  // 	map.update(cc);
-	  real h = cc.diameter();
-	  real hh0 = h0.get(cc);
-	  //real qual = 0.25 * (h * h) / cc.volume();
-	  real qq = mqual.mean_ratio(cc);
-	  //qual = 1.0 / pow(qual, 2.0);
-	  real qual = 1.0;
-
-	  qual = 1.0 / pow(qq, p);
-
-	  real hqual = 1.0;
-	  
-	  hqual = 1.0 + pow(fabs(h - hh0), p);
-	  //qual = 1.0;
-	  //  	if(qq < 0.4)
-	  //  	  qual = 100.0;
-
-	  //real totqual = qual + hqual;
-	  real totqual = qual;
-
-	  maxqual = std::max(maxqual, qual);
-	  minqual = std::min(minqual, qual);
-
-	  q.set(c->index(), totqual);
-	}
-      }
-    
-      void eval(real* values, const real* x) const
-      {
-	//FIXME: should we have to cast?
-	Cell& c = const_cast<Cell&>(Cell());
-
-	//int d = Cell().dim();
-
-	real p = 2.0;
-	//	real p = 1.0;
-
-	real val = 1.0;
-
-	real qq = mqual.mean_ratio(c);
-	real qual = 1.0 / pow(qq, p);
-	//real qual = q.get(Cell().index());
-	//real scale = 1.0 * maxqual / minqual;
-	real scale = 1.0;
-	val = qual / scale;
- 	//val = 1.0;
-
-	values[0] = val;
-	//values[0] = 1.0;
-      }
-
-      MeshValues<real, Vertex, 1> q;
-      MeshValues<real, Vertex, 1> hq;
-      real maxqual;
-      real minqual;
-      MeshQuality mqual;
-    };
-
-    static real initial_B(Cell& Cell, MeshValues<real, Vertex, 1>& h0, int i, bool solid)
-    {
-      EquiAffineMapping map(mesh);
-      map.update(Cell);
-      
-      real h = h0.get(Cell.index());
-      //real scale = pow(Cell.volume(), 1.0 / Cell.dim());
-      //real vscale = Cell.volume() / pow(Cell.diameter(), Cell.dim());
-      //real scale = h * vscale;
-      //real scale = Cell.volume() / pow(Cell.diameter(), Cell.dim());
-      //real scale = h;
-      //real scale = pow(Cell.volume(), 1.0 / Cell.dim()) / Cell.diameter() * h;
-      real scale = h / sqrt((real)Cell.dim());
-
-      real Finv[3*3];
-      for (size_t ii = 0; ii < 3; ii++)
-	for (size_t jj = 0; jj < 3; jj++)
-	{
-	  //if(!solid)
-	  Finv[RM(ii,jj,3)] = map.C[RM(ii,jj,3)] * scale;
-	  /*else{
-	    if(ii == jj)
-	      Finv[RM(ii,jj,3)] = 1.0;
-	    else
-	      Finv[RM(ii,jj,3)] = 0.0;
-	      }*/
-	}
-
-      real B[3*3];
-      /*
-	#if ((HAVE_CBLAS_H || HAVE_GSL_CBLAS_H || HAVE_SCSL_CBLAS_H))
-	cblas_dgemm(CblasColMajor, CblasTrans, CblasNoTrans, 3, 3, 3, 1.0, 
-	&Finv[0], 3, &Finv[0], 3, 0.0, &B[0], 3);
-	#elif HAVE_F77_BLAS
-	static char transa = 'T';
-	static char transb = 'N';
-	static int size = 3;
-	static double alpha = 1.0;
-	static double beta = 1.0;
-	dgemm_(&transa, &transb, &size, &size, &size, &alpha, 
-	&Finv[0], &size, &Finv[0], &size, &beta, &B[0], &size);
-	#endif*/
-      for (int ib = 0; ib < 3; ib++)
-	  for (int jb = 0; jb < 3; jb++)
-	    {   
-	      B[RM(ib,jb,3)] = 0;
-	      for ( int k = 0; k < 3; k++)
-                {   
-		  B[RM(ib,jb,3)] += Finv[RM(k,ib,3)] * Finv[RM(k,jb,3)];
-                }   
-	    }
-	
-      int d = Cell.dim();
-
-      int ii = i % d;
-      int jj = i / d;
-
-      return B[RM(ii, jj,3)];
-    }
-
-    class InitialValue : public Function
-    {
-    public:
-      InitialValue(Mesh& mesh, MeshValues<real, Vertex, 1>& h0) :
-	Function(mesh), h0(h0)
-      {
-      }
-      
-      void eval(real* values, const real* x) const
-      {
-	real val = 0.0;
-
-	//FIXME: should we have to cast?
-	Cell& c = const_cast<Cell&>(Cell());
-
-	int d = c.dim();
-	int N = 2 * d + d * d;
-
-	EquiAffineMapping map(mesh);
-	map.update(c);
-
-	real h = h0.get(c.index());
-	real scale = h;
-	//real scale = 1.0;
-
-	real Finv[3*3];
-	for (size_t ii = 0; ii < 3; ii++)
-	  for (size_t jj = 0; jj < 3; jj++)
-	    Finv[RM(ii,jj,3)] = map.C[RM(ii,jj,3)] * scale;
-      
-
-	real B[3*3];
-	memset(&B[0], 0, 3*3*sizeof(real));
-	/*
-#if ((HAVE_CBLAS_H || HAVE_GSL_CBLAS_H || HAVE_SCSL_CBLAS_H))
-	cblas_dgemm(CblasColMajor, CblasNoTrans, CblasTrans, 
-		    3, 3, 3, 1.0, &Finv[0], 3, &Finv[0], 3, 0.0, &B[0], 3);
-#elif HAVE_F77_BLAS
-	static char transa = 'N';
-	static char transb = 'T';
-	static int size = 3;
-	static double alpha = 1.0;
-	static double beta = 1.0;
-	
-	dgemm_(&transa, &transb,&size, &size, &size, &alpha,
-	       &Finv[0], &size, &Finv[0], &size, &beta, &B[0], &size);
-	
-#endif
-	*/
-
-	  for (int ib = 0; ib < 3; ib++)
-	    for (int jb = 0; jb < 3; jb++)
-	      {   
-		B[RM(ib,jb,3)] = 0;
-		for ( int k = 0; k < 3; k++)
-		  {   
-		    B[RM(ib,jb,3)] += Finv[RM(k,ib,3)] * Finv[RM(k,jb,3)];
-		  }   
-	      }   
-	  for(int i = 0; i < N; i++)
-	{
-	  if(i < d)
-	    val = x[i];
-	  else if(i >= 2 * d)
-	  {
-	    int ii = (i - 2 * d) % d;
-	    int jj = (i - 2 * d) / d;
-	    
-	    val = B[RM(ii, jj,3)];
-	  }
-	  values[i] = val;
-	}
-      }
-
-      real mu;
-      real lmbda;
-      MeshValues<real, Vertex, 1>& h0;
-    };
-    
-    class MyBC : public Function
-    {
-    public:
-    MyBC(Mesh& mesh) :
-      Function(mesh)
-      {
-      }
-      
-      void eval(real* values, const real* x) const
-      {
-	int d = mesh().topology().dim();
-	
-	for(int i = 0; i < d; i++)
-	{
-	  values[i] = 0.0;
-	  //values[2] = -0.2;
-	}
-      }
-    };
-
-    Matrix* J;
-    bool reset_tensor;
-    Vector mux;
     class ElasticityPDE : public TimeDependentPDE
     {
     public:
