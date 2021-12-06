@@ -267,7 +267,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
         for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
         {
-          (*surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(vertex->index()) = recv_buff[counter];
+          (surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(vertex->index()) = recv_buff[counter];
           counter +=1;
         }
       }
@@ -286,7 +286,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
     for (int j = 0; j < DIM; ++j) {
       velo_mesh_funcs.push_back(new MeshValues<double, Vertex, 1>(mesh, 0));
       for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
-        (*(velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
+        (velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
           * (  (mmm1 - mp1m) * (*(surf_mesh_funcs[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
               + (-mmm1)       * (*(surf_mesh_funcs[DIM*((m-1)%NO_SAMPLES)+j]))(*vertex)
               + (mp1m)        * (*(surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+j]))(*vertex));
