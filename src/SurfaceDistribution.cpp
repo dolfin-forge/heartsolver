@@ -13,6 +13,7 @@
 #include <queue>
 #include <algorithm>
 #include <mpi.h>
+#include <vector>
 #include <dolfin/mesh/Mesh.h>
 //#include <dolfin/mesh/MeshValues.h>
 #include <dolfin/mesh/entities/Vertex.h>
@@ -252,7 +253,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
         for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
         {
-          recv_buff[counter] = (*surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(*vertex);
+          recv_buff[counter] = (surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(*vertex);
           counter +=1;
         }
       }
