@@ -286,7 +286,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
     for (int j = 0; j < DIM; ++j) {
       velo_mesh_funcs.push_back(new MeshValues<double, Vertex, 1>(mesh, 0));
       for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
-        (velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
+        (*velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
           * (  (mmm1 - mp1m) * (*(surf_mesh_funcs[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
               + (-mmm1)       * (*(surf_mesh_funcs[DIM*((m-1)%NO_SAMPLES)+j]))(*vertex)
               + (mp1m)        * (*(surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+j]))(*vertex));
@@ -687,9 +687,9 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
   size_t local_dim = c.num_entities(0);
 
   if(bm.num_cells()){
-    real *XX_block = new real[(fform.dofmaps())[0].num_facet_dofs()]; 
-    size_t *id  = new size_t[(fform.dofmaps())[0].um_facet_dofs()];
-    size_t *facet_dofs = new size_t[(fform.dofmaps())[0].num_facet_dofs()];
+    real *XX_block = new real[(fform.dofmaps())[0]->num_facet_dofs()]; 
+    size_t *id  = new size_t[(fform.dofmaps())[0]->num_facet_dofs()];
+    size_t *facet_dofs = new size_t[(fform.dofmaps())[0]->num_facet_dofs()];
     size_t *cell_dofs = new size_t[local_dim];
 
 //    MeshFunction<std::size_t>* cell_map = bm.data().meshFunction("cell map");  
@@ -703,7 +703,7 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
       (fform.dofmaps())[0].tabulate_dofs(cell_dofs, ufc_cell, cell.index());
       (fform.dofmaps())[0].tabulate_facet_dofs(facet_dofs, local_facet);
       int jj = 0;
-      for (size_t i = 0; i < (fform.dofmaps())[0].num_facet_dofs(); i++)
+      for (size_t i = 0; i < (fform.dofmaps())[0]->num_facet_dofs(); i++)
       {
         size_t dof = cell_dofs[facet_dofs[i]];
         XX_block[jj] = 1.0;
