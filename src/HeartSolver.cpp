@@ -40,7 +40,6 @@ void Heart_Solver::preparestep()
   
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM); 
   
-  //ALESolver::computeAlpha(sub_domains_nodes_solver);
 }
 
 int Heart_Solver::check_BC(real t) 
