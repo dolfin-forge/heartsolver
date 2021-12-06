@@ -162,7 +162,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   dolfin_set("Mesh read in serial", true);
   Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.xml"); 
   //MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); //TODO:
-  MeshValues<real, Cell> sub(mesh_surf);
+  MeshValues<double, Vertex, 1> sub(mesh_surf);
   File(UMU_DATA_DIR + "label.bin") >> sub;
 
   MeshValues<size_t, Vertex, 1> sub_domains_nodes_Org(mesh_surf, 0);
@@ -220,8 +220,8 @@ SurfaceDistribution::~SurfaceDistribution()
 
 //------------------------------------------------------------------------------------------------------------------------------------------
 void SurfaceDistribution::readsurface(Mesh& mesh, 
-    std::vector<MeshValues<real, Cell>>& surf_mesh_funcs, 
-    std::vector<MeshValues<real, Cell>>& velo_mesh_funcs, 
+    std::vector<MeshValues<double, Vertex, 1>>& surf_mesh_funcs, 
+    std::vector<MeshValues<double, Vertex, 1>>& velo_mesh_funcs, 
     double intervals[])
 {	// load surface meshes from dolfin files
 
@@ -243,7 +243,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       if(dolfin::MPI::rank() == 0)
       {
-        MeshValues<real, Cell> mesh_fun(mesh);
+        MeshValues<double, Vertex, 1> mesh_fun(mesh);
         File(surf_file_name) >> mesh_fun;
         // surf_mesh_funcs.push_back(new MeshFunction<double>(mesh, surf_file_name)); TODO:
         surf_mesh_funcs.push_back(&mesh_fun);
@@ -599,8 +599,8 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
 
     int m = i+NO_SAMPLES;
     for (int j = 0; j < DIM; ++j){
-      surf_mesh_funcs.push_back(new MeshValues<double>(mesh, 0));
-      velo_mesh_funcs.push_back(new MeshValues<double>(mesh, 0));
+      surf_mesh_funcs.push_back(new MeshValues<double, Vertex, 1>(mesh,0));
+      velo_mesh_funcs.push_back(new MeshValues<double, Vertex, 1>(mesh,0));
       *surf_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
       *velo_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
       for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
