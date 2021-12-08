@@ -73,8 +73,8 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
   ib.init_local(mesh);
   MeshFunction<std::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");;
   real value = 0.0;
-  uint number = 1;
-  uint gi=0;
+  std::size_t number = 1;
+  std::size_t gi=0;
   real vertexvalue = 0.0;
   int k =10;
   

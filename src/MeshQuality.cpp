@@ -17,11 +17,11 @@ MeshQuality::MeshQuality(Mesh& mesh) : mesh(mesh), orientation(mesh)
   for (CellIterator c(mesh); !c.end(); ++c)
   {
     Cell& cell = *c;
-    orientation.set(cell.index(), (uint)cell.orientation());
+    orientation.set(cell.index(), (std::size_t)cell.orientation());
   }
 }
 
-bool MeshQuality::isInverted(uint& first)
+bool MeshQuality::isInverted(std::size_t& first)
 {
   for (CellIterator c(mesh); !c.end(); ++c)
   {
@@ -47,8 +47,8 @@ real MeshQuality::cellQuality(Cell& cell) const
   // Compute Frobenius norm
   //  real Fnorm = map.B.norm();
   real Fnorm = 0.0;
-  for (uint i = 0; i < d; i ++) 
-    for (uint j = 0; j < d; j++)
+  for (std::size_t i = 0; i < d; i ++) 
+    for (std::size_t j = 0; j < d; j++)
       Fnorm += map.B[RM(i, j, 3)] * map.B[RM(i, j, 3)];
   Fnorm = sqrt(Fnorm);
   

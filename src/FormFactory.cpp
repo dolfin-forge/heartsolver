@@ -61,7 +61,7 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
   // Lres= new ResidualHeart3DLinearForm(U, U0, Um, W, Wm, P,f,kf);
   MeanP=new MeanPressureFunctional(P);
   //  MD = new Drag3D_dsFunctional(normal,U,P,W, kf,*mu);
-  // for(uint i = 0; i < aero_f.size(); i++) {
+  // for(std::size_t i = 0; i < aero_f.size(); i++) {
   //MF[i] = new Drag3DFunctional(*aero_f[i], dtu, U, Um, P, nu, d1, d2, f);
   //}
   //E = new EnergyFunctional(U);

@@ -39,7 +39,7 @@ namespace dolfin { namespace unicorn
     virtual void init(BilinearForm& a, Form& L, Form* aJac, Form* aP, Form* LP);
 
     /// Solve PDE (in general a mixed system)
-    virtual uint solve(Function& U, Function& U0);
+    virtual std::size_t solve(Function& U, Function& U0);
 
     /// Compute initial value
     virtual void u0(GenericVector& u);

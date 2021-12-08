@@ -115,8 +115,8 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Find facet on the original mesh for the new vertices and defined their position geometrially
   Cell c(mesh, 0);
-  uint local_dim = c.num_entities(0);
-  uint*  indices = new uint[mesh.num_vertices()];
+  std::size_t local_dim = c.num_entities(0);
+  std::size_t*  indices = new std::size_t[mesh.num_vertices()];
   SurfaceDistribution::BoundaryBC(fform, mesh, boolbc, &indices[0]);
 //  MeshFunction<real> vertex_u(mesh, 0);
   MeshValues<real, Vertex, 1> vertex_u(mesh, 0);
@@ -180,7 +180,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   for (CellIterator facet(mesh_surf); !facet.end(); ++facet) 
   {
     int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
-    uint boundary = sub.get(*facet);
+    std::size_t boundary = sub.get(*facet);
 
     if(boundary > 0)
     {
@@ -336,8 +336,8 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
 // ib.init_local(mesh);
 //  vertex_map = ib.data().meshFunction("vertex map");   
   real value = 0.0;
-  uint number = 1;
-  uint gi = 0;
+  std::size_t number = 1;
+  std::size_t gi = 0;
   real backup_value = 0.0;
   IntersectionDetector detector(mesh_org);
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
@@ -528,8 +528,8 @@ void SurfaceDistribution::preparesurface(MeshFunction<std::size_t>& sub_domains_
 //    MeshFunction<std::size_t>* vertex_map = bmesh.data().meshFunction("vertex map");
 //    MeshFunction<std::size_t>* cell_map = bmesh.data().meshFunction("cell map");
     real value = 0.0;
-    uint number = 1;
-    uint gi=0;
+    std::size_t number = 1;
+    std::size_t gi=0;
 
     for (CellIterator facet(bmesh); !facet.end(); ++facet) {
       int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
@@ -589,7 +589,7 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
   //ib.init_local(mesh); TODO:
   BoundaryMesh ib(mesh, BoundaryMesh::Type::full);
   Cell c(mesh, 0);
-  uint local_dim = c.num_entities(0);
+  std::size_t local_dim = c.num_entities(0);
   real l = 0.0;
   real value = 0.0;
   size_t number = 1;
@@ -679,12 +679,12 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
 
 }
 //-----------------------------------------------------------------------------
-void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, uint indices[]){
+void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, std::size_t indices[]){
 
 
   BoundaryMesh bm(mesh, BoundaryMesh::Type::exterior ); //TODO: exterior??
   Cell c(mesh, 0);
-  uint local_dim = c.num_entities(0);
+  std::size_t local_dim = c.num_entities(0);
 
   if(bm.num_cells()){
     real *XX_block = new real[(fform.dofmaps())[0]->num_facet_dofs]; 
@@ -697,7 +697,7 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
 //      Facet fc(mesh, cell_map->get((*facet).index()));//local index on the mesh
       Facet fc(mesh, bm.facet_index(*facet));
       Cell cell(mesh, fc.entities(mesh.topology().dim())[0]);
-      uint local_facet = cell.index(fc);      //local facet index 0,1,2,4 
+      std::size_t local_facet = cell.index(fc);      //local facet index 0,1,2,4 
       UFCCell ufc_cell(cell);
       ufc_cell.update(cell); // TODO: before ufc_cell.update(cell,mesh.distdata())
       (fform.dofmaps())[0]->ufc().tabulate_dofs(cell_dofs, ufc_cell, cell.index());
@@ -705,7 +705,7 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
       int jj = 0;
       for (size_t i = 0; i < (fform.dofmaps())[0]->num_facet_dofs; i++)
       {
-        uint dof = cell_dofs[facet_dofs[i]];
+        std::size_t dof = cell_dofs[facet_dofs[i]];
         XX_block[jj] = 1.0;
         id[jj++] = dof;
       }

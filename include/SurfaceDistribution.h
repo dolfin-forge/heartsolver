@@ -35,9 +35,9 @@ namespace dolfin
       std::size_t v2;
       std::size_t v3;
 =======
-      dolfin::uint v1;
-      dolfin::uint v2;
-      dolfin::uint v3;
+      std::size_t v1;
+      std::size_t v2;
+      std::size_t v3;
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
     } EdgeVertex;
     
@@ -60,10 +60,10 @@ namespace dolfin
 =======
 			  std::vector<MeshFunction<double>*>& ,
 			  std::vector<MeshFunction<double>*>& ,
-			  MeshFunction<dolfin::uint>& ,
-			  MeshFunction<dolfin::uint>& ,
-			  dolfin::uint&,
-			  dolfin::uint&,
+			  MeshFunction<std::size_t>& ,
+			  MeshFunction<std::size_t>& ,
+			  std::size_t&,
+			  std::size_t&,
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 			  Function& boolbc, 
 			  Form& fform, 
@@ -73,8 +73,8 @@ namespace dolfin
 			  std::size_t& , 
 			  std::size_t&,
 =======
-			  dolfin::uint& , 
-			  dolfin::uint&,
+			  std::size_t& , 
+			  std::size_t&,
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 			  Function&, 
 			  real);
@@ -97,7 +97,7 @@ namespace dolfin
 <<<<<<< HEAD
 				std::vector<std::size_t>::iterator& ,
 =======
-				std::vector<dolfin::uint>::iterator& ,
+				std::vector<std::size_t>::iterator& ,
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 				real*, 
 				real* , 
@@ -113,11 +113,11 @@ namespace dolfin
 				MeshFunction<real>&, 
 				std::map<std::size_t,EdgeVertex>&, 
 =======
-				std::vector<dolfin::uint>& , 
+				std::vector<std::size_t>& , 
 				MeshFunction<real>& , 
 				MeshFunction<real>&, 
 				MeshFunction<real>&, 
-				std::map<dolfin::uint,EdgeVertex>&, 
+				std::map<std::size_t,EdgeVertex>&, 
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 				Function&,
 				Function&,
@@ -132,7 +132,7 @@ namespace dolfin
 <<<<<<< HEAD
 		       std::vector<std::size_t>::iterator& ,
 =======
-		       std::vector<dolfin::uint>::iterator& ,
+		       std::vector<std::size_t>::iterator& ,
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 		       Function&,
 		       Function&,
@@ -147,11 +147,11 @@ namespace dolfin
 			  Mesh&, 
 			  std::map<std::size_t, std::size_t >&,
 =======
-      void preparesurface(MeshFunction<dolfin::uint>&,
-			  MeshFunction<dolfin::uint>& , 
+      void preparesurface(MeshFunction<std::size_t>&,
+			  MeshFunction<std::size_t>& , 
 			  BoundaryMesh& , 
 			  Mesh&, 
-			  std::map<dolfin::uint, dolfin::uint >&,
+			  std::map<std::size_t, std::size_t >&,
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 			  Function&);
 
@@ -166,7 +166,7 @@ namespace dolfin
 <<<<<<< HEAD
 				  std::map<std::size_t,EdgeVertex>::iterator& , 
 =======
-				  std::map<dolfin::uint,EdgeVertex>::iterator& , 
+				  std::map<std::size_t,EdgeVertex>::iterator& , 
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 				  real* ,
 				  real* ,
@@ -185,7 +185,7 @@ namespace dolfin
       void BoundaryBC(Form& ,
 		      Mesh& mesh, 
 		      Function& markbc, 
-		      uint*);
+		      std::size_t*);
       
 
   
@@ -203,14 +203,14 @@ namespace dolfin
       std::map<std::size_t, std::vector<std::size_t> > send_to_owner;
       std::map<std::size_t, std::size_t > receive_surface;
 =======
-      std::map<dolfin::uint,EdgeVertex> vertex_tree; //saves vertex as key and vertices on original facet are attached
-      std::map<dolfin::uint,EdgeVertex>::iterator MapIterator;
-      std::vector<dolfin::uint>::iterator Iter;
+      std::map<std::size_t,EdgeVertex> vertex_tree; //saves vertex as key and vertices on original facet are attached
+      std::map<std::size_t,EdgeVertex>::iterator MapIterator;
+      std::vector<std::size_t>::iterator Iter;
       
-      std::vector<dolfin::uint> missing;
-      std::vector<dolfin::uint>::iterator itmissing;
-      std::map<dolfin::uint, std::vector<dolfin::uint> > send_to_owner;
-      std::map<dolfin::uint, dolfin::uint > receive_surface;
+      std::vector<std::size_t> missing;
+      std::vector<std::size_t>::iterator itmissing;
+      std::map<std::size_t, std::vector<std::size_t> > send_to_owner;
+      std::map<std::size_t, std::size_t > receive_surface;
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
             
       real points[DIM*DIM];

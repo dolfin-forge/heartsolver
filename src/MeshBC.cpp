@@ -119,12 +119,12 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
     }
     
     if(MPI::size() > 1) {
-      std::map<uint, uint> mapping;
+      std::map<std::size_t, std::size_t> mapping;
       for(CellIterator c(mesh); !c.end(); ++c) {
 	      ufc.cell.update(*c);
 	      (form.dofmaps())[0].tabulate_dofs(ufc.dofs[0], ufc.cell);
 	
-	      for(uint j = 0; j < (form.dofmaps())[0].local_dimension(); j++) 
+	      for(std::size_t j = 0; j < (form.dofmaps())[0].local_dimension(); j++) 
 	        off_proc_rows.insert(ufc.dofs[0][j]);
       }
       
@@ -145,14 +145,14 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 
   int d = mesh.topology().dim();
 
-  uint count = 0;    
+  std::size_t count = 0;    
   for (VertexIterator v(mesh); !v.end(); ++v) {
     if(meshf_vertices(*v))
     {
       
       Vertex vertex = *v;
       
-      uint node = vertex.index();     
+      std::size_t node = vertex.index();     
       if(!mesh.distdata()[0].is_ghost(node) || MPI::size() == 1) {
 
 	      Cell cell(mesh, (vertex.entities(d))[0]);
@@ -167,7 +167,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 	      (form.dofmaps())[0].tabulate_dofs(ufc.dofs[0], ufc.cell);
 	
 	
-	      for(uint i = 0; i < gdim; i++, ci+=cdim) 
+	      for(std::size_t i = 0; i < gdim; i++, ci+=cdim) 
 	        nodes.push_back(ufc.dofs[0][ci]); 
 	
 	      applyMeshBC((Matrix&) A, *As, (Vector&) b, mesh, node, nodes); 
@@ -191,7 +191,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 {
   // Create mesh function for sub domain markers on facets
   mesh.init(0);
-  sub_domains = new MeshFunction<uint>(mesh, 0);
+  sub_domains = new MeshFunction<std::size_t>(mesh, 0);
   sub_domains_local = true;
 
   // Mark everything as sub domain 1

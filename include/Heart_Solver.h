@@ -36,9 +36,9 @@ namespace dolfin {
             std::size_t& fix_point, 
             std::size_t& fix_point_core,
 =======
-            MeshFunction<dolfin::uint>& sub_domains_nodes,
-            dolfin::uint& fix_point, 
-            dolfin::uint& fix_point_core,
+            MeshFunction<std::size_t>& sub_domains_nodes,
+            std::size_t& fix_point, 
+            std::size_t& fix_point_core,
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
             Function& boolbc, 
             Function& testsurface, 
@@ -50,9 +50,9 @@ namespace dolfin {
             std::size_t& mitral_point, 
             std::size_t& mitral_point_core, 
 =======
-            MeshFunction<dolfin::uint>& sub_domains_facets, 
-            dolfin::uint& mitral_point, 
-            dolfin::uint& mitral_point_core, 
+            MeshFunction<std::size_t>& sub_domains_facets, 
+            std::size_t& mitral_point, 
+            std::size_t& mitral_point_core, 
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
             real& phi, 
             real& theta,
@@ -135,7 +135,7 @@ namespace dolfin {
 <<<<<<< HEAD
         MeshFunction<std::size_t> sub_domains_nodes_solver;
 =======
-        MeshFunction<dolfin::uint> sub_domains_nodes_solver;
+        MeshFunction<std::size_t> sub_domains_nodes_solver;
 >>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
     };
