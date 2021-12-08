@@ -6808,8 +6808,13 @@ public:
     return __form;
   }
   
+<<<<<<< HEAD
   /// Return std::vector of coefficients
   virtual const std::vector<dolfin::Function*>& coefficients() const
+=======
+  /// Return array of coefficients
+  virtual const dolfin::Array<dolfin::Function*>& coefficients() const
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   {
     return __coefficients;
   }
@@ -6819,8 +6824,13 @@ private:
   // UFC form
   UFC_ElasticityStress3DBilinearForm __form;
 
+<<<<<<< HEAD
   /// std::vector of coefficients
   std::vector<dolfin::Function*> __coefficients;
+=======
+  /// Array of coefficients
+  dolfin::Array<dolfin::Function*> __coefficients;
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
@@ -6841,8 +6851,13 @@ public:
     return __form;
   }
   
+<<<<<<< HEAD
   /// Return std::vector of coefficients
   virtual const std::vector<dolfin::Function*>& coefficients() const
+=======
+  /// Return array of coefficients
+  virtual const dolfin::Array<dolfin::Function*>& coefficients() const
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   {
     return __coefficients;
   }
@@ -6852,8 +6867,13 @@ private:
   // UFC form
   UFC_ElasticityStress3DLinearForm __form;
 
+<<<<<<< HEAD
   /// std::vector of coefficients
   std::vector<dolfin::Function*> __coefficients;
+=======
+  /// Array of coefficients
+  dolfin::Array<dolfin::Function*> __coefficients;
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 

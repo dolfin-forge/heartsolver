@@ -23,7 +23,11 @@ namespace dolfin
 const int DIM = 3;
 const int NO_SUBDOMAINS = 4; // subdomians of the mesh incl. boundaries and interiour
 enum { INNER = 0, WALL_BOUNDARY = 1, OUTFLOW_BOUNDARY = 2, INFLOW_BOUNDARY = 3};
+<<<<<<< HEAD
 const std::size_t  WALL_OUTFLOW_BOUNDARY=4;
+=======
+const dolfin::uint  WALL_OUTFLOW_BOUNDARY=4;
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 const int SUB_DOMAIN_PRIORITIES[NO_SUBDOMAINS+1] = {INFLOW_BOUNDARY,WALL_BOUNDARY, WALL_OUTFLOW_BOUNDARY, OUTFLOW_BOUNDARY, INNER};
 
 /***********************

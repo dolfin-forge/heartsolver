@@ -95,8 +95,8 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
   // Assume it is known that x is on the same side of the IC axis as the 
   // half-ellipse
 
-  size_t x_local = 2; // z-axis is local x-axis, to make the coordinate system
-  size_t y_local = 0; // right handed
+  uint x_local = 2; // z-axis is local x-axis, to make the coordinate system
+  uint y_local = 0; // right handed
 
   // Temporarily assume that the ellipse is in the xz-plane, with ic_axis_center in 
   // (h, 0, k), and rotated an angle alpha about the y-axis

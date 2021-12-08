@@ -223,8 +223,8 @@ namespace dolfin { namespace unicorn
       real scale = h / sqrt((real)cell.dim());
 
       real Finv[3*3];
-      for (size_t ii = 0; ii < 3; ii++)
-	for (size_t jj = 0; jj < 3; jj++)
+      for (uint ii = 0; ii < 3; ii++)
+	for (uint jj = 0; jj < 3; jj++)
 	{
 	  //if(!solid)
 	  Finv[RM(ii,jj,3)] = map.C[RM(ii,jj,3)] * scale;
@@ -294,8 +294,8 @@ namespace dolfin { namespace unicorn
 	//real scale = 1.0;
 
 	real Finv[3*3];
-	for (size_t ii = 0; ii < 3; ii++)
-	  for (size_t jj = 0; jj < 3; jj++)
+	for (uint ii = 0; ii < 3; ii++)
+	  for (uint jj = 0; jj < 3; jj++)
 	    Finv[RM(ii,jj,3)] = map.C[RM(ii,jj,3)] * scale;
       
 
@@ -539,7 +539,7 @@ namespace dolfin { namespace unicorn
       {
 	// FIXME: BC doesn't seem to always be satisfied, why not?
 // 	set("output destination", "silent");
-// 	for (size_t i = 0; i < bc().size(); i++)
+// 	for (uint i = 0; i < bc().size(); i++)
 // 	  bc()[i]->apply(M, U.vector(), a());
 // 	set("output destination", "terminal");
 // 	cout << "Uafter: " << endl;
@@ -577,11 +577,11 @@ namespace dolfin { namespace unicorn
 // 	B.vector().vec().disp();
 	
 	assembler->assemble(dotx, L(), reset_tensor);
-	//     for (size_t i = 0; i < bc_mom.size(); i++)
+	//     for (uint i = 0; i < bc_mom.size(); i++)
 	//       bc_mom[i]->apply(M, dotx, a());
 // 	set("output destination", "silent");
 // 	assembler.assemble(dotx, L());
-// 	for (size_t i = 0; i < bc().size(); i++)
+// 	for (uint i = 0; i < bc().size(); i++)
 // 	  bc()[i]->apply(M, dotx, a());
 // 	set("output destination", "terminal");
 	
@@ -651,9 +651,9 @@ namespace dolfin { namespace unicorn
 	{
 	  UFC ufc(aS->form(), mesh(), aS->dofmaps());
 	  Cell c(mesh(), 0);
-	  size_t local_dim = c.numEntities(0);
-	  size_t *idx  = new size_t[d * d * local_dim];
-	  size_t *id  = new size_t[d * d * local_dim];
+	  uint local_dim = c.numEntities(0);
+	  uint *idx  = new uint[d * d * local_dim];
+	  uint *id  = new uint[d * d * local_dim];
 	  real *B_block = new real[d * d * local_dim];  
 
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
@@ -661,7 +661,7 @@ namespace dolfin { namespace unicorn
 	    ufc.update(*cell, mesh().distdata());
 	    (aS->dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
 
-	    size_t jj = 0;    
+	    uint jj = 0;    
 	    for(int ii = 0; ii < d * d; ii++)
 	    {
 	      real val = initial_B(*cell, h0, ii, solid);
@@ -681,9 +681,9 @@ namespace dolfin { namespace unicorn
 	{
 	  UFC ufc(a().form(), mesh(), a().dofmaps());
 	  Cell c(mesh(), 0);
-	  size_t local_dim = c.numEntities(0);
-	  size_t *idx  = new size_t[d * local_dim];
-	  size_t *id  = new size_t[d * local_dim];
+	  uint local_dim = c.numEntities(0);
+	  uint *idx  = new uint[d * local_dim];
+	  uint *id  = new uint[d * local_dim];
 	  real *X_block = new real[d * local_dim];  
 	  
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
@@ -691,9 +691,9 @@ namespace dolfin { namespace unicorn
 	    ufc.update(*cell, mesh().distdata());
 	    (a().dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
 	    
-	    size_t ii = 0;
-	    size_t jj = 0;    
-	    for(size_t i = 0; i < d; i++) 
+	    uint ii = 0;
+	    uint jj = 0;    
+	    for(uint i = 0; i < d; i++) 
 	    {
 	      for(VertexIterator v(*cell); !v.end(); ++v, ii++) 
 	      {
@@ -745,7 +745,7 @@ namespace dolfin { namespace unicorn
 	qual->meshQuality();
 	//qual.disp();
 	cout << "smoother_mu_min_: " << qual->mu_min << endl;
-	size_t inverted_cell;
+	uint inverted_cell;
 	
 	if(qual->isInverted(inverted_cell)) {
 	  cout << "inverted cell: " << inverted_cell << endl;

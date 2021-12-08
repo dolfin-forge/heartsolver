@@ -40,16 +40,27 @@ namespace dolfin {
             MBC_Function& bcf_mom_wall, 
             MBC_Function& bcf_mom_in, 
             BoundaryMesh& boundary_mesh,
+<<<<<<< HEAD
             std::size_t& fix_point,
             std::size_t& , 
+=======
+            dolfin::uint& fix_point,
+            dolfin::uint& , 
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
             Function& ,
             Function&,
             real*,
             Checkpoint& chkp,
             real& mass_flow_rate, 
+<<<<<<< HEAD
             MeshFunction<std::size_t>& sub_domains_facets, 
             std::size_t& mitral_point, 
             std::size_t& mitral_point_core, 
+=======
+            MeshFunction<dolfin::uint>& sub_domains_facets, 
+            dolfin::uint& mitral_point, 
+            dolfin::uint& mitral_point_core, 
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
             real&, 
             real&,
             InflowProfile &inflow_profile);
@@ -80,12 +91,17 @@ namespace dolfin {
         void GetMinimumCellSize(Mesh&, real&);
         //Defining the dofs map according the forms
         void definedofs(Form& );
+<<<<<<< HEAD
+=======
+        //Computing alpha for marking the domains for different boundary conditions
+        void computeAlpha(MeshFunction<dolfin::uint>& );
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
         //Computing the time derivative
         void ComputeTimeDerivative(Mesh& mesh, Function& w, Function& w0, real k, Function& dtw);
         //Saving the coordinates for communicatin in parallel
         void savecoordinates(Mesh& , std::vector<Function*>&);
         //Checking if a core contains the outflow domain
-        void containsoutflow(Mesh&, bool& , real*, size_t&, real&);
+        void containsoutflow(Mesh&, bool& , real*, uint&, real&);
 
         // Center of mass of the triangles marked as inflow triangles
         void computeInflowCenter(real inflow_center[3]); 
@@ -95,7 +111,7 @@ namespace dolfin {
         Function& U; // fluid velocity
         Function W; // mesh velocity
 
-        size_t nsd, local_dim; 
+        uint nsd, local_dim; 
         real total_area;
 
       private:
@@ -207,7 +223,11 @@ namespace dolfin {
         NodeNormal node_normal; // TODO: constructor NodeNormal(mesh)
         Mesh_Deformer& mesh_deformer;
         Checkpoint& chkp;
+<<<<<<< HEAD
         std::map<std::size_t, std::vector<std::size_t> > send_ghost;
+=======
+        std::map<dolfin::uint, std::vector<dolfin::uint> > send_ghost;
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
         std::vector<Function*> testmesh;
         std::vector<Function *>func;
         std::vector<Vector *> vec;
@@ -215,16 +235,16 @@ namespace dolfin {
 
         double volume_pressure;
         double time_since_cycle_start;
-        size_t *indices, *c_indices;  
-        size_t fix_point; // id of apex
-        size_t fix_point_core; // id of PE owning the fix_point
-        size_t mitral_point;
-        size_t mitral_point_core;
+        uint *indices, *c_indices;  
+        uint fix_point; // id of apex
+        uint fix_point_core; // id of PE owning the fix_point
+        uint mitral_point;
+        uint mitral_point_core;
 
         int root;
-        size_t  outflowindex;
-        size_t core_normal;
-        size_t normal_index;
+        uint  outflowindex;
+        uint core_normal;
+        uint normal_index;
         bool has_outflow;
         int numberofcores;
         int savecounter;
@@ -235,7 +255,11 @@ namespace dolfin {
         real* mass_flow_rate;
         real* phi; 
         real* theta;
+<<<<<<< HEAD
         MeshFunction<std::size_t> sub_domains_facets_ale;
+=======
+        MeshFunction<dolfin::uint> sub_domains_facets_ale;
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
         real area;
         real qual_min;
         int no_samples;

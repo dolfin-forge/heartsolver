@@ -52,14 +52,18 @@ namespace dolfin
   private:
     
     void applyMeshBC(Matrix& A, Matrix& As, Vector&, Mesh& mesh, 
+<<<<<<< HEAD
          size_t node, std::vector<size_t>& nodes);
+=======
+         uint node, Array<uint>& nodes);
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
     
     // Do: A(row,col) = value   using setblock not setvalue
-    inline void Aset(Matrix& A, size_t row, size_t col, real value)
+    inline void Aset(Matrix& A, uint row, uint col, real value)
     { A.set(&value, 1, &row, 1, &col);};
     
     // Do: b(row) = value   using setblock not setvalue
-    inline void bset(Vector& b, size_t row, real value) 
+    inline void bset(Vector& b, uint row, real value) 
     { b.set(&value, 1, &row); };
     
     
@@ -78,13 +82,13 @@ namespace dolfin
     Mesh& mesh;
     
     // Sub domain markers (if any)
-    MeshFunction<size_t>* sub_domains;
+    MeshFunction<uint>* sub_domains;
 
     // Sub domain markers (if any)
     MeshFunction<bool>& meshf_vertices;
     
     // The sub domain
-    size_t sub_domain;
+    uint sub_domain;
     
     // True if sub domain markers are created locally
     bool sub_domains_local;
@@ -101,14 +105,18 @@ namespace dolfin
     
     int N_local;
     int N_offset;
-    std::set<size_t> off_proc_rows;
+    std::set<uint> off_proc_rows;
     
     real *row_block;
     real *zero_block;
+<<<<<<< HEAD
     size_t *a1_indices_std::vector;
+=======
+    uint *a1_indices_array;
+>>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
     
     BoundaryMesh* boundary;
-    MeshFunction<size_t> *cell_map, *vertex_map;
+    MeshFunction<uint> *cell_map, *vertex_map;
 
     GenericVector* node_values;
   };
