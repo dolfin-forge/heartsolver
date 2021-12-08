@@ -69,7 +69,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
   double alpha = (ms_since_cycle_start - sample_times[j])
     / (sample_times[j+1] - sample_times[j]);
 
-  BoundaryMesh ib;
+  BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
   ib.init_local(mesh);
   MeshFunction<std::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");;
   real value = 0.0;

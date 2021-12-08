@@ -57,8 +57,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Define the heart (geometry)  
   /////////////////////////////////////////////////////////////////////////////
 
-  BoundaryMesh boundary_mesh;
-  boundary_mesh.init(mesh);
+  BoundaryMesh boundary_mesh(mesh, BoundaryMesh::Type::exterior);
   
   MeshFunction<std::size_t> sub_domains_facets(mesh, 2);
   sub_domains_facets=0;
@@ -251,8 +250,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       real value = 0.0;
       std::size_t number = 1;
       std::size_t gi=0;
-      BoundaryMesh ib;
-      ib.init(mesh);
+      BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
       MeshFunction<std::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");
 
       for (int j = 0; j < DIM; ++j) {
@@ -283,7 +281,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     MeshFunction<std::size_t> cell_subdomains_marker(mesh);
     cell_subdomains_marker.init(mesh.topology().dim());
     cell_subdomains_marker = 0;
-    BoundaryMesh bmesh(mesh);
+    BoundaryMesh bmesh(mesh, BoundaryMesh::Type::exterior);
     
     // Convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
     if(bmesh.num_cells())

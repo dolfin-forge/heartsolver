@@ -370,8 +370,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           shift();
 
         //check
-        BoundaryMesh ib;
-        ib.init_local(mesh);
+        BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
+        
         MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
         real value = 0.0;
         size_t number = 1;
@@ -680,8 +680,7 @@ void ALESolver::deform(Function& XX)
 
   MeshFunction<bool> boundary_vertices(mesh(), 0);
   boundary_vertices = false;
-  BoundaryMesh ib;
-  ib.init_local(mesh());
+  BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
   MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
   real value = 0.0;
   size_t number = 1;
@@ -1469,8 +1468,7 @@ void ALESolver::savecoordinates(Mesh& mesh, std::vector<Function*>& testmesh){
 }
 //-----------------------------------------------------------------------------
 void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], size_t& normal_index, real& total_outflow){
-  BoundaryMesh ib;
-  ib.init_local(mesh);
+  BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
   MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
   real value = 0.0;
   real bvalue = 0.0;
