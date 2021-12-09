@@ -163,7 +163,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   dolfin_set("Mesh read in serial", true);
   Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.xml"); 
   //MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); //TODO:
-  MeshValues<double, Vertex, 1> sub(mesh_surf);
+  MeshValues<double, Cell , 1> sub(mesh_surf);
   File(UMU_DATA_DIR + "label.bin") >> sub;
 
   MeshValues<size_t, Vertex, 1> sub_domains_nodes_Org(mesh_surf, 0);
@@ -180,7 +180,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   for (CellIterator facet(mesh_surf); !facet.end(); ++facet) 
   {
     int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
-    std::size_t boundary = sub[*facet];
+    std::size_t boundary = sub[facet];
 
     if(boundary > 0)
     {
