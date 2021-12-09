@@ -180,7 +180,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   for (CellIterator facet(mesh_surf); !facet.end(); ++facet) 
   {
     int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
-    std::size_t boundary = sub.get(*facet);
+    std::size_t boundary = sub[*facet];
 
     if(boundary > 0)
     {
