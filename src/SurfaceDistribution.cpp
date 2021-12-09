@@ -212,10 +212,6 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 //------------------------------------------------------------------------------------------------------------------------------------------
 SurfaceDistribution::~SurfaceDistribution()
 {
-  for (int i = 0; i < DIM*NO_SAMPLES; ++i){
-    delete surf_mesh_funcs_old[i];
-    delete velo_mesh_funcs_old[i];
-  } 
 }
 
 
