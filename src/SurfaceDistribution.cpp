@@ -243,7 +243,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
         MeshValues<double, Vertex, 1> mesh_fun(mesh);
         File(surf_file_name) >> mesh_fun;
         // surf_mesh_funcs.push_back(new MeshFunction<double>(mesh, surf_file_name)); TODO:
-        surf_mesh_funcs.push_back(&mesh_fun);
+        surf_mesh_funcs.push_back(mesh_fun);
 
         int counter  = 0;
 
@@ -258,7 +258,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       if(dolfin::MPI::rank() > 0)
       {
-        surf_mesh_funcs.push_back(new MeshValues<double, Vertex, 1>(mesh,0));
+        surf_mesh_funcs.push_back(MeshValues<double, Vertex, 1>(mesh,0));
         int counter = 0;
 
         for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
@@ -280,7 +280,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
     double mp1m = 1/intervals[m%NO_SAMPLES];
 
     for (int j = 0; j < DIM; ++j) {
-      velo_mesh_funcs.push_back(new MeshValues<double, Vertex, 1>(mesh, 0));
+      velo_mesh_funcs.push_back(MeshValues<double, Vertex, 1>(mesh, 0));
       for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
         (velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(*vertex) = 0.5
           * (  (mmm1 - mp1m) * ((surf_mesh_funcs[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
