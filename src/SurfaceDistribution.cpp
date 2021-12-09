@@ -596,10 +596,10 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
 
     int m = i+NO_SAMPLES;
     for (int j = 0; j < DIM; ++j){
-      surf_mesh_funcs.push_back(new MeshValues<double, Vertex, 1>(mesh,0));
-      velo_mesh_funcs.push_back(new MeshValues<double, Vertex, 1>(mesh,0));
-      *surf_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
-      *velo_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
+      surf_mesh_funcs.push_back(MeshValues<double, Vertex, 1>(mesh,0));
+      velo_mesh_funcs.push_back(MeshValues<double, Vertex, 1>(mesh,0));
+      surf_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
+      velo_mesh_funcs[DIM*((m )%NO_SAMPLES)+j] = 0.0;
       for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
 //        Vertex vb(mesh,  vertex_map->get(vertex->index()));
 //        gi=(mesh.distdata().get_global(vb.index(),0));
@@ -625,24 +625,24 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
                   Vertex vl(mesh_org, (MapIterator->second).v1);
                   for (int q = 0; q < DIM; q++)
                     points[(counter)*DIM+q] = vl.x()[q];
-                  surf_points[counter] = (*surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
-                  velopoints[counter] = (*velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
+                  surf_points[counter] = (surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
+                  velopoints[counter] = (velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
                 }
 
                 else if(counter == 1){
                   Vertex vl(mesh_org, (MapIterator->second).v2);
                   for (int q = 0; q < DIM; q++)
                     points[(counter)*DIM+q] = vl.x()[q];
-                  surf_points[counter] = (*surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
-                  velopoints[counter] = (*velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
+                  surf_points[counter] = (surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
+                  velopoints[counter] = (velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
                 }
 
                 else if(counter == 2){
                   Vertex vl(mesh_org, (MapIterator->second).v3);
                   for (int q = 0; q < DIM; q++)
                     points[(counter)*DIM+q] = vl.x()[q];
-                  surf_points[counter] = (*surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
-                  velopoints[counter] = (*velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
+                  surf_points[counter] = (surf_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
+                  velopoints[counter] = (velo_mesh_funcs_old[DIM*((m  )%NO_SAMPLES)+j])(vl.index());
                 }
               }
 
@@ -664,8 +664,8 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
               u = vertex_u(vb.index());
               l = vertex_l(vb.index());
               Vertex vl(mesh_org, (MapIterator->second).v1);
-              (*(surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(vb.index()) = surf_points[0]+l*a[j]+s*diff_vu[j]+u*diff_wu[j];
-              (*(velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(vb.index()) = velopoints[0]+l*a[j]+s*diff_vu_velo[j]+u*diff_wu_velo[j];
+              ((surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(vb.index()) = surf_points[0]+l*a[j]+s*diff_vu[j]+u*diff_wu[j];
+              ((velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j]))(vb.index()) = velopoints[0]+l*a[j]+s*diff_vu_velo[j]+u*diff_wu_velo[j];
             }
           }
         }
