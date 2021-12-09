@@ -686,6 +686,9 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
   Cell c(mesh, 0);
   std::size_t local_dim = c.num_entities(0);
 
+//TODO: just because of tabulate dofs
+  std::vector<std::size_t> num_global_entities;
+
   if(bm.num_cells()){
     real *XX_block = new real[(fform.dofmaps())[0]->num_facet_dofs]; 
     size_t *id  = new size_t[(fform.dofmaps())[0]->num_facet_dofs];
@@ -700,7 +703,7 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
       std::size_t local_facet = cell.index(fc);      //local facet index 0,1,2,4 
       UFCCell ufc_cell(cell);
       ufc_cell.update(cell); // TODO: before ufc_cell.update(cell,mesh.distdata())
-      (fform.dofmaps())[0]->ufc().tabulate_dofs(cell_dofs, indices, ufc_cell);
+      (fform.dofmaps())[0]->ufc().tabulate_dofs(cell_dofs, num_global_entities, ufc_cell);
       (fform.dofmaps())[0]->ufc().tabulate_facet_dofs(facet_dofs, local_facet);
       int jj = 0;
       for (size_t i = 0; i < (fform.dofmaps())[0]->num_facet_dofs; i++)
