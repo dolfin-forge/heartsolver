@@ -40,27 +40,16 @@ namespace dolfin {
             MBC_Function& bcf_mom_wall, 
             MBC_Function& bcf_mom_in, 
             BoundaryMesh& boundary_mesh,
-<<<<<<< HEAD
             std::size_t& fix_point,
             std::size_t& , 
-=======
-            std::size_t& fix_point,
-            std::size_t& , 
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
             Function& ,
             Function&,
             real*,
             Checkpoint& chkp,
             real& mass_flow_rate, 
-<<<<<<< HEAD
             MeshFunction<std::size_t>& sub_domains_facets, 
             std::size_t& mitral_point, 
             std::size_t& mitral_point_core, 
-=======
-            MeshFunction<std::size_t>& sub_domains_facets, 
-            std::size_t& mitral_point, 
-            std::size_t& mitral_point_core, 
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
             real&, 
             real&,
             InflowProfile &inflow_profile);
@@ -91,11 +80,6 @@ namespace dolfin {
         void GetMinimumCellSize(Mesh&, real&);
         //Defining the dofs map according the forms
         void definedofs(Form& );
-<<<<<<< HEAD
-=======
-        //Computing alpha for marking the domains for different boundary conditions
-        void computeAlpha(MeshFunction<std::size_t>& );
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
         //Computing the time derivative
         void ComputeTimeDerivative(Mesh& mesh, Function& w, Function& w0, real k, Function& dtw);
         //Saving the coordinates for communicatin in parallel
@@ -223,11 +207,7 @@ namespace dolfin {
         NodeNormal node_normal; // TODO: constructor NodeNormal(mesh)
         Mesh_Deformer& mesh_deformer;
         Checkpoint& chkp;
-<<<<<<< HEAD
         std::map<std::size_t, std::vector<std::size_t> > send_ghost;
-=======
-        std::map<std::size_t, std::vector<std::size_t> > send_ghost;
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
         std::vector<Function*> testmesh;
         std::vector<Function *>func;
         std::vector<Vector *> vec;
@@ -255,11 +235,7 @@ namespace dolfin {
         real* mass_flow_rate;
         real* phi; 
         real* theta;
-<<<<<<< HEAD
         MeshFunction<std::size_t> sub_domains_facets_ale;
-=======
-        MeshFunction<std::size_t> sub_domains_facets_ale;
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
         real area;
         real qual_min;
         int no_samples;

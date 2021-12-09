@@ -459,13 +459,8 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
 {
   MeshGeometry& geometry = mesh().geometry();
   
-<<<<<<< HEAD
   size_t d = mesh().topology().dim();
   size_t N = mesh().num_vertices();
-=======
-  std::size_t d = mesh().topology().dim();
-  std::size_t N = mesh().numVertices();
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   if(MPI::numProcesses() > 1)
     N = mesh().distdata().global_num_vertices();
   

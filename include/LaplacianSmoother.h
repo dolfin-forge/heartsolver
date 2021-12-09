@@ -4,13 +4,8 @@
 #include <dolfin.h>
 #include <cstring>
 #include <unicorn_config.h>
-<<<<<<< HEAD
 #include <dolfin/mesh/mappings/EquiAffineMapping.h>
 #include <dolfin/mesh/utilities/MeshQuality.h>
-=======
-#include <EquiAffineMap.h>
-#include <MeshQuality.h>
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 #include <TimeDependentPDE.h>
 #include <Project.h>
 #include <dolfin/fem/UFC.h>

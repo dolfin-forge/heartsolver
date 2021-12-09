@@ -36,7 +36,6 @@
 #include <stdexcept>
 #include <ufc.h>
 
-<<<<<<< HEAD
 /// This class defines the interface for a finite element.
 
 class UFC_NavierStokesPressure3DBilinearForm_finite_element_0: public ufc::finite_element
@@ -184,16 +183,6 @@ public:
   virtual ufc::finite_element* create_sub_element(std::size_t i) const;
 
 };
-=======
-class navierstokespressure3d_finite_element_0: public ufc::finite_element
-{
-public:
-
-  navierstokespressure3d_finite_element_0() : ufc::finite_element()
-  {
-    // Do nothing
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ~navierstokespressure3d_finite_element_0() override
   {
@@ -205,7 +194,6 @@ public:
     return "FiniteElement('Lagrange', tetrahedron, 1)";
   }
 
-<<<<<<< HEAD
   /// Constructor
   UFC_NavierStokesPressure3DBilinearForm_finite_element_2();
 
@@ -260,35 +248,17 @@ public:
   virtual void evaluate_dofs(double* values,
                              const ufc::function& f,
                              const ufc::cell& c) const;
-=======
-  ufc::shape cell_shape() const final override
-  {
-    return ufc::shape::tetrahedron;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t topological_dimension() const final override
   {
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub elements (for a mixed element)
   virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(std::size_t i) const;
-=======
-  std::size_t geometric_dimension() const final override
-  {
-    return 3;
-  }
-
-  std::size_t space_dimension() const final override
-  {
-    return 4;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t value_rank() const final override
   {
@@ -300,23 +270,11 @@ public:
     return 1;
   }
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DBilinearForm_dof_map_0: public ufc::dofmap
 {
 private:
 
   std::size_t __global_dimension;
-=======
-  std::size_t value_size() const final override
-  {
-    return 1;
-  }
-
-  std::size_t reference_value_rank() const final override
-  {
-    return 0;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t reference_value_dimension(std::size_t i) const final override
   {
@@ -338,47 +296,8 @@ private:
     return "Lagrange";
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  void evaluate_reference_basis(double * reference_values,
-                                std::size_t num_points,
-                                const double * X) const final override
-  {
-    static const double coefficients0[1][4] = { { 0.288675134594813, -0.18257418583505536, -0.10540925533894598, -0.07453559924999298 } };
-    static const double coefficients1[1][4] = { { 0.28867513459481287, 0.18257418583505536, -0.10540925533894596, -0.07453559924999296 } };
-    static const double coefficients2[1][4] = { { 0.2886751345948129, 0.0, 0.21081851067789195, -0.07453559924999299 } };
-    static const double coefficients3[1][4] = { { 0.2886751345948129, 0.0, 0.0, 0.22360679774997896 } };
-    for (std::size_t k = 0; k < num_points * 4; ++k)
-        reference_values[k] = 0.0;
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-    {
-        // Map from UFC reference coordinate X to FIAT reference coordinate Y
-        const double Y[3] = { 2.0 * X[ip * 3] - 1.0, 2.0 * X[ip * 3 + 1] - 1.0, 2.0 * X[ip * 3 + 2] - 1.0 };
-        // Compute basisvalues for each relevant embedded degree
-        double basisvalues1[4] = {};
-        basisvalues1[0] = 1.0;
-        const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-        basisvalues1[1] = tmp1_1;
-        basisvalues1[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues1[0];
-        basisvalues1[3] = (2.0 * Y[2] + 1.0) * basisvalues1[0];
-        basisvalues1[0] *= std::sqrt(0.75);
-        basisvalues1[3] *= std::sqrt(1.25);
-        basisvalues1[2] *= std::sqrt(2.5);
-        basisvalues1[1] *= std::sqrt(7.5);
-        // Accumulate products of coefficients and basisvalues
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[4 * ip] += coefficients0[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[4 * ip + 1] += coefficients1[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[4 * ip + 2] += coefficients2[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[4 * ip + 3] += coefficients3[0][r] * basisvalues1[r];
-    }
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   void evaluate_reference_basis_derivatives(double * reference_values,
                                             std::size_t order,
@@ -668,7 +587,6 @@ private:
         values[k] = physical_values[i + k];
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -696,637 +614,21 @@ private:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  void evaluate_basis_all(double * values,
-                          const double * x,
-                          const double * coordinate_dofs,
-                          int cell_orientation,
-                          const ufc::coordinate_mapping * cm=nullptr
-                          ) const final override
-  {
-    // Helper variable to hold value of a single dof.
-    double dof_values = 0.0;
-    // Loop dofs and call evaluate_basis
-    for (std::size_t r = 0; r < 4; ++r)
-    {
-        evaluate_basis(r, &dof_values, x, coordinate_dofs, cell_orientation);
-        values[r] = dof_values;
-    }
-  }
-
-  void evaluate_basis_derivatives(std::size_t i,
-                                  std::size_t n,
-                                  double * values,
-                                  const double * x,
-                                  const double * coordinate_dofs,
-                                  int cell_orientation,
-                                  const ufc::coordinate_mapping * cm=nullptr
-                                  ) const final override
-  {
-    std::size_t num_derivatives = std::pow(3, n);
-    std::fill_n(values, num_derivatives, 0.0);
-    // Call evaluate_basis_all if order of derivatives is equal to zero.
-    if (n == 0)
-    {
-        evaluate_basis(i, values, x, coordinate_dofs, cell_orientation);
-        return;
-    }
-    // If order of derivatives is greater than the maximum polynomial degree, return zeros.
-    if (n > 1)
-        return;
-    // Compute Jacobian
-    double J[9];
-    compute_jacobian_tetrahedron_3d(J, coordinate_dofs);
-    // Compute Inverse Jacobian and determinant
-    double K[9];
-    double detJ;
-    compute_jacobian_inverse_tetrahedron_3d(K, detJ, J);
-    // Compute constants
-    const double C0 = coordinate_dofs[9] + coordinate_dofs[6] + coordinate_dofs[3] - coordinate_dofs[0];
-    const double C1 = coordinate_dofs[10] + coordinate_dofs[7] + coordinate_dofs[4] - coordinate_dofs[1];
-    const double C2 = coordinate_dofs[11] + coordinate_dofs[8] + coordinate_dofs[5] - coordinate_dofs[2];
-    // Compute subdeterminants
-    const double d[9] = { J[4] * J[8] - J[5] * J[7], J[5] * J[6] - J[3] * J[8], J[3] * J[7] - J[4] * J[6], J[2] * J[7] - J[1] * J[8], J[0] * J[8] - J[2] * J[6], J[1] * J[6] - J[0] * J[7], J[1] * J[5] - J[2] * J[4], J[2] * J[3] - J[0] * J[5], J[0] * J[4] - J[1] * J[3] };
-    // Get coordinates and map to the reference (FIAT) element
-    double Y[3] = { (d[0] * (2.0 * x[0] - C0) + d[3] * (2.0 * x[1] - C1) + d[6] * (2.0 * x[2] - C2)) / detJ, (d[1] * (2.0 * x[0] - C0) + d[4] * (2.0 * x[1] - C1) + d[7] * (2.0 * x[2] - C2)) / detJ, (d[2] * (2.0 * x[0] - C0) + d[5] * (2.0 * x[1] - C1) + d[8] * (2.0 * x[2] - C2)) / detJ };
-    // Precomputed combinations
-    const std::size_t combinations[1][3][1] =
-        { { { 0 },
-            { 1 },
-            { 2 } } };
-    // Declare transformation matrix
-    double transform[3][3] =
-        { { 1.0, 1.0, 1.0 },
-          { 1.0, 1.0, 1.0 },
-          { 1.0, 1.0, 1.0 } };
-    // Construct transformation matrix
-    for (std::size_t row = 0; row < num_derivatives; ++row)
-        for (std::size_t col = 0; col < num_derivatives; ++col)
-            for (std::size_t k = 0; k < n; ++k)
-                transform[row][col] *= K[3 * combinations[n - 1][col][k] + combinations[n - 1][row][k]];
-    switch (i)
-    {
-    case 0:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.288675134594813, -0.18257418583505536, -0.10540925533894598, -0.07453559924999298 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 1:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.28867513459481287, 0.18257418583505536, -0.10540925533894596, -0.07453559924999296 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 2:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.2886751345948129, 0.0, 0.21081851067789195, -0.07453559924999299 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 3:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.2886751345948129, 0.0, 0.0, 0.22360679774997896 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    }
-  }
-
-  void evaluate_basis_derivatives_all(std::size_t n,
-                                      double * values,
-                                      const double * x,
-                                      const double * coordinate_dofs,
-                                      int cell_orientation,
-                                      const ufc::coordinate_mapping * cm=nullptr
-                                      ) const final override
-  {
-    // Call evaluate_basis_all if order of derivatives is equal to zero.
-    if (n == 0)
-    {
-        evaluate_basis_all(values, x, coordinate_dofs, cell_orientation);
-        return;
-    }
-    unsigned int num_derivatives = std::pow(3, n);
-    // Set values equal to zero.
-    std::fill_n(values, num_derivatives * 4, 0.0);
-    // If order of derivatives is greater than the maximum polynomial degree, return zeros.
-    if (n > 1)
-        return;
-    // Helper variable to hold values of a single dof.
-    double dof_values[3] = {};
-    // Loop dofs and call evaluate_basis_derivatives.
-    for (std::size_t r = 0; r < 4; ++r)
-    {
-        evaluate_basis_derivatives(r, n, dof_values, x, coordinate_dofs, cell_orientation);
-        for (std::size_t s = 0; s < num_derivatives; ++s)
-            values[num_derivatives * r + s] = dof_values[s];
-    }
-  }
-
-  double evaluate_dof(std::size_t i,
-                      const ufc::function& f,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::cell& c,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
-    // Declare variables for result of evaluation
-    double vals[1];
-    // Declare variable for physical coordinates
-    double y[3];
-    switch (i)
-    {
-    case 0:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 1:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 2:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 3:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    }
-    return 0.0;
-  }
-
-  void evaluate_dofs(double * values,
-                             const ufc::function& f,
-                             const double * coordinate_dofs,
-                             int cell_orientation,
-                             const ufc::cell& c,
-                             const ufc::coordinate_mapping * cm=nullptr
-                             ) const final override
-  {
-    // Declare variables for result of evaluation
-    double vals[1];
-    // Declare variable for physical coordinates
-    double y[3];
-    y[0] = coordinate_dofs[0];
-    y[1] = coordinate_dofs[1];
-    y[2] = coordinate_dofs[2];
-    f.evaluate(vals, y, c);
-    values[0] = vals[0];
-    y[0] = coordinate_dofs[3];
-    y[1] = coordinate_dofs[4];
-    y[2] = coordinate_dofs[5];
-    f.evaluate(vals, y, c);
-    values[1] = vals[0];
-    y[0] = coordinate_dofs[6];
-    y[1] = coordinate_dofs[7];
-    y[2] = coordinate_dofs[8];
-    f.evaluate(vals, y, c);
-    values[2] = vals[0];
-    y[0] = coordinate_dofs[9];
-    y[1] = coordinate_dofs[10];
-    y[2] = coordinate_dofs[11];
-    f.evaluate(vals, y, c);
-    values[3] = vals[0];
-  }
-
-  void interpolate_vertex_values(double * vertex_values,
-                                 const double * dof_values,
-                                 const double * coordinate_dofs,
-                                 int cell_orientation,
-                                 const ufc::coordinate_mapping * cm=nullptr
-                                 ) const final override
-  {
-    // Evaluate function and change variables
-    vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
-  }
-
-  void tabulate_dof_coordinates(double * dof_coordinates,
-                                const double * coordinate_dofs,
-                                const ufc::coordinate_mapping * cm=nullptr
-                                ) const final override
-  {
-    dof_coordinates[0] = coordinate_dofs[0];
-    dof_coordinates[1] = coordinate_dofs[1];
-    dof_coordinates[2] = coordinate_dofs[2];
-    dof_coordinates[3] = coordinate_dofs[3];
-    dof_coordinates[3 + 1] = coordinate_dofs[4];
-    dof_coordinates[3 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 2] = coordinate_dofs[6];
-    dof_coordinates[3 * 2 + 1] = coordinate_dofs[7];
-    dof_coordinates[3 * 2 + 2] = coordinate_dofs[8];
-    dof_coordinates[3 * 3] = coordinate_dofs[9];
-    dof_coordinates[3 * 3 + 1] = coordinate_dofs[10];
-    dof_coordinates[3 * 3 + 2] = coordinate_dofs[11];
-  }
-
-  void tabulate_reference_dof_coordinates(double * reference_dof_coordinates) const final override
-  {
-    static const double dof_X[12] = { 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 };
-    std::copy_n(dof_X, 12, reference_dof_coordinates);
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_sub_elements() const final override
   {
     return 0;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  ufc::finite_element * create_sub_element(std::size_t i) const final override
-  {
-    return nullptr;
-  }
-
-  ufc::finite_element * create() const final override
-  {
-    return new navierstokespressure3d_finite_element_0();
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DBilinearForm_dof_map_1: public ufc::dofmap
 {
 private:
@@ -1384,54 +686,17 @@ public:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-class navierstokespressure3d_finite_element_1: public ufc::finite_element
-{
-public:
-
-  navierstokespressure3d_finite_element_1() : ufc::finite_element()
-  {
-    // Do nothing
-  }
-
-  ~navierstokespressure3d_finite_element_1() override
-  {
-    // Do nothing
-  }
-
-  const char * signature() const final override
-  {
-    return "VectorElement(FiniteElement('Lagrange', tetrahedron, 1), dim=3)";
-  }
-
-  ufc::shape cell_shape() const final override
-  {
-    return ufc::shape::tetrahedron;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t topological_dimension() const final override
   {
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  std::size_t geometric_dimension() const final override
-  {
-    return 3;
-  }
-
-  std::size_t space_dimension() const final override
-  {
-    return 12;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t value_rank() const final override
   {
@@ -1446,23 +711,11 @@ public:
     return return_values[i];
   }
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DBilinearForm_dof_map_2: public ufc::dofmap
 {
 private:
 
   std::size_t __global_dimension;
-=======
-  std::size_t value_size() const final override
-  {
-    return 3;
-  }
-
-  std::size_t reference_value_rank() const final override
-  {
-    return 1;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t reference_value_dimension(std::size_t i) const final override
   {
@@ -1487,63 +740,8 @@ private:
     return "Lagrange";
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  void evaluate_reference_basis(double * reference_values,
-                                std::size_t num_points,
-                                const double * X) const final override
-  {
-    static const double coefficients0[1][4] = { { 0.288675134594813, -0.18257418583505536, -0.10540925533894598, -0.07453559924999298 } };
-    static const double coefficients1[1][4] = { { 0.28867513459481287, 0.18257418583505536, -0.10540925533894596, -0.07453559924999296 } };
-    static const double coefficients2[1][4] = { { 0.2886751345948129, 0.0, 0.21081851067789195, -0.07453559924999299 } };
-    static const double coefficients3[1][4] = { { 0.2886751345948129, 0.0, 0.0, 0.22360679774997896 } };
-    for (std::size_t k = 0; k < num_points * 12 * 3; ++k)
-        reference_values[k] = 0.0;
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-    {
-        // Map from UFC reference coordinate X to FIAT reference coordinate Y
-        const double Y[3] = { 2.0 * X[ip * 3] - 1.0, 2.0 * X[ip * 3 + 1] - 1.0, 2.0 * X[ip * 3 + 2] - 1.0 };
-        // Compute basisvalues for each relevant embedded degree
-        double basisvalues1[4] = {};
-        basisvalues1[0] = 1.0;
-        const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-        basisvalues1[1] = tmp1_1;
-        basisvalues1[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues1[0];
-        basisvalues1[3] = (2.0 * Y[2] + 1.0) * basisvalues1[0];
-        basisvalues1[0] *= std::sqrt(0.75);
-        basisvalues1[3] *= std::sqrt(1.25);
-        basisvalues1[2] *= std::sqrt(2.5);
-        basisvalues1[1] *= std::sqrt(7.5);
-        // Accumulate products of coefficients and basisvalues
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip] += coefficients0[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3] += coefficients1[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3 * 2] += coefficients2[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3 * 3] += coefficients3[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3 * 4 + 1] += coefficients0[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3 * 5 + 1] += coefficients1[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3 * 6 + 1] += coefficients2[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3 * 7 + 1] += coefficients3[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3 * 8 + 2] += coefficients0[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3 * 9 + 2] += coefficients1[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3 * 10 + 2] += coefficients2[0][r] * basisvalues1[r];
-        for (std::size_t r = 0; r < 4; ++r)
-            reference_values[12 * 3 * ip + 3 * 11 + 2] += coefficients3[0][r] * basisvalues1[r];
-    }
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   void evaluate_reference_basis_derivatives(double * reference_values,
                                             std::size_t order,
@@ -2097,7 +1295,6 @@ private:
         values[k] = physical_values[3 * i + k];
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -2125,1533 +1322,17 @@ private:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  void evaluate_basis_all(double * values,
-                          const double * x,
-                          const double * coordinate_dofs,
-                          int cell_orientation,
-                          const ufc::coordinate_mapping * cm=nullptr
-                          ) const final override
-  {
-    // Helper variable to hold values of a single dof.
-    double dof_values[3] = {};
-    // Loop dofs and call evaluate_basis
-    for (std::size_t r = 0; r < 12; ++r)
-    {
-        evaluate_basis(r, dof_values, x, coordinate_dofs, cell_orientation);
-        for (std::size_t s = 0; s < 3; ++s)
-            values[r * 3 + s] = dof_values[s];
-    }
-  }
-
-  void evaluate_basis_derivatives(std::size_t i,
-                                  std::size_t n,
-                                  double * values,
-                                  const double * x,
-                                  const double * coordinate_dofs,
-                                  int cell_orientation,
-                                  const ufc::coordinate_mapping * cm=nullptr
-                                  ) const final override
-  {
-    std::size_t num_derivatives = std::pow(3, n);
-    std::fill_n(values, 3 * num_derivatives, 0.0);
-    // Call evaluate_basis_all if order of derivatives is equal to zero.
-    if (n == 0)
-    {
-        evaluate_basis(i, values, x, coordinate_dofs, cell_orientation);
-        return;
-    }
-    // If order of derivatives is greater than the maximum polynomial degree, return zeros.
-    if (n > 1)
-        return;
-    // Compute Jacobian
-    double J[9];
-    compute_jacobian_tetrahedron_3d(J, coordinate_dofs);
-    // Compute Inverse Jacobian and determinant
-    double K[9];
-    double detJ;
-    compute_jacobian_inverse_tetrahedron_3d(K, detJ, J);
-    // Compute constants
-    const double C0 = coordinate_dofs[9] + coordinate_dofs[6] + coordinate_dofs[3] - coordinate_dofs[0];
-    const double C1 = coordinate_dofs[10] + coordinate_dofs[7] + coordinate_dofs[4] - coordinate_dofs[1];
-    const double C2 = coordinate_dofs[11] + coordinate_dofs[8] + coordinate_dofs[5] - coordinate_dofs[2];
-    // Compute subdeterminants
-    const double d[9] = { J[4] * J[8] - J[5] * J[7], J[5] * J[6] - J[3] * J[8], J[3] * J[7] - J[4] * J[6], J[2] * J[7] - J[1] * J[8], J[0] * J[8] - J[2] * J[6], J[1] * J[6] - J[0] * J[7], J[1] * J[5] - J[2] * J[4], J[2] * J[3] - J[0] * J[5], J[0] * J[4] - J[1] * J[3] };
-    // Get coordinates and map to the reference (FIAT) element
-    double Y[3] = { (d[0] * (2.0 * x[0] - C0) + d[3] * (2.0 * x[1] - C1) + d[6] * (2.0 * x[2] - C2)) / detJ, (d[1] * (2.0 * x[0] - C0) + d[4] * (2.0 * x[1] - C1) + d[7] * (2.0 * x[2] - C2)) / detJ, (d[2] * (2.0 * x[0] - C0) + d[5] * (2.0 * x[1] - C1) + d[8] * (2.0 * x[2] - C2)) / detJ };
-    // Precomputed combinations
-    const std::size_t combinations[1][3][1] =
-        { { { 0 },
-            { 1 },
-            { 2 } } };
-    // Declare transformation matrix
-    double transform[3][3] =
-        { { 1.0, 1.0, 1.0 },
-          { 1.0, 1.0, 1.0 },
-          { 1.0, 1.0, 1.0 } };
-    // Construct transformation matrix
-    for (std::size_t row = 0; row < num_derivatives; ++row)
-        for (std::size_t col = 0; col < num_derivatives; ++col)
-            for (std::size_t k = 0; k < n; ++k)
-                transform[row][col] *= K[3 * combinations[n - 1][col][k] + combinations[n - 1][row][k]];
-    switch (i)
-    {
-    case 0:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.288675134594813, -0.18257418583505536, -0.10540925533894598, -0.07453559924999298 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 1:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.28867513459481287, 0.18257418583505536, -0.10540925533894596, -0.07453559924999296 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 2:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.2886751345948129, 0.0, 0.21081851067789195, -0.07453559924999299 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 3:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.2886751345948129, 0.0, 0.0, 0.22360679774997896 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 4:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.288675134594813, -0.18257418583505536, -0.10540925533894598, -0.07453559924999298 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[num_derivatives + r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 5:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.28867513459481287, 0.18257418583505536, -0.10540925533894596, -0.07453559924999296 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[num_derivatives + r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 6:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.2886751345948129, 0.0, 0.21081851067789195, -0.07453559924999299 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[num_derivatives + r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 7:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.2886751345948129, 0.0, 0.0, 0.22360679774997896 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[num_derivatives + r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 8:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.288675134594813, -0.18257418583505536, -0.10540925533894598, -0.07453559924999298 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[2 * num_derivatives + r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 9:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.28867513459481287, 0.18257418583505536, -0.10540925533894596, -0.07453559924999296 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[2 * num_derivatives + r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 10:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.2886751345948129, 0.0, 0.21081851067789195, -0.07453559924999299 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[2 * num_derivatives + r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    case 11:
-        {
-            double basisvalues[4] = {};
-            basisvalues[0] = 1.0;
-            const double tmp1_1 = 0.5 * (2.0 + 2.0 * Y[0] + Y[1] + Y[2]);
-            basisvalues[1] = tmp1_1;
-            basisvalues[2] = 0.5 * (2.0 + 3.0 * Y[1] + Y[2]) * basisvalues[0];
-            basisvalues[3] = (2.0 * Y[2] + 1.0) * basisvalues[0];
-            basisvalues[0] *= std::sqrt(0.75);
-            basisvalues[3] *= std::sqrt(1.25);
-            basisvalues[2] *= std::sqrt(2.5);
-            basisvalues[1] *= std::sqrt(7.5);
-            // Table(s) of coefficients
-            static const double coefficients0[4] = { 0.2886751345948129, 0.0, 0.0, 0.22360679774997896 };
-            // Tables of derivatives of the polynomial base (transpose).
-            static const double dmats0[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 6.324555320336758, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats1[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 5.477225575051663, 0.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 0.0 } };
-            static const double dmats2[4][4] =
-                { { 0.0, 0.0, 0.0, 0.0 },
-                  { 3.162277660168379, 0.0, 0.0, 0.0 },
-                  { 1.8257418583505542, 0.0, 0.0, 0.0 },
-                  { 5.163977794943223, 0.0, 0.0, 0.0 } };
-            // Compute reference derivatives.
-            // Declare array of derivatives on FIAT element.
-            double derivatives[3] = {};
-            // Declare derivative matrix (of polynomial basis).
-            double dmats[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Declare (auxiliary) derivative matrix (of polynomial basis).
-            double dmats_old[4][4] =
-                { { 1.0, 0.0, 0.0, 0.0 },
-                  { 0.0, 1.0, 0.0, 0.0 },
-                  { 0.0, 0.0, 1.0, 0.0 },
-                  { 0.0, 0.0, 0.0, 1.0 } };
-            // Loop possible derivatives.
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-            {
-                // Reset dmats to identity
-                std::fill_n(&dmats[0][0], 16, 0.0);
-                for (std::size_t t = 0; t < 4; ++t)
-                    dmats[t][t] = 1.0;
-                // Looping derivative order to generate dmats.
-                for (std::size_t s = 0; s < n; ++s)
-                {
-                    std::copy_n(&dmats[0][0], 16, &dmats_old[0][0]);
-                    std::fill_n(&dmats[0][0], 16, 0.0);
-                    // Update dmats using an inner product.
-                    // _dmats_product(shape_dmats, comb[r][s], 0)
-                    if (combinations[n - 1][r][s] == 0)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats0[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 1)
-                    if (combinations[n - 1][r][s] == 1)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats1[t][tu];
-                    }
-                    // _dmats_product(shape_dmats, comb[r][s], 2)
-                    if (combinations[n - 1][r][s] == 2)
-                    {
-                        for (std::size_t t = 0; t < 4; ++t)
-                            for (std::size_t u = 0; u < 4; ++u)
-                                for (std::size_t tu = 0; tu < 4; ++tu)
-                                    dmats[t][u] += dmats_old[tu][u] * dmats2[t][tu];
-                    }
-                }
-                for (std::size_t s = 0; s < 4; ++s)
-                    for (std::size_t t = 0; t < 4; ++t)
-                        derivatives[r] += coefficients0[s] * dmats[s][t] * basisvalues[t];
-            }
-            // Transform derivatives back to physical element
-            for (std::size_t r = 0; r < num_derivatives; ++r)
-                for (std::size_t s = 0; s < num_derivatives; ++s)
-                    values[2 * num_derivatives + r] += transform[r][s] * derivatives[s];
-        }
-        break;
-    }
-  }
-
-  void evaluate_basis_derivatives_all(std::size_t n,
-                                      double * values,
-                                      const double * x,
-                                      const double * coordinate_dofs,
-                                      int cell_orientation,
-                                      const ufc::coordinate_mapping * cm=nullptr
-                                      ) const final override
-  {
-    // Call evaluate_basis_all if order of derivatives is equal to zero.
-    if (n == 0)
-    {
-        evaluate_basis_all(values, x, coordinate_dofs, cell_orientation);
-        return;
-    }
-    unsigned int num_derivatives = std::pow(3, n);
-    // Set values equal to zero.
-    std::fill_n(values, 3 * num_derivatives * 12, 0.0);
-    // If order of derivatives is greater than the maximum polynomial degree, return zeros.
-    if (n > 1)
-        return;
-    // Helper variable to hold values of a single dof.
-    double dof_values[9] = {};
-    // Loop dofs and call evaluate_basis_derivatives.
-    for (std::size_t r = 0; r < 12; ++r)
-    {
-        evaluate_basis_derivatives(r, n, dof_values, x, coordinate_dofs, cell_orientation);
-        for (std::size_t s = 0; s < 3 * num_derivatives; ++s)
-            values[3 * num_derivatives * r + s] = dof_values[s];
-    }
-  }
-
-  double evaluate_dof(std::size_t i,
-                      const ufc::function& f,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::cell& c,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
-    // Declare variables for result of evaluation
-    double vals[3];
-    // Declare variable for physical coordinates
-    double y[3];
-    switch (i)
-    {
-    case 0:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 1:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 2:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 3:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 4:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 5:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 6:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 7:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 8:
-        {
-            y[0] = coordinate_dofs[0];
-            y[1] = coordinate_dofs[1];
-            y[2] = coordinate_dofs[2];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 9:
-        {
-            y[0] = coordinate_dofs[3];
-            y[1] = coordinate_dofs[4];
-            y[2] = coordinate_dofs[5];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 10:
-        {
-            y[0] = coordinate_dofs[6];
-            y[1] = coordinate_dofs[7];
-            y[2] = coordinate_dofs[8];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    case 11:
-        {
-            y[0] = coordinate_dofs[9];
-            y[1] = coordinate_dofs[10];
-            y[2] = coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    }
-    return 0.0;
-  }
-
-  void evaluate_dofs(double * values,
-                             const ufc::function& f,
-                             const double * coordinate_dofs,
-                             int cell_orientation,
-                             const ufc::cell& c,
-                             const ufc::coordinate_mapping * cm=nullptr
-                             ) const final override
-  {
-    // Declare variables for result of evaluation
-    double vals[3];
-    // Declare variable for physical coordinates
-    double y[3];
-    y[0] = coordinate_dofs[0];
-    y[1] = coordinate_dofs[1];
-    y[2] = coordinate_dofs[2];
-    f.evaluate(vals, y, c);
-    values[0] = vals[0];
-    y[0] = coordinate_dofs[3];
-    y[1] = coordinate_dofs[4];
-    y[2] = coordinate_dofs[5];
-    f.evaluate(vals, y, c);
-    values[1] = vals[0];
-    y[0] = coordinate_dofs[6];
-    y[1] = coordinate_dofs[7];
-    y[2] = coordinate_dofs[8];
-    f.evaluate(vals, y, c);
-    values[2] = vals[0];
-    y[0] = coordinate_dofs[9];
-    y[1] = coordinate_dofs[10];
-    y[2] = coordinate_dofs[11];
-    f.evaluate(vals, y, c);
-    values[3] = vals[0];
-    y[0] = coordinate_dofs[0];
-    y[1] = coordinate_dofs[1];
-    y[2] = coordinate_dofs[2];
-    f.evaluate(vals, y, c);
-    values[4] = vals[1];
-    y[0] = coordinate_dofs[3];
-    y[1] = coordinate_dofs[4];
-    y[2] = coordinate_dofs[5];
-    f.evaluate(vals, y, c);
-    values[5] = vals[1];
-    y[0] = coordinate_dofs[6];
-    y[1] = coordinate_dofs[7];
-    y[2] = coordinate_dofs[8];
-    f.evaluate(vals, y, c);
-    values[6] = vals[1];
-    y[0] = coordinate_dofs[9];
-    y[1] = coordinate_dofs[10];
-    y[2] = coordinate_dofs[11];
-    f.evaluate(vals, y, c);
-    values[7] = vals[1];
-    y[0] = coordinate_dofs[0];
-    y[1] = coordinate_dofs[1];
-    y[2] = coordinate_dofs[2];
-    f.evaluate(vals, y, c);
-    values[8] = vals[2];
-    y[0] = coordinate_dofs[3];
-    y[1] = coordinate_dofs[4];
-    y[2] = coordinate_dofs[5];
-    f.evaluate(vals, y, c);
-    values[9] = vals[2];
-    y[0] = coordinate_dofs[6];
-    y[1] = coordinate_dofs[7];
-    y[2] = coordinate_dofs[8];
-    f.evaluate(vals, y, c);
-    values[10] = vals[2];
-    y[0] = coordinate_dofs[9];
-    y[1] = coordinate_dofs[10];
-    y[2] = coordinate_dofs[11];
-    f.evaluate(vals, y, c);
-    values[11] = vals[2];
-  }
-
-  void interpolate_vertex_values(double * vertex_values,
-                                 const double * dof_values,
-                                 const double * coordinate_dofs,
-                                 int cell_orientation,
-                                 const ufc::coordinate_mapping * cm=nullptr
-                                 ) const final override
-  {
-    // Evaluate function and change variables
-    vertex_values[0] = dof_values[0];
-    vertex_values[3] = dof_values[1];
-    vertex_values[6] = dof_values[2];
-    vertex_values[9] = dof_values[3];
-    // Evaluate function and change variables
-    vertex_values[1] = dof_values[4];
-    vertex_values[4] = dof_values[5];
-    vertex_values[7] = dof_values[6];
-    vertex_values[10] = dof_values[7];
-    // Evaluate function and change variables
-    vertex_values[2] = dof_values[8];
-    vertex_values[5] = dof_values[9];
-    vertex_values[8] = dof_values[10];
-    vertex_values[11] = dof_values[11];
-  }
-
-  void tabulate_dof_coordinates(double * dof_coordinates,
-                                const double * coordinate_dofs,
-                                const ufc::coordinate_mapping * cm=nullptr
-                                ) const final override
-  {
-    dof_coordinates[0] = coordinate_dofs[0];
-    dof_coordinates[1] = coordinate_dofs[1];
-    dof_coordinates[2] = coordinate_dofs[2];
-    dof_coordinates[3] = coordinate_dofs[3];
-    dof_coordinates[3 + 1] = coordinate_dofs[4];
-    dof_coordinates[3 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 2] = coordinate_dofs[6];
-    dof_coordinates[3 * 2 + 1] = coordinate_dofs[7];
-    dof_coordinates[3 * 2 + 2] = coordinate_dofs[8];
-    dof_coordinates[3 * 3] = coordinate_dofs[9];
-    dof_coordinates[3 * 3 + 1] = coordinate_dofs[10];
-    dof_coordinates[3 * 3 + 2] = coordinate_dofs[11];
-    dof_coordinates[3 * 4] = coordinate_dofs[0];
-    dof_coordinates[3 * 4 + 1] = coordinate_dofs[1];
-    dof_coordinates[3 * 4 + 2] = coordinate_dofs[2];
-    dof_coordinates[3 * 5] = coordinate_dofs[3];
-    dof_coordinates[3 * 5 + 1] = coordinate_dofs[4];
-    dof_coordinates[3 * 5 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 6] = coordinate_dofs[6];
-    dof_coordinates[3 * 6 + 1] = coordinate_dofs[7];
-    dof_coordinates[3 * 6 + 2] = coordinate_dofs[8];
-    dof_coordinates[3 * 7] = coordinate_dofs[9];
-    dof_coordinates[3 * 7 + 1] = coordinate_dofs[10];
-    dof_coordinates[3 * 7 + 2] = coordinate_dofs[11];
-    dof_coordinates[3 * 8] = coordinate_dofs[0];
-    dof_coordinates[3 * 8 + 1] = coordinate_dofs[1];
-    dof_coordinates[3 * 8 + 2] = coordinate_dofs[2];
-    dof_coordinates[3 * 9] = coordinate_dofs[3];
-    dof_coordinates[3 * 9 + 1] = coordinate_dofs[4];
-    dof_coordinates[3 * 9 + 2] = coordinate_dofs[5];
-    dof_coordinates[3 * 10] = coordinate_dofs[6];
-    dof_coordinates[3 * 10 + 1] = coordinate_dofs[7];
-    dof_coordinates[3 * 10 + 2] = coordinate_dofs[8];
-    dof_coordinates[3 * 11] = coordinate_dofs[9];
-    dof_coordinates[3 * 11 + 1] = coordinate_dofs[10];
-    dof_coordinates[3 * 11 + 2] = coordinate_dofs[11];
-  }
-
-  void tabulate_reference_dof_coordinates(double * reference_dof_coordinates) const final override
-  {
-    static const double dof_X[36] = { 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 };
-    std::copy_n(dof_X, 36, reference_dof_coordinates);
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_sub_elements() const final override
   {
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  ufc::finite_element * create_sub_element(std::size_t i) const final override
-  {
-    switch (i)
-    {
-    case 0:
-        return new navierstokespressure3d_finite_element_0();
-    case 1:
-        return new navierstokespressure3d_finite_element_0();
-    case 2:
-        return new navierstokespressure3d_finite_element_0();
-    default:
-        return nullptr;
-    }
-  }
-
-  ufc::finite_element * create() const final override
-  {
-    return new navierstokespressure3d_finite_element_1();
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
@@ -3660,7 +1341,6 @@ class navierstokespressure3d_finite_element_2: public ufc::finite_element
 {
 public:
 
-<<<<<<< HEAD
   /// Constructor
   UFC_NavierStokesPressure3DBilinearForm();
 
@@ -3703,19 +1383,12 @@ public:
 };
 
 /// This class defines the interface for a finite element.
-=======
-  navierstokespressure3d_finite_element_2() : ufc::finite_element()
-  {
-    // Do nothing
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ~navierstokespressure3d_finite_element_2() override
   {
     // Do nothing
   }
 
-<<<<<<< HEAD
   /// Constructor
   UFC_NavierStokesPressure3DLinearForm_finite_element_0();
 
@@ -3770,35 +1443,17 @@ public:
   virtual void evaluate_dofs(double* values,
                              const ufc::function& f,
                              const ufc::cell& c) const;
-=======
-  const char * signature() const final override
-  {
-    return "FiniteElement('Discontinuous Lagrange', tetrahedron, 0)";
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ufc::shape cell_shape() const final override
   {
     return ufc::shape::tetrahedron;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub elements (for a mixed element)
   virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(std::size_t i) const;
-=======
-  std::size_t topological_dimension() const final override
-  {
-    return 3;
-  }
-
-  std::size_t geometric_dimension() const final override
-  {
-    return 3;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t space_dimension() const final override
   {
@@ -3815,7 +1470,6 @@ public:
     return 1;
   }
 
-<<<<<<< HEAD
   /// Constructor
   UFC_NavierStokesPressure3DLinearForm_finite_element_1_0();
 
@@ -3870,35 +1524,17 @@ public:
   virtual void evaluate_dofs(double* values,
                              const ufc::function& f,
                              const ufc::cell& c) const;
-=======
-  std::size_t value_size() const final override
-  {
-    return 1;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t reference_value_rank() const final override
   {
     return 0;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub elements (for a mixed element)
   virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(std::size_t i) const;
-=======
-  std::size_t reference_value_dimension(std::size_t i) const final override
-  {
-    return 1;
-  }
-
-  std::size_t reference_value_size() const final override
-  {
-    return 1;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t degree() const final override
   {
@@ -3927,7 +1563,6 @@ public:
     }
   }
 
-<<<<<<< HEAD
   /// Constructor
   UFC_NavierStokesPressure3DLinearForm_finite_element_1_1();
 
@@ -3982,23 +1617,6 @@ public:
   virtual void evaluate_dofs(double* values,
                              const ufc::function& f,
                              const ufc::cell& c) const;
-=======
-  void evaluate_reference_basis_derivatives(double * reference_values,
-                                            std::size_t order,
-                                            std::size_t num_points,
-                                            const double * X) const final override
-  {
-    if (order == 0)
-    {
-        evaluate_reference_basis(reference_values, num_points, X);
-        return;
-    }
-    const std::size_t num_derivatives = std::pow(3, order);
-    std::fill_n(reference_values, num_points * num_derivatives, 0.0);
-    if (order > 0)
-        return;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   void transform_reference_basis_derivatives(double * values,
                                              std::size_t order,
@@ -4036,55 +1654,11 @@ public:
     }
   }
 
-<<<<<<< HEAD
   /// Return the number of sub elements (for a mixed element)
   virtual std::size_t num_sub_elements() const;
 
   /// Create a new finite element for sub element i (for a mixed element)
   virtual ufc::finite_element* create_sub_element(std::size_t i) const;
-=======
-  void evaluate_basis(std::size_t i,
-                      double * values,
-                      const double * x,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
-    double X[3] = {};
-    double J[9];
-    double detJ;
-    double K[9];
-    if (cm)
-    {
-        cm->compute_reference_geometry(X, J, &detJ, K, 1, x, coordinate_dofs, cell_orientation);
-    }
-    else
-    {
-        compute_jacobian_tetrahedron_3d(J, coordinate_dofs);
-        compute_jacobian_inverse_tetrahedron_3d(K, detJ, J);
-    }
-    // Evaluate basis on reference element
-    double ref_values[1];
-    evaluate_reference_basis(ref_values, 1, X);
-    // Push forward
-    double physical_values[1];
-    transform_reference_basis_derivatives(physical_values, 0, 1, ref_values, X, J, &detJ, K, cell_orientation);
-    for (std::size_t k = 0; k < 1; ++k)
-        values[k] = physical_values[i + k];
-  }
-
-  void evaluate_basis_all(double * values,
-                          const double * x,
-                          const double * coordinate_dofs,
-                          int cell_orientation,
-                          const ufc::coordinate_mapping * cm=nullptr
-                          ) const final override
-  {
-    // Element is constant, calling evaluate_basis.
-    evaluate_basis(0, values, x, coordinate_dofs, cell_orientation);
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   void evaluate_basis_derivatives(std::size_t i,
                                   std::size_t n,
@@ -4144,7 +1718,6 @@ public:
     return 0.0;
   }
 
-<<<<<<< HEAD
   /// Constructor
   UFC_NavierStokesPressure3DLinearForm_finite_element_1_2();
 
@@ -4197,9 +1770,6 @@ public:
 
   /// Evaluate linear functionals for all dofs on the function f
   virtual void evaluate_dofs(double* values,
-=======
-  void evaluate_dofs(double * values,
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
                              const ufc::function& f,
                              const double * coordinate_dofs,
                              int cell_orientation,
@@ -4232,7 +1802,6 @@ public:
     vertex_values[3] = dof_values[0];
   }
 
-<<<<<<< HEAD
   /// Return the number of sub elements (for a mixed element)
   virtual std::size_t num_sub_elements() const;
 
@@ -5813,23 +3382,6 @@ public:
 
   /// Initialize dof map for mesh (return true iff init_cell() is needed)
   virtual bool init_mesh(const ufc::mesh& m);
-=======
-  void tabulate_dof_coordinates(double * dof_coordinates,
-                                const double * coordinate_dofs,
-                                const ufc::coordinate_mapping * cm=nullptr
-                                ) const final override
-  {
-    dof_coordinates[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-  }
-
-  void tabulate_reference_dof_coordinates(double * reference_dof_coordinates) const final override
-  {
-    static const double dof_X[3] = { 0.25, 0.25, 0.25 };
-    std::copy_n(dof_X, 3, reference_dof_coordinates);
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_sub_elements() const final override
   {
@@ -5841,7 +3393,6 @@ public:
     return nullptr;
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -5869,62 +3420,17 @@ public:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  ufc::finite_element * create() const final override
-  {
-    return new navierstokespressure3d_finite_element_2();
-  }
-
-};
-
-
-class navierstokespressure3d_finite_element_3: public ufc::finite_element
-{
-public:
-
-  navierstokespressure3d_finite_element_3() : ufc::finite_element()
-  {
-    // Do nothing
-  }
-
-  ~navierstokespressure3d_finite_element_3() override
-  {
-    // Do nothing
-  }
-
-  const char * signature() const final override
-  {
-    return "VectorElement(FiniteElement('Discontinuous Lagrange', tetrahedron, 0), dim=3)";
-  }
-
-  ufc::shape cell_shape() const final override
-  {
-    return ufc::shape::tetrahedron;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t topological_dimension() const final override
   {
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  std::size_t geometric_dimension() const final override
-  {
-    return 3;
-  }
-
-  std::size_t space_dimension() const final override
-  {
-    return 3;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t value_rank() const final override
   {
@@ -5939,23 +3445,11 @@ public:
     return return_values[i];
   }
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DLinearForm_dof_map_2: public ufc::dofmap
 {
 private:
 
   std::size_t __global_dimension;
-=======
-  std::size_t value_size() const final override
-  {
-    return 3;
-  }
-
-  std::size_t reference_value_rank() const final override
-  {
-    return 1;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t reference_value_dimension(std::size_t i) const final override
   {
@@ -5980,29 +3474,8 @@ private:
     return "Discontinuous Lagrange";
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  void evaluate_reference_basis(double * reference_values,
-                                std::size_t num_points,
-                                const double * X) const final override
-  {
-    static const double coefficients0[1][1] = { { 1.0 } };
-    for (std::size_t k = 0; k < num_points * 3 * 3; ++k)
-        reference_values[k] = 0.0;
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-    {
-        // Compute basisvalues for each relevant embedded degree
-        double basisvalues0[1] = {};
-        basisvalues0[0] = 1.0;
-        // Accumulate products of coefficients and basisvalues
-        reference_values[3 * 3 * ip] += coefficients0[0][0] * basisvalues0[0];
-        reference_values[3 * 3 * ip + 3 + 1] += coefficients0[0][0] * basisvalues0[0];
-        reference_values[3 * 3 * ip + 3 * 2 + 2] += coefficients0[0][0] * basisvalues0[0];
-    }
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   void evaluate_reference_basis_derivatives(double * reference_values,
                                             std::size_t order,
@@ -6087,7 +3560,6 @@ private:
         values[k] = physical_values[3 * i + k];
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -6115,248 +3587,26 @@ private:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  void evaluate_basis_all(double * values,
-                          const double * x,
-                          const double * coordinate_dofs,
-                          int cell_orientation,
-                          const ufc::coordinate_mapping * cm=nullptr
-                          ) const final override
-  {
-    // Helper variable to hold values of a single dof.
-    double dof_values[3] = {};
-    // Loop dofs and call evaluate_basis
-    for (std::size_t r = 0; r < 3; ++r)
-    {
-        evaluate_basis(r, dof_values, x, coordinate_dofs, cell_orientation);
-        for (std::size_t s = 0; s < 3; ++s)
-            values[r * 3 + s] = dof_values[s];
-    }
-  }
-
-  void evaluate_basis_derivatives(std::size_t i,
-                                  std::size_t n,
-                                  double * values,
-                                  const double * x,
-                                  const double * coordinate_dofs,
-                                  int cell_orientation,
-                                  const ufc::coordinate_mapping * cm=nullptr
-                                  ) const final override
-  {
-    std::size_t num_derivatives = std::pow(3, n);
-    std::fill_n(values, 3 * num_derivatives, 0.0);
-    // Call evaluate_basis_all if order of derivatives is equal to zero.
-    if (n == 0)
-    {
-        evaluate_basis(i, values, x, coordinate_dofs, cell_orientation);
-        return;
-    }
-  }
-
-  void evaluate_basis_derivatives_all(std::size_t n,
-                                      double * values,
-                                      const double * x,
-                                      const double * coordinate_dofs,
-                                      int cell_orientation,
-                                      const ufc::coordinate_mapping * cm=nullptr
-                                      ) const final override
-  {
-    // Call evaluate_basis_all if order of derivatives is equal to zero.
-    if (n == 0)
-    {
-        evaluate_basis_all(values, x, coordinate_dofs, cell_orientation);
-        return;
-    }
-    unsigned int num_derivatives = std::pow(3, n);
-    // Set values equal to zero.
-    std::fill_n(values, 3 * num_derivatives * 3, 0.0);
-    // If order of derivatives is greater than the maximum polynomial degree, return zeros.
-    if (n > 0)
-        return;
-    // Helper variable to hold values of a single dof.
-    double dof_values[3] = {};
-    // Loop dofs and call evaluate_basis_derivatives.
-    for (std::size_t r = 0; r < 3; ++r)
-    {
-        evaluate_basis_derivatives(r, n, dof_values, x, coordinate_dofs, cell_orientation);
-        for (std::size_t s = 0; s < 3 * num_derivatives; ++s)
-            values[3 * num_derivatives * r + s] = dof_values[s];
-    }
-  }
-
-  double evaluate_dof(std::size_t i,
-                      const ufc::function& f,
-                      const double * coordinate_dofs,
-                      int cell_orientation,
-                      const ufc::cell& c,
-                      const ufc::coordinate_mapping * cm=nullptr
-                      ) const final override
-  {
-    // Declare variables for result of evaluation
-    double vals[3];
-    // Declare variable for physical coordinates
-    double y[3];
-    switch (i)
-    {
-    case 0:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[0];
-        }
-        break;
-    case 1:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[1];
-        }
-        break;
-    case 2:
-        {
-            y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-            y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-            y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-            f.evaluate(vals, y, c);
-            return vals[2];
-        }
-        break;
-    }
-    return 0.0;
-  }
-
-  void evaluate_dofs(double * values,
-                             const ufc::function& f,
-                             const double * coordinate_dofs,
-                             int cell_orientation,
-                             const ufc::cell& c,
-                             const ufc::coordinate_mapping * cm=nullptr
-                             ) const final override
-  {
-    // Declare variables for result of evaluation
-    double vals[3];
-    // Declare variable for physical coordinates
-    double y[3];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-    f.evaluate(vals, y, c);
-    values[0] = vals[0];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-    f.evaluate(vals, y, c);
-    values[1] = vals[1];
-    y[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    y[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    y[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-    f.evaluate(vals, y, c);
-    values[2] = vals[2];
-  }
-
-  void interpolate_vertex_values(double * vertex_values,
-                                 const double * dof_values,
-                                 const double * coordinate_dofs,
-                                 int cell_orientation,
-                                 const ufc::coordinate_mapping * cm=nullptr
-                                 ) const final override
-  {
-    // Evaluate function and change variables
-    vertex_values[0] = dof_values[0];
-    vertex_values[3] = dof_values[0];
-    vertex_values[6] = dof_values[0];
-    vertex_values[9] = dof_values[0];
-    // Evaluate function and change variables
-    vertex_values[1] = dof_values[1];
-    vertex_values[4] = dof_values[1];
-    vertex_values[7] = dof_values[1];
-    vertex_values[10] = dof_values[1];
-    // Evaluate function and change variables
-    vertex_values[2] = dof_values[2];
-    vertex_values[5] = dof_values[2];
-    vertex_values[8] = dof_values[2];
-    vertex_values[11] = dof_values[2];
-  }
-
-  void tabulate_dof_coordinates(double * dof_coordinates,
-                                const double * coordinate_dofs,
-                                const ufc::coordinate_mapping * cm=nullptr
-                                ) const final override
-  {
-    dof_coordinates[0] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-    dof_coordinates[3] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[3 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[3 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-    dof_coordinates[3 * 2] = 0.25 * coordinate_dofs[0] + 0.25 * coordinate_dofs[3] + 0.25 * coordinate_dofs[6] + 0.25 * coordinate_dofs[9];
-    dof_coordinates[3 * 2 + 1] = 0.25 * coordinate_dofs[1] + 0.25 * coordinate_dofs[4] + 0.25 * coordinate_dofs[7] + 0.25 * coordinate_dofs[10];
-    dof_coordinates[3 * 2 + 2] = 0.25 * coordinate_dofs[2] + 0.25 * coordinate_dofs[5] + 0.25 * coordinate_dofs[8] + 0.25 * coordinate_dofs[11];
-  }
-
-  void tabulate_reference_dof_coordinates(double * reference_dof_coordinates) const final override
-  {
-    static const double dof_X[9] = { 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25 };
-    std::copy_n(dof_X, 9, reference_dof_coordinates);
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_sub_elements() const final override
   {
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  ufc::finite_element * create_sub_element(std::size_t i) const final override
-  {
-    switch (i)
-    {
-    case 0:
-        return new navierstokespressure3d_finite_element_2();
-    case 1:
-        return new navierstokespressure3d_finite_element_2();
-    case 2:
-        return new navierstokespressure3d_finite_element_2();
-    default:
-        return nullptr;
-    }
-  }
-
-  ufc::finite_element * create() const final override
-  {
-    return new navierstokespressure3d_finite_element_3();
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DLinearForm_dof_map_3: public ufc::dofmap
-=======
-class navierstokespressure3d_dofmap_0: public ufc::dofmap
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 {
 public:
 
-<<<<<<< HEAD
   std::size_t __global_dimension;
-=======
-  navierstokespressure3d_dofmap_0() : ufc::dofmap()
-  {
-    // Do nothing
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ~navierstokespressure3d_dofmap_0() override
   {
@@ -6381,16 +3631,8 @@ public:
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  std::size_t global_dimension(const std::vector<std::size_t>&
-                               num_global_entities) const final override
-  {
-    return num_global_entities[0];
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_global_support_dofs() const final override
   {
@@ -6407,7 +3649,6 @@ public:
     return 4;
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -6435,225 +3676,26 @@ public:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  std::size_t num_facet_dofs() const final override
-  {
-    return 3;
-  }
-
-  std::size_t num_entity_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 1, 0, 0, 0 };
-    if (d >= 4)
-        return 0;
-    return return_values[d];
-  }
-
-  std::size_t num_entity_closure_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 1, 2, 3, 4 };
-    if (d >= 4)
-        return 0;
-    return return_values[d];
-  }
-
-  void tabulate_dofs(std::size_t * dofs,
-                     const std::vector<std::size_t>& num_global_entities,
-                     const std::vector<std::vector<std::size_t>>& entity_indices) const final override
-  {
-    dofs[0] = entity_indices[0][0];
-    dofs[1] = entity_indices[0][1];
-    dofs[2] = entity_indices[0][2];
-    dofs[3] = entity_indices[0][3];
-  }
-
-  void tabulate_facet_dofs(std::size_t * dofs,
-                           std::size_t facet) const final override
-  {
-    switch (facet)
-    {
-    case 0:
-        dofs[0] = 1;
-        dofs[1] = 2;
-        dofs[2] = 3;
-        break;
-    case 1:
-        dofs[0] = 0;
-        dofs[1] = 2;
-        dofs[2] = 3;
-        break;
-    case 2:
-        dofs[0] = 0;
-        dofs[1] = 1;
-        dofs[2] = 3;
-        break;
-    case 3:
-        dofs[0] = 0;
-        dofs[1] = 1;
-        dofs[2] = 2;
-        break;
-    }
-  }
-
-  void tabulate_entity_dofs(std::size_t * dofs,
-                            std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            break;
-        case 1:
-            dofs[0] = 1;
-            break;
-        case 2:
-            dofs[0] = 2;
-            break;
-        case 3:
-            dofs[0] = 3;
-            break;
-        }
-        break;
-    }
-  }
-
-  void tabulate_entity_closure_dofs(std::size_t * dofs,
-                                    std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            break;
-        case 1:
-            dofs[0] = 1;
-            break;
-        case 2:
-            dofs[0] = 2;
-            break;
-        case 3:
-            dofs[0] = 3;
-            break;
-        }
-        break;
-    case 1:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 2;
-            dofs[1] = 3;
-            break;
-        case 1:
-            dofs[0] = 1;
-            dofs[1] = 3;
-            break;
-        case 2:
-            dofs[0] = 1;
-            dofs[1] = 2;
-            break;
-        case 3:
-            dofs[0] = 0;
-            dofs[1] = 3;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 2;
-            break;
-        case 5:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 1;
-            dofs[1] = 2;
-            dofs[2] = 3;
-            break;
-        case 1:
-            dofs[0] = 0;
-            dofs[1] = 2;
-            dofs[2] = 3;
-            break;
-        case 2:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 3;
-            break;
-        case 3:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            break;
-        }
-        break;
-    case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            break;
-        }
-        break;
-    }
-  }
-
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_sub_dofmaps() const final override
   {
     return 0;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  ufc::dofmap * create_sub_dofmap(std::size_t i) const final override
-  {
-    return nullptr;
-  }
-
-  ufc::dofmap * create() const final override
-  {
-    return new navierstokespressure3d_dofmap_0();
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DLinearForm_dof_map_4_0: public ufc::dofmap
-=======
-class navierstokespressure3d_dofmap_1: public ufc::dofmap
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 {
 public:
 
-<<<<<<< HEAD
   std::size_t __global_dimension;
-=======
-  navierstokespressure3d_dofmap_1() : ufc::dofmap()
-  {
-    // Do nothing
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ~navierstokespressure3d_dofmap_1() override
   {
@@ -6678,16 +3720,8 @@ public:
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  std::size_t global_dimension(const std::vector<std::size_t>&
-                               num_global_entities) const final override
-  {
-    return 3 * num_global_entities[0];
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_global_support_dofs() const final override
   {
@@ -6704,7 +3738,6 @@ public:
     return 12;
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -6732,343 +3765,26 @@ public:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  std::size_t num_facet_dofs() const final override
-  {
-    return 9;
-  }
-
-  std::size_t num_entity_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 3, 0, 0, 0 };
-    if (d >= 4)
-        return 0;
-    return return_values[d];
-  }
-
-  std::size_t num_entity_closure_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 3, 6, 9, 12 };
-    if (d >= 4)
-        return 0;
-    return return_values[d];
-  }
-
-  void tabulate_dofs(std::size_t * dofs,
-                     const std::vector<std::size_t>& num_global_entities,
-                     const std::vector<std::vector<std::size_t>>& entity_indices) const final override
-  {
-    std::size_t offset = 0;
-    dofs[0] = offset + entity_indices[0][0];
-    dofs[1] = offset + entity_indices[0][1];
-    dofs[2] = offset + entity_indices[0][2];
-    dofs[3] = offset + entity_indices[0][3];
-    offset += num_global_entities[0];
-    dofs[4] = offset + entity_indices[0][0];
-    dofs[5] = offset + entity_indices[0][1];
-    dofs[6] = offset + entity_indices[0][2];
-    dofs[7] = offset + entity_indices[0][3];
-    offset += num_global_entities[0];
-    dofs[8] = offset + entity_indices[0][0];
-    dofs[9] = offset + entity_indices[0][1];
-    dofs[10] = offset + entity_indices[0][2];
-    dofs[11] = offset + entity_indices[0][3];
-    offset += num_global_entities[0];
-  }
-
-  void tabulate_facet_dofs(std::size_t * dofs,
-                           std::size_t facet) const final override
-  {
-    switch (facet)
-    {
-    case 0:
-        dofs[0] = 1;
-        dofs[1] = 2;
-        dofs[2] = 3;
-        dofs[3] = 5;
-        dofs[4] = 6;
-        dofs[5] = 7;
-        dofs[6] = 9;
-        dofs[7] = 10;
-        dofs[8] = 11;
-        break;
-    case 1:
-        dofs[0] = 0;
-        dofs[1] = 2;
-        dofs[2] = 3;
-        dofs[3] = 4;
-        dofs[4] = 6;
-        dofs[5] = 7;
-        dofs[6] = 8;
-        dofs[7] = 10;
-        dofs[8] = 11;
-        break;
-    case 2:
-        dofs[0] = 0;
-        dofs[1] = 1;
-        dofs[2] = 3;
-        dofs[3] = 4;
-        dofs[4] = 5;
-        dofs[5] = 7;
-        dofs[6] = 8;
-        dofs[7] = 9;
-        dofs[8] = 11;
-        break;
-    case 3:
-        dofs[0] = 0;
-        dofs[1] = 1;
-        dofs[2] = 2;
-        dofs[3] = 4;
-        dofs[4] = 5;
-        dofs[5] = 6;
-        dofs[6] = 8;
-        dofs[7] = 9;
-        dofs[8] = 10;
-        break;
-    }
-  }
-
-  void tabulate_entity_dofs(std::size_t * dofs,
-                            std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 4;
-            dofs[2] = 8;
-            break;
-        case 1:
-            dofs[0] = 1;
-            dofs[1] = 5;
-            dofs[2] = 9;
-            break;
-        case 2:
-            dofs[0] = 2;
-            dofs[1] = 6;
-            dofs[2] = 10;
-            break;
-        case 3:
-            dofs[0] = 3;
-            dofs[1] = 7;
-            dofs[2] = 11;
-            break;
-        }
-        break;
-    }
-  }
-
-  void tabulate_entity_closure_dofs(std::size_t * dofs,
-                                    std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 4;
-            dofs[2] = 8;
-            break;
-        case 1:
-            dofs[0] = 1;
-            dofs[1] = 5;
-            dofs[2] = 9;
-            break;
-        case 2:
-            dofs[0] = 2;
-            dofs[1] = 6;
-            dofs[2] = 10;
-            break;
-        case 3:
-            dofs[0] = 3;
-            dofs[1] = 7;
-            dofs[2] = 11;
-            break;
-        }
-        break;
-    case 1:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 2;
-            dofs[1] = 3;
-            dofs[2] = 6;
-            dofs[3] = 7;
-            dofs[4] = 10;
-            dofs[5] = 11;
-            break;
-        case 1:
-            dofs[0] = 1;
-            dofs[1] = 3;
-            dofs[2] = 5;
-            dofs[3] = 7;
-            dofs[4] = 9;
-            dofs[5] = 11;
-            break;
-        case 2:
-            dofs[0] = 1;
-            dofs[1] = 2;
-            dofs[2] = 5;
-            dofs[3] = 6;
-            dofs[4] = 9;
-            dofs[5] = 10;
-            break;
-        case 3:
-            dofs[0] = 0;
-            dofs[1] = 3;
-            dofs[2] = 4;
-            dofs[3] = 7;
-            dofs[4] = 8;
-            dofs[5] = 11;
-            break;
-        case 4:
-            dofs[0] = 0;
-            dofs[1] = 2;
-            dofs[2] = 4;
-            dofs[3] = 6;
-            dofs[4] = 8;
-            dofs[5] = 10;
-            break;
-        case 5:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 4;
-            dofs[3] = 5;
-            dofs[4] = 8;
-            dofs[5] = 9;
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 1;
-            dofs[1] = 2;
-            dofs[2] = 3;
-            dofs[3] = 5;
-            dofs[4] = 6;
-            dofs[5] = 7;
-            dofs[6] = 9;
-            dofs[7] = 10;
-            dofs[8] = 11;
-            break;
-        case 1:
-            dofs[0] = 0;
-            dofs[1] = 2;
-            dofs[2] = 3;
-            dofs[3] = 4;
-            dofs[4] = 6;
-            dofs[5] = 7;
-            dofs[6] = 8;
-            dofs[7] = 10;
-            dofs[8] = 11;
-            break;
-        case 2:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 3;
-            dofs[3] = 4;
-            dofs[4] = 5;
-            dofs[5] = 7;
-            dofs[6] = 8;
-            dofs[7] = 9;
-            dofs[8] = 11;
-            break;
-        case 3:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 4;
-            dofs[4] = 5;
-            dofs[5] = 6;
-            dofs[6] = 8;
-            dofs[7] = 9;
-            dofs[8] = 10;
-            break;
-        }
-        break;
-    case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            dofs[3] = 3;
-            dofs[4] = 4;
-            dofs[5] = 5;
-            dofs[6] = 6;
-            dofs[7] = 7;
-            dofs[8] = 8;
-            dofs[9] = 9;
-            dofs[10] = 10;
-            dofs[11] = 11;
-            break;
-        }
-        break;
-    }
-  }
-
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_sub_dofmaps() const final override
   {
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  ufc::dofmap * create_sub_dofmap(std::size_t i) const final override
-  {
-    switch (i)
-    {
-    case 0:
-        return new navierstokespressure3d_dofmap_0();
-    case 1:
-        return new navierstokespressure3d_dofmap_0();
-    case 2:
-        return new navierstokespressure3d_dofmap_0();
-    default:
-        return nullptr;
-    }
-  }
-
-  ufc::dofmap * create() const final override
-  {
-    return new navierstokespressure3d_dofmap_1();
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DLinearForm_dof_map_4_1: public ufc::dofmap
-=======
-class navierstokespressure3d_dofmap_2: public ufc::dofmap
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 {
 public:
 
-<<<<<<< HEAD
   std::size_t __global_dimension;
-=======
-  navierstokespressure3d_dofmap_2() : ufc::dofmap()
-  {
-    // Do nothing
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ~navierstokespressure3d_dofmap_2() override
   {
@@ -7093,16 +3809,8 @@ public:
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  std::size_t global_dimension(const std::vector<std::size_t>&
-                               num_global_entities) const final override
-  {
-    return num_global_entities[3];
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_global_support_dofs() const final override
   {
@@ -7119,7 +3827,6 @@ public:
     return 1;
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -7147,160 +3854,26 @@ public:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  std::size_t num_facet_dofs() const final override
-  {
-    return 0;
-  }
-
-  std::size_t num_entity_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 0, 0, 0, 1 };
-    if (d >= 4)
-        return 0;
-    return return_values[d];
-  }
-
-  std::size_t num_entity_closure_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 0, 0, 0, 1 };
-    if (d >= 4)
-        return 0;
-    return return_values[d];
-  }
-
-  void tabulate_dofs(std::size_t * dofs,
-                     const std::vector<std::size_t>& num_global_entities,
-                     const std::vector<std::vector<std::size_t>>& entity_indices) const final override
-  {
-    dofs[0] = entity_indices[3][0];
-  }
-
-  void tabulate_facet_dofs(std::size_t * dofs,
-                           std::size_t facet) const final override
-  {
-    // Do nothing
-  }
-
-  void tabulate_entity_dofs(std::size_t * dofs,
-                            std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            break;
-        }
-        break;
-    }
-  }
-
-  void tabulate_entity_closure_dofs(std::size_t * dofs,
-                                    std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            break;
-        case 1:
-            break;
-        case 2:
-            break;
-        case 3:
-            break;
-        }
-        break;
-    case 1:
-        switch (i)
-        {
-        case 0:
-            break;
-        case 1:
-            break;
-        case 2:
-            break;
-        case 3:
-            break;
-        case 4:
-            break;
-        case 5:
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            break;
-        case 1:
-            break;
-        case 2:
-            break;
-        case 3:
-            break;
-        }
-        break;
-    case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            break;
-        }
-        break;
-    }
-  }
-
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_sub_dofmaps() const final override
   {
     return 0;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  ufc::dofmap * create_sub_dofmap(std::size_t i) const final override
-  {
-    return nullptr;
-  }
-
-  ufc::dofmap * create() const final override
-  {
-    return new navierstokespressure3d_dofmap_2();
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DLinearForm_dof_map_4_2: public ufc::dofmap
-=======
-class navierstokespressure3d_dofmap_3: public ufc::dofmap
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 {
 public:
 
-<<<<<<< HEAD
   std::size_t __global_dimension;
-=======
-  navierstokespressure3d_dofmap_3() : ufc::dofmap()
-  {
-    // Do nothing
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ~navierstokespressure3d_dofmap_3() override
   {
@@ -7325,16 +3898,8 @@ public:
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  std::size_t global_dimension(const std::vector<std::size_t>&
-                               num_global_entities) const final override
-  {
-    return 3 * num_global_entities[3];
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_global_support_dofs() const final override
   {
@@ -7351,7 +3916,6 @@ public:
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -7379,175 +3943,27 @@ public:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  std::size_t num_facet_dofs() const final override
-  {
-    return 0;
-  }
-
-  std::size_t num_entity_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 0, 0, 0, 3 };
-    if (d >= 4)
-        return 0;
-    return return_values[d];
-  }
-
-  std::size_t num_entity_closure_dofs(std::size_t d) const final override
-  {
-    static const std::size_t return_values[4] = { 0, 0, 0, 3 };
-    if (d >= 4)
-        return 0;
-    return return_values[d];
-  }
-
-  void tabulate_dofs(std::size_t * dofs,
-                     const std::vector<std::size_t>& num_global_entities,
-                     const std::vector<std::vector<std::size_t>>& entity_indices) const final override
-  {
-    std::size_t offset = 0;
-    dofs[0] = offset + entity_indices[3][0];
-    offset += num_global_entities[3];
-    dofs[1] = offset + entity_indices[3][0];
-    offset += num_global_entities[3];
-    dofs[2] = offset + entity_indices[3][0];
-    offset += num_global_entities[3];
-  }
-
-  void tabulate_facet_dofs(std::size_t * dofs,
-                           std::size_t facet) const final override
-  {
-    // Do nothing
-  }
-
-  void tabulate_entity_dofs(std::size_t * dofs,
-                            std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            break;
-        }
-        break;
-    }
-  }
-
-  void tabulate_entity_closure_dofs(std::size_t * dofs,
-                                    std::size_t d, std::size_t i) const final override
-  {
-    switch (d)
-    {
-    case 0:
-        switch (i)
-        {
-        case 0:
-            break;
-        case 1:
-            break;
-        case 2:
-            break;
-        case 3:
-            break;
-        }
-        break;
-    case 1:
-        switch (i)
-        {
-        case 0:
-            break;
-        case 1:
-            break;
-        case 2:
-            break;
-        case 3:
-            break;
-        case 4:
-            break;
-        case 5:
-            break;
-        }
-        break;
-    case 2:
-        switch (i)
-        {
-        case 0:
-            break;
-        case 1:
-            break;
-        case 2:
-            break;
-        case 3:
-            break;
-        }
-        break;
-    case 3:
-        switch (i)
-        {
-        case 0:
-            dofs[0] = 0;
-            dofs[1] = 1;
-            dofs[2] = 2;
-            break;
-        }
-        break;
-    }
-  }
-
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t num_sub_dofmaps() const final override
   {
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  ufc::dofmap * create_sub_dofmap(std::size_t i) const final override
-  {
-    switch (i)
-    {
-    case 0:
-        return new navierstokespressure3d_dofmap_2();
-    case 1:
-        return new navierstokespressure3d_dofmap_2();
-    case 2:
-        return new navierstokespressure3d_dofmap_2();
-    default:
-        return nullptr;
-    }
-  }
-
-  ufc::dofmap * create() const final override
-  {
-    return new navierstokespressure3d_dofmap_3();
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DLinearForm_dof_map_4: public ufc::dofmap
 {
 private:
 
   std::size_t __global_dimension;
 
-=======
-class navierstokespressure3d_coordinate_mapping_1: public ufc::coordinate_mapping
-{
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 public:
 
   navierstokespressure3d_coordinate_mapping_1() : ufc::coordinate_mapping()
@@ -7560,15 +3976,8 @@ public:
     // Do nothing
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  const char * signature() const final override
-  {
-    return "FFC coordinate_mapping from VectorElement(FiniteElement('Lagrange', tetrahedron, 1), dim=3)";
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ufc::coordinate_mapping * create() const final override
   {
@@ -7585,7 +3994,6 @@ public:
     return 3;
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -7613,133 +4021,6 @@ public:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  ufc::shape cell_shape() const final override
-  {
-    return ufc::shape::tetrahedron;
-  }
-
-  ufc::finite_element * create_coordinate_finite_element() const final override
-  {
-    return new navierstokespressure3d_finite_element_1();
-  }
-
-  ufc::dofmap * create_coordinate_dofmap() const final override
-  {
-    return new navierstokespressure3d_dofmap_1();
-  }
-
-  void compute_physical_coordinates(
-      double * x, std::size_t num_points,
-      const double * X,
-      const double * coordinate_dofs) const final override
-  {
-    navierstokespressure3d_finite_element_0 xelement;
-    double phi[4];
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-    {
-        // Compute basis values of coordinate element
-        xelement.evaluate_reference_basis(phi, 1, &X[3 * ip]);
-        // Compute x
-        for (std::size_t i = 0; i < 3; ++i)
-            for (std::size_t d = 0; d < 4; ++d)
-                x[3 * ip + i] += coordinate_dofs[3 * d + i] * phi[d];
-    }
-  }
-
-  void compute_reference_coordinates(
-      double * X, std::size_t num_points,
-      const double * x,
-      const double * coordinate_dofs, int cell_orientation) const final override
-  {
-    const double phi_X0[4] = { 1.0, 0.0, 0.0, 0.0 };
-    const double dphi_X0[3][4] =
-        { { -1.0, 1.0, 0.0, 0.0 },
-          { -1.0, 0.0, 1.0, 0.0 },
-          { -1.0, 0.0, 0.0, 1.0 } };
-    double J[9];
-    double detJ[1];
-    double K[9];
-    double x0[3] = {};
-    for (std::size_t i = 0; i < 3; ++i)
-        for (std::size_t k = 0; k < 4; ++k)
-            x0[i] += coordinate_dofs[3 * k + i] * phi_X0[k];
-    for (std::size_t i = 0; i < 3; ++i)
-    {
-        for (std::size_t j = 0; j < 3; ++j)
-        {
-            J[3 * i + j] = 0.0;
-            for (std::size_t k = 0; k < 4; ++k)
-                J[3 * i + j] += coordinate_dofs[3 * k + i] * dphi_X0[j][k];
-        }
-    }
-    compute_jacobian_determinants(detJ, 1, J, cell_orientation);
-    compute_jacobian_inverses(K, 1, J, detJ);
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-        for (std::size_t j = 0; j < 3; ++j)
-            for (std::size_t i = 0; i < 3; ++i)
-                X[3 * ip + j] += K[3 * j + i] * (x[3 * ip + i] - x0[i]);
-  }
-
-  void compute_reference_geometry(
-      double * X, double * J, double * detJ, double * K, std::size_t num_points,
-      const double * x,
-      const double * coordinate_dofs, int cell_orientation) const final override
-  {
-    const double phi_X0[4] = { 1.0, 0.0, 0.0, 0.0 };
-    const double dphi_X0[3][4] =
-        { { -1.0, 1.0, 0.0, 0.0 },
-          { -1.0, 0.0, 1.0, 0.0 },
-          { -1.0, 0.0, 0.0, 1.0 } };
-    double x0[3] = {};
-    for (std::size_t i = 0; i < 3; ++i)
-        for (std::size_t k = 0; k < 4; ++k)
-            x0[i] += coordinate_dofs[3 * k + i] * phi_X0[k];
-    for (std::size_t i = 0; i < 3; ++i)
-    {
-        for (std::size_t j = 0; j < 3; ++j)
-        {
-            J[3 * i + j] = 0.0;
-            for (std::size_t k = 0; k < 4; ++k)
-                J[3 * i + j] += coordinate_dofs[3 * k + i] * dphi_X0[j][k];
-        }
-    }
-    compute_jacobian_determinants(detJ, 1, J, cell_orientation);
-    compute_jacobian_inverses(K, 1, J, detJ);
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-        for (std::size_t j = 0; j < 3; ++j)
-            for (std::size_t i = 0; i < 3; ++i)
-                X[3 * ip + j] += K[3 * j + i] * (x[3 * ip + i] - x0[i]);
-  }
-
-  void compute_jacobians(
-      double * J, std::size_t num_points,
-      const double * X,
-      const double * coordinate_dofs) const final override
-  {
-    navierstokespressure3d_finite_element_0 xelement;
-    double dphi[12];
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-    {
-        // Compute basis derivatives of coordinate element
-        xelement.evaluate_reference_basis_derivatives(dphi, 1, 1, &X[3 * ip]);
-        // Compute J
-        for (std::size_t i = 0; i < 3; ++i)
-            for (std::size_t j = 0; j < 3; ++j)
-                for (std::size_t d = 0; d < 4; ++d)
-                    J[3 * 3 * ip + 3 * i + j] += coordinate_dofs[3 * d + i] * dphi[3 * d + j];
-    }
-  }
-
-  void compute_jacobian_determinants(
-      double * detJ, std::size_t num_points,
-      const double * J,
-      int cell_orientation) const final override
-  {
-    for (std::size_t ip = 0; ip < num_points; ++ip)
-        detJ[ip] = J[3 * 3 * ip] * (J[3 * 3 * ip + 3 + 1] * J[3 * 3 * ip + 3 * 2 + 2] - J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip + 3 * 2 + 1]) + J[3 * 3 * ip + 1] * (J[3 * 3 * ip + 3 + 2] * J[3 * 3 * ip + 3 * 2] - J[3 * 3 * ip + 3] * J[3 * 3 * ip + 3 * 2 + 2]) + J[3 * 3 * ip + 2] * (J[3 * 3 * ip + 3] * J[3 * 3 * ip + 3 * 2 + 1] - J[3 * 3 * ip + 3 + 1] * J[3 * 3 * ip + 3 * 2]);
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   void compute_jacobian_inverses(
       double * K, std::size_t num_points,
@@ -7759,49 +4040,15 @@ public:
     }
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  void compute_geometry(
-      double * x, double * J, double * detJ, double * K, std::size_t num_points,
-      const double * X,
-      const double * coordinate_dofs, int cell_orientation) const final override
-  {
-    compute_physical_coordinates(x, num_points, X, coordinate_dofs);
-    compute_jacobians(J, num_points, X, coordinate_dofs);
-    compute_jacobian_determinants(detJ, num_points, J, cell_orientation);
-    compute_jacobian_inverses(K, num_points, J, detJ);
-  }
-
-  void compute_midpoint_geometry(
-      double * x, double * J,
-      const double * coordinate_dofs) const final override
-  {
-    const double phi_Xm[4] = { 0.25000000000000006, 0.24999999999999997, 0.25, 0.25 };
-    const double dphi_Xm[3][4] =
-        { { -1.0, 1.0, 0.0, 0.0 },
-          { -1.0, 0.0, 1.0, 0.0 },
-          { -1.0, 0.0, 0.0, 1.0 } };
-    // Compute x
-    for (std::size_t i = 0; i < 3; ++i)
-        for (std::size_t d = 0; d < 4; ++d)
-            x[i] += coordinate_dofs[3 * d + i] * phi_Xm[d];
-    // Compute J
-    for (std::size_t i = 0; i < 3; ++i)
-        for (std::size_t j = 0; j < 3; ++j)
-            for (std::size_t d = 0; d < 4; ++d)
-                J[3 * i + j] += coordinate_dofs[3 * d + i] * dphi_Xm[j][d];
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DLinearForm_dof_map_5_0: public ufc::dofmap
 {
 private:
@@ -7821,14 +4068,6 @@ public:
 
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-class navierstokespressure3d_cell_integral_0_otherwise: public ufc::cell_integral
-{
-public:
-
-  navierstokespressure3d_cell_integral_0_otherwise() : ufc::cell_integral()
-  {
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   }
 
@@ -7837,7 +4076,6 @@ public:
 
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -7865,467 +4103,23 @@ public:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  const std::vector<bool> & enabled_coefficients() const final override
-  {
-static const std::vector<bool> enabled({true});
-return enabled;
-  }
-
-  void tabulate_tensor(double * A,
-                       const double * const * w,
-                       const double * coordinate_dofs,
-                       int cell_orientation) const final override
-  {
-    // This function was generated using 'uflacs' representation
-    // with the following integrals metadata:
-    // 
-    // num_cells:         None
-    // optimize:          True
-    // precision:         16
-    // quadrature_degree: 2
-    // quadrature_rule:   'default'
-    // representation:    'uflacs'
-    // 
-    // and the following integral 0 metadata:
-    // 
-    // estimated_polynomial_degree: 2
-    // optimize:                    True
-    // precision:                   16
-    // quadrature_degree:           2
-    // quadrature_rule:             'default'
-    // representation:              'uflacs'
-    // Precomputed values of basis functions and precomputations
-    // FE* dimensions: [entities][points][dofs]
-    // PI* dimensions: [entities][dofs][dofs] or [entities][dofs]
-    // PM* dimensions: [entities][dofs][dofs]
-    alignas(32) static const double FE8_C0_D001_Q4[1][1][2] = { { { -1.0, 1.0 } } };
-    // Unstructured piecewise computations
-    const double J_c4 = coordinate_dofs[1] * FE8_C0_D001_Q4[0][0][0] + coordinate_dofs[7] * FE8_C0_D001_Q4[0][0][1];
-    const double J_c8 = coordinate_dofs[2] * FE8_C0_D001_Q4[0][0][0] + coordinate_dofs[11] * FE8_C0_D001_Q4[0][0][1];
-    const double J_c5 = coordinate_dofs[1] * FE8_C0_D001_Q4[0][0][0] + coordinate_dofs[10] * FE8_C0_D001_Q4[0][0][1];
-    const double J_c7 = coordinate_dofs[2] * FE8_C0_D001_Q4[0][0][0] + coordinate_dofs[8] * FE8_C0_D001_Q4[0][0][1];
-    const double J_c0 = coordinate_dofs[0] * FE8_C0_D001_Q4[0][0][0] + coordinate_dofs[3] * FE8_C0_D001_Q4[0][0][1];
-    const double J_c1 = coordinate_dofs[0] * FE8_C0_D001_Q4[0][0][0] + coordinate_dofs[6] * FE8_C0_D001_Q4[0][0][1];
-    const double J_c6 = coordinate_dofs[2] * FE8_C0_D001_Q4[0][0][0] + coordinate_dofs[5] * FE8_C0_D001_Q4[0][0][1];
-    const double J_c3 = coordinate_dofs[1] * FE8_C0_D001_Q4[0][0][0] + coordinate_dofs[4] * FE8_C0_D001_Q4[0][0][1];
-    const double J_c2 = coordinate_dofs[0] * FE8_C0_D001_Q4[0][0][0] + coordinate_dofs[9] * FE8_C0_D001_Q4[0][0][1];
-    alignas(32) double sp[86];
-    sp[0] = J_c4 * J_c8;
-    sp[1] = J_c5 * J_c7;
-    sp[2] = sp[0] + -1 * sp[1];
-    sp[3] = J_c0 * sp[2];
-    sp[4] = J_c5 * J_c6;
-    sp[5] = J_c3 * J_c8;
-    sp[6] = sp[4] + -1 * sp[5];
-    sp[7] = J_c1 * sp[6];
-    sp[8] = sp[3] + sp[7];
-    sp[9] = J_c3 * J_c7;
-    sp[10] = J_c4 * J_c6;
-    sp[11] = sp[9] + -1 * sp[10];
-    sp[12] = J_c2 * sp[11];
-    sp[13] = sp[8] + sp[12];
-    sp[14] = sp[2] / sp[13];
-    sp[15] = J_c3 * (-1 * J_c8);
-    sp[16] = sp[4] + sp[15];
-    sp[17] = sp[16] / sp[13];
-    sp[18] = sp[11] / sp[13];
-    sp[19] = sp[14] * sp[14];
-    sp[20] = sp[14] * sp[17];
-    sp[21] = sp[18] * sp[14];
-    sp[22] = sp[17] * sp[17];
-    sp[23] = sp[18] * sp[17];
-    sp[24] = sp[18] * sp[18];
-    sp[25] = J_c2 * J_c7;
-    sp[26] = J_c8 * (-1 * J_c1);
-    sp[27] = sp[25] + sp[26];
-    sp[28] = sp[27] / sp[13];
-    sp[29] = J_c0 * J_c8;
-    sp[30] = J_c6 * (-1 * J_c2);
-    sp[31] = sp[29] + sp[30];
-    sp[32] = sp[31] / sp[13];
-    sp[33] = J_c1 * J_c6;
-    sp[34] = J_c0 * J_c7;
-    sp[35] = sp[33] + -1 * sp[34];
-    sp[36] = sp[35] / sp[13];
-    sp[37] = sp[28] * sp[28];
-    sp[38] = sp[28] * sp[32];
-    sp[39] = sp[28] * sp[36];
-    sp[40] = sp[32] * sp[32];
-    sp[41] = sp[32] * sp[36];
-    sp[42] = sp[36] * sp[36];
-    sp[43] = sp[37] + sp[19];
-    sp[44] = sp[38] + sp[20];
-    sp[45] = sp[39] + sp[21];
-    sp[46] = sp[40] + sp[22];
-    sp[47] = sp[41] + sp[23];
-    sp[48] = sp[24] + sp[42];
-    sp[49] = J_c1 * J_c5;
-    sp[50] = J_c2 * J_c4;
-    sp[51] = sp[49] + -1 * sp[50];
-    sp[52] = sp[51] / sp[13];
-    sp[53] = J_c2 * J_c3;
-    sp[54] = J_c0 * J_c5;
-    sp[55] = sp[53] + -1 * sp[54];
-    sp[56] = sp[55] / sp[13];
-    sp[57] = J_c0 * J_c4;
-    sp[58] = J_c1 * J_c3;
-    sp[59] = sp[57] + -1 * sp[58];
-    sp[60] = sp[59] / sp[13];
-    sp[61] = sp[52] * sp[52];
-    sp[62] = sp[52] * sp[56];
-    sp[63] = sp[60] * sp[52];
-    sp[64] = sp[56] * sp[56];
-    sp[65] = sp[60] * sp[56];
-    sp[66] = sp[60] * sp[60];
-    sp[67] = sp[43] + sp[61];
-    sp[68] = sp[44] + sp[62];
-    sp[69] = sp[45] + sp[63];
-    sp[70] = sp[46] + sp[64];
-    sp[71] = sp[47] + sp[65];
-    sp[72] = sp[48] + sp[66];
-    sp[73] = sp[67] * w[0][0];
-    sp[74] = sp[68] * w[0][0];
-    sp[75] = sp[69] * w[0][0];
-    sp[76] = sp[70] * w[0][0];
-    sp[77] = sp[71] * w[0][0];
-    sp[78] = sp[72] * w[0][0];
-    sp[79] = std::abs(sp[13]);
-    sp[80] = sp[73] * sp[79];
-    sp[81] = sp[74] * sp[79];
-    sp[82] = sp[75] * sp[79];
-    sp[83] = sp[76] * sp[79];
-    sp[84] = sp[77] * sp[79];
-    sp[85] = sp[78] * sp[79];
-    A[0] = 0.1666666666666667 * sp[80] + 0.1666666666666667 * sp[81] + 0.1666666666666667 * sp[82] + 0.01666666666666656 * (0.0001 * sp[79]) + 0.1666666666666667 * sp[81] + 0.1666666666666667 * sp[83] + 0.1666666666666667 * sp[84] + 0.1666666666666667 * sp[82] + 0.1666666666666667 * sp[84] + 0.1666666666666667 * sp[85];
-    A[1] = -0.1666666666666667 * sp[80] + 0.008333333333333293 * (0.0001 * sp[79]) + -0.1666666666666667 * sp[81] + -0.1666666666666667 * sp[82];
-    A[2] = -0.1666666666666667 * sp[81] + 0.008333333333333299 * (0.0001 * sp[79]) + -0.1666666666666667 * sp[83] + -0.1666666666666667 * sp[84];
-    A[3] = -0.1666666666666667 * sp[82] + 0.008333333333333297 * (0.0001 * sp[79]) + -0.1666666666666667 * sp[84] + -0.1666666666666667 * sp[85];
-    A[4] = -0.1666666666666667 * sp[80] + -0.1666666666666667 * sp[81] + -0.1666666666666667 * sp[82] + 0.008333333333333293 * (0.0001 * sp[79]);
-    A[5] = 0.1666666666666667 * sp[80] + 0.0166666666666667 * (0.0001 * sp[79]);
-    A[6] = 0.1666666666666667 * sp[81] + 0.008333333333333373 * (0.0001 * sp[79]);
-    A[7] = 0.1666666666666667 * sp[82] + 0.008333333333333371 * (0.0001 * sp[79]);
-    A[8] = 0.008333333333333299 * (0.0001 * sp[79]) + -0.1666666666666667 * sp[81] + -0.1666666666666667 * sp[83] + -0.1666666666666667 * sp[84];
-    A[9] = 0.008333333333333373 * (0.0001 * sp[79]) + 0.1666666666666667 * sp[81];
-    A[10] = 0.01666666666666671 * (0.0001 * sp[79]) + 0.1666666666666667 * sp[83];
-    A[11] = 0.008333333333333373 * (0.0001 * sp[79]) + 0.1666666666666667 * sp[84];
-    A[12] = 0.008333333333333297 * (0.0001 * sp[79]) + -0.1666666666666667 * sp[82] + -0.1666666666666667 * sp[84] + -0.1666666666666667 * sp[85];
-    A[13] = 0.008333333333333371 * (0.0001 * sp[79]) + 0.1666666666666667 * sp[82];
-    A[14] = 0.008333333333333373 * (0.0001 * sp[79]) + 0.1666666666666667 * sp[84];
-    A[15] = 0.01666666666666671 * (0.0001 * sp[79]) + 0.1666666666666667 * sp[85];
-  }
-
-};
-
-
-class navierstokespressure3d_cell_integral_1_otherwise: public ufc::cell_integral
-{
-public:
-
-  navierstokespressure3d_cell_integral_1_otherwise() : ufc::cell_integral()
-  {
 
   }
 
-  ~navierstokespressure3d_cell_integral_1_otherwise() override
-  {
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
-
-  }
-
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  const std::vector<bool> & enabled_coefficients() const final override
-  {
-static const std::vector<bool> enabled({true, true, true, true, true});
-return enabled;
-  }
-
-  void tabulate_tensor(double * A,
-                       const double * const * w,
-                       const double * coordinate_dofs,
-                       int cell_orientation) const final override
-  {
-    // This function was generated using 'uflacs' representation
-    // with the following integrals metadata:
-    // 
-    // num_cells:         None
-    // optimize:          True
-    // precision:         16
-    // quadrature_degree: 1
-    // quadrature_rule:   'default'
-    // representation:    'uflacs'
-    // 
-    // and the following integral 0 metadata:
-    // 
-    // estimated_polynomial_degree: 1
-    // optimize:                    True
-    // precision:                   16
-    // quadrature_degree:           1
-    // quadrature_rule:             'default'
-    // representation:              'uflacs'
-    // Precomputed values of basis functions and precomputations
-    // FE* dimensions: [entities][points][dofs]
-    // PI* dimensions: [entities][dofs][dofs] or [entities][dofs]
-    // PM* dimensions: [entities][dofs][dofs]
-    alignas(32) static const double FE26_C0_D001_Q1[1][1][2] = { { { -1.0, 1.0 } } };
-    // Unstructured piecewise computations
-    double w0_d0_c0 = 0.0;
-    for (int ic = 0; ic < 2; ++ic)
-        w0_d0_c0 += w[0][ic] * FE26_C0_D001_Q1[0][0][ic];
-    const double J_c4 = coordinate_dofs[1] * FE26_C0_D001_Q1[0][0][0] + coordinate_dofs[7] * FE26_C0_D001_Q1[0][0][1];
-    const double J_c8 = coordinate_dofs[2] * FE26_C0_D001_Q1[0][0][0] + coordinate_dofs[11] * FE26_C0_D001_Q1[0][0][1];
-    const double J_c5 = coordinate_dofs[1] * FE26_C0_D001_Q1[0][0][0] + coordinate_dofs[10] * FE26_C0_D001_Q1[0][0][1];
-    const double J_c7 = coordinate_dofs[2] * FE26_C0_D001_Q1[0][0][0] + coordinate_dofs[8] * FE26_C0_D001_Q1[0][0][1];
-    const double J_c0 = coordinate_dofs[0] * FE26_C0_D001_Q1[0][0][0] + coordinate_dofs[3] * FE26_C0_D001_Q1[0][0][1];
-    const double J_c1 = coordinate_dofs[0] * FE26_C0_D001_Q1[0][0][0] + coordinate_dofs[6] * FE26_C0_D001_Q1[0][0][1];
-    const double J_c6 = coordinate_dofs[2] * FE26_C0_D001_Q1[0][0][0] + coordinate_dofs[5] * FE26_C0_D001_Q1[0][0][1];
-    const double J_c3 = coordinate_dofs[1] * FE26_C0_D001_Q1[0][0][0] + coordinate_dofs[4] * FE26_C0_D001_Q1[0][0][1];
-    const double J_c2 = coordinate_dofs[0] * FE26_C0_D001_Q1[0][0][0] + coordinate_dofs[9] * FE26_C0_D001_Q1[0][0][1];
-    const double w0_d1_c0 = w[0][0] * FE26_C0_D001_Q1[0][0][0] + w[0][2] * FE26_C0_D001_Q1[0][0][1];
-    const double w0_d2_c0 = w[0][0] * FE26_C0_D001_Q1[0][0][0] + w[0][3] * FE26_C0_D001_Q1[0][0][1];
-    double w1_d0_c0 = 0.0;
-    for (int ic = 0; ic < 2; ++ic)
-        w1_d0_c0 += w[1][ic] * FE26_C0_D001_Q1[0][0][ic];
-    const double w1_d1_c0 = w[1][0] * FE26_C0_D001_Q1[0][0][0] + w[1][2] * FE26_C0_D001_Q1[0][0][1];
-    const double w1_d2_c0 = w[1][0] * FE26_C0_D001_Q1[0][0][0] + w[1][3] * FE26_C0_D001_Q1[0][0][1];
-    double w0_d0_c1 = 0.0;
-    for (int ic = 0; ic < 2; ++ic)
-        w0_d0_c1 += w[0][ic + 4] * FE26_C0_D001_Q1[0][0][ic];
-    const double w0_d1_c1 = w[0][4] * FE26_C0_D001_Q1[0][0][0] + w[0][6] * FE26_C0_D001_Q1[0][0][1];
-    const double w0_d2_c1 = w[0][4] * FE26_C0_D001_Q1[0][0][0] + w[0][7] * FE26_C0_D001_Q1[0][0][1];
-    double w1_d0_c1 = 0.0;
-    for (int ic = 0; ic < 2; ++ic)
-        w1_d0_c1 += w[1][ic + 4] * FE26_C0_D001_Q1[0][0][ic];
-    const double w1_d1_c1 = w[1][4] * FE26_C0_D001_Q1[0][0][0] + w[1][6] * FE26_C0_D001_Q1[0][0][1];
-    const double w1_d2_c1 = w[1][4] * FE26_C0_D001_Q1[0][0][0] + w[1][7] * FE26_C0_D001_Q1[0][0][1];
-    double w0_d0_c2 = 0.0;
-    for (int ic = 0; ic < 2; ++ic)
-        w0_d0_c2 += w[0][ic + 8] * FE26_C0_D001_Q1[0][0][ic];
-    const double w0_d1_c2 = w[0][8] * FE26_C0_D001_Q1[0][0][0] + w[0][10] * FE26_C0_D001_Q1[0][0][1];
-    const double w0_d2_c2 = w[0][8] * FE26_C0_D001_Q1[0][0][0] + w[0][11] * FE26_C0_D001_Q1[0][0][1];
-    double w1_d0_c2 = 0.0;
-    for (int ic = 0; ic < 2; ++ic)
-        w1_d0_c2 += w[1][ic + 8] * FE26_C0_D001_Q1[0][0][ic];
-    const double w1_d1_c2 = w[1][8] * FE26_C0_D001_Q1[0][0][0] + w[1][10] * FE26_C0_D001_Q1[0][0][1];
-    const double w1_d2_c2 = w[1][8] * FE26_C0_D001_Q1[0][0][0] + w[1][11] * FE26_C0_D001_Q1[0][0][1];
-    alignas(32) double sp[185];
-    sp[0] = J_c4 * J_c8;
-    sp[1] = J_c5 * J_c7;
-    sp[2] = sp[0] + -1 * sp[1];
-    sp[3] = J_c0 * sp[2];
-    sp[4] = J_c5 * J_c6;
-    sp[5] = J_c3 * J_c8;
-    sp[6] = sp[4] + -1 * sp[5];
-    sp[7] = J_c1 * sp[6];
-    sp[8] = sp[3] + sp[7];
-    sp[9] = J_c3 * J_c7;
-    sp[10] = J_c4 * J_c6;
-    sp[11] = sp[9] + -1 * sp[10];
-    sp[12] = J_c2 * sp[11];
-    sp[13] = sp[8] + sp[12];
-    sp[14] = sp[2] / sp[13];
-    sp[15] = w0_d0_c0 * sp[14];
-    sp[16] = J_c3 * (-1 * J_c8);
-    sp[17] = sp[4] + sp[16];
-    sp[18] = sp[17] / sp[13];
-    sp[19] = w0_d1_c0 * sp[18];
-    sp[20] = sp[15] + sp[19];
-    sp[21] = sp[11] / sp[13];
-    sp[22] = w0_d2_c0 * sp[21];
-    sp[23] = sp[20] + sp[22];
-    sp[24] = w1_d0_c0 * sp[14];
-    sp[25] = w1_d1_c0 * sp[18];
-    sp[26] = sp[24] + sp[25];
-    sp[27] = w1_d2_c0 * sp[21];
-    sp[28] = sp[26] + sp[27];
-    sp[29] = sp[23] + sp[28];
-    sp[30] = J_c2 * J_c7;
-    sp[31] = J_c8 * (-1 * J_c1);
-    sp[32] = sp[30] + sp[31];
-    sp[33] = sp[32] / sp[13];
-    sp[34] = w0_d0_c1 * sp[33];
-    sp[35] = J_c0 * J_c8;
-    sp[36] = J_c6 * (-1 * J_c2);
-    sp[37] = sp[35] + sp[36];
-    sp[38] = sp[37] / sp[13];
-    sp[39] = w0_d1_c1 * sp[38];
-    sp[40] = sp[34] + sp[39];
-    sp[41] = J_c1 * J_c6;
-    sp[42] = J_c0 * J_c7;
-    sp[43] = sp[41] + -1 * sp[42];
-    sp[44] = sp[43] / sp[13];
-    sp[45] = w0_d2_c1 * sp[44];
-    sp[46] = sp[40] + sp[45];
-    sp[47] = w1_d0_c1 * sp[33];
-    sp[48] = w1_d1_c1 * sp[38];
-    sp[49] = sp[47] + sp[48];
-    sp[50] = w1_d2_c1 * sp[44];
-    sp[51] = sp[49] + sp[50];
-    sp[52] = sp[46] + sp[51];
-    sp[53] = 0.5 * sp[29] + 0.5 * sp[52];
-    sp[54] = J_c1 * J_c5;
-    sp[55] = J_c2 * J_c4;
-    sp[56] = sp[54] + -1 * sp[55];
-    sp[57] = sp[56] / sp[13];
-    sp[58] = w0_d0_c2 * sp[57];
-    sp[59] = J_c2 * J_c3;
-    sp[60] = J_c0 * J_c5;
-    sp[61] = sp[59] + -1 * sp[60];
-    sp[62] = sp[61] / sp[13];
-    sp[63] = w0_d1_c2 * sp[62];
-    sp[64] = sp[58] + sp[63];
-    sp[65] = J_c0 * J_c4;
-    sp[66] = J_c1 * J_c3;
-    sp[67] = sp[65] + -1 * sp[66];
-    sp[68] = sp[67] / sp[13];
-    sp[69] = w0_d2_c2 * sp[68];
-    sp[70] = sp[64] + sp[69];
-    sp[71] = w1_d0_c2 * sp[57];
-    sp[72] = w1_d1_c2 * sp[62];
-    sp[73] = sp[71] + sp[72];
-    sp[74] = w1_d2_c2 * sp[68];
-    sp[75] = sp[73] + sp[74];
-    sp[76] = sp[70] + sp[75];
-    sp[77] = sp[53] + 0.5 * sp[76];
-    sp[78] = w[3][0] + -1 * w[4][0];
-    sp[79] = sp[78] * (0.5 * sp[29]);
-    sp[80] = w[3][1] + -1 * w[4][1];
-    sp[81] = w0_d0_c0 * sp[33];
-    sp[82] = w0_d1_c0 * sp[38];
-    sp[83] = sp[81] + sp[82];
-    sp[84] = w0_d2_c0 * sp[44];
-    sp[85] = sp[83] + sp[84];
-    sp[86] = w1_d0_c0 * sp[33];
-    sp[87] = w1_d1_c0 * sp[38];
-    sp[88] = sp[86] + sp[87];
-    sp[89] = w1_d2_c0 * sp[44];
-    sp[90] = sp[88] + sp[89];
-    sp[91] = sp[85] + sp[90];
-    sp[92] = sp[80] * (0.5 * sp[91]);
-    sp[93] = sp[79] + sp[92];
-    sp[94] = w[3][2] + -1 * w[4][2];
-    sp[95] = w0_d0_c0 * sp[57];
-    sp[96] = w0_d1_c0 * sp[62];
-    sp[97] = sp[95] + sp[96];
-    sp[98] = w0_d2_c0 * sp[68];
-    sp[99] = sp[97] + sp[98];
-    sp[100] = w1_d0_c0 * sp[57];
-    sp[101] = w1_d1_c0 * sp[62];
-    sp[102] = sp[100] + sp[101];
-    sp[103] = w1_d2_c0 * sp[68];
-    sp[104] = sp[102] + sp[103];
-    sp[105] = sp[99] + sp[104];
-    sp[106] = sp[94] * (0.5 * sp[105]);
-    sp[107] = sp[93] + sp[106];
-    sp[108] = sp[107] * sp[14];
-    sp[109] = sp[107] * sp[18];
-    sp[110] = sp[107] * sp[21];
-    sp[111] = w0_d0_c1 * sp[14];
-    sp[112] = w0_d1_c1 * sp[18];
-    sp[113] = sp[111] + sp[112];
-    sp[114] = w0_d2_c1 * sp[21];
-    sp[115] = sp[113] + sp[114];
-    sp[116] = w1_d0_c1 * sp[14];
-    sp[117] = w1_d1_c1 * sp[18];
-    sp[118] = sp[116] + sp[117];
-    sp[119] = w1_d2_c1 * sp[21];
-    sp[120] = sp[118] + sp[119];
-    sp[121] = sp[115] + sp[120];
-    sp[122] = sp[78] * (0.5 * sp[121]);
-    sp[123] = sp[80] * (0.5 * sp[52]);
-    sp[124] = sp[122] + sp[123];
-    sp[125] = w0_d0_c1 * sp[57];
-    sp[126] = w0_d1_c1 * sp[62];
-    sp[127] = sp[125] + sp[126];
-    sp[128] = w0_d2_c1 * sp[68];
-    sp[129] = sp[127] + sp[128];
-    sp[130] = w1_d0_c1 * sp[57];
-    sp[131] = w1_d1_c1 * sp[62];
-    sp[132] = sp[130] + sp[131];
-    sp[133] = w1_d2_c1 * sp[68];
-    sp[134] = sp[132] + sp[133];
-    sp[135] = sp[129] + sp[134];
-    sp[136] = sp[94] * (0.5 * sp[135]);
-    sp[137] = sp[124] + sp[136];
-    sp[138] = sp[137] * sp[33];
-    sp[139] = sp[137] * sp[38];
-    sp[140] = sp[137] * sp[44];
-    sp[141] = sp[138] + sp[108];
-    sp[142] = sp[139] + sp[109];
-    sp[143] = sp[110] + sp[140];
-    sp[144] = w0_d0_c2 * sp[14];
-    sp[145] = w0_d1_c2 * sp[18];
-    sp[146] = sp[144] + sp[145];
-    sp[147] = w0_d2_c2 * sp[21];
-    sp[148] = sp[146] + sp[147];
-    sp[149] = w1_d0_c2 * sp[14];
-    sp[150] = w1_d1_c2 * sp[18];
-    sp[151] = sp[149] + sp[150];
-    sp[152] = w1_d2_c2 * sp[21];
-    sp[153] = sp[151] + sp[152];
-    sp[154] = sp[148] + sp[153];
-    sp[155] = sp[78] * (0.5 * sp[154]);
-    sp[156] = w0_d0_c2 * sp[33];
-    sp[157] = w0_d1_c2 * sp[38];
-    sp[158] = sp[156] + sp[157];
-    sp[159] = w0_d2_c2 * sp[44];
-    sp[160] = sp[158] + sp[159];
-    sp[161] = w1_d0_c2 * sp[33];
-    sp[162] = w1_d1_c2 * sp[38];
-    sp[163] = sp[161] + sp[162];
-    sp[164] = w1_d2_c2 * sp[44];
-    sp[165] = sp[163] + sp[164];
-    sp[166] = sp[160] + sp[165];
-    sp[167] = sp[80] * (0.5 * sp[166]);
-    sp[168] = sp[155] + sp[167];
-    sp[169] = sp[94] * (0.5 * sp[76]);
-    sp[170] = sp[168] + sp[169];
-    sp[171] = sp[170] * sp[57];
-    sp[172] = sp[170] * sp[62];
-    sp[173] = sp[170] * sp[68];
-    sp[174] = sp[141] + sp[171];
-    sp[175] = sp[142] + sp[172];
-    sp[176] = sp[143] + sp[173];
-    sp[177] = sp[174] * (-1 * w[2][0]);
-    sp[178] = sp[175] * (-1 * w[2][0]);
-    sp[179] = sp[176] * (-1 * w[2][0]);
-    sp[180] = std::abs(sp[13]);
-    sp[181] = -1 * sp[77] * sp[180];
-    sp[182] = sp[177] * sp[180];
-    sp[183] = sp[178] * sp[180];
-    sp[184] = sp[179] * sp[180];
-    A[0] = -0.1666666666666667 * sp[182] + 0.04166666666666667 * sp[181] + -0.1666666666666667 * sp[183] + -0.1666666666666667 * sp[184];
-    A[1] = 0.1666666666666667 * sp[182] + 0.04166666666666666 * sp[181];
-    A[2] = 0.04166666666666666 * sp[181] + 0.1666666666666667 * sp[183];
-    A[3] = 0.04166666666666666 * sp[181] + 0.1666666666666667 * sp[184];
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DLinearForm_dof_map_5_1: public ufc::dofmap
-=======
-class navierstokespressure3d_form_0: public ufc::form
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 {
 public:
 
-<<<<<<< HEAD
   std::size_t __global_dimension;
-=======
-  navierstokespressure3d_form_0() : ufc::form()
-  {
-    // Do nothing
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ~navierstokespressure3d_form_0() override
   {
@@ -8347,20 +4141,8 @@ public:
     return 1;
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  std::size_t original_coefficient_position(std::size_t i) const final override
-  {
-    if (i >= 1)
-    {
-        throw std::runtime_error("Invalid original coefficient index.");
-    }
-    static const std::vector<std::size_t> position = {0};
-    return position[i];
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ufc::finite_element * create_coordinate_finite_element() const final override
   {
@@ -8377,7 +4159,6 @@ public:
     return new navierstokespressure3d_coordinate_mapping_1();
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -8405,90 +4186,17 @@ public:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  ufc::finite_element * create_finite_element(std::size_t i) const final override
-  {
-    switch (i)
-    {
-    case 0:
-        return new navierstokespressure3d_finite_element_0();
-    case 1:
-        return new navierstokespressure3d_finite_element_0();
-    case 2:
-        return new navierstokespressure3d_finite_element_2();
-    default:
-        return nullptr;
-    }
-  }
-
-  ufc::dofmap * create_dofmap(std::size_t i) const final override
-  {
-    switch (i)
-    {
-    case 0:
-        return new navierstokespressure3d_dofmap_0();
-    case 1:
-        return new navierstokespressure3d_dofmap_0();
-    case 2:
-        return new navierstokespressure3d_dofmap_2();
-    default:
-        return nullptr;
-    }
-  }
-
-  std::size_t max_cell_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_exterior_facet_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_interior_facet_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_vertex_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_custom_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_cutcell_subdomain_id() const final override
-  {
-    return 0;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t max_interface_subdomain_id() const final override
   {
     return 0;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  std::size_t max_overlap_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  bool has_cell_integrals() const final override
-  {
-    return true;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   bool has_exterior_facet_integrals() const final override
   {
@@ -8500,23 +4208,11 @@ public:
     return false;
   }
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DLinearForm_dof_map_5_2: public ufc::dofmap
 {
 private:
 
   std::size_t __global_dimension;
-=======
-  bool has_vertex_integrals() const final override
-  {
-    return false;
-  }
-
-  bool has_custom_integrals() const final override
-  {
-    return false;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   bool has_cutcell_integrals() const final override
   {
@@ -8538,15 +4234,8 @@ private:
     return nullptr;
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  ufc::exterior_facet_integral * create_exterior_facet_integral(std::size_t subdomain_id) const final override
-  {
-    return nullptr;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ufc::interior_facet_integral * create_interior_facet_integral(std::size_t subdomain_id) const final override
   {
@@ -8563,7 +4252,6 @@ private:
     return nullptr;
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -8591,90 +4279,26 @@ private:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  ufc::cutcell_integral * create_cutcell_integral(std::size_t subdomain_id) const final override
-  {
-    return nullptr;
-  }
-
-  ufc::interface_integral * create_interface_integral(std::size_t subdomain_id) const final override
-  {
-    return nullptr;
-  }
-
-  ufc::overlap_integral * create_overlap_integral(std::size_t subdomain_id) const final override
-  {
-    return nullptr;
-  }
-
-  ufc::cell_integral * create_default_cell_integral() const final override
-  {
-    return new navierstokespressure3d_cell_integral_0_otherwise();
-  }
-
-  ufc::exterior_facet_integral * create_default_exterior_facet_integral() const final override
-  {
-    return nullptr;
-  }
-
-  ufc::interior_facet_integral * create_default_interior_facet_integral() const final override
-  {
-    return nullptr;
-  }
-
-  ufc::vertex_integral * create_default_vertex_integral() const final override
-  {
-    return nullptr;
-  }
-
-  ufc::custom_integral * create_default_custom_integral() const final override
-  {
-    return nullptr;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ufc::cutcell_integral * create_default_cutcell_integral() const final override
   {
     return nullptr;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  ufc::interface_integral * create_default_interface_integral() const final override
-  {
-    return nullptr;
-  }
-
-  ufc::overlap_integral * create_default_overlap_integral() const final override
-  {
-    return nullptr;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
 
-<<<<<<< HEAD
 class UFC_NavierStokesPressure3DLinearForm_dof_map_5: public ufc::dofmap
-=======
-class navierstokespressure3d_form_1: public ufc::form
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 {
 public:
 
-<<<<<<< HEAD
   std::size_t __global_dimension;
-=======
-  navierstokespressure3d_form_1() : ufc::form()
-  {
-    // Do nothing
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ~navierstokespressure3d_form_1() override
   {
@@ -8711,15 +4335,8 @@ public:
     return new navierstokespressure3d_finite_element_1();
   }
 
-<<<<<<< HEAD
   /// Return true iff mesh entities of topological dimension d are needed
   virtual bool needs_mesh_entities(std::size_t d) const;
-=======
-  ufc::dofmap * create_coordinate_dofmap() const final override
-  {
-    return new navierstokespressure3d_dofmap_1();
-   }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   ufc::coordinate_mapping * create_coordinate_mapping() const final override
   {
@@ -8768,7 +4385,6 @@ public:
     }
   }
 
-<<<<<<< HEAD
   /// Return the dimension of the global finite element function space
   virtual std::size_t global_dimension() const;
 
@@ -8796,70 +4412,17 @@ public:
   /// Tabulate the local-to-local mapping of dofs on entity (d, i)
   virtual void tabulate_entity_dofs(std::size_t* dofs,
                                     std::size_t d, std::size_t i) const;
-=======
-  std::size_t max_cell_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_exterior_facet_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_interior_facet_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_vertex_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_custom_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_cutcell_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_interface_subdomain_id() const final override
-  {
-    return 0;
-  }
-
-  std::size_t max_overlap_subdomain_id() const final override
-  {
-    return 0;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   bool has_cell_integrals() const final override
   {
     return true;
   }
 
-<<<<<<< HEAD
   /// Return the number of sub dof maps (for a mixed element)
   virtual std::size_t num_sub_dof_maps() const;
 
   /// Create a new dof_map for sub dof map i (for a mixed element)
   virtual ufc::dofmap* create_sub_dof_map(std::size_t i) const;
-=======
-  bool has_exterior_facet_integrals() const final override
-  {
-    return false;
-  }
-
-  bool has_interior_facet_integrals() const final override
-  {
-    return false;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   bool has_vertex_integrals() const final override
   {
@@ -8926,7 +4489,6 @@ public:
     return nullptr;
   }
 
-<<<<<<< HEAD
   /// Return the rank of the global tensor (r)
   virtual std::size_t rank() const;
 
@@ -8956,47 +4518,6 @@ public:
 
   /// Create a new interior facet integral on sub domain i
   virtual ufc::interior_facet_integral* create_interior_facet_integral(std::size_t i) const;
-=======
-  ufc::cell_integral * create_default_cell_integral() const final override
-  {
-    return new navierstokespressure3d_cell_integral_1_otherwise();
-  }
-
-  ufc::exterior_facet_integral * create_default_exterior_facet_integral() const final override
-  {
-    return nullptr;
-  }
-
-  ufc::interior_facet_integral * create_default_interior_facet_integral() const final override
-  {
-    return nullptr;
-  }
-
-  ufc::vertex_integral * create_default_vertex_integral() const final override
-  {
-    return nullptr;
-  }
-
-  ufc::custom_integral * create_default_custom_integral() const final override
-  {
-    return nullptr;
-  }
-
-  ufc::cutcell_integral * create_default_cutcell_integral() const final override
-  {
-    return nullptr;
-  }
-
-  ufc::interface_integral * create_default_interface_integral() const final override
-  {
-    return nullptr;
-  }
-
-  ufc::overlap_integral * create_default_overlap_integral() const final override
-  {
-    return nullptr;
-  }
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
@@ -9028,21 +4549,9 @@ public:
   {
     return form_;
   }
-<<<<<<< HEAD
   
   /// Return std::vector of coefficients
   virtual const std::vector<dolfin::Function*>& coefficients() const
-=======
-
-  /// Return vector of coefficients
-  std::vector<dolfin::Coefficient*> const& coefficients() const
-  {
-    return coefficients_;
-  }
-
-  /// Return the name of the coefficient with this number
-  std::string coefficient_name(dolfin::size_t const i) const
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   {
     switch (i)
     {
@@ -9060,13 +4569,8 @@ private:
   // UFC form
   navierstokespressure3d_form_0 form_;
 
-<<<<<<< HEAD
   /// std::vector of coefficients
   std::vector<dolfin::Function*> __coefficients;
-=======
-  /// vector of coefficients
-  std::vector<dolfin::Coefficient*> coefficients_;
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 
@@ -9095,21 +4599,9 @@ public:
   {
     return form_;
   }
-<<<<<<< HEAD
   
   /// Return std::vector of coefficients
   virtual const std::vector<dolfin::Function*>& coefficients() const
-=======
-
-  /// Return vector of coefficients
-  std::vector<dolfin::Coefficient*> const& coefficients() const
-  {
-    return coefficients_;
-  }
-
-  /// Return the name of the coefficient with this number
-  std::string coefficient_name(dolfin::size_t const i) const
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   {
     switch (i)
     {
@@ -9135,13 +4627,8 @@ private:
   // UFC form
   navierstokespressure3d_form_1 form_;
 
-<<<<<<< HEAD
   /// std::vector of coefficients
   std::vector<dolfin::Function*> __coefficients;
-=======
-  /// vector of coefficients
-  std::vector<dolfin::Coefficient*> coefficients_;
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 };
 

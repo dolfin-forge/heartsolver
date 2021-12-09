@@ -30,15 +30,9 @@ namespace dolfin
     /// This class implements distribution of the surface mesh. 
     
     typedef struct{
-<<<<<<< HEAD
       std::size_t v1;
       std::size_t v2;
       std::size_t v3;
-=======
-      std::size_t v1;
-      std::size_t v2;
-      std::size_t v3;
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
     } EdgeVertex;
     
     typedef struct{
@@ -50,32 +44,18 @@ namespace dolfin
     {
     public:
       SurfaceDistribution(Mesh& mesh, 
-<<<<<<< HEAD
 			  std::vector<MeshValues<real, Vertex, 1>>& ,
 			  std::vector<MeshValues<real, Vertex, 1>>& ,
 			  MeshFunction<std::size_t>& ,
 			  MeshFunction<std::size_t>& ,
 			  std::size_t&,
 			  std::size_t&,
-=======
-			  std::vector<MeshFunction<double>*>& ,
-			  std::vector<MeshFunction<double>*>& ,
-			  MeshFunction<std::size_t>& ,
-			  MeshFunction<std::size_t>& ,
-			  std::size_t&,
-			  std::size_t&,
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 			  Function& boolbc, 
 			  Form& fform, 
 			  Function&,
 			  real* , 
-<<<<<<< HEAD
 			  std::size_t& , 
 			  std::size_t&,
-=======
-			  std::size_t& , 
-			  std::size_t&,
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 			  Function&, 
 			  real);
 
@@ -94,11 +74,7 @@ namespace dolfin
 				Mesh&, 
 				BoundaryMesh& ,
 				real,				
-<<<<<<< HEAD
 				std::vector<std::size_t>::iterator& ,
-=======
-				std::vector<std::size_t>::iterator& ,
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 				real*, 
 				real* , 
 				real* , 
@@ -106,19 +82,11 @@ namespace dolfin
 				real , 
 				real, 
 				real , 
-<<<<<<< HEAD
 				std::vector<std::size_t>& , 
 				MeshFunction<real>& , 
 				MeshFunction<real>&, 
 				MeshFunction<real>&, 
 				std::map<std::size_t,EdgeVertex>&, 
-=======
-				std::vector<std::size_t>& , 
-				MeshFunction<real>& , 
-				MeshFunction<real>&, 
-				MeshFunction<real>&, 
-				std::map<std::size_t,EdgeVertex>&, 
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 				Function&,
 				Function&,
 				MeshValues<size_t, dolfin::Vertex, 1>&,
@@ -129,30 +97,18 @@ namespace dolfin
 		       Mesh&, 
 		       BoundaryMesh& ,
 		       real,				
-<<<<<<< HEAD
 		       std::vector<std::size_t>::iterator& ,
-=======
-		       std::vector<std::size_t>::iterator& ,
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 		       Function&,
 		       Function&,
 		       MeshFunction<std::size_t>& , //changed
 		       real& z_outflow_apex);
       
       //The information of surface meshes attached to vertices are converted to information attached to surface elements
-<<<<<<< HEAD
       void preparesurface(MeshFunction<std::size_t>&,
 			  MeshFunction<std::size_t>& , 
 			  BoundaryMesh& , 
 			  Mesh&, 
 			  std::map<std::size_t, std::size_t >&,
-=======
-      void preparesurface(MeshFunction<std::size_t>&,
-			  MeshFunction<std::size_t>& , 
-			  BoundaryMesh& , 
-			  Mesh&, 
-			  std::map<std::size_t, std::size_t >&,
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 			  Function&);
 
       //Define new surface and velocity functions
@@ -163,11 +119,7 @@ namespace dolfin
 				  std::vector<MeshValues<double, Vertex, 1>* >& , 
 				  std::vector<MeshValues<double, Vertex, 1>* >&  ,
 				  double* ,
-<<<<<<< HEAD
 				  std::map<std::size_t,EdgeVertex>::iterator& , 
-=======
-				  std::map<std::size_t,EdgeVertex>::iterator& , 
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 				  real* ,
 				  real* ,
 				  real* , 
@@ -193,7 +145,6 @@ namespace dolfin
       std::vector<MeshValues<double, Vertex, 1>*> surf_mesh_funcs_old;
       std::vector<MeshValues<double, Vertex, 1>*> velo_mesh_funcs_old;
            
-<<<<<<< HEAD
       std::map<std::size_t,EdgeVertex> vertex_tree; //saves vertex as key and vertices on original facet are attached
       std::map<std::size_t,EdgeVertex>::iterator MapIterator;
       std::vector<std::size_t>::iterator Iter;
@@ -202,16 +153,6 @@ namespace dolfin
       std::vector<std::size_t>::iterator itmissing;
       std::map<std::size_t, std::vector<std::size_t> > send_to_owner;
       std::map<std::size_t, std::size_t > receive_surface;
-=======
-      std::map<std::size_t,EdgeVertex> vertex_tree; //saves vertex as key and vertices on original facet are attached
-      std::map<std::size_t,EdgeVertex>::iterator MapIterator;
-      std::vector<std::size_t>::iterator Iter;
-      
-      std::vector<std::size_t> missing;
-      std::vector<std::size_t>::iterator itmissing;
-      std::map<std::size_t, std::vector<std::size_t> > send_to_owner;
-      std::map<std::size_t, std::size_t > receive_surface;
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
             
       real points[DIM*DIM];
       real diff_vu[DIM], diff_wu[DIM];

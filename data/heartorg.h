@@ -23,11 +23,7 @@ static const int NO_CYCLES = 6;
 // subdomains
 static const int NO_SUBDOMAINS = 4; // subdomians of the mesh incl. boundaries and interiour
 enum { INNER = 0, WALL_BOUNDARY = 1, OUTFLOW_BOUNDARY = 2, INFLOW_BOUNDARY = 3};
-<<<<<<< HEAD
 static const std::size_t  WALL_OUTFLOW_BOUNDARY=4;
-=======
-static const std::size_t  WALL_OUTFLOW_BOUNDARY=4;
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 static const int NO_PHASES = 4;
 enum { UNCHECKED = -2, NO_CHANGE = -1, ISO_PHASE = 0, CONTRACTION_PHASE = 1, EXPANSION_PHASE = 2, FORCED_INFLOW_PHASE = 3 };
 

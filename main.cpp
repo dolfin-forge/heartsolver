@@ -59,15 +59,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   BoundaryMesh boundary_mesh(mesh, BoundaryMesh::Type::exterior);
   
-<<<<<<< HEAD
   MeshFunction<std::size_t> sub_domains_facets(mesh, 2);
   sub_domains_facets=0;
   MeshFunction<std::size_t> sub_domains_nodes(mesh, 0);
-=======
-  MeshFunction<std::size_t> sub_domains_facets(mesh, 2);
-  sub_domains_facets=0;
-  MeshFunction<std::size_t> sub_domains_nodes(mesh, 0);
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   sub_domains_nodes = 0;
   
   std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
@@ -75,13 +69,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   std::vector<MeshFunction<double>* > surf_mesh_funcs_dist_new;
   std::vector<MeshFunction<double>* > velo_mesh_funcs_dist_new;
   
-<<<<<<< HEAD
   std::size_t fix_point;
   std::size_t fix_point_core;
-=======
-  std::size_t fix_point;
-  std::size_t fix_point_core;
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   // Define time dependent opening of the mitral valve
   // TODO: update when the simulation is restarted from a checkpoint?
@@ -152,13 +141,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       mesh);
 
   //to measure 
-<<<<<<< HEAD
   std::size_t mitral_point;
   std::size_t mitral_point_core;	
-=======
-  std::size_t mitral_point;
-  std::size_t mitral_point_core;	
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
   Function boolbc;

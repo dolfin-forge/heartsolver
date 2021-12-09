@@ -36,27 +36,16 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     MBC_Function& bcf_mom_wall, 
     MBC_Function& bcf_mom_in, 
     BoundaryMesh& boundary_mesh,
-<<<<<<< HEAD
     std::size_t& fix_point, 
     std::size_t& fix_point_core,
-=======
-    std::size_t& fix_point, 
-    std::size_t& fix_point_core,
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
     Function& boolbc,
     Function& testsurface,
     real centrum[],
     Checkpoint& chkp,
     real& mass_flow_rate,
-<<<<<<< HEAD
     MeshFunction<std::size_t>& sub_domains_facets, 
     std::size_t& mitral_point, 
     std::size_t& mitral_point_core, 
-=======
-    MeshFunction<std::size_t>& sub_domains_facets, 
-    std::size_t& mitral_point, 
-    std::size_t& mitral_point_core, 
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
     real& phi, 
     real& theta, 
     InflowProfile &inflow_profile) :
@@ -244,13 +233,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         output.push_back(u_output);
         output.push_back(p_output);
 
-<<<<<<< HEAD
         real *ale_block = new real[nsd * local_dim * mesh.num_cells()];
         size_t *ale_indices = new size_t[nsd * local_dim * mesh.num_cells()];
-=======
-        real *ale_block = new real[nsd * local_dim * mesh.numCells()];
-        std::size_t *ale_indices = new std::size_t[nsd * local_dim * mesh.numCells()];
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
         MeshFunction<bool> ale_vertex;
         ale_vertex.init(mesh,0);
         ale_vertex = false;
@@ -386,15 +370,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           shift();
 
         //check
-<<<<<<< HEAD
         BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
         
         MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
-=======
-        BoundaryMesh ib;
-        ib.init_local(mesh);
-        MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
         real value = 0.0;
         std::size_t number = 1;
         std::size_t gi=0;
@@ -695,26 +673,15 @@ void ALESolver::deform(Function& XX)
 {
 
   MeshGeometry& geometry = mesh().geometry();
-<<<<<<< HEAD
   size_t d = mesh().topology().dim();
   size_t N = mesh().num_vertices();
-=======
-  std::size_t d = mesh().topology().dim();
-  std::size_t N = mesh().numVertices();
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   if(MPI::numProcesses() > 1)
     N = mesh().distdata().global_num_vertices();
 
   MeshFunction<bool> boundary_vertices(mesh(), 0);
   boundary_vertices = false;
-<<<<<<< HEAD
   BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
   MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
-=======
-  BoundaryMesh ib;
-  ib.init_local(mesh());
-  MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   real value = 0.0;
   std::size_t number = 1;
   std::size_t gi=0;
@@ -906,13 +873,8 @@ void ALESolver::preparestep()
 
   //calculate normal to outflow or inflow area
   // this part can be improved by iterating over inner_boundary instead of whole mesh
-<<<<<<< HEAD
   real *ale_block = new real[nsd * local_dim * mesh().num_cells()];
   size_t *ale_indices = new size_t[nsd * local_dim * mesh().num_cells()];
-=======
-  real *ale_block = new real[nsd * local_dim * mesh().numCells()];
-  std::size_t *ale_indices = new std::size_t[nsd * local_dim * mesh().numCells()];
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   MeshFunction<bool> ale_vertex;
   ale_vertex.init(mesh(),0);
   ale_vertex = false;
@@ -1027,11 +989,7 @@ void ALESolver::preparestep()
   real vol_core = 0.0;
   total_area = 0.0;
   BoundaryMesh bmesh(mesh());
-<<<<<<< HEAD
   MeshFunction<std::size_t>* cell_map_bm = bmesh.data().meshFunction("cell map");
-=======
-  MeshFunction<std::size_t>* cell_map_bm = bmesh.data().meshFunction("cell map");
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
     vol_core += cell->volume();
@@ -1172,7 +1130,6 @@ void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, 
   real C3 = 1.0;
 
   real normw; 
-<<<<<<< HEAD
   real *d1_block = new real[mesh.num_cells()];
   real *d2_block = new real[mesh.num_cells()];
   real *d3_block = new real[mesh.num_cells()];
@@ -1181,16 +1138,6 @@ void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, 
   real *wmesh_block = new real[nsd * local_dim * mesh.num_cells()];
   w.vector().get(w_block, nsd*local_dim * mesh.num_cells(), indices);
   wmesh.vector().get(wmesh_block, nsd*local_dim * mesh.num_cells(), indices);
-=======
-  real *d1_block = new real[mesh.numCells()];
-  real *d2_block = new real[mesh.numCells()];
-  real *d3_block = new real[mesh.numCells()];
-  std::size_t *rows = new std::size_t[mesh.numCells()];
-  real *w_block = new real[nsd * local_dim * mesh.numCells()];
-  real *wmesh_block = new real[nsd * local_dim * mesh.numCells()];
-  w.vector().get(w_block, nsd*local_dim * mesh.numCells(), indices);
-  wmesh.vector().get(wmesh_block, nsd*local_dim * mesh.numCells(), indices);
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   real *wp = &w_block[0];
   real *wpmesh = &wmesh_block[0];
   std::size_t ci = 0;
@@ -1324,15 +1271,9 @@ void ALESolver::ComputeVolInv(Mesh& mesh, Function& volume)
   for (CellIterator cell(mesh); !cell.end(); ++cell)
     vol_per_core += cell->volume();
   MPI_Allreduce(&vol_per_core, &total_volume_ale, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
-<<<<<<< HEAD
   real* vm_block= new real[mesh.num_cells()];
   size_t mi=0;
   size_t* rows= new size_t[mesh.num_cells()];
-=======
-  real* vm_block= new real[mesh.numCells()];
-  std::size_t mi=0;
-  std::size_t* rows= new std::size_t[mesh.numCells()];
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   for (CellIterator cell(mesh); !cell.end(); ++cell){
     vm_block[mi] =1.0/vol_per_core;
     rows[mi++]=mesh.distdata().get_cell_global((*cell).index());
@@ -1353,11 +1294,7 @@ void ALESolver::definedofs(Form& form){
   Cell c(mesh(), 0);
   local_dim = c.numEntities(0);
   if(!indices) {
-<<<<<<< HEAD
     indices = new size_t[nsd * local_dim * mesh().num_cells()];
-=======
-    indices = new std::size_t[nsd * local_dim * mesh().numCells()];
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
     std::size_t *ip = &indices[0];    
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
@@ -1369,13 +1306,8 @@ void ALESolver::definedofs(Form& form){
   }
 
   if(!c_indices) {
-<<<<<<< HEAD
     c_indices = new size_t[nsd * mesh().num_cells()];
     size_t *cip = &c_indices[0];
-=======
-    c_indices = new std::size_t[nsd * mesh().numCells()];
-    std::size_t *cip = &c_indices[0];
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
     for(CellIterator c(mesh()); !c.end(); ++c) {
       ufc.update(*c, mesh().distdata());
       (form.dofmaps())[3].tabulate_dofs(cip, ufc.cell, c->index());
@@ -1383,90 +1315,13 @@ void ALESolver::definedofs(Form& form){
     }
   }
 }
-<<<<<<< HEAD
-=======
-// //-----------------------------------------------------------------------------
-// void ALESolver::computeAlpha(MeshFunction<std::size_t>& sub_domains_nodes){
-//   BoundaryMesh boundary_mesh_alpha;
-//   boundary_mesh_alpha.init(mesh());
-//   alpha.vector().zero(); 
-//   for (CellIterator c(mesh()); !c.end(); ++c)
-//     {
-//       Cell& cell = *c;
-//       alpha_marker.set(cell, 0.0);
-//     }
-
-//   if(boundary_mesh_alpha.numCells()){
-//     real value = 0.0;
-//     std::size_t number = 1;
-//     std::size_t gi=0;
-//     MeshFunction<std::size_t>* cell_map_alpha = boundary_mesh_alpha.data().meshFunction("cell map");
-//     MeshFunction<std::size_t>* vertex_map_alpha = boundary_mesh_alpha.data().meshFunction("vertex map");
-
-//     real *alpha_block= new real[mesh().numCells()];
-//     memset(alpha_block, 0.0, mesh().numCells()*sizeof(real));
-
-//     if(phase == CONTRACTION_PHASE) {
-//       for (VertexIterator v(boundary_mesh_alpha); !v.end(); ++v){
-// 	Vertex vb(mesh(),  vertex_map_alpha->get(v->index()));
-// 	gi=(mesh().distdata().get_global(vb.index(),0));
-// 	alesurface.vector().get(&value, number,&gi);
-//        	if( value > (real) WALL_BOUNDARY && value < (real)INFLOW_BOUNDARY){
-// 	  for(CellIterator cell(*v); !cell.end(); ++cell){
-// 	    Facet fc(mesh(), cell_map_alpha->get((*cell).index()));
-// 	    Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
-// 	    alpha_marker.set(cc.index(), 1.0);
-// 	    std::size_t cid = mesh().distdata().get_cell_global(cc.index());
-// 	    alpha_block[cc.index()] = 1.0;
-// 	  }
-// 	}
-//       }
-//     }
-//     else if(phase == EXPANSION_PHASE) {
-//       for (VertexIterator v(boundary_mesh_alpha); !v.end(); ++v){
-// 	Vertex vb(mesh(),  vertex_map_alpha->get(v->index()));
-// 	gi=(mesh().distdata().get_global(vb.index(),0));
-// 	alesurface.vector().get(&value, number,&gi);
-// 	if((int)value == INFLOW_BOUNDARY){
-// 	  for(CellIterator cell(*v); !cell.end(); ++cell){
-// 	    Facet fc(mesh(), cell_map_alpha->get((*cell).index()));
-// 	    Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
-// 	    std::size_t cid = mesh().distdata().get_cell_global(cc.index());
-// 	    alpha_block[cc.index()] = 1.0;
-// 	  }
-// 	}
-//       }
-//     }
-//     else{
-//       for (VertexIterator v(boundary_mesh_alpha); !v.end(); ++v){
-// 	for(CellIterator cell(*v); !cell.end(); ++cell){
-// 	    Facet fc(mesh(), cell_map_alpha->get((*cell).index()));
-// 	    Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
-// 	    std::size_t cid = mesh().distdata().get_cell_global(cc.index());
-// 	    alpha_block[cc.index()] = 0.0;//check 1.0?
-// 	  }
-//       }
-//     }
-//     alpha.vector().set(alpha_block);
-//     delete[] alpha_block;
-//   }
-//   alpha.vector().apply();
-
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
 //-----------------------------------------------------------------------------
 void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& space_shift){
-<<<<<<< HEAD
   real* uu_block = new real[nsd*mesh().num_cells()*local_dim];
   real* uu_block_shift = new real[nsd*mesh().num_cells()*local_dim];
   real* w_block = new real[nsd*mesh().num_cells()*local_dim];
   size_t* u_indices = new size_t[nsd * local_dim * mesh().num_cells()];
-=======
-  real* uu_block = new real[nsd*mesh().numCells()*local_dim];
-  real* uu_block_shift = new real[nsd*mesh().numCells()*local_dim];
-  real* w_block = new real[nsd*mesh().numCells()*local_dim];
-  std::size_t* u_indices = new std::size_t[nsd * local_dim * mesh().numCells()];
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   Fake.vector().get(uu_block,nsd*mesh().num_cells()*local_dim,indices);//function until here
 
@@ -1552,11 +1407,7 @@ void ALESolver::computeInflowCenter(real inflow_center[3])
   BoundaryMesh bmesh(mesh());
   message("ALESolver::computeInflowCenter");
  
-<<<<<<< HEAD
   MeshFunction<std::size_t>* cell_map_bmesh = bmesh.data().meshFunction("cell map");
-=======
-  MeshFunction<std::size_t>* cell_map_bmesh = bmesh.data().meshFunction("cell map");
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   message("ALESolver::computeInflowCenter");
 
@@ -1616,16 +1467,9 @@ void ALESolver::savecoordinates(Mesh& mesh, std::vector<Function*>& testmesh){
   }
 }
 //-----------------------------------------------------------------------------
-<<<<<<< HEAD
 void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], size_t& normal_index, real& total_outflow){
   BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
   MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
-=======
-void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], std::size_t& normal_index, real& total_outflow){
-  BoundaryMesh ib;
-  ib.init_local(mesh);
-  MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   real value = 0.0;
   real bvalue = 0.0;
   std::size_t number = 1;

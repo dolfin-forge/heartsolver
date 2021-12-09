@@ -82,13 +82,8 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
 void ErrorEstimate::ComputeError(real& error)
 {
   real sum = 0.0;
-<<<<<<< HEAD
   real* eindarr = new real[mesh.num_cells()];
   size_t* rows = new size_t[mesh.num_cells()];
-=======
-  real* eindarr = new real[mesh.numCells()];
-  std::size_t* rows = new std::size_t[mesh.numCells()];
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
 
   std::size_t ii = 0;
   for(CellIterator cell(mesh); !cell.end(); ++cell) 
@@ -157,15 +152,9 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
   if(Lres_3 != 0)
     res_3arr = new real[d * mesh.num_cells()];
 
-<<<<<<< HEAD
   size_t *eindi = new size_t[mesh.num_cells()];
   real* eindarr = new real[mesh.num_cells()];
   size_t i = 0;
-=======
-  std::size_t *eindi = new std::size_t[mesh.numCells()];
-  real* eindarr = new real[mesh.numCells()];
-  std::size_t i = 0;
->>>>>>> ea8f63f8576ba99902367fe117ca18713096d616
   for(CellIterator c(mesh); !c.end(); ++c)
     if(MPI::numProcesses() > 1)
       eindi[i++] = mesh.distdata().get_cell_global(c->index());
