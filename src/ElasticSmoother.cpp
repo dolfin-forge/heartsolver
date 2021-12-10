@@ -3,11 +3,9 @@
 #include "Elasticity2D.h"
 #include "ElasticityStress2D.h"
 #include "ElasticityJac2D.h"
-#include "Projection2D.h"
 #include "Elasticity3D.h"
 #include "ElasticityStress3D.h"
 #include "ElasticityJac3D.h"
-#include "Projection3D.h"
 #include "SlipBC.h"
 #include "NodeNormal.h"
 
