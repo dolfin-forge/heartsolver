@@ -91,7 +91,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
   else
   message("node values do not exists");   */
 
-  UFC ufc(form);
+  //UFC ufc(form); //TODO: does that work????
 
   if(boundary == 0)  {
     boundary = &mesh.exterior_boundary();
@@ -120,10 +120,10 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
     if(MPI::size() > 1) {
       std::map<std::size_t, std::size_t> mapping;
       for(CellIterator c(mesh); !c.end(); ++c) {
-	      ufc.cell.update(*c);
-	      (form.dofmaps())[0].tabulate_dofs(ufc.dofs[0], ufc.cell);
+        UFCCell ufc(cell);
+	      (form.dofmaps())[0]->ufc().tabulate_dofs(ufc.dofs[0], ufc.cell);
 	
-	      for(std::size_t j = 0; j < (form.dofmaps())[0].local_dimension(); j++) 
+	      for(std::size_t j = 0; j < (form.dofmaps())[0]->local_size(); j++) 
 	        off_proc_rows.insert(ufc.dofs[0][j]);
       }
       
