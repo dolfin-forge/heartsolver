@@ -333,8 +333,8 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
   // Get cell type
   const CellType& cell_type = mesh.type();
 
-  unsigned int current_vertex = 0;
-  unsigned int current_cell = 0;
+  std::size_t current_vertex = 0;
+  std::size_t current_cell = 0;
 
   MeshEditor editor;
   MeshDistributedData distdata;
@@ -380,7 +380,7 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
     }
   }
 
-  std::vector<unsigned int> cell_vertices(cell_type.numEntities(0));
+  std::vector<std::size_t> cell_vertices(cell_type.numEntities(0));
   for (CellIterator c(mesh); !c.end(); ++c)
   {
     Cell& cell = *c;
@@ -444,7 +444,7 @@ void ElasticSmoother::ElasticityPDE::deform(Mesh& mesh, real k, Function& W)
   {
     Vertex& vertex = *n;
     
-    for(unsigned int i = 0; i < mesh.topology().dim(); i++)
+    for(std::size_t i = 0; i < mesh.topology().dim(); i++)
     {
       geometry.x(vertex.index(), i) += k * (Warr[i * N + vertex.index()]);
     }
@@ -484,7 +484,7 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
 
       if (true || !mesh().distdata().is_ghost(v->index(), 0)) 
       {
-	for(unsigned int i = 0; i < d; i++)
+	for(std::size_t i = 0; i < d; i++)
 	{
 	  geometry.x(vertex.index(), i) = X_block[i * local_dim + j];
 	}

@@ -15,7 +15,7 @@
 
 using namespace dolfin;
 
-typedef std::pair<unsigned int, unsigned int> pr;
+typedef std::pair<std::size_t, std::size_t> pr;
 
 //-----------------------------------------------------------------------------
 EquiAffineMap::EquiAffineMap() : B(0), C(0)
