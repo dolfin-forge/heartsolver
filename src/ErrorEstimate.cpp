@@ -1,4 +1,4 @@
-#include <dolfin/fem/UFC.h>
+
 #include <dolfin/mesh/RivaraRefinement.h>
 #include <algorithm>
 #include <cstring>

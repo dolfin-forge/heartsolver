@@ -8,7 +8,6 @@
 #include <dolfin/mesh/utilities/MeshQuality.h>
 #include <TimeDependentPDE.h>
 #include <Project.h>
-#include <dolfin/fem/UFC.h>
 
 #if HAVE_SUNPERF_H
 #include <sunperf.h>

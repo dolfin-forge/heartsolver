@@ -15,7 +15,6 @@
 //#include "Drag3D_ds.h"
 //#include "Energy.h"
 #include <ufc.h>
-#include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
 
 using namespace dolfin;

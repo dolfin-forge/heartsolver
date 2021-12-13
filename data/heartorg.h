@@ -12,7 +12,6 @@
 #include <dolfin/mesh/entities/Vertex.h>
 
 #include <ufc.h>
-#include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
 
 // three dimensions

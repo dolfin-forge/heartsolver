@@ -10,7 +10,6 @@
 
 
 #include <dolfin.h>
-#include <dolfin/fem/UFC.h>
 #include <dolfin/main/MPI.h>
 
 #include "MeshBC.h"

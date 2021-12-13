@@ -17,7 +17,6 @@
 #include <iomanip>
 #include <dolfin.h>
 #include <ufc.h>
-#include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
 #include "heart.h"
 #include "ALESolver.h"
