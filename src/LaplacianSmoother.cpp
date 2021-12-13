@@ -2,8 +2,6 @@
 #include "MeshBC.h"
 #include "Laplacian2D.h"
 #include "Laplacian3D.h"
-#include "Projection2D.h"
-#include "Projection3D.h"
 #include "SlipBC.h"
 #include <dolfin/fem/NodeNormal.h>
 using namespace dolfin::unicorn;
