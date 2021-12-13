@@ -244,14 +244,14 @@ real MeshQuality::reduce_avg_scalar(real val)
   MPI_Allreduce(&val_tmp, &val, 1, MPI_DOUBLE, 
 		MPI_SUM, dolfin::MPI::DOLFIN_COMM);
 
-  return val / dolfin::MPI::numProcesses();
+  return val / dolfin::MPI::size();
 }
 //-----------------------------------------------------------------------------
 void MeshQuality::disp()
 {
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
   {
-    cout << "Mesh quality rank " << dolfin::MPI::processNumber() << ":" << endl;
+    cout << "Mesh quality rank " << dolfin::MPI::rank() << ":" << endl;
     cout << "mu_min: " << mu_min << endl;
     cout << "mu_max: " << mu_max << endl;
     cout << "mu_avg: " << mu_avg << endl;

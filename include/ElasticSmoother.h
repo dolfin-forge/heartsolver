@@ -642,10 +642,10 @@ namespace dolfin { namespace unicorn
 	// MPI::startTimer(timer2);
 	int d = mesh().topology().dim();
 	int N = mesh().num_vertices();
-	if(MPI::numProcesses() > 1)
+	if(MPI::size() > 1)
 	  N = mesh().distdata().global_num_vertices();
 	int M = mesh().num_cells();
-	if(MPI::numProcesses() > 1)
+	if(MPI::size() > 1)
 	  M = mesh().distdata().global_num_cells();
 
 	{

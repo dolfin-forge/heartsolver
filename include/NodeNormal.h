@@ -12,7 +12,7 @@
 
 #include <dolfin/common/constants.h>
 #include <dolfin/la/GenericVector.h>
-#include <dolfin/mesh/MeshFunction.h>
+#include <dolfin/mesh/MeshValues.h>
 #include <dolfin/mesh/BoundaryMesh.h>
 #include <map>
 
@@ -43,22 +43,22 @@ namespace dolfin
       Mesh& mesh;    
       
       // Define mesh functions for normal and tangents
-      MeshFunction<real> *normal, *tau, *tau_1, *tau_2;
+      MeshValues<real, Vertex, 1> *normal, *tau, *tau_1, *tau_2;
       
       // Define node type: 1 surface, 2 edge, 3 surface
-      MeshFunction<int> node_type;
+      MeshValues<int, Vertex, 1> node_type;
       
     private:
       
       void cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, std::size_t nsdim, 
-			     MeshFunction<std::size_t> *vertex_map, 
-			     MeshFunction<std::size_t> *cell_map);
+			     MeshValues<std::size_t, Vertex, 1> *vertex_map, 
+			     MeshValues<std::size_t, Cell, 1> *cell_map);
       
       std::map<std::size_t, std::size_t> shared_noffset;
       std::map<std::size_t, std::size_t> num_cells;
-      Array<real> shared_normal;    
-      std::map<std::size_t, Array<real> > normal_block;
-      std::map<std::size_t, Array<real> > shared_area_block;
+      std::vector<real> shared_normal;    
+      std::map<std::size_t, std::vector<real> > normal_block;
+      std::map<std::size_t, std::vector<real> > shared_area_block;
       std::size_t _offset;
       
     };    

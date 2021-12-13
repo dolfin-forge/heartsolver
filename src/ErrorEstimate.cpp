@@ -61,7 +61,7 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
   Rf = 0.0;
   eif = 0.0;
 
-  if(MPI::numProcesses() > 1) {
+  if(MPI::size() > 1) {
     std::set<std::size_t> eindi;
     std::map<std::size_t, std::size_t> mapping;
     for(CellIterator c(mesh); !c.end(); ++c)
@@ -87,7 +87,7 @@ void ErrorEstimate::ComputeError(real& error)
 
   std::size_t ii = 0;
   for(CellIterator cell(mesh); !cell.end(); ++cell) 
-    if(MPI::numProcesses() > 1)
+    if(MPI::size() > 1)
       rows[ii++] = mesh.distdata().get_cell_global(cell->index());
     else
       rows[ii++] = cell->index();
@@ -101,7 +101,7 @@ void ErrorEstimate::ComputeError(real& error)
     sum += ei;
   }
 
-  if(MPI::processNumber() == 0)
+  if(MPI::rank() == 0)
     dolfin_set("output destination","terminal");
   real glb_sum = 0;
   MPI_Allreduce(&sum, &glb_sum, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);  
@@ -156,7 +156,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
   real* eindarr = new real[mesh.num_cells()];
   size_t i = 0;
   for(CellIterator c(mesh); !c.end(); ++c)
-    if(MPI::numProcesses() > 1)
+    if(MPI::size() > 1)
       eindi[i++] = mesh.distdata().get_cell_global(c->index());
     else
       eindi[i++] = c->index();
@@ -289,7 +289,7 @@ void ErrorEstimate::ComputeLargestIndicators_eind(std::vector<int>& cells,
     std::pair<int, real> p;
     p.first = id;
     std::size_t ci = id;    
-    if(MPI::numProcesses() > 1)
+    if(MPI::size() > 1)
       ci = mesh.distdata().get_cell_global(ci);
     e_indx.get(&eind, 1, &ci);      
     p.second = eind;    
@@ -350,7 +350,7 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
 			 (dolfin::MPI::size() > 1 ? 
 			  mesh.distdata().global_num_cells() : mesh.num_cells()) * percentage * 0.01));
   
-  if(MPI::processNumber() == 1)
+  if(MPI::rank() == 1)
     dolfin_set("output destination","terminal");
   message("Computing largest indicators");
   message("percentage: %f", percentage);
@@ -367,7 +367,7 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
     std::pair<int, real> p;
     p.first = id;
     std::size_t ci = id;    
-    if(MPI::numProcesses() > 1)
+    if(MPI::size() > 1)
       ci = mesh.distdata().get_cell_global(ci);
     e_indx.get(&eind, 1, &ci);      
     p.second = eind;    
@@ -403,8 +403,8 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
 
   MPI_Status status;
   std::size_t src,dest;
-  std::size_t rank =  MPI::processNumber();
-  std::size_t size =  MPI::numProcesses();
+  std::size_t rank =  MPI::rank();
+  std::size_t size =  MPI::size();
   std::size_t nm = M;
   int num_recv;
   //  global_eind.insert(global_eind.begin(), local_eind, local_eind + M);
@@ -438,7 +438,7 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
   }
 
   dolfin_set("output destination", "terminal");
-  message("%d marked cells on cpu %d", cells.size(), MPI::processNumber());
+  message("%d marked cells on cpu %d", cells.size(), MPI::rank());
   dolfin_set("output destination", "silent");
 
   
@@ -455,7 +455,7 @@ void ErrorEstimate::ComputeRefinementMarkers(real percentage,
   real error = 0.0;
   ComputeError(error);
 
-  if(MPI::processNumber() == 0)
+  if(MPI::rank() == 0)
     dolfin_set("output destination","terminal");
   message("err: %g", error);
   dolfin_set("output destination","silent");  

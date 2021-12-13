@@ -675,7 +675,7 @@ void ALESolver::deform(Function& XX)
   MeshGeometry& geometry = mesh().geometry();
   size_t d = mesh().topology().dim();
   size_t N = mesh().num_vertices();
-  if(MPI::numProcesses() > 1)
+  if(MPI::size() > 1)
     N = mesh().distdata().global_num_vertices();
 
   MeshFunction<bool> boundary_vertices(mesh(), 0);
@@ -1180,7 +1180,7 @@ void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, 
     real h = (*cell).diameter();
 
     std::size_t cid = 0;
-    if ( MPI::numProcesses() > 1) 
+    if ( MPI::size() > 1) 
       cid = mesh.distdata().get_cell_global((*cell).index());
     else 
       cid = (*cell).index();

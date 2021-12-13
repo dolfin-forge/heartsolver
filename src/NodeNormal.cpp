@@ -29,18 +29,12 @@ NodeNormal::NodeNormal(Mesh& mesh):mesh(mesh), normal(0),
 				   tau(0), tau_1(0), tau_2(0)
 {
 
-  normal = new MeshFunction<real>[mesh.topology().dim()];
-  tau = new MeshFunction<real>[mesh.topology().dim()];
-  tau_1 = new MeshFunction<real>[mesh.topology().dim()];
-  tau_2 = new MeshFunction<real>[mesh.topology().dim()];
+  normal = new MeshValues<real, Vertex, mesh.topology().dim()>(mesh,0);
+  tau = new MeshValues<real, Vertex, mesh.topology().dim()>(mesh,0);
+  tau_1 = new MeshValues<real, Vertex, mesh.topology().dim()>(mesh,0);
+  tau_2 = new MeshValues<real, Vertex, mesh.topology().dim()>(mesh,0);
 
-  for(std::size_t i = 0; i < mesh.topology().dim(); i++) {
-    normal[i].init(mesh, 0);
-    tau[i].init(mesh, 0);
-    tau_1[i].init(mesh, 0);
-    tau_2[i].init(mesh, 0);
-  }
-  node_type.init(mesh, 0);
+  node_type(mesh,0);
  
   ComputeNormal(mesh);
 }
@@ -67,29 +61,25 @@ NodeNormal& NodeNormal::operator=(NodeNormal& node_normal)
 
   clear();
   
-  normal = new MeshFunction<real>[mesh.topology().dim()];
-  tau = new MeshFunction<real>[mesh.topology().dim()];
-  tau_1 = new MeshFunction<real>[mesh.topology().dim()];
-  tau_2 = new MeshFunction<real>[mesh.topology().dim()];
-  
-  for(std::size_t i = 0; i < mesh.topology().dim(); i++) {
-    normal[i].init(mesh, 0);
-    tau[i].init(mesh, 0);
-    tau_1[i].init(mesh, 0);
-    tau_2[i].init(mesh, 0);
+  normal = new MeshValues<real, Vertex, mesh.topology().dim()>(mesh,0);
+  tau = new MeshValues<real, Vertex, mesh.topology().dim()>(mesh,0);
+  tau_1 = new MeshValues<real, Vertex, mesh.topology().dim()>(mesh,0);
+  tau_2 = new MeshValues<real, Vertex, mesh.topology().dim()>(mesh,0);
 
+  for(std::size_t i = 0; i < mesh.topology().dim(); i++) {
     for(VertexIterator v(mesh); !v.end(); ++v)  
     {
-      normal[i].set(*v, node_normal.normal[i].get(*v));
-      tau[i].set(*v, node_normal.tau[i].get(*v));
-      tau_1[i].set(*v, node_normal.tau_1[i].get(*v));
-      tau_2[i].set(*v, node_normal.tau_2[i].get(*v));    
+      normal[i] = (*v, node_normal.normal[i].get(*v));
+      tau[i] = (*v, node_normal.tau[i].get(*v));
+      tau_1[i] = (*v, node_normal.tau_1[i].get(*v));
+      tau_2[i] = (*v, node_normal.tau_2[i].get(*v));    
     }
       
   }
-  node_type.init(mesh, 0);
+
+  node_type(mesh,0);
   for(VertexIterator v(mesh); !v.end(); ++v)
-    node_type.set(*v, node_normal.node_type.get(*v));
+    node_type = (*v, node_normal.node_type.get(*v));
 
   return *this;
 }
@@ -97,10 +87,10 @@ NodeNormal& NodeNormal::operator=(NodeNormal& node_normal)
 void NodeNormal::ComputeNormal(Mesh& mesh)
 {
   mesh.renumber();
-  std::size_t rank = MPI::processNumber();
-  std::size_t pe_size = MPI::numProcesses();
-  Array<real> *send_buff_type = new Array<real>[pe_size];
-  Array<std::size_t> *send_buff_index = new Array<std::size_t>[pe_size];
+  std::size_t rank = MPI::rank();
+  std::size_t pe_size = MPI::size();
+  std::vector<real> *send_buff_type = new std::vector<real>[pe_size];
+  std::vector<std::size_t> *send_buff_index = new std::vector<std::size_t>[pe_size];
   _map<std::size_t, bool> used_shared;
 
   for(MeshSharedIterator s(mesh.distdata(), 0); !s.end(); ++s)
@@ -127,7 +117,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
   real *area_block = 0;
   
   
-  if(MPI::numProcesses() > 1)
+  if(MPI::size() > 1)
     cache_shared_area(mesh, boundary,nsdim, vertex_map, cell_map);
   
   // Computation of normals to the boundary vertices
@@ -141,7 +131,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 	Nrow++;
       
       // Add storage for shared vertices cell normals      
-      if(MPI::numProcesses() > 1) 
+      if(MPI::size() > 1) 
 	if(mesh.distdata().is_shared(id, 0))
 	  Nrow = num_cells[mesh.distdata().get_global(id, 0)];
       
@@ -193,7 +183,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
       }
       
 
-      if(MPI::numProcesses() > 1)
+      if(MPI::size() > 1)
 	if(mesh.distdata().is_shared(id, 0)) {
 	  std::size_t glb_index = mesh.distdata().get_global(id, 0);
 	  //	  sum_area += shared_area[glb_index];
@@ -203,7 +193,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 	    normal_vec[2] += shared_normal[shared_noffset[glb_index]+2];
 	  
 	  
-	  Array<real> tmp = shared_area_block[glb_index];
+	  std::vector<real> tmp = shared_area_block[glb_index];
 	  std::vector<real>::iterator iter;
 	  
 	  int iirow = irow;
@@ -524,7 +514,7 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
     }    
   }
 
-  if(MPI::numProcesses() > 1) {
+  if(MPI::size() > 1) {
     MPI_Status status;
     std::size_t src,dest;
     int recv_count, recv_size, send_size, recv_count_data;
@@ -604,10 +594,10 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
   num_cells.clear();
   shared_normal.clear();
   
-  for (std::map<std::size_t, Array<real> >::iterator it = normal_block.begin();
+  for (std::map<std::size_t, std::vector<real> >::iterator it = normal_block.begin();
        it != normal_block.end(); it++) 
     it->second.clear();
-  for (std::map<std::size_t, Array<real> >::iterator it = shared_area_block.begin();
+  for (std::map<std::size_t, std::vector<real> >::iterator it = shared_area_block.begin();
        it != shared_area_block.end(); it++) 
     it->second.clear();
   
@@ -618,17 +608,17 @@ void NodeNormal::ComputeNormal(Mesh& mesh)
 //-----------------------------------------------------------------------------
 void NodeNormal::cache_shared_area(Mesh& mesh, BoundaryMesh& boundary, std::size_t nsdim, MeshFunction<std::size_t> *vertex_map, MeshFunction<std::size_t> *cell_map) 
 {
-  int rank = MPI::processNumber();
-  int pe_size = MPI::numProcesses();
+  int rank = MPI::rank();
+  int pe_size = MPI::size();
 
   // Send buff for global indices
-  Array<std::size_t> send_buff_indices;
+  std::vector<std::size_t> send_buff_indices;
   // Send buff for area and normals contribution,
   // stored as area, normal(0..2),
-  Array<real> send_buff;
-  Array<real> send_buffn;
-  Array<std::size_t> send_ni;
-  Array<real> send_area;
+  std::vector<real> send_buff;
+  std::vector<real> send_buffn;
+  std::vector<std::size_t> send_ni;
+  std::vector<real> send_area;
 
   std::map<std::size_t,bool> glb_boundary;
 
