@@ -28,7 +28,7 @@ MeshBC::MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain,
   : BoundaryCondition(type, mesh, sub_domain), mesh(mesh),
     sub_domains(0), sub_domain(0), sub_domains_local(false),
     user_sub_domain(&sub_domain), meshf_vertices(meshf_vertices), As(0),
-    row_block(0), zero_block(0), a1_indices_std::vector(0),
+    row_block(0), zero_block(0), a1_indices_array(0),
     boundary(0), cell_map(0), vertex_map(0), node_values(node_values)
 {
  // Initialize sub domain markers
@@ -46,8 +46,8 @@ MeshBC::~MeshBC()
   if( As )
     delete As;
   
-  if(a1_indices_std::vector)
-    delete [] a1_indices_std::vector; 
+  if(a1_indices_array)
+    delete [] a1_indices_array; 
   if(row_block)
     delete [] row_block;
   if(zero_block)
@@ -132,7 +132,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
 
     row_block = new real[A.size(0)];
     zero_block = new real[A.size(0)]; 
-    a1_indices_std::vector = new size_t[A.size(0)];
+    a1_indices_array = new size_t[A.size(0)];
   }    
   
   // Copy global stiffness matrix into temporary one
@@ -248,14 +248,14 @@ void MeshBC::applyMeshBC(Matrix& A, Matrix& As, Vector& b, Mesh& mesh,
   if (nsdim == 3)
     l3 = b[nodes[2]];
     
-  std::copy(a1_indices.begin(), a1_indices.end(), a1_indices_std::vector);
+  std::copy(a1_indices.begin(), a1_indices.end(), a1_indices_array);
 
   // Apply no-slip for the node on the corner  in 3D and 2D
   if (true) {
-    As.set(zero_block, 1, &nodes[0], static_cast<size_t>(a1_ncols), a1_indices_std::vector);
-    As.set(zero_block, 1, &nodes[1], static_cast<size_t>(a1_ncols), a1_indices_std::vector);
+    As.set(zero_block, 1, &nodes[0], static_cast<size_t>(a1_ncols), a1_indices_array);
+    As.set(zero_block, 1, &nodes[1], static_cast<size_t>(a1_ncols), a1_indices_array);
     if(nsdim == 3) 
-      As.set(zero_block, 1, &nodes[2], static_cast<size_t>(a1_ncols), a1_indices_std::vector);
+      As.set(zero_block, 1, &nodes[2], static_cast<size_t>(a1_ncols), a1_indices_array);
     
     Aset(As, nodes[0], nodes[0], 1.0);
     Aset(As, nodes[1], nodes[1], 1.0);

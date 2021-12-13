@@ -105,7 +105,7 @@ namespace dolfin
     
     real *row_block;
     real *zero_block;
-    size_t *a1_indices_std::vector;
+    size_t *a1_indices_array;
     
     BoundaryMesh* boundary;
     MeshFunction<std::size_t> *cell_map, *vertex_map;
