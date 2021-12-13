@@ -9,7 +9,7 @@
 #include <dolfin/mesh/Mesh.h>
 
 #include <dolfin/mesh/entities/Cell.h>
-#include <dolfin/mesh/Vertex.h>
+#include <dolfin/mesh/entities/Vertex.h>
 
 #include <ufc.h>
 #include <dolfin/fem/UFC.h>

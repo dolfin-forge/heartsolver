@@ -1,7 +1,7 @@
 #include <dolfin.h>
 #include <dolfin/mesh/entities/Cell.h>
-#include <dolfin/mesh/Edge.h>
-#include <dolfin/mesh/Vertex.h>
+#include <dolfin/mesh/entities/Edge.h>
+#include <dolfin/mesh/entities/Vertex.h>
 #include "EquiAffineMap.h"
 #include "MeshQuality.h"
 

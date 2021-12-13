@@ -13,7 +13,7 @@
 #include <string>
 
 #include <dolfin/mesh/MeshFunction.h>
-#include <dolfin/mesh/Vertex.h>
+#include <dolfin/mesh/entities/Vertex.h>
 #include <dolfin/mesh/BoundaryMesh.h>
 
 

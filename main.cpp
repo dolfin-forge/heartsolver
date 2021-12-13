@@ -18,10 +18,10 @@
 #include <iomanip>
 #include <stdlib.h>
 #include <sys/time.h>
-#include <dolfin/mesh/Face.h>
+#include <dolfin/mesh/entities/Face.h>
 #include <dolfin/fem/DirichletBC.h>
 #include <dolfin/mesh/BoundaryMesh.h>
-#include <dolfin/mesh/Vertex.h>
+#include <dolfin/mesh/entities/Vertex.h>
 #include <dolfin/mesh/entities/Cell.h>
 #include <ErrorEstimate.h>
 #include <init.h>
