@@ -8,7 +8,7 @@
 // Last changed: 2010-06-13
 
 #include <dolfin/mesh/Vertex.h>
-#include <dolfin/mesh/Cell.h>
+#include <dolfin/mesh/entities/Cell.h>
 #include <dolfin/mesh/Edge.h>
 #include <dolfin/mesh/Face.h>
 #include "EquiAffineMap.h"

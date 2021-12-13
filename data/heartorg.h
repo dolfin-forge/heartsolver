@@ -8,7 +8,7 @@
 #include <dolfin/function/Function.h>
 #include <dolfin/mesh/Mesh.h>
 
-#include <dolfin/mesh/Cell.h>
+#include <dolfin/mesh/entities/Cell.h>
 #include <dolfin/mesh/Vertex.h>
 
 #include <ufc.h>

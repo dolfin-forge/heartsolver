@@ -1,5 +1,5 @@
 #include <dolfin.h>
-#include <dolfin/mesh/Cell.h>
+#include <dolfin/mesh/entities/Cell.h>
 #include <dolfin/mesh/Edge.h>
 #include <dolfin/mesh/Vertex.h>
 #include "EquiAffineMap.h"

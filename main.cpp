@@ -22,7 +22,7 @@
 #include <dolfin/fem/DirichletBC.h>
 #include <dolfin/mesh/BoundaryMesh.h>
 #include <dolfin/mesh/Vertex.h>
-#include <dolfin/mesh/Cell.h>
+#include <dolfin/mesh/entities/Cell.h>
 #include <ErrorEstimate.h>
 #include <init.h>
 #include <util.h>
