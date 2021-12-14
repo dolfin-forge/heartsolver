@@ -51,8 +51,8 @@ namespace dolfin { namespace unicorn
 		Function&,
 		bool solid = false);
 
-    void maph0(Mesh& mesh, Mesh& sub, MeshFunction<int>& cell_map,
-	       MeshFunction<real>& h0, MeshFunction<real>& subh0);
+    void maph0(Mesh& mesh, Mesh& sub,  MeshValues<int, Cell, 1>& cell_map,
+	        MeshValues<real, Vertex, 1>& h0,  MeshValues<real, Vertex, 1>& subh0);
 
     static bool onBoundary(Cell& cell);
     
@@ -87,18 +87,18 @@ namespace dolfin { namespace unicorn
     class MySource : public Function
     {
     public:
-    MySource(Mesh& mesh) : Function(mesh)
+    MySource(Mesh& mesh) : Function(mesh), mesh(mesh)
       {
       }
-      
-      void eval(real* values, const real* x) const
+    Mesh mesh;
+    void eval(real* values, const real* x) const
       {
-	int d = cell().dim();
+        int d = mesh.type().dim();
 
-	for(int i = 0; i < d; i++)
-	{
-	  values[i] = 0.0;
-	}
+        for(int i = 0; i < d; i++)
+        {
+          values[i] = 0.0;
+        }
       }
     };
     

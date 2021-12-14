@@ -15,11 +15,11 @@ LaplacianSmoother::LaplacianSmoother(Mesh& mesh) : mesh(mesh)
 }
 //-----------------------------------------------------------------------------
 void LaplacianSmoother::maph0(Mesh& mesh, Mesh& sub,
-			    MeshFunction<int>& cell_map,
-			    MeshFunction<real>& h0,
-			      MeshFunction<real>& subh0)
+			    MeshValues<int, Cell, 1>& cell_map,
+			    MeshValues<real,Vertex,1>& h0,
+			    MeshValues<real,Vertex,1>& subh0):
 {
-  subh0.init(sub, sub.topology().dim());
+  subh0(sub, sub.topology().dim());
 
   for (CellIterator c(mesh); !c.end(); ++c)
   {
@@ -29,8 +29,8 @@ void LaplacianSmoother::maph0(Mesh& mesh, Mesh& sub,
 //     cout << "subid: " << subid << endl;
 //     cout << "h0: " << h0.get(cell) << endl;
 
-    if(cell_map.get(cell) != -1)
-      subh0.set(cell_map(cell), h0.get(cell));
+    if(cell_map[cell] != -1)
+      subh0(cell_map(cell)) = h0[cell];
   }
 }
 //-----------------------------------------------------------------------------
