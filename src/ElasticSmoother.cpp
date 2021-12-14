@@ -6,7 +6,6 @@
 #include "Elasticity3D.h"
 #include "ElasticityStress3D.h"
 #include "ElasticityJac3D.h"
-#include "SlipBC.h"
 #include <dolfin/fem/NodeNormal.h>
 
 using namespace dolfin::unicorn;
