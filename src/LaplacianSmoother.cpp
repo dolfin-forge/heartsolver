@@ -85,8 +85,8 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   //bool reset = true;
 
   //Assembler assembler(sub);
-  assembler::assemble(A, *a, reset);
-  assembler::assemble(b, *L, reset);
+  Assembler::assemble(A, *a, reset);
+  Assembler::assemble(b, *L, reset);
   if(!solid)
     bc0.apply(A, b, *a);
   if(solid)
