@@ -71,7 +71,7 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   if(d == 2)
   {
     a = new Laplacian2D::BilinearForm(mesh); //TODO: viscosity
-    L = new Laplacian2D::LinearForm(mesh, Coefficient()); //TODO: f
+    L = new Laplacian2D::LinearForm(mesh, CoefficientMap()); //TODO: f
   }
   else if(d == 3)
   {
