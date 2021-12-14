@@ -22,7 +22,7 @@ namespace dolfin {
     {
     public:
       
-      MBC_Function(const Mesh& mesh);
+      MBC_Function(Mesh& mesh);
       
       void eval(real* values, const real* p) const;
       
