@@ -76,7 +76,7 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   else if(d == 3)
   {
     a = new Laplacian3D::BilinearForm(mesh);
-    L = new Laplacian3D::LinearForm(mesh, Coefficient);
+    L = new Laplacian3D::LinearForm(mesh, Coefficient());
   }
   
   Matrix& A = *storeA;
@@ -84,9 +84,9 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
 
   //bool reset = true;
 
-  Assembler assembler(sub);
-  assembler.assemble(A, *a, reset);
-  assembler.assemble(b, *L, reset);
+  //Assembler assembler(sub);
+  assembler::assemble(A, *a, reset);
+  assembler::assemble(b, *L, reset);
   if(!solid)
     bc0.apply(A, b, *a);
   if(solid)
