@@ -31,6 +31,7 @@ namespace dolfin {
       Function* W;
       Form* form;
       std::size_t *mbc_indices; 
+      Mesh mesh;
       
     };
  }
