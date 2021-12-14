@@ -34,7 +34,7 @@ void LaplacianSmoother::maph0(Mesh& mesh, Mesh& sub,
   }
 }
 //-----------------------------------------------------------------------------
-void LaplacianSmoother::smooth(MeshFunction<bool>& smoothed_cells,
+void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
 			        MeshValues<bool, Vertex, 1>& masked_vertices,
 			        MeshValues<real, Cell, 1>& h0,
 			       Vector* node_values,
