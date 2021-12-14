@@ -21,7 +21,7 @@ void MBC_Function::eval(real* values, const real* p) const
 {  
   //UFC ufc(form->form(), mesh(), form->dofmaps()); //TODO: invented index
   Cell non_const_cell(mesh,0);	
-  UFCCell ufc(non_const_cell);
+  UFCCell ufc_cell(non_const_cell);
   size_t nsd = mesh().topology().dim(); 
   
   int d= non_const_cell.dim();
@@ -35,8 +35,8 @@ void MBC_Function::eval(real* values, const real* p) const
   real *w_block = new real[nsd * local_dim];
   std::size_t *mbc_indices =  new std::size_t[nsd * local_dim];
   std::size_t *ip = &mbc_indices[0];   
-  ufc.update(non_const_cell);       //TODO:     
-  (form->dofmaps())[0].tabulate_dofs(ip, ufc.cell,  non_const_cell.index());            
+  ufc_cell.update(non_const_cell);       //TODO:     
+  (form->dofmaps())[0].tabulate_dofs(ip, ufc_cell,  non_const_cell.index());            
   W->vector().get(w_block, nsd*local_dim , mbc_indices);
   std::size_t ri = 0;
   for (std::size_t i = 0; i < nsd; i++) { 
