@@ -36,7 +36,7 @@ MeshBC::~MeshBC()
 void MeshBC::apply(GenericMatrix& A, GenericVector& b, 
 		   const BilinearForm& form)
 {
-  apply(A, b, form.dofmaps()[1], sub_system);
+  apply(A, b, form, sub_system);
 }
 //-----------------------------------------------------------------------------
 void MeshBC::apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, const BilinearForm& form)
