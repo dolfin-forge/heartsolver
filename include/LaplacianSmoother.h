@@ -52,7 +52,7 @@ namespace dolfin { namespace unicorn
 		bool solid = false);
 
     void maph0(Mesh& mesh, Mesh& sub,  MeshValues<int, Cell, 1>& cell_map,
-	        MeshValues<real, Vertex, 1>& h0,  MeshValues<real, Vertex, 1>& subh0);
+	        MeshValues<real, Cell, 1>& h0,  MeshValues<real, Cell, 1>& subh0);
 
     static bool onBoundary(Cell& cell);
     

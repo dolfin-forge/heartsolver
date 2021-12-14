@@ -16,8 +16,8 @@ LaplacianSmoother::LaplacianSmoother(Mesh& mesh) : mesh(mesh)
 //-----------------------------------------------------------------------------
 void LaplacianSmoother::maph0(Mesh& mesh, Mesh& sub,
 			    MeshValues<int, Cell, 1>& cell_map,
-			    MeshValues<real,Vertex,1>& h0,
-			    MeshValues<real,Vertex,1>& subh0):
+			    MeshValues<real,Cell,1>& h0,
+			    MeshValues<real,Cell,1>& subh0)
 {
   subh0(sub, sub.topology().dim());
 
@@ -29,7 +29,7 @@ void LaplacianSmoother::maph0(Mesh& mesh, Mesh& sub,
 //     cout << "subid: " << subid << endl;
 //     cout << "h0: " << h0.get(cell) << endl;
 
-    if(cell_map[cell] != -1)
+    if(*cell_map[cell] != -1)
       subh0(cell_map(cell)) = h0[cell];
   }
 }
@@ -48,13 +48,13 @@ void LaplacianSmoother::smooth(MeshFunction<bool>& smoothed_cells,
 
   Mesh& sub = mesh;
 
-  MeshFunction<int> vertex_map;
-  MeshFunction<int> cell_map;
+  MeshValues<int, Cell, 1>&vertex_map;
+  MeshValues<int, Cell, 1>& cell_map;
 
-  MeshFunction<real>& subh0 = h0;
+  MeshValues<real, Cell, 1>& subh0 = h0;
  
   MeshQuality q(sub);
-  q.meshQuality();
+  q.compute();
 
   MySource f(sub);
   MyBC bcf(sub);

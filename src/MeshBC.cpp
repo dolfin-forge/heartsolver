@@ -45,3 +45,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, c
 }
 //-----------------------------------------------------------------------------
 
+void MeshBC::sync(Time const& t) 
+{
+
+}

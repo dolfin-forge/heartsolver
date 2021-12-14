@@ -42,7 +42,7 @@ namespace dolfin
     void apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, 
    const BilinearForm& form);
     
-    
+    void sync(Time const& t);
     
     
   private:
