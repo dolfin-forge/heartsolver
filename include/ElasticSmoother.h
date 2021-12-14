@@ -56,18 +56,20 @@ namespace dolfin { namespace unicorn
     {
     };
 
-    void smooth(MeshFunction<bool>& smoothed_cells,
-		MeshFunction<bool>& masked_vertices,
-		MeshFunction<real>& h0,
-		Function& f, 
-		MeshFunction<bool>& solid_cells,
-		//Function& f_bc,
-		//Function&,
-		//SubDomain& diriboundary,
-		bool solid = false); 
+    void smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
+			        MeshValues<bool, Vertex, 1>& masked_vertices,
+			        MeshValues<real, Cell, 1>& h0,
+			     Function& f, 
+			     MeshValues<bool, Cell, 1>& solid_cells,
+			     //Function& f_bc,
+			     //Function& mu,
+			     //SubDomain& dboundary,
+			     bool solid)
 
-    void maph0(Mesh& mesh, Mesh& sub, MeshFunction<int>& cell_map,
-	       MeshFunction<real>& h0, MeshFunction<real>& subh0);
+    void maph0(Mesh& mesh, Mesh& sub,
+			    MeshValues<int, Cell, 1>& cell_map,
+			    MeshValues<real,Cell,1>& h0,
+			    MeshValues<real,Cell,1>& subh0)
 
     static bool onBoundary(Cell& cell);
     

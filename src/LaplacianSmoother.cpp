@@ -70,13 +70,13 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
 
   if(d == 2)
   {
-    a = new Laplacian2DBilinearForm(viscosity);
-    L = new Laplacian2DLinearForm(f);
+    a = new Laplacian2D::BilinearForm(viscosity);
+    L = new Laplacian2D::LinearForm(f);
   }
   else if(d == 3)
   {
-    a = new Laplacian3DBilinearForm(viscosity);
-    L = new Laplacian3DLinearForm(f);
+    a = new Laplacian3D::BilinearForm(viscosity);
+    L = new Laplacian3D::LinearForm(f);
   }
   
   Matrix& A = *storeA;

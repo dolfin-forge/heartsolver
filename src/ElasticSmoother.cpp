@@ -24,11 +24,11 @@ ElasticSmoother::ElasticSmoother(Mesh& mesh) : mesh(mesh),
 }
 //-----------------------------------------------------------------------------
 void ElasticSmoother::maph0(Mesh& mesh, Mesh& sub,
-			    MeshFunction<int>& cell_map,
-			    MeshFunction<real>& h0,
-			    MeshFunction<real>& subh0)
+			    MeshValues<int, Cell, 1>& cell_map,
+			    MeshValues<real,Cell,1>& h0,
+			    MeshValues<real,Cell,1>& subh0)
 {
-  subh0.init(sub, sub.topology().dim());
+  //subh0.init(sub, sub.topology().dim());
 
   for (CellIterator c(mesh); !c.end(); ++c)
   {
@@ -38,16 +38,16 @@ void ElasticSmoother::maph0(Mesh& mesh, Mesh& sub,
 //     cout << "subid: " << subid << endl;
 //     cout << "h0: " << h0.get(cell) << endl;
 
-    if(cell_map.get(cell) != -1)
-      subh0.set(cell_map(cell), h0.get(cell));
+     if(*cell_map[cell] != -1)
+      subh0(cell_map(cell)) = *h0[cell];
   }
 }
 //-----------------------------------------------------------------------------
-void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
-			     MeshFunction<bool>& masked_vertices,
-			     MeshFunction<real>& h0,
+void ElasticSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
+			        MeshValues<bool, Vertex, 1>& masked_vertices,
+			        MeshValues<real, Cell, 1>& h0,
 			     Function& f, 
-			     MeshFunction<bool>& solid_cells,
+			     MeshValues<bool, Cell, 1>& solid_cells,
 			     //Function& f_bc,
 			     //Function& mu,
 			     //SubDomain& dboundary,
@@ -60,13 +60,13 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
 
   Mesh& sub = mesh;
 
-  MeshFunction<int> vertex_map;
-  MeshFunction<int> cell_map;
+  MeshFunction<real>& subh0 = h0;  MeshValues<int, Vertex, 1> vertex_map(sub, 0);
+  MeshValues<int, Cell, 1> cell_map(sub, 0);
 
-  MeshFunction<real>& subh0 = h0;
+  MeshValues<real, Cell, 1> subh0 = h0;
 
   MeshQuality q(sub);
-  q.meshQuality();
+  q.compute();
 
   //real E = 0.0001; // Young's modulus, original bei E 1.0
   real E = 1.0; // Young's modulus, original bei E 1.0
@@ -155,17 +155,17 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
   
   if(d == 2)
   {
-    a = new Elasticity2DBilinearForm(mu, lmbda, beta, qual, kf);
-    L = new Elasticity2DLinearForm(U, U0, B, f, mu, lmbda, qual, kf);
-    aS = new ElasticityStress2DBilinearForm();
-    LS = new ElasticityStress2DLinearForm(B, U, icv);
+    a = new Elasticity2D::BilinearForm(mu, lmbda, beta, qual, kf);
+    L = new Elasticity2D::BilinearForm(U, U0, B, f, mu, lmbda, qual, kf);
+    aS = new ElasticityStress2D::BilinearForm();
+    LS = new ElasticityStress2D::LinearForm(B, U, icv);
   }
   else if(d == 3)
   {
-    a = new Elasticity3DBilinearForm(mu, lmbda, beta, qual, kf);
-    L = new Elasticity3DLinearForm(U, U0, B, f, mu, lmbda, qual, kf);
-    aS = new ElasticityStress3DBilinearForm();
-    LS = new ElasticityStress3DLinearForm(B, U, icv);
+    a = new Elasticity3D::BilinearForm(mu, lmbda, beta, qual, kf);
+    L = new Elasticity3D::LinearForm(U, U0, B, f, mu, lmbda, qual, kf);
+    aS = new ElasticityStress3D::BilinearForm();
+    LS = new ElasticityStress3D::LinearForm(B, U, icv);
   }
     
   ElasticityPDE pde(a, L, aS, LS, sub, bc, T, U, U0, B, B0, kf, icv,
