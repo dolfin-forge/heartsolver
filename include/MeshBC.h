@@ -31,20 +31,16 @@ namespace dolfin
   public:
     
     /// Create boundary condition for sub domain
-    MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain,
-        MeshFunction<bool>& meshf_vertices, GenericVector* node_values = NULL);
+    MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain, MeshValues<bool,Vertex,1>& meshf_vertices, GenericVector* node_values);
     
     /// Destructor
     ~MeshBC();
     
     /// Apply boundary condition to linear system
-    void apply(GenericMatrix& A, GenericVector& b, const Form& form);
+    void apply(GenericMatrix& A, GenericVector& b, const BilinearForm& form);
     
     void apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, 
-   const DofMap& dof_map, const ufc::form& form); 
-    
-    void apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, 
-   const Form& form);
+   const BilinearForm& form);
     
     
     
@@ -62,17 +58,8 @@ namespace dolfin
     inline void bset(Vector& b, std::size_t row, real value) 
     { b.set(&value, 1, &row); };
     
-    
-    // Initialize sub domain markers    
-    void init(SubDomain& sub_domain);
-    
-    
     void apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map, 
-   const ufc::form& form);
-    
-    
-    void apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map, 
-   const Form& form);
+   const BilinearForm& form);
     
     // The mesh
     Mesh& mesh;
@@ -81,19 +68,12 @@ namespace dolfin
     MeshFunction<std::size_t>* sub_domains;
 
     // Sub domain markers (if any)
-    MeshFunction<bool>& meshf_vertices;
+    MeshValues<bool, Vertex, 1>& meshf_vertices;
     
-    // The sub domain
-    std::size_t sub_domain;
     
     // True if sub domain markers are created locally
     bool sub_domains_local;
-    
-    // Sub system
-    SubSystem sub_system;
-    
-    // User defined sub domain
-    SubDomain* user_sub_domain;
+  
     
     int nzm;
     

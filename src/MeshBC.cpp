@@ -23,64 +23,30 @@
 using namespace dolfin;
 
 //-----------------------------------------------------------------------------
-MeshBC::MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain,
-    MeshFunction<bool>& meshf_vertices, GenericVector* node_values)
-  : BoundaryCondition(type, mesh, sub_domain), mesh(mesh),
-    sub_domains(0), sub_domain(0), sub_domains_local(false),
-    user_sub_domain(&sub_domain), meshf_vertices(meshf_vertices), As(0),
-    row_block(0), zero_block(0), a1_indices_array(0),
-    boundary(0), cell_map(0), vertex_map(0), node_values(node_values)
+MeshBC::MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain, MeshValues<bool,Vertex,1>& meshf_vertices, GenericVector* node_values)
+  : BoundaryCondition(type, mesh, sub_domain), meshf_vertices(meshf_vertices), node_values(node_values)
 {
- // Initialize sub domain markers
-  init(sub_domain);
-  
-  sub_system = SubSystem(0);
 }
 //-----------------------------------------------------------------------------
 MeshBC::~MeshBC()
 {
   // Delete sub domain markers if created locally
-  if ( sub_domains_local )
-    delete sub_domains;
-  
-  if( As )
-    delete As;
-  
-  if(a1_indices_array)
-    delete [] a1_indices_array; 
-  if(row_block)
-    delete [] row_block;
-  if(zero_block)
-    delete [] zero_block;
-  if(boundary)
-    delete boundary;
 }
 //-----------------------------------------------------------------------------
 void MeshBC::apply(GenericMatrix& A, GenericVector& b, 
-		   const Form& form)
+		   const BilinearForm& form)
 {
   apply(A, b, form.dofmaps()[1], form);
 }
 //-----------------------------------------------------------------------------
-void MeshBC::apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, const Form& form)
+void MeshBC::apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, const BilinearForm& form)
 {
-  apply(A, b, form.dofmaps()[1], form);
+ // only because it was pure virtual
 }
 //-----------------------------------------------------------------------------
-void MeshBC::apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, const DofMap& dof_map,
-		   const ufc::form& form)
-{
-  apply(A, b, dof_map, form);
-}
-//-----------------------------------------------------------------------------
-void MeshBC::apply(GenericMatrix& A, GenericVector& b, 
-			const DofMap& dof_map, const ufc::form& form)
-{
 
-}
-//-----------------------------------------------------------------------------
 void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map, 
-		   const Form& form)
+		   const BilinearForm& form)
 {
   
 
@@ -120,7 +86,7 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
     if(MPI::size() > 1) {
       std::map<std::size_t, std::size_t> mapping;
       for(CellIterator c(mesh); !c.end(); ++c) {
-        UFCCell ufc(cell);
+        UFCCell ufc(c);
 	      (form.dofmaps())[0]->ufc().tabulate_dofs(ufc.dofs[0], ufc.cell);
 	
 	      for(std::size_t j = 0; j < (form.dofmaps())[0]->local_size(); j++) 
@@ -185,20 +151,6 @@ void MeshBC::apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map,
   b.apply();
 
 }
-//-----------------------------------------------------------------------------
-/*void MeshBC::init(SubDomain& sub_domain)
-{
-  // Create mesh function for sub domain markers on facets
-  mesh.init(0);
-  sub_domains = new MeshFunction<std::size_t>(mesh, 0);
-  sub_domains_local = true;
-
-  // Mark everything as sub domain 1
-  (*sub_domains) = 1;
-  
-  // Mark the sub domain as sub domain 0
-  sub_domain.mark(*sub_domains, 0);
-}*/
 
 //-----------------------------------------------------------------------------
 void MeshBC::applyMeshBC(Matrix& A, Matrix& As, Vector& b, Mesh& mesh, 
