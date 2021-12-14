@@ -24,7 +24,7 @@ namespace dolfin {
       
       MBC_Function(Mesh& mesh);
       
-      void eval(real* values, const real* p) const;
+      void eval(real* values, const real* p);
       
       void init(Function& W, Form& form);
       
