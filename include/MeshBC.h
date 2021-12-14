@@ -47,8 +47,7 @@ namespace dolfin
     
   private:
     
-    void applyMeshBC(Matrix& A, Matrix& As, Vector&, Mesh& mesh, 
-         size_t node, std::vector<size_t>& nodes);
+ 
     
     // Do: A(row,col) = value   using setblock not setvalue
     inline void Aset(Matrix& A, std::size_t row, std::size_t col, real value)
@@ -58,8 +57,7 @@ namespace dolfin
     inline void bset(Vector& b, std::size_t row, real value) 
     { b.set(&value, 1, &row); };
     
-    void apply(GenericMatrix& A, GenericVector& b, const DofMap& dof_map, 
-   const BilinearForm& form);
+
     
     // The mesh
     Mesh& mesh;
