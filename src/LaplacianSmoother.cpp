@@ -48,10 +48,10 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
 
   Mesh& sub = mesh;
 
-  MeshValues<int, Vertex, 1>& vertex_map(sub, 0);
-  MeshValues<int, Cell, 1>& cell_map(sub, 0);
+  MeshValues<int, Vertex, 1> vertex_map(sub, 0);
+  MeshValues<int, Cell, 1> cell_map(sub, 0);
 
-  MeshValues<real, Cell, 1>& subh0 = h0;
+  MeshValues<real, Cell, 1> subh0 = h0;
  
   MeshQuality q(sub);
   q.compute();
