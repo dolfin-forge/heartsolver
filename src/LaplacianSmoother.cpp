@@ -19,7 +19,7 @@ void LaplacianSmoother::maph0(Mesh& mesh, Mesh& sub,
 			    MeshValues<real,Cell,1>& h0,
 			    MeshValues<real,Cell,1>& subh0)
 {
-  subh0(sub, sub.topology().dim());
+  //subh0(sub, sub.topology().dim()); TODO:
 
   for (CellIterator c(mesh); !c.end(); ++c)
   {
@@ -30,13 +30,13 @@ void LaplacianSmoother::maph0(Mesh& mesh, Mesh& sub,
 //     cout << "h0: " << h0.get(cell) << endl;
 
     if(*cell_map[cell] != -1)
-      subh0(cell_map(cell)) = h0[cell];
+      subh0(cell_map(cell)) = *h0[cell];
   }
 }
 //-----------------------------------------------------------------------------
 void LaplacianSmoother::smooth(MeshFunction<bool>& smoothed_cells,
-			       MeshFunction<bool>& masked_vertices,
-			       MeshFunction<real>& h0,
+			        MeshValues<bool, Vertex, 1>& masked_vertices,
+			        MeshValues<real, Cell, 1>& h0,
 			       Vector* node_values,
 			       Vector& motionx,
 			       bool reset, Function& viscosity,
@@ -48,8 +48,8 @@ void LaplacianSmoother::smooth(MeshFunction<bool>& smoothed_cells,
 
   Mesh& sub = mesh;
 
-  MeshValues<int, Cell, 1>&vertex_map;
-  MeshValues<int, Cell, 1>& cell_map;
+  MeshValues<int, Vertex, 1>& vertex_map(sub, 0);
+  MeshValues<int, Cell, 1>& cell_map(sub, 0);
 
   MeshValues<real, Cell, 1>& subh0 = h0;
  
