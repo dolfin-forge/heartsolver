@@ -650,7 +650,7 @@ namespace dolfin { namespace unicorn
 	{
 	  UFC ufc(aS->form(), mesh(), aS->dofmaps());
 	  Cell c(mesh(), 0);
-	  std::size_t local_dim = c.numEntities(0);
+	  std::size_t local_dim = c.num_entities(0);
 	  std::size_t *idx  = new std::size_t[d * d * local_dim];
 	  std::size_t *id  = new std::size_t[d * d * local_dim];
 	  real *B_block = new real[d * d * local_dim];  
@@ -680,7 +680,7 @@ namespace dolfin { namespace unicorn
 	{
 	  UFC ufc(a().form(), mesh(), a().dofmaps());
 	  Cell c(mesh(), 0);
-	  std::size_t local_dim = c.numEntities(0);
+	  std::size_t local_dim = c.num_entities(0);
 	  std::size_t *idx  = new std::size_t[d * local_dim];
 	  std::size_t *id  = new std::size_t[d * local_dim];
 	  real *X_block = new real[d * local_dim];  

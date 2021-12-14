@@ -230,7 +230,7 @@ bool ElasticSmoother::onBoundary(Cell& cell)
 
   for (FacetIterator f(cell); !f.end(); ++f)
   {
-    if(f->numEntities(d) == 1)
+    if(f->num_entities(d) == 1)
     {
       return true;
     }
@@ -380,7 +380,7 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
     }
   }
 
-  std::vector<std::size_t> cell_vertices(cell_type.numEntities(0));
+  std::vector<std::size_t> cell_vertices(cell_type.num_entities(0));
   for (CellIterator c(mesh); !c.end(); ++c)
   {
     Cell& cell = *c;
@@ -464,7 +464,7 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
   
   UFC ufc(a().form(), mesh(), a().dofmaps());
   Cell c(mesh(), 0);
-  std::size_t local_dim = c.numEntities(0);
+  std::size_t local_dim = c.num_entities(0);
   std::size_t *idx  = new std::size_t[d * local_dim];
   std::size_t *id  = new std::size_t[d * local_dim];
   real *X_block = new real[d * local_dim];  

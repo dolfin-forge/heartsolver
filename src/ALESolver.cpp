@@ -635,7 +635,7 @@ void ALESolver::computeX(Function& XX)
   int d = mesh().topology().dim();
   UFC ufc(a->form(), mesh(), a->dofmaps());
   Cell c(mesh(), 0);
-  std::size_t local_dim = c.numEntities(0);
+  std::size_t local_dim = c.num_entities(0);
   std::size_t *idx  = new std::size_t[d * local_dim];
   std::size_t *id  = new std::size_t[d * local_dim];
   real *XX_block = new real[d * local_dim];  
@@ -697,7 +697,7 @@ void ALESolver::deform(Function& XX)
 
   UFC ufc(a->form(), mesh(), a->dofmaps());
   Cell c(mesh(), 0);
-  std::size_t local_dim = c.numEntities(0);
+  std::size_t local_dim = c.num_entities(0);
   std::size_t *idx  = new std::size_t[d * local_dim];
   std::size_t *id  = new std::size_t[d * local_dim];
   real *XX_block = new real[d * local_dim];  
@@ -959,7 +959,7 @@ void ALESolver::preparestep()
 
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
     {  
-      local_dim = cell->numEntities(0);
+      local_dim = cell->num_entities(0);
       ufc.update(*cell, mesh().distdata());            
       (L->dofmaps())[0].tabulate_dofs(all_indices, ufc.cell, cell->index()); 
       int j = 0;
@@ -1229,7 +1229,7 @@ void ALESolver::computeMean(Mesh& mesh, Function& vmean, Function& v)
       cellmean = 0.0;
       for (VertexIterator n(*c); !n.end(); ++n)
         cellmean += vc_block[ri++];
-      cellmean /= c->numEntities(0);
+      cellmean /= c->num_entities(0);
       vm_block[mi++] = cellmean;
 
     } 
@@ -1291,7 +1291,7 @@ void ALESolver::definedofs(Form& form){
   nsd = mesh().topology().dim(); 
 
   Cell c(mesh(), 0);
-  local_dim = c.numEntities(0);
+  local_dim = c.num_entities(0);
   if(!indices) {
     indices = new size_t[nsd * local_dim * mesh().num_cells()];
 
