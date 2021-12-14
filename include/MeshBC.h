@@ -91,6 +91,7 @@ namespace dolfin
     MeshFunction<std::size_t> *cell_map, *vertex_map;
 
     GenericVector* node_values;
+    SubSystem sub_system;
   };
 }
 

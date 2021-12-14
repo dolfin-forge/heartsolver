@@ -24,7 +24,7 @@ using namespace dolfin;
 
 //-----------------------------------------------------------------------------
 MeshBC::MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain, MeshValues<bool,Vertex,1>& meshf_vertices, GenericVector* node_values)
-  : BoundaryCondition(type, mesh, sub_domain), meshf_vertices(meshf_vertices), node_values(node_values)
+  : BoundaryCondition(type, mesh, sub_domain), meshf_vertices(meshf_vertices), node_values(node_values), mesh(mesh), sub_system()
 {
 }
 //-----------------------------------------------------------------------------
@@ -36,7 +36,7 @@ MeshBC::~MeshBC()
 void MeshBC::apply(GenericMatrix& A, GenericVector& b, 
 		   const BilinearForm& form)
 {
-  apply(A, b, form.dofmaps()[1], form);
+  apply(A, b, form.dofmaps()[1], sub_system);
 }
 //-----------------------------------------------------------------------------
 void MeshBC::apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, const BilinearForm& form)
