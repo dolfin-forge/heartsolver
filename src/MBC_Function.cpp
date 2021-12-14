@@ -36,7 +36,7 @@ void MBC_Function::eval(real* values, const real* p)
   std::vector<std::size_t> mbc_indices; //new std::size_t[nsd * local_dim];
   std::size_t *ip = &mbc_indices[0];   
   ufc_cell.update(non_const_cell);       //TODO:   
-  std::vector<std::vector<std:size_t>> entity_indices;  
+  std::vector<std::vector<std::size_t>> entity_indices;  
   (form->dofmaps())[0]->ufc().tabulate_dofs(ip, mbc_indices, entity_indices);            
   W->vector().get(w_block, nsd*local_dim , new std::size_t[nsd * local_dim]);
   std::size_t ri = 0;
