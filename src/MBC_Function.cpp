@@ -15,7 +15,9 @@
 using namespace dolfin;
 using namespace unicorn;
 
-MBC_Function::MBC_Function(Mesh& mesh) : Function(mesh), mesh(*mesh){}
+MBC_Function::MBC_Function(Mesh& mesh) : Function(mesh){
+  mesh_ptr = &mesh;
+}
 
 void MBC_Function::eval(real* values, const real* p) const
 {  
