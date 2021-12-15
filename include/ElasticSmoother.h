@@ -755,8 +755,8 @@ namespace dolfin { namespace unicorn
 	cout << "smoother_mu_min_: " << qual->mu_min << std::endl;
 	std::size_t inverted_cell;
 	
-	if(qual->isInverted(inverted_cell)) {
-	  cout << "inverted cell: " << inverted_cell << endl;
+	if(qual->is_inverted(inverted_cell)) {
+	  cout << "inverted cell: " << inverted_cell << std::endl;
 	}
 
 	int d = mesh().topology().dim();
