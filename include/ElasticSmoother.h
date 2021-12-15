@@ -475,7 +475,7 @@ namespace dolfin { namespace unicorn
 	ComputeInvCellVolume(icell_vol);
 
 	Btmp.zero();
-	Assembler::assemble(Btmp, *LS);
+	Assembler::assemble(Btmp, *LS, true);
 		
 	B.vector() = Btmp;
 	B.vector().apply();
