@@ -17,7 +17,7 @@ using namespace unicorn;
 
 MBC_Function::MBC_Function(Mesh& mesh) : Function(mesh), mesh(mesh){}
 
-void MBC_Function::eval(real* values, const real* p)
+void MBC_Function::eval(real* values, const real* p) const
 {  
   //UFC ufc(form->form(), mesh(), form->dofmaps()); //TODO: invented index
   Cell non_const_cell(mesh,0);	
