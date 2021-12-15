@@ -82,8 +82,8 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
     L = new Laplacian3D::LinearForm(mesh, my_coefficient);
   }
   
-  Matrix& A = *storeA;
-  Vector& b = *storeb;
+  GenericMatrix& A = *storeA;
+  GenericVector& b = *storeb;
 
   //bool reset = true;
 
