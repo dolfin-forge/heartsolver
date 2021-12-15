@@ -741,7 +741,7 @@ namespace dolfin { namespace unicorn
 	
 	message("ElasticSmoother::update:");
 
-	max_steps = <int>dolfin_get("Smoother max time steps");
+	max_steps = dolfin_get<int>("Smoother max time steps");
 
 // 	cout << "U:" << endl;
 // 	U.vector().disp();
