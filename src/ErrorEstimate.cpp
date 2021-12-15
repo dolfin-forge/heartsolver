@@ -16,7 +16,7 @@ using namespace unicorn;
 //-----------------------------------------------------------------------------
 ErrorEstimate::ErrorEstimate(Mesh& mesh, Form* Lres, Form* Lgradphi) :
   mesh(mesh), Lres_1(0), Lres_2(Lres), Lres_3(0), Lgradphi(Lgradphi),
-  e_indx(mesh.num_cells()), assembler(mesh),
+  e_indx(mesh.num_cells()),
   Rf(mesh), eif(mesh)
 {
   init(mesh, Lres_1, Lres_2, Lres_3, Lgradphi, Rf, eif);
@@ -25,7 +25,7 @@ ErrorEstimate::ErrorEstimate(Mesh& mesh, Form* Lres, Form* Lgradphi) :
 ErrorEstimate::ErrorEstimate(Mesh& mesh, Form* Lres_1, Form* Lres_2, 
 			     Form* Lres_3, Form* Lgradphi) :
   mesh(mesh), Lres_1(Lres_1), Lres_2(Lres_2), Lres_3(Lres_3), Lgradphi(Lgradphi),
-  e_indx(mesh.num_cells()), assembler(mesh),
+  e_indx(mesh.num_cells()),
   Rf(mesh), eif(mesh)
 {
   init(mesh, Lres_1, Lres_2, Lres_3, Lgradphi, Rf, eif);
@@ -122,15 +122,15 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
 
   // Assemble strong residual at time t
   if(Lres_1 != 0)
-    assembler.assemble(res_1x, *Lres_1, false);
+    Assembler::assemble(res_1x, *Lres_1, false);
   if(Lres_2 != 0)
-    assembler.assemble(res_2x, *Lres_2, false);
+    Assembler::assemble(res_2x, *Lres_2, false);
   if(Lres_3 != 0)
-    assembler.assemble(res_3x, *Lres_3, false);
+    Assembler::assemble(res_3x, *Lres_3, false);
 
   // Assemble gradient of phi at time t
   if(Lgradphi != 0)
-    assembler.assemble(gradphix, *Lgradphi, false);
+    Assembler::assemble(gradphix, *Lgradphi, false);
   
   //UFC ufc(Lgradphi->form(), mesh, Lgradphi->dofmaps());
   UFC ufc(Lres_2->form(), mesh, Lres_2->dofmaps());

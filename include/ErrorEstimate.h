@@ -66,7 +66,6 @@ namespace dolfin {
 
       // Gradient of phi
       Vector gradphix;
-      Assembler assembler;
 
       // Norm of residual
       MeshFunction<real> Rf;
