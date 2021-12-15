@@ -68,8 +68,8 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   SlipBC bc2(sub, dboundary, node_normal);
   MeshBC bc1("Dirichlet", sub, dboundary, masked_vertices, node_values);
   
-  Form* a = 0;
-  Form* L = 0;
+  //Form* a = 0;
+  //Form* L = 0;
 
   if(d == 2)
   {
