@@ -71,16 +71,16 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   Form* a = 0;
   Form* L = 0;
 
-  if(d == 2)
-  {
-    Laplacian2D::BilinearForm aa(mesh); //TODO: viscosity
-    Laplacian2D::LinearForm LL(mesh, my_coefficient); //TODO: f
-  }
-  else if(d == 3)
-  {
-    Laplacian3D::BilinearForm aa(mesh);
-    Laplacian3D::LinearForm LL(mesh, my_coefficient);
-  }
+  // if(d == 2)
+  // {
+  //   Laplacian2D::BilinearForm aa(mesh); //TODO: viscosity
+  //   Laplacian2D::LinearForm LL(mesh, my_coefficient); //TODO: f
+  // }
+  // else if(d == 3)
+  // {
+  //   Laplacian3D::BilinearForm aa(mesh);
+  //   Laplacian3D::LinearForm LL(mesh, my_coefficient);
+  // }
   
   GenericMatrix& A = *storeA;
   GenericVector& b = *storeb;
@@ -90,6 +90,8 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   //Assembler assembler(sub);
   Assembler::assemble(A, *a, reset);
   Assembler::assemble(b, *L, reset);
+
+  Laplacian2D::BilinearForm aa(mesh);
   if(!solid)
     bc0.apply(A, b, aa); //TODO: all apply(A, b, *a)
   if(solid)
