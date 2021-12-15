@@ -64,12 +64,12 @@ namespace dolfin { namespace unicorn
 			     //Function& f_bc,
 			     //Function& mu,
 			     //SubDomain& dboundary,
-			     bool solid)
+			     bool solid);
 
     void maph0(Mesh& mesh, Mesh& sub,
 			    MeshValues<int, Cell, 1>& cell_map,
 			    MeshValues<real,Cell,1>& h0,
-			    MeshValues<real,Cell,1>& subh0)
+			    MeshValues<real,Cell,1>& subh0);
 
     static bool onBoundary(Cell& cell);
     
@@ -103,19 +103,23 @@ namespace dolfin { namespace unicorn
     public:
     MySource(Mesh& mesh) : Function(mesh)
       {
+		d = mesh.type().dim();
       }
       
       void eval(real* values, const real* x) const
       {
-	int d = cell().dim();
 
-	for(int i = 0; i < d; i++)
-	{
-	  values[i] = 0.0;
-	}
-	values[1] = 100.0;
+		for(int i = 0; i < d; i++)
+		{
+		values[i] = 0.0;
+		}
+		values[1] = 100.0;
       }
+
+	int d;
     };
+
+
     
     class Density : public Function
     {
@@ -125,57 +129,57 @@ namespace dolfin { namespace unicorn
       }
       
       void eval(real* values, const real* x) const
-      {
-	values[0] = 1.0;
+      {_GLIBCXX_USE_C11_UCHAR_CXX11
+		values[0] = 1.0;
       }
     };
     
     class Quality : public Function
     {
     public:
-    Quality(Mesh& mesh, MeshFunction<real>& h0) :
-      Function(mesh), q(mesh), hq(mesh), maxqual(0.0),
-	minqual(1.0e12), mqual(mesh)
+    Quality(Mesh& mesh, MeshValues<real, Cell, 1>& h0) :
+      Function(mesh), q(h0), hq(h0), maxqual(0.0),
+	  minqual(1.0e12), mqual(mesh)
       {
-	real p = 2.0;//1.0
+		real p = 2.0;//1.0
 
-	// Compute h
-	q.init(mesh.topology().dim());
-	hq.init(mesh.topology().dim());
-      
-	//MeshQuality mqual(mesh);
-	//mqual = new MeshQuality(mesh);
+		// Compute h
+		q.init(mesh.topology().dim());
+		hq.init(mesh.topology().dim());
+		
+		//MeshQuality mqual(mesh);
+		//mqual = new MeshQuality(mesh);
 
-	for (CellIterator c(mesh); !c.end(); ++c)
-	{
-	  Cell& cc = *c;
+		for (CellIterator c(mesh); !c.end(); ++c)
+		{
+			Cell& cc = *c;
 
-	  // 	EquiAffineMapping map;
-	  // 	map.update(cc);
-	  real h = cc.diameter();
-	  real hh0 = h0.get(cc);
-	  //real qual = 0.25 * (h * h) / cc.volume();
-	  real qq = mqual.mean_ratio(cc);
-	  //qual = 1.0 / pow(qual, 2.0);
-	  real qual = 1.0;
+			// 	EquiAffineMapping map;
+			// 	map.update(cc);
+			real h = cc.diameter();
+			real hh0 = h0.get(cc);
+			//real qual = 0.25 * (h * h) / cc.volume();
+			real qq = mqual.mean_ratio(cc);
+			//qual = 1.0 / pow(qual, 2.0);
+			real qual = 1.0;
 
-	  qual = 1.0 / pow(qq, p);
+			qual = 1.0 / pow(qq, p);
 
-	  real hqual = 1.0;
-	  
-	  hqual = 1.0 + pow(fabs(h - hh0), p);
-	  //qual = 1.0;
-	  //  	if(qq < 0.4)
-	  //  	  qual = 100.0;
+			real hqual = 1.0;
+			
+			hqual = 1.0 + pow(fabs(h - hh0), p);
+			//qual = 1.0;
+			//  	if(qq < 0.4)
+			//  	  qual = 100.0;
 
-	  //real totqual = qual + hqual;
-	  real totqual = qual;
+			//real totqual = qual + hqual;
+			real totqual = qual;
 
-	  maxqual = std::max(maxqual, qual);
-	  minqual = std::min(minqual, qual);
+			maxqual = std::max(maxqual, qual);
+			minqual = std::min(minqual, qual);
 
-	  q.set(c->index(), totqual);
-	}
+			q.set(c->index(), totqual);
+		}
       }
     
       void eval(real* values, const real* x) const
@@ -279,68 +283,68 @@ namespace dolfin { namespace unicorn
       
       void eval(real* values, const real* x) const
       {
-	real val = 0.0;
+		real val = 0.0;
 
-	//FIXME: should we have to cast?
-	Cell& c = const_cast<Cell&>(cell());
+		//FIXME: should we have to cast?
+		Cell& c = const_cast<Cell&>(cell());
 
-	int d = c.dim();
-	int N = 2 * d + d * d;
+		int d = c.dim();
+		int N = 2 * d + d * d;
 
-	EquiAffineMapping map(mesh);
-	map.update(c);
+		EquiAffineMapping map(mesh);
+		map.update(c);
 
-	real h = h0(c.index());
-	real scale = h;
-	//real scale = 1.0;
+		real h = h0(c.index());
+		real scale = h;
+		//real scale = 1.0;
 
-	real Finv[3*3];
-	for (std::size_t ii = 0; ii < 3; ii++)
-	  for (std::size_t jj = 0; jj < 3; jj++)
-	    Finv[RM(ii,jj,3)] = map.C[RM(ii,jj,3)] * scale;
-      
+		real Finv[3*3];
+		for (std::size_t ii = 0; ii < 3; ii++)
+		for (std::size_t jj = 0; jj < 3; jj++)
+			Finv[RM(ii,jj,3)] = map.C[RM(ii,jj,3)] * scale;
+		
 
-	real B[3*3];
-	memset(&B[0], 0, 3*3*sizeof(real));
-	/*
-#if ((HAVE_CBLAS_H || HAVE_GSL_CBLAS_H || HAVE_SCSL_CBLAS_H))
-	cblas_dgemm(CblasColMajor, CblasNoTrans, CblasTrans, 
-		    3, 3, 3, 1.0, &Finv[0], 3, &Finv[0], 3, 0.0, &B[0], 3);
-#elif HAVE_F77_BLAS
-	static char transa = 'N';
-	static char transb = 'T';
-	static int size = 3;
-	static double alpha = 1.0;
-	static double beta = 1.0;
-	
-	dgemm_(&transa, &transb,&size, &size, &size, &alpha,
-	       &Finv[0], &size, &Finv[0], &size, &beta, &B[0], &size);
-	
-#endif
-	*/
+		real B[3*3];
+		memset(&B[0], 0, 3*3*sizeof(real));
+		/*
+	#if ((HAVE_CBLAS_H || HAVE_GSL_CBLAS_H || HAVE_SCSL_CBLAS_H))
+		cblas_dgemm(CblasColMajor, CblasNoTrans, CblasTrans, 
+				3, 3, 3, 1.0, &Finv[0], 3, &Finv[0], 3, 0.0, &B[0], 3);
+	#elif HAVE_F77_BLAS
+		static char transa = 'N';
+		static char transb = 'T';
+		static int size = 3;
+		static double alpha = 1.0;
+		static double beta = 1.0;
+		
+		dgemm_(&transa, &transb,&size, &size, &size, &alpha,
+			&Finv[0], &size, &Finv[0], &size, &beta, &B[0], &size);
+		
+	#endif
+		*/
 
-	  for (int ib = 0; ib < 3; ib++)
-	    for (int jb = 0; jb < 3; jb++)
-	      {   
-		B[RM(ib,jb,3)] = 0;
-		for ( int k = 0; k < 3; k++)
-		  {   
-		    B[RM(ib,jb,3)] += Finv[RM(k,ib,3)] * Finv[RM(k,jb,3)];
-		  }   
-	      }   
-	  for(int i = 0; i < N; i++)
-	{
-	  if(i < d)
-	    val = x[i];
-	  else if(i >= 2 * d)
-	  {
-	    int ii = (i - 2 * d) % d;
-	    int jj = (i - 2 * d) / d;
-	    
-	    val = B[RM(ii, jj,3)];
-	  }
-	  values[i] = val;
-	}
+		for (int ib = 0; ib < 3; ib++)
+			for (int jb = 0; jb < 3; jb++)
+			{   
+			B[RM(ib,jb,3)] = 0;
+			for ( int k = 0; k < 3; k++)
+			{   
+				B[RM(ib,jb,3)] += Finv[RM(k,ib,3)] * Finv[RM(k,jb,3)];
+			}   
+			}   
+		for(int i = 0; i < N; i++)
+		{
+		if(i < d)
+			val = x[i];
+		else if(i >= 2 * d)
+		{
+			int ii = (i - 2 * d) % d;
+			int jj = (i - 2 * d) / d;
+			
+			val = B[RM(ii, jj,3)];
+		}
+		values[i] = val;
+		}
       }
 
       real mu;
