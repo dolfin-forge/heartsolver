@@ -24,7 +24,7 @@ void MBC_Function::eval(real* values, const real* p) const
   //UFC ufc(form->form(), mesh(), form->dofmaps()); //TODO: invented index
   Cell non_const_cell(*mesh_ptr,0);	
   UFCCell ufc_cell(non_const_cell);
-  size_t nsd = mesh.topology().dim(); 
+  size_t nsd = mesh_ptr->topology().dim(); 
   
   int d= non_const_cell.dim();
   for(int i = 0; i < d; i++)
