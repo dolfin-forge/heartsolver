@@ -129,7 +129,7 @@ namespace dolfin { namespace unicorn
       }
       
       void eval(real* values, const real* x) const
-      {_GLIBCXX_USE_C11_UCHAR_CXX11
+      {_GLIBCXX_USE_C11_UCHAR_CXX11;
 		values[0] = 1.0;
       }
     };
@@ -139,7 +139,7 @@ namespace dolfin { namespace unicorn
     public:
     Quality(Mesh& mesh, MeshValues<real, Cell, 1>& h0) :
       Function(mesh), q(h0), hq(h0), maxqual(0.0),
-	  minqual(1.0e12), mqual(mesh)
+	  minqual(1.0e12), mqual(mesh), mesh(mesh)
       {
 		real p = 2.0;//1.0
 
@@ -157,7 +157,7 @@ namespace dolfin { namespace unicorn
 			// 	EquiAffineMapping map;
 			// 	map.update(cc);
 			real h = cc.diameter();
-			real hh0 = h0.get(cc);
+			real hh0 = h0(cc);
 			//real qual = 0.25 * (h * h) / cc.volume();
 			real qq = mqual.mean_ratio(cc);
 			//qual = 1.0 / pow(qual, 2.0);
@@ -178,32 +178,34 @@ namespace dolfin { namespace unicorn
 			maxqual = std::max(maxqual, qual);
 			minqual = std::min(minqual, qual);
 
-			q.set(c->index(), totqual);
+			q(c->index(), totqual);
 		}
       }
+
+	  Mesh& mesh;
     
       void eval(real* values, const real* x) const
       {
-	//FIXME: should we have to cast?
-	Cell& c = const_cast<Cell&>(cell());
+		//FIXME: should we have to cast?
+		//Cell& c = const_cast<Cell&>(cell());
 
-	//int d = cell().dim();
+		//int d = cell().dim();
 
-	real p = 2.0;
-	//	real p = 1.0;
+		real p = 2.0;
+		//	real p = 1.0;
 
-	real val = 1.0;
+		real val = 1.0;
 
-	real qq = mqual.mean_ratio(c);
-	real qual = 1.0 / pow(qq, p);
-	//real qual = q.get(cell().index());
-	//real scale = 1.0 * maxqual / minqual;
-	real scale = 1.0;
-	val = qual / scale;
- 	//val = 1.0;
+		real qq = mqual.mean_ratio(mesh);
+		real qual = 1.0 / pow(qq, p);
+		//real qual = q.get(cell().index());
+		//real scale = 1.0 * maxqual / minqual;
+		real scale = 1.0;
+		val = qual / scale;		
+		//val = 1.0;
 
-	values[0] = val;
-	//values[0] = 1.0;
+		values[0] = val;
+		//values[0] = 1.0;
       }
 
       MeshFunction<real> q;
