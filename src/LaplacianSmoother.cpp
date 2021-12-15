@@ -88,13 +88,13 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   //bool reset = true;
 
   //Assembler assembler(sub);
-  Assembler::assemble(A, *a, reset);
-  Assembler::assemble(b, *L, reset);
+  Assembler::assemble(A, a, reset);
+  Assembler::assemble(b, L, reset);
   if(!solid)
-    bc0.apply(A, b, *a); //TODO: all apply(A, b, *a)
+    bc0.apply(A, b, a); //TODO: all apply(A, b, *a)
   if(solid)
-    bc2.apply(A, b, *a);
-  bc1.apply(A, b, *a);
+    bc2.apply(A, b, a);
+  bc1.apply(A, b, a);
  
   KrylovSolver ksolver(bicgstab, default_pc);
   //ksolver.set("Krylov monitor convergence", true); //TODO: 
