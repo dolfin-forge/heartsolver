@@ -418,8 +418,8 @@ namespace dolfin { namespace unicorn
 	//X0x.init(X.vector().size());
 	X0.init(mesh, X0x, *a, 0);
 
-	X.sync_ghosts();
-	X0.sync_ghosts();
+	X.sync();
+	X0.sync();
 
 	int d = mesh.topology().dim();
 	
@@ -441,11 +441,11 @@ namespace dolfin { namespace unicorn
 	X.vector() = U.vector();
 	//	X.vector().copy(U.vector(), 0, 0, X.vector().size());
 	X.vector().apply();
-	X.sync_ghosts();
+	X.sync();
 	X.vector() *= k;
 	X.vector() += X0x;
 	X.vector().apply();
-	X.sync_ghosts();
+	X.sync();
       }
       
       void ComputeInvCellVolume(Vector& icell_vol)
@@ -474,11 +474,11 @@ namespace dolfin { namespace unicorn
 	ComputeInvCellVolume(icell_vol);
 
 	Btmp.zero();
-	assembler->assemble(Btmp, *LS);
+	Assembler:.assemble(Btmp, *LS);
 		
 	B.vector() = Btmp;
 	B.vector().apply();
-	B.sync_ghosts();
+	B.sync();
 	B.vector() *= k;
 	B.vector()+= B0.vector();
 	message("computeB took %g seconds",toc());
@@ -499,7 +499,7 @@ namespace dolfin { namespace unicorn
 //  	icv.vector().disp();
 
 	B.vector().apply();
-	B.sync_ghosts();
+	B.sync();
       }
       
       void shift()
@@ -515,9 +515,9 @@ namespace dolfin { namespace unicorn
 	X0.vector().apply();
 	U0.vector().apply();
 	B0.vector().apply();
-	B0.sync_ghosts();
-	X0.sync_ghosts();
-	U0.sync_ghosts();
+	B0.sync();
+	X0.sync();
+	U0.sync();
       }
       
       void preparestep()
@@ -583,7 +583,7 @@ namespace dolfin { namespace unicorn
 // 	cout << "B: " << endl;
 // 	B.vector().vec().disp();
 	
-	assembler->assemble(dotx, L(), reset_tensor);
+	Assembler::assemble(dotx, L(), reset_tensor);
 	//     for (std::size_t i = 0; i < bc_mom.size(); i++)
 	//       bc_mom[i]->apply(M, dotx, a());
 // 	set("output destination", "silent");
@@ -679,7 +679,7 @@ namespace dolfin { namespace unicorn
 	  }
 	  
 	  B.vector().apply();
-	  B.sync_ghosts();
+	  B.sync();
 	  delete[] idx;
 	  delete[] id;
 	  delete[] B_block;
@@ -717,7 +717,7 @@ namespace dolfin { namespace unicorn
 	    X.vector().set(X_block, jj, id);
 	  }
 	  X.vector().apply();
-	  X.sync_ghosts();
+	  X.sync();
 	  delete[] X_block;
 	  delete[] idx;
 	  delete[] id;

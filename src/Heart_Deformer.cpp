@@ -98,7 +98,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
 
   for (int l = 0; l<DIM; l++){
     testmesh[l]->vector().apply();
-    testmesh[l]->sync_ghosts();
+    testmesh[l]->sync();
   }  
 
   //communicate the new position of the boundary vertices

@@ -136,7 +136,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           testvec.push_back(new Vector);
           testmesh[l]->init(mesh, *testvec[l], *aC, 0);
           testmesh[l]->vector().zero();
-          testmesh[l]->sync_ghosts();
+          testmesh[l]->sync();
         }
 
         alesurface.init(mesh, surfacevec, *aC, 0);
@@ -148,7 +148,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         bcf_mom_wall.init(W, *L);
         inflow_profile.init(W, *L); 
         normal_ale.init(mesh, normalx, *L, 15);
-        normal_ale.sync_ghosts();
+        normal_ale.sync();
 
         func.push_back(&U);
         func.push_back(&U0);
@@ -175,10 +175,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         if(!chkp.restart()){
           alesurface.vector() = testsurface.vector();
-          alesurface.sync_ghosts();
+          alesurface.sync();
 
           alebool.vector() = boolbc.vector();
-          alebool.sync_ghosts();
+          alebool.sync();
         }
 
         //init(*a, *L, 0,0,0);
@@ -264,7 +264,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         normal_ale.vector().set(ale_block,w_i, ale_indices);
         normal_ale.vector().apply();
-        normal_ale.sync_ghosts();
+        normal_ale.sync();
         Presidual.init(P.vector().local_size());
         cell_marker.init(mesh.topology().dim());
 
@@ -472,13 +472,13 @@ void ALESolver::computeW(bool solid)
 {
   W.vector() = X.vector();
   W.vector().apply();
-  W.sync_ghosts();
+  W.sync();
   W.vector() -= X0.vector();
   W.vector().apply();
-  W.sync_ghosts();
+  W.sync();
   W.vector() /=k;
   W.vector().apply();
-  W.sync_ghosts();
+  W.sync();
 }
 //-----------------------------------------------------------------------------
 void ALESolver::save(Function& U, real t)
@@ -494,7 +494,7 @@ void ALESolver::save(Function& U, real t)
   message("cfl %f at time %f", cfl, t); 
   if ( (sample == 0) || (t +1.0e-5) >= (T)*(real(sample)/real(no_samples))){
     Fake.vector() = U.vector();
-    Fake.sync_ghosts();
+    Fake.sync();
     //create mesh filename
     positionshift(Fake,W, space_shift); // so that apex is fix point
     real value = 0.0;
@@ -616,7 +616,7 @@ void ALESolver::computeP()
   solver.solve(PM, Px, Pb);
   PM.mult(Px,Presidual);
   Presidual -= Pb;
-  P.sync_ghosts();
+  P.sync();
   message("ComputeP took %f time",MPI::stopTimer());
 
 }
@@ -624,9 +624,9 @@ void ALESolver::computeP()
 void ALESolver::shift()
 {
   U0.vector()=U.vector();
-  U0.sync_ghosts();
+  U0.sync();
   W0.vector()=W.vector();
-  W0.sync_ghosts();
+  W0.sync();
 }
 //-----------------------------------------------------------------------------
 void ALESolver::computeX(Function& XX)
@@ -661,7 +661,7 @@ void ALESolver::computeX(Function& XX)
   }
   XX.vector().apply();
 
-  XX.sync_ghosts();
+  XX.sync();
 
   delete[] XX_block;
   delete[] idx;
@@ -768,11 +768,11 @@ void ALESolver::smoothMesh(bool adaptive)
 
     Xtmp.vector() = motionx;
     Xtmp.vector().apply();
-    Xtmp.sync_ghosts();
+    Xtmp.sync();
     Xtmp.vector() *= k;
     Xtmp.vector() += Xtmp2.vector();
     Xtmp.vector().apply();
-    Xtmp.sync_ghosts();
+    Xtmp.sync();
     deform(Xtmp);
     did_smoothing = true;
   }
@@ -912,7 +912,7 @@ void ALESolver::preparestep()
   }
   normal_ale.vector().set(ale_block,w_i, ale_indices);
   normal_ale.vector().apply();
-  normal_ale.sync_ghosts();
+  normal_ale.sync();
 
   real entry= 0.0; 
   total_Entry = 0.0; 
@@ -982,7 +982,7 @@ void ALESolver::preparestep()
   // TODO: subroutine
 
   normal_ale.vector().apply(); 
-  normal_ale.sync_ghosts();
+  normal_ale.sync();
   area = 0.0;
   total_volume_ale = 0.0;
   real vol_core = 0.0;
@@ -1235,7 +1235,7 @@ void ALESolver::computeMean(Mesh& mesh, Function& vmean, Function& v)
     } 
   }
   vmean.vector().set(vm_block,nsd * mesh.num_cells(), c_indices);
-  vmean.sync_ghosts();
+  vmean.sync();
   delete[] vc_block;
   delete[] vm_block;
 }
@@ -1381,7 +1381,7 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
   }
   Fake.vector().set(uu_block_shift, w_i,u_indices);
   Fake.vector().apply();
-  Fake.sync_ghosts();
+  Fake.sync();
 
   delete[] uu_block;
   delete[] uu_block_shift;
@@ -1462,7 +1462,7 @@ void ALESolver::savecoordinates(Mesh& mesh, std::vector<Function*>& testmesh){
   }
   for (int l = 0; l<DIM; l++){
     testmesh[l]->vector().apply();
-    testmesh[l]->sync_ghosts();
+    testmesh[l]->sync();
   }
 }
 //-----------------------------------------------------------------------------
