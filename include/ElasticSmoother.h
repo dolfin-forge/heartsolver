@@ -752,7 +752,7 @@ namespace dolfin { namespace unicorn
 
 	qual->compute();
 	//qual.disp();
-	cout << "smoother_mu_min_: " << qual->mu_min << endl;
+	cout << "smoother_mu_min_: " << qual->mu_min << std::endl;
 	std::size_t inverted_cell;
 	
 	if(qual->isInverted(inverted_cell)) {
