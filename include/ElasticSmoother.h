@@ -272,7 +272,7 @@ namespace dolfin { namespace unicorn
     class InitialValue : public Function
     {
     public:
-      InitialValue(Mesh& mesh, MeshFunction<real>& h0) :
+      InitialValue(Mesh& mesh, MeshValues<real, Cell, 1>& h0) :
 	Function(mesh), h0(h0)
       {
       }
@@ -287,10 +287,10 @@ namespace dolfin { namespace unicorn
 	int d = c.dim();
 	int N = 2 * d + d * d;
 
-	EquiAffineMapping map;
+	EquiAffineMapping map(mesh);
 	map.update(c);
 
-	real h = h0.get(c.index());
+	real h = h0(c.index());
 	real scale = h;
 	//real scale = 1.0;
 
