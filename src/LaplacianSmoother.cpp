@@ -2,6 +2,7 @@
 #include "MeshBC.h"
 #include "Laplacian2D.h"
 #include "Laplacian3D.h"
+#include "MyCoefficient.h"
 #include <dolfin/fem/NodeNormal.h>
 using namespace dolfin::unicorn;
 using namespace dolfin;
@@ -59,6 +60,8 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   MySource f(sub);
   MyBC bcf(sub);
 
+  MyCoefficient my_coefficient;
+
   DirichletBoundary dboundary;
   DirichletBC bc0(bcf, sub, dboundary);
   NodeNormal node_normal(mesh);
@@ -71,12 +74,12 @@ void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   if(d == 2)
   {
     a = new Laplacian2D::BilinearForm(mesh); //TODO: viscosity
-    L = new Laplacian2D::LinearForm(mesh, CoefficientMap()); //TODO: f
+    L = new Laplacian2D::LinearForm(mesh, my_coefficient); //TODO: f
   }
   else if(d == 3)
   {
     a = new Laplacian3D::BilinearForm(mesh);
-    L = new Laplacian3D::LinearForm(mesh, Coefficient());
+    L = new Laplacian3D::LinearForm(mesh, my_coefficient);
   }
   
   Matrix& A = *storeA;
