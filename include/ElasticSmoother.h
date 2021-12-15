@@ -650,13 +650,13 @@ namespace dolfin { namespace unicorn
 	int d = mesh().topology().dim();
 	int N = mesh().num_vertices();
 	if(MPI::size() > 1)
-	  N = mesh().distdata().global_num_vertices();
+	  N = mesh().global_num_vertices();
 	int M = mesh().num_cells();
 	if(MPI::size() > 1)
-	  M = mesh().distdata().global_num_cells();
+	  M = mesh().global_num_cells();
 
 	{
-	  UFC ufc(aS->form(), mesh(), aS->dofmaps());
+	  ufc ufc(aS->form(), mesh(), aS->dofmaps());
 	  Cell c(mesh(), 0);
 	  std::size_t local_dim = c.num_entities(0);
 	  std::size_t *idx  = new std::size_t[d * d * local_dim];
@@ -666,7 +666,7 @@ namespace dolfin { namespace unicorn
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
 	  {
 	    ufc.update(*cell, mesh().distdata());
-	    (aS->dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+	    (aS->dofmaps())[0]->ufc().tabulate_dofs(idx, ufc.cell, cell->index());
 
 	    std::size_t jj = 0;    
 	    for(int ii = 0; ii < d * d; ii++)
@@ -696,7 +696,7 @@ namespace dolfin { namespace unicorn
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
 	  {
 	    ufc.update(*cell, mesh().distdata());
-	    (a().dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+	    (a().dofmaps())[0]->ufc().tabulate_dofs(idx, ufc.cell, cell->index());
 	    
 	    std::size_t ii = 0;
 	    std::size_t jj = 0;    
