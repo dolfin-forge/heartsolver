@@ -40,5 +40,7 @@
   /// Synchronize values
   void MyCoefficient::sync() {}
 
+  void MyCoefficient::sync(Time const & t) {}
+
   /// Display basic information
   void MyCoefficient::disp() const {}

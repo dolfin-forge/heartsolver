@@ -47,6 +47,8 @@ class MyCoefficient : public Coefficient {
   /// Synchronize values
   void sync();
 
+  void sync(Time const & t);
+
   /// Display basic information
   void disp() const;
 
