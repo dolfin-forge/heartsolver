@@ -144,8 +144,8 @@ namespace dolfin { namespace unicorn
 		real p = 2.0;//1.0
 
 		// Compute h
-		q.init(mesh.topology().dim());
-		hq.init(mesh.topology().dim());
+		//q.init(mesh.topology().dim());
+		//hq.init(mesh.topology().dim());
 		
 		//MeshQuality mqual(mesh);
 		//mqual = new MeshQuality(mesh);
