@@ -779,7 +779,7 @@ namespace dolfin { namespace unicorn
 
 	  hhmin = std::min(hhmin, h);
 	}
-	hhmin = MeshQuality::reduce_min_scalar(hhmin);
+	//hhmin = MeshQuality::reduce_min_scalar(hhmin); //TODO:
 
 
 	//	cout << "hhmin: " << hhmin << endl;
