@@ -348,7 +348,7 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
   int M = std::min((int)(N), 
 		   (int)((real) 
 			 (dolfin::MPI::size() > 1 ? 
-			  mesh.distdata().global_num_cells() : mesh.num_cells()) * percentage * 0.01));
+			  mesh.distdata().num_global_cells() : mesh.num_cells()) * percentage * 0.01));
   
   if(MPI::rank() == 1)
     dolfin_set("output destination","terminal");
@@ -427,7 +427,7 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
   //  std::sort(global_eind.begin(), global_eind.end());
   cells.clear();
   int MM = (int)((real) (dolfin::MPI::size() > 1 ? 
-			 mesh.distdata().global_num_cells() : mesh.num_cells()) * percentage * 0.01);
+			 mesh.distdata().num_global_cells() : mesh.num_cells()) * percentage * 0.01);
   int i = 0;
   for(int j = 0; j < MM; j++) {
     if( local_eind[M - 1 - i] >= global_eind[M_tot - 1 - j] ) {

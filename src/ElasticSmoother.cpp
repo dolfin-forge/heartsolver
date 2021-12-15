@@ -459,7 +459,7 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
   size_t d = mesh().topology().dim();
   size_t N = mesh().num_vertices();
   if(MPI::size() > 1)
-    N = mesh().distdata().global_num_vertices();
+    N = mesh().distdata().num_global_vertices();
   
   UFC ufc(a().form(), mesh(), a().dofmaps());
   Cell c(mesh(), 0);

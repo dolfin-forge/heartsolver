@@ -346,7 +346,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         //elastic smoother
 
         mqual = new MeshQuality(mesh);
-        mqual->meshQuality();
+        mqual->compute();
 
         h0.init(mesh.topology().dim());
         alpha_marker.init(mesh.topology().dim());
@@ -389,12 +389,12 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         if(!chkp.restart()){
           for(int i = 0; i < 0; i++) 
           {
-            qual.meshQuality();
+            qual.compute();
             smoothMesh(false);
-            qual.meshQuality();
+            qual.compute();
           }
         }
-        qual.meshQuality();
+        qual.compute();
 
         mu_bar = qual.mu_min;
 
@@ -675,7 +675,7 @@ void ALESolver::deform(Function& XX)
   size_t d = mesh().topology().dim();
   size_t N = mesh().num_vertices();
   if(MPI::size() > 1)
-    N = mesh().distdata().global_num_vertices();
+    N = mesh().distdata().num_global_vertices();
 
   MeshFunction<bool> boundary_vertices(mesh(), 0);
   boundary_vertices = false;
@@ -736,7 +736,7 @@ void ALESolver::deform(Function& XX)
 void ALESolver::smoothMesh(bool adaptive)
 {
   computeX(Xtmp2);
-  qual.meshQuality();
+  qual.compute();
   real q_before = qual.mu_min;
   MeshFunction<bool> smoothed(mesh(), mesh().topology().dim());
 
@@ -777,7 +777,7 @@ void ALESolver::smoothMesh(bool adaptive)
     did_smoothing = true;
   }
 
-  qual.meshQuality();
+  qual.compute();
   message("Mesh quality after laplace: %g, time %f", qual.mu_min, t);
   Ela.vector().zero();
 
@@ -844,7 +844,7 @@ void ALESolver::preparestep()
       }*/
 
   computeX(X0);
-  qual.meshQuality();
+  qual.compute();
   message("Mesh quality before: %f", qual.mu_min);
   qual.disp();
 
@@ -861,7 +861,7 @@ void ALESolver::preparestep()
   dolfin_set("Krylov relative tolerance", 1e-9);//-9
   dolfin_set("Krylov absolute tolerance", 1e-20);//-20
   dolfin_set("ODE maximum iterations", 300);
-  qual.meshQuality();
+  qual.compute();
 
   message("Mesh quality after: %f", qual.mu_min);
   message("--------------------------------------------------");

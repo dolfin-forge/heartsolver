@@ -279,7 +279,7 @@ namespace dolfin { namespace unicorn
     {
     public:
       InitialValue(Mesh& mesh, MeshValues<real, Cell, 1>& h0) :
-	Function(mesh), h0(h0)
+	Function(mesh), h0(h0), mesh(mesh)
       {
       }
       
@@ -351,7 +351,8 @@ namespace dolfin { namespace unicorn
 
       real mu;
       real lmbda;
-      MeshFunction<real>& h0;
+      MeshValues<real, Cell, 1>& h0;
+	  Mesh& mesh;
     };
     
     class MyBC : public Function
@@ -474,7 +475,7 @@ namespace dolfin { namespace unicorn
 	ComputeInvCellVolume(icell_vol);
 
 	Btmp.zero();
-	Assembler:.assemble(Btmp, *LS);
+	Assembler::assemble(Btmp, *LS);
 		
 	B.vector() = Btmp;
 	B.vector().apply();
@@ -566,7 +567,7 @@ namespace dolfin { namespace unicorn
 //  	cout << "X0 1: " << endl;
 //  	X0.vector().disp();
 
-	qual->meshQuality();
+	qual->compute();
 	message(" Mesh quality in ElasticSmoother: %g, t: %g", qual->mu_min, t);
 	//cout << "U: " << x->norm(linf) << endl; jeannette
 
@@ -624,7 +625,7 @@ namespace dolfin { namespace unicorn
 
 	  //MeshQuality qual(mesh());
       
-	  qual->meshQuality();
+	  qual->compute();
       
 	  real vol_min = 1.0e12;
 	  real vol_max = 0.0;
@@ -650,10 +651,10 @@ namespace dolfin { namespace unicorn
 	int d = mesh().topology().dim();
 	int N = mesh().num_vertices();
 	if(MPI::size() > 1)
-	  N = mesh().global_num_vertices();
+	  N = mesh().num_global_vertices();
 	int M = mesh().num_cells();
 	if(MPI::size() > 1)
-	  M = mesh().global_num_cells();
+	  M = mesh().num_global_cells();
 
 	{
 	  ufc ufc(aS->form(), mesh(), aS->dofmaps());
@@ -749,7 +750,7 @@ namespace dolfin { namespace unicorn
 
 	//deform(mesh(), k, U);
 
-	qual->meshQuality();
+	qual->compute();
 	//qual.disp();
 	cout << "smoother_mu_min_: " << qual->mu_min << endl;
 	std::size_t inverted_cell;
