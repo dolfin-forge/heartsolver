@@ -181,8 +181,6 @@ namespace dolfin { namespace unicorn
 			q(c->index(), totqual);
 		}
       }
-
-	  Mesh& mesh;
     
       void eval(real* values, const real* x) const
       {
@@ -191,12 +189,14 @@ namespace dolfin { namespace unicorn
 
 		//int d = cell().dim();
 
+		Cell c(mesh,0)
+
 		real p = 2.0;
 		//	real p = 1.0;
 
 		real val = 1.0;
 
-		real qq = mqual.mean_ratio(mesh);
+		real qq = mqual.mean_ratio(c);
 		real qual = 1.0 / pow(qq, p);
 		//real qual = q.get(cell().index());
 		//real scale = 1.0 * maxqual / minqual;
@@ -208,8 +208,9 @@ namespace dolfin { namespace unicorn
 		//values[0] = 1.0;
       }
 
-      MeshFunction<real> q;
-      MeshFunction<real> hq;
+	  Mesh& mesh;
+      MeshValues<real, Cell, 1> q;
+      MeshValues<real, Cell, 1> hq;
       real maxqual;
       real minqual;
       MeshQuality mqual;
@@ -217,8 +218,7 @@ namespace dolfin { namespace unicorn
 
     static real initial_B(Cell& cell, MeshFunction<real>& h0, int i, bool solid)
     {
-      EquiAffineMapping map;
-      map.update(cell);
+      EquiAffineMapping map(mesh);
       
       real h = h0.get(cell.index());
       //real scale = pow(cell.volume(), 1.0 / cell.dim());
