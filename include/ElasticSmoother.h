@@ -680,7 +680,7 @@ namespace dolfin { namespace unicorn
 	      B_block[jj] = val;
 	      id[jj++] = idx[ii];
 	    }
-	    B.vector().set(B_block, jj, id);
+	    //B.vector().set(B_block, jj, id); TODO:
 	  }
 	  
 	  B.vector().apply();
@@ -711,14 +711,12 @@ namespace dolfin { namespace unicorn
 	    {
 	      for(VertexIterator v(*cell); !v.end(); ++v, ii++) 
 	      {
-		if (!mesh().distdata().is_ghost(v->index(), 0)) 
-		{
-		  X_block[jj] = v->x()[i];
-		  id[jj++] = idx[ii];
-		}
-		else
-		{
-		}
+		//if (!mesh().distdata().is_ghost(v->index(), 0))  //TODO:
+		//{
+		  //X_block[jj] = v->x()[i];
+		  //id[jj++] = idx[ii];
+		//}
+
 	      }
 	    }
 	    X.vector().set(X_block, jj, id);
