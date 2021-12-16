@@ -216,9 +216,9 @@ namespace dolfin { namespace unicorn
       MeshQuality mqual;
     };
 
-    static real initial_B(Cell& cell, MeshValues<real, Cell, 1>& h0, int i, bool solid)
+    real initial_B(Cell& cell, MeshValues<real, Cell, 1>& h0, int i, bool solid)
     {
-      EquiAffineMapping map(&mesh);
+	  EquiAffineMapping map(mesh);
       
       real h = *h0[cell.index()];
       //real scale = pow(cell.volume(), 1.0 / cell.dim());
