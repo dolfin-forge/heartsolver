@@ -428,7 +428,7 @@ namespace dolfin { namespace unicorn
 	vxvalues = new real[d * mesh.num_vertices()];
 	qual = new MeshQuality(mesh);
 
-	init( *a, *L, 0,0, 0); //TODO:
+	//init( *a, *L, 0,0, 0); //TODO:
 	init(U, U0);
       }
 
@@ -719,7 +719,7 @@ namespace dolfin { namespace unicorn
 
 	      }
 	    }
-	    X.vector().set(X_block, jj, id);
+	    //X.vector().set(X_block, jj, id); //TODO:
 	  }
 	  X.vector().apply();
 	  X.sync();
