@@ -694,7 +694,7 @@ namespace dolfin { namespace unicorn
 	  UFCCell ufc(c);
 	  std::size_t local_dim = c.num_entities(0);
 	  std::size_t *idx  = new std::size_t[d * local_dim];
-	  std::size_t *id  = new std::size_t[d * local_dim];
+	  std::vector<std::size_t> id;
 	  real *X_block = new real[d * local_dim];  
 	  
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
