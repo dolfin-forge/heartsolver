@@ -70,8 +70,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
     / (sample_times[j+1] - sample_times[j]);
 
   BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
-  ib.init_local(mesh);
-  MeshFunction<std::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");;
+  MeshValues<std::size_t, Vertex, 1> vertex_map_boundary(ib); //TODO: = ib.data().meshFunction("vertex map");;
   real value = 0.0;
   std::size_t number = 1;
   std::size_t gi=0;
@@ -79,7 +78,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
   int k =10;
   
   for (VertexIterator v(ib); !v.end(); ++v){
-    Vertex vertex(mesh,  vertex_map_boundary->get(v->index()));
+    Vertex vertex(mesh,  vertex_map_boundary[v->index()]);
     gi=(mesh.distdata().get_global(vertex.index(),0));
     boolbc.vector().get(&value, number,&gi);
     if(value>0.0){
