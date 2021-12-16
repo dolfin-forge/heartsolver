@@ -288,7 +288,7 @@ namespace dolfin { namespace unicorn
 		real val = 0.0;
 
 		//FIXME: should we have to cast?
-		Cell& c(mesh,0);
+		Cell c(mesh,0);
 
 		int d = c.dim();
 		int N = 2 * d + d * d;
@@ -405,20 +405,20 @@ namespace dolfin { namespace unicorn
 	kf.k = &k;
 	//sampleperiod = T / 10.0;
 	sampleperiod = kk;
-	B.init(mesh, Bx, *aS, 0);
-	B0.init(mesh, B0x, *aS, 0);
+	B.init(*aS, 0); //B.init(mesh, Bx, *aS, 0);
+	B0.init(*aS, 0); //B.init(mesh, Bx, *aS, 0);
 	Btmp.init(B.vector().local_size());
 
-	icv.init(mesh, icell_vol, *LS, 3);
+	icv.init(*LS, 3);
 	
 
 	//     B.init(mesh, Bx, *L, 2);
 	//     B0.init(mesh, B0x, *L, 2);
 	
 	// X is compatible with U
-	X.init(mesh, Xx, *a, 0);
+	X.init(*a, 0);
 	//X0x.init(X.vector().size());
-	X0.init(mesh, X0x, *a, 0);
+	X0.init(*a, 0);
 
 	X.sync();
 	X0.sync();
