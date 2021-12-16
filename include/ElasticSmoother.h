@@ -401,7 +401,7 @@ namespace dolfin { namespace unicorn
 	qual(0), num_steps(0),
 	min_steps(0), U0(U0), solid(solid)
       {
-		max_steps dolfin_get<int>("Smoother max time steps");
+		max_steps=dolfin_get<int>("Smoother max time steps");
 	kf.k = &k;
 	//sampleperiod = T / 10.0;
 	sampleperiod = kk;
@@ -428,7 +428,7 @@ namespace dolfin { namespace unicorn
 	vxvalues = new real[d * mesh.num_vertices()];
 	qual = new MeshQuality(mesh);
 
-	init(0, *a, *L, 0, 0); //first 0 is a biinear form
+	init( *a, *L, 0,0, 0); //TODO:
 	init(U, U0);
       }
 
