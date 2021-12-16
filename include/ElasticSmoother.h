@@ -189,7 +189,7 @@ namespace dolfin { namespace unicorn
 
 		//int d = cell().dim();
 
-		Cell c(mesh,0)
+		Cell c(mesh,0);
 
 		real p = 2.0;
 		//	real p = 1.0;
@@ -216,11 +216,11 @@ namespace dolfin { namespace unicorn
       MeshQuality mqual;
     };
 
-    static real initial_B(Cell& cell, MeshFunction<real>& h0, int i, bool solid)
+    static real initial_B(Cell& cell, MeshValues<real, Cell, 1>& h0, int i, bool solid)
     {
       EquiAffineMapping map(mesh);
       
-      real h = h0.get(cell.index());
+      real h = h0[cell.index()];
       //real scale = pow(cell.volume(), 1.0 / cell.dim());
       //real vscale = cell.volume() / pow(cell.diameter(), cell.dim());
       //real scale = h * vscale;
@@ -231,19 +231,19 @@ namespace dolfin { namespace unicorn
 
       real Finv[3*3];
       for (std::size_t ii = 0; ii < 3; ii++)
-	for (std::size_t jj = 0; jj < 3; jj++)
-	{
-	  //if(!solid)
-	  Finv[RM(ii,jj,3)] = map.C[RM(ii,jj,3)] * scale;
-	  /*else{
-	    if(ii == jj)
-	      Finv[RM(ii,jj,3)] = 1.0;
-	    else
-	      Finv[RM(ii,jj,3)] = 0.0;
-	      }*/
-	}
+		for (std::size_t jj = 0; jj < 3; jj++)
+		{
+		//if(!solid)
+		Finv[RM(ii,jj,3)] = map.C[RM(ii,jj,3)] * scale;
+		/*else{
+			if(ii == jj)
+			Finv[RM(ii,jj,3)] = 1.0;
+			else
+			Finv[RM(ii,jj,3)] = 0.0;
+			}*/
+		}
 
-      real B[3*3];
+      	real B[3*3];
       /*
 	#if ((HAVE_CBLAS_H || HAVE_GSL_CBLAS_H || HAVE_SCSL_CBLAS_H))
 	cblas_dgemm(CblasColMajor, CblasTrans, CblasNoTrans, 3, 3, 3, 1.0, 
@@ -258,14 +258,14 @@ namespace dolfin { namespace unicorn
 	&Finv[0], &size, &Finv[0], &size, &beta, &B[0], &size);
 	#endif*/
       for (int ib = 0; ib < 3; ib++)
-	  for (int jb = 0; jb < 3; jb++)
-	    {   
-	      B[RM(ib,jb,3)] = 0;
-	      for ( int k = 0; k < 3; k++)
-                {   
-		  B[RM(ib,jb,3)] += Finv[RM(k,ib,3)] * Finv[RM(k,jb,3)];
-                }   
-	    }
+		for (int jb = 0; jb < 3; jb++)
+			{   
+			B[RM(ib,jb,3)] = 0;
+			for ( int k = 0; k < 3; k++)
+					{   
+			B[RM(ib,jb,3)] += Finv[RM(k,ib,3)] * Finv[RM(k,jb,3)];
+					}   
+			}
 	
       int d = cell.dim();
 
@@ -392,7 +392,7 @@ namespace dolfin { namespace unicorn
 		    TimeStep_Function& kf,
 		    Function& icv,
 		    real kk,
-		    MeshFunction<real>& h0, 
+		    MeshValues<real, Cell, 1>& h0, 
 		    bool solid) :
       TimeDependentPDE(mesh, bc, T, "ElasticSmoother"),
 	aS(aS), LS(LS),
