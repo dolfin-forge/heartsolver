@@ -600,53 +600,10 @@ namespace dolfin { namespace unicorn
 //  	dotx.disp();
       }
       
-      void save(Function& U, real t)
-      {	
-	//if(num_steps % 100 == 0)
-	//	  solutionfile << U;
-	/*
-	cout << "Saving at t: " << t << endl;
-	//     Function U_0 = U[0];
 
-	//     cout << "U: " << endl;
-	//     U.vector().disp();
 
-	if(t == 0.0)
-	{
-	  solutionfile << U;
-	}
-	
-	if(true)
-	  //while(lastsample + sampleperiod < t)
-	//if(lastsample + sampleperiod < t)
-	{
-	  cout << "saved: " << endl;
-	  lastsample = std::min(t, lastsample + sampleperiod);
-	  solutionfile << U;
 
-	  //MeshQuality qual(mesh());
-      
-	  qual->compute();
-      
-	  real vol_min = 1.0e12;
-	  real vol_max = 0.0;
-      
-	  for (CellIterator c(mesh()); !c.end(); ++c)
-	  {
-	    Cell& cell = *c;
-	
-	    vol_min = std::min(vol_min, cell.volume());
-	    vol_max = std::max(vol_max, cell.volume());
-	  }
-      
-      
-	  qual->disp();
-	}
-	*/
-	//qual->disp();
-      }
-
-      void u0(GenericVector& x)
+    void u0(GenericVector& x)
       {
 	// MPI::startTimer(timer2);
 	int d = mesh().topology().dim();
@@ -674,9 +631,11 @@ namespace dolfin { namespace unicorn
 	    (aS->dofmaps())[0]->ufc().tabulate_dofs(idx, id, entity_indices);
 
 	    std::size_t jj = 0;    
+		real val;
+
 	    for(int ii = 0; ii < d * d; ii++)
 	    {
-	      real val = initial_B(*cell, h0, ii, solid);
+		  val = initial_B(*cell, h0, ii, solid);
 	      B_block[jj] = val;
 	      id[jj++] = idx[ii];
 	    }
