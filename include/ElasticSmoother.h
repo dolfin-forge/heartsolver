@@ -218,9 +218,9 @@ namespace dolfin { namespace unicorn
 
     static real initial_B(Cell& cell, MeshValues<real, Cell, 1>& h0, int i, bool solid)
     {
-      EquiAffineMapping map(mesh);
+      EquiAffineMapping map(&mesh);
       
-      real h = h0[cell.index()];
+      real h = *h0[cell.index()];
       //real scale = pow(cell.volume(), 1.0 / cell.dim());
       //real vscale = cell.volume() / pow(cell.diameter(), cell.dim());
       //real scale = h * vscale;
@@ -234,7 +234,7 @@ namespace dolfin { namespace unicorn
 		for (std::size_t jj = 0; jj < 3; jj++)
 		{
 		//if(!solid)
-		Finv[RM(ii,jj,3)] = map.C[RM(ii,jj,3)] * scale;
+		Finv[RM(ii,jj,3)] = map.K[RM(ii,jj,3)] * scale; //map.C[]
 		/*else{
 			if(ii == jj)
 			Finv[RM(ii,jj,3)] = 1.0;
@@ -288,7 +288,7 @@ namespace dolfin { namespace unicorn
 		real val = 0.0;
 
 		//FIXME: should we have to cast?
-		Cell& c = const_cast<Cell&>(cell());
+		Cell& c(mesh,0);
 
 		int d = c.dim();
 		int N = 2 * d + d * d;
@@ -303,7 +303,7 @@ namespace dolfin { namespace unicorn
 		real Finv[3*3];
 		for (std::size_t ii = 0; ii < 3; ii++)
 		for (std::size_t jj = 0; jj < 3; jj++)
-			Finv[RM(ii,jj,3)] = map.C[RM(ii,jj,3)] * scale;
+			Finv[RM(ii,jj,3)] = map.K[RM(ii,jj,3)] * scale;
 		
 
 		real B[3*3];
@@ -398,9 +398,10 @@ namespace dolfin { namespace unicorn
 	aS(aS), LS(LS),
 	U(U), B(B), B0(B0), kf(kf), icv(icv),
 	hmin(0.0), kk(kk), h0(h0),
-	qual(0), num_steps(0), max_steps<int>(dolfin_get("Smoother max time steps")),
+	qual(0), num_steps(0),
 	min_steps(0), U0(U0), solid(solid)
       {
+		max_steps<int> (dolfin_get("Smoother max time steps"));
 	kf.k = &k;
 	//sampleperiod = T / 10.0;
 	sampleperiod = kk;
