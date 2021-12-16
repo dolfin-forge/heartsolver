@@ -401,7 +401,7 @@ namespace dolfin { namespace unicorn
 	qual(0), num_steps(0),
 	min_steps(0), U0(U0), solid(solid)
       {
-		max_steps<int> (dolfin_get("Smoother max time steps"));
+		max_steps <int>dolfin_get("Smoother max time steps");
 	kf.k = &k;
 	//sampleperiod = T / 10.0;
 	sampleperiod = kk;
