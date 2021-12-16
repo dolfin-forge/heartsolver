@@ -635,7 +635,7 @@ namespace dolfin { namespace unicorn
 
 	    for(int ii = 0; ii < d * d; ii++)
 	    {
-		  val = initial_B(*cell, h0, ii, solid);
+		  //val = initial_B(*cell, h0, ii, solid); //TODO:
 	      B_block[jj] = val;
 	      id[jj++] = idx[ii];
 	    }
