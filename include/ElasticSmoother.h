@@ -668,7 +668,7 @@ namespace dolfin { namespace unicorn
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
 	  {
 	    ufc.update(*cell, mesh().distdata());
-	    (aS->dofmaps())[0]->ufc().tabulate_dofs(idx, ufc.cell, cell->index());
+	    (aS->dofmaps())[0]->ufc().tabulate_dofs(idx, cell, cell->index());
 
 	    std::size_t jj = 0;    
 	    for(int ii = 0; ii < d * d; ii++)
@@ -847,7 +847,7 @@ namespace dolfin { namespace unicorn
       real hmin;
       real kk;
       real uhmin0;
-      MeshFunction<real>& h0;
+      MeshValues<real, Cell, 1>& h0;
 
       MeshQuality* qual;
 
