@@ -700,7 +700,7 @@ namespace dolfin { namespace unicorn
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
 	  {
 	    ufc.update(*cell);
-	    (a().dofmaps())[0]->ufc().tabulate_dofs(idx, cell, cell->index());
+	    (a().dofmaps())[0]->ufc().tabulate_dofs(idx, id, cell->index());
 	    
 	    std::size_t ii = 0;
 	    std::size_t jj = 0;    
