@@ -74,7 +74,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           dolfin_set("output destination", "terminal");
         else
           dolfin_set("output destination", "silent");
-        cfl=dolfin_get("adapt_tol");
+        cfl=dolfin_get<real>("adapt_tol");
         k = cfl*time_step_size;
 
         message("k %f, timestep: %f, final T %f, cfl %f", k, time_step_size, T, cfl);  
