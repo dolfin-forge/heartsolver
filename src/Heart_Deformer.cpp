@@ -87,11 +87,11 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
  	for (int i = 0; i < DIM; ++i) {
 	  vertex.x()[i] = (hbf::h00(alpha) * *(surf_mesh_funcs.at(DIM*((m  )%NO_SAMPLES)+i)[vertex.index()])
     
-	    + hbf::h01(alpha) * surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i]
+	    + hbf::h01(alpha) * *(surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i][vertex.index()])
       
-	    + hbf::h10(alpha) * velo_mesh_funcs[DIM*((m  )%NO_SAMPLES)+i]
+	    + hbf::h10(alpha) * *(velo_mesh_funcs[DIM*((m  )%NO_SAMPLES)+i][vertex.index()])
       * intervals[j]
-				 + hbf::h11(alpha) * velo_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i]
+				 + hbf::h11(alpha) * *(velo_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i][vertex.index()])
           * intervals[j]);
 	  testmesh[i]->vector().set(&vertex.x()[i], number,&gi);
 
