@@ -691,7 +691,7 @@ public:
         evaluate_basis_all(values, x, coordinate_dofs, cell_orientation);
         return;
     }
-    unsigned int num_derivatives = std::pow(2, n);
+    std::size_t num_derivatives = std::pow(2, n);
     // Set values equal to zero.
     std::fill_n(values, num_derivatives * 3, 0.0);
     // If order of derivatives is greater than the maximum polynomial degree, return zeros.
@@ -1815,7 +1815,7 @@ public:
         evaluate_basis_all(values, x, coordinate_dofs, cell_orientation);
         return;
     }
-    unsigned int num_derivatives = std::pow(2, n);
+    std::size_t num_derivatives = std::pow(2, n);
     // Set values equal to zero.
     std::fill_n(values, 2 * num_derivatives * 6, 0.0);
     // If order of derivatives is greater than the maximum polynomial degree, return zeros.
@@ -2554,7 +2554,7 @@ public:
         evaluate_basis_all(values, x, coordinate_dofs, cell_orientation);
         return;
     }
-    unsigned int num_derivatives = std::pow(2, n);
+    std::size_t num_derivatives = std::pow(2, n);
     // Set values equal to zero.
     std::fill_n(values, 4 * num_derivatives * 4, 0.0);
     // If order of derivatives is greater than the maximum polynomial degree, return zeros.

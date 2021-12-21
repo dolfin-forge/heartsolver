@@ -18,12 +18,11 @@
 #include <iomanip>
 #include <stdlib.h>
 #include <sys/time.h>
-#include <dolfin/mesh/Face.h>
+#include <dolfin/mesh/entities/Face.h>
 #include <dolfin/fem/DirichletBC.h>
 #include <dolfin/mesh/BoundaryMesh.h>
-#include <dolfin/mesh/Vertex.h>
-#include <dolfin/mesh/Cell.h>
-#include <NodeNormal.h>
+#include <dolfin/mesh/entities/Vertex.h>
+#include <dolfin/mesh/entities/Cell.h>
 #include <ErrorEstimate.h>
 #include <init.h>
 #include <util.h>
@@ -48,7 +47,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     timeval& s_time, Mesh* structure_mesh)
 
 {
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
     dolfin_set("output destination", "terminal");
   else
     dolfin_set("output destination", "silent");
@@ -57,12 +56,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Define the heart (geometry)  
   /////////////////////////////////////////////////////////////////////////////
 
-  BoundaryMesh boundary_mesh;
-  boundary_mesh.init(mesh);
+  BoundaryMesh boundary_mesh(mesh, BoundaryMesh::Type::exterior);
   
-  MeshFunction<dolfin::uint> sub_domains_facets(mesh, 2);
+  MeshFunction<std::size_t> sub_domains_facets(mesh, 2);
   sub_domains_facets=0;
-  MeshFunction<dolfin::uint> sub_domains_nodes(mesh, 0);
+  MeshFunction<std::size_t> sub_domains_nodes(mesh, 0);
   sub_domains_nodes = 0;
   
   std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
@@ -70,8 +68,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   std::vector<MeshFunction<double>* > surf_mesh_funcs_dist_new;
   std::vector<MeshFunction<double>* > velo_mesh_funcs_dist_new;
   
-  dolfin::uint fix_point;
-  dolfin::uint fix_point_core;
+  std::size_t fix_point;
+  std::size_t fix_point_core;
 
   // Define time dependent opening of the mitral valve
   // TODO: update when the simulation is restarted from a checkpoint?
@@ -106,7 +104,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       &sin_alpha);
 
  
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
   {
     // Test implementation of leaflet short axis length TODO: remove
     double time_init    = 0.3906;                                                  
@@ -142,25 +140,25 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       mesh);
 
   //to measure 
-  dolfin::uint mitral_point;
-  dolfin::uint mitral_point_core;	
+  std::size_t mitral_point;
+  std::size_t mitral_point_core;	
 
   //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
   Function boolbc;
   Form* fform = new BFBilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
   Vector mf;
   boolbc.init(mesh, mf, *fform, 0);
-  boolbc.sync_ghosts();
+  boolbc.sync();
 
   //testsurface sets a value to the vertex according to which domain the vertex belongs to
   Function testsurface;
   Vector testsurfacevec;
   testsurface.init(mesh, testsurfacevec, *fform, 0);
-  testsurface.sync_ghosts();
+  testsurface.sync();
   Function backup;
   Vector backupvec;
   backup.init(mesh, backupvec, *fform, 0);
-  backup.sync_ghosts();
+  backup.sync();
 
   real centrum[DIM];
   for(int i = 0;i<DIM; i++)
@@ -172,7 +170,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);  
 
   MPI_Allreduce(&hminlocal, &hmin, 1, MPI_DOUBLE,MPI_MIN, dolfin::MPI::DOLFIN_COMM);
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
     dolfin_set("output destination", "terminal");
   else
     dolfin_set("output destination", "silent");
@@ -227,7 +225,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     mitral_point_core = (int)*it;
     it++;
     
-    if (dolfin::MPI::processNumber() == 0)
+    if (dolfin::MPI::rank() == 0)
     {
       message("fix_point %d", fix_point);
       message("fix_point_core %d", fix_point_core);
@@ -249,11 +247,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       int m = i+NO_SAMPLES;
       MeshFunction<double> movevertes(mesh, 0);
       real value = 0.0;
-      dolfin::uint number = 1;
-      dolfin::uint gi=0;
-      BoundaryMesh ib;
-      ib.init(mesh);
-      MeshFunction<dolfin::uint>* vertex_map_boundary = ib.data().meshFunction("vertex map");
+      std::size_t number = 1;
+      std::size_t gi=0;
+      BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
+      MeshFunction<std::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");
 
       for (int j = 0; j < DIM; ++j) {
         std::stringstream buf_osstr;
@@ -274,25 +271,25 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     }
     File surface_file("surface000000.bin");
     surface_file>>testsurface;
-    testsurface.sync_ghosts();
+    testsurface.sync();
     File boolbc_file("boundary000000.bin");
     boolbc_file>>boolbc;
-    boolbc.sync_ghosts();
+    boolbc.sync();
 
     // Prepare mesh
-    MeshFunction<dolfin::uint> cell_subdomains_marker(mesh);
+    MeshFunction<std::size_t> cell_subdomains_marker(mesh);
     cell_subdomains_marker.init(mesh.topology().dim());
     cell_subdomains_marker = 0;
-    BoundaryMesh bmesh(mesh);
+    BoundaryMesh bmesh(mesh, BoundaryMesh::Type::exterior);
     
     // Convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
-    if(bmesh.numCells())
+    if(bmesh.num_cells())
     {
-      MeshFunction<dolfin::uint>* vertex_map = bmesh.data().meshFunction("vertex map");
-      MeshFunction<dolfin::uint>* cell_map = bmesh.data().meshFunction("cell map");
+      MeshFunction<std::size_t>* vertex_map = bmesh.data().meshFunction("vertex map");
+      MeshFunction<std::size_t>* cell_map = bmesh.data().meshFunction("cell map");
       real value = 0.0;
-      dolfin::uint number = 1;
-      dolfin::uint gi=0;
+      std::size_t number = 1;
+      std::size_t gi=0;
     
     for (CellIterator facet(bmesh); !facet.end(); ++facet) 
     {
@@ -329,11 +326,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // TODO: change order on if and else
   else{
 
-    MeshFunction<dolfin::uint> cellfunction(mesh, 2);
+    MeshFunction<std::size_t> cellfunction(mesh, 2);
 
     SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
     
-    if (dolfin::MPI::processNumber() == 0)
+    if (dolfin::MPI::rank() == 0)
     {
       message("fix_point %d", fix_point);
       message("fix_point_core %d", fix_point_core);
@@ -390,7 +387,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   MPI_Allreduce(&hminlocal, &hmin, 1, MPI_DOUBLE,MPI_MIN, dolfin::MPI::DOLFIN_COMM);
 
 
-  if (dolfin::MPI::processNumber() == 0)
+  if (dolfin::MPI::rank() == 0)
     message("fix point set in main %d", fix_point);
 
   /////////////////////////////////////////////////////////////////////////////
@@ -435,7 +432,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Momentum equation (diastole)
    DirichletBC bc_mom_dia_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
  //DirichletBC bc_mom_dia_wall(bcf_mom_inflow, sub_domains_facets, WALL_BOUNDARY); //TODO: use this one to check all boundary facets for inflow
-  // and not only bc_mom_dia_inflow. Currently not pushed to array of BC
+  // and not only bc_mom_dia_inflow. Currently not pushed to std::vector of BC
   DirichletBC bc_mom_dia_outflow(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
   DirichletBC bc_mom_dia_inflow(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);
  
@@ -445,8 +442,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // BC for isovolumetric phase not created in this version. 
   // Thus 2 could be enough instead of 3
-  Array<BoundaryCondition*> bc_mom[3]; 
-  Array<BoundaryCondition*> bc_con[3];
+  std::vector<BoundaryCondition*> bc_mom[3]; 
+  std::vector<BoundaryCondition*> bc_con[3];
 
   // BC for Systole
   bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_wall);
@@ -478,7 +475,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     testvec.push_back(new Vector);
     testmesh[l]->init(fake, *testvec[l], *fform, 0);
     testmesh[l]->vector().zero();
-    testmesh[l]->sync_ghosts();
+    testmesh[l]->sync();
   }
 
   for (int l = 0; l<DIM+1; l++){
@@ -486,13 +483,13 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     testvecNEW.push_back(new Vector);
     testmeshNEW[l]->init(fake, *testvecNEW[l], *fform, 0);
     testmeshNEW[l]->vector().zero();
-    testmeshNEW[l]->sync_ghosts();
+    testmeshNEW[l]->sync();
   }
 
   real value = 0.0;
-  uint number = 1;
-  uint gi=0;
-  uint gi_neighbor; 
+  std::size_t number = 1;
+  std::size_t gi=0;
+  std::size_t gi_neighbor; 
   real vertexvalue = 0.0;
   real vertexnumber = 0.0;
   for (int i = 0; i < NO_SAMPLES; ++i) {
@@ -502,9 +499,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     }
   }
 
-  MeshFunction<dolfin::uint> colors;
+  MeshFunction<std::size_t> colors;
   colors.init(fake,fake.topology().dim());
-  colors=dolfin::MPI::processNumber();
+  colors=dolfin::MPI::rank();
   double intervals[NO_SAMPLES];
 
   for (int i = 0; i < NO_SAMPLES; ++i)
@@ -537,14 +534,14 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     for (int l = 0; l<DIM+1; l++){
       testmeshNEW[l]->vector().apply();
-      testmeshNEW[l]->sync_ghosts();
+      testmeshNEW[l]->sync();
     }
 
     for (VertexIterator v(fake); !v.end(); ++v){
       Vertex vertex(fake,  v->index());
       gi=(fake.distdata().get_global(vertex.index(),0));
       testsurface.vector().get(&value, number,&gi);
-      if (!fake.distdata().is_ghost(vertex.index(), 0)) 
+      if (!fake.distdata()[DIM].is_ghost(vertex.index(), 0)) 
       {
         testmeshNEW[DIM]->vector().get(&vertexnumber, number,&gi);
         for (int i = 0; i < DIM; ++i) {
@@ -557,7 +554,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     for (int l = 0; l<DIM; l++){
       testmeshNEW[l]->vector().apply();
-      testmeshNEW[l]->sync_ghosts();
+      testmeshNEW[l]->sync();
     }  
 
     for (VertexIterator v(fake); !v.end(); ++v){
@@ -565,7 +562,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       gi=(fake.distdata().get_global(vertex.index(),0));
       boolbc.vector().get(&value, number,&gi);
       if(value){
-        if((fake.distdata().is_ghost(vertex.index(), 0))){
+        if((fake.distdata()[DIM].is_ghost(vertex.index(), 0))){
           for (int i = 0; i < DIM; ++i) {
             testmeshNEW[i]->vector().get(&vertexvalue, number,&gi);
             vertex.x()[i] = vertexvalue;
@@ -637,7 +634,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Write initial time step to file to be able to read it at restart from chkp (Frida) 
   if(!chkp.restart())
   {
-     if(dolfin::MPI::processNumber() == 0)
+     if(dolfin::MPI::rank() == 0)
      {
        message("adding fixed time step to parameters file");
        FILE *fp;
@@ -723,14 +720,14 @@ int prepare_data()
     std::string line_lbl;
 
     bool comment = true;
-    uint counter = 0; 
+    std::size_t counter = 0; 
     std::getline(off, line_lbl);
 
     while (!off.eof())
     {
       std::getline(off, line_lbl);
       
-      if(counter < surface_mesh.numCells()) // FIXME: improve (frida)
+      if(counter < surface_mesh.num_cells()) // FIXME: improve (frida)
         cellfunction.set(counter, atoi(line_lbl.c_str())); 
       
       counter ++;
@@ -753,7 +750,7 @@ int main(int argc, char* argv[])
   //strcat(UMU_DATA_DIR, "/data");
 
   // Mark mesh surface elements (wall = 1, outflow = 2, inflow = 3)
-  if(dolfin::MPI::processNumber() == 0)
+  if(dolfin::MPI::rank() == 0)
   {
     prepare_data();
   }

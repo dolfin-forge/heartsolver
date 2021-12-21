@@ -16,7 +16,7 @@ MitralValve::MitralValve(
     const real *ic_axis_dir,
     const real *short_axis_dir,
     Mesh &mesh):
-  SubDomain(mesh), 
+  SubDomain(), 
   anterior_leaflet(anterior_leaflet), 
   posterior_leaflet(posterior_leaflet),
   t_cycle(t_cycle),
@@ -93,7 +93,7 @@ void MitralValve::updateICAxisCenter(const real* inflow_center)
   real delta_center = -0.5 * (posterior_leaflet.getMaxLength() -
     anterior_leaflet.getMaxLength()); 
 
-  for(unsigned int i = 0; i < 3; i++)
+  for(std::size_t i = 0; i < 3; i++)
   {
     ic_axis_center[i] = *(inflow_center + i) + delta_center * short_axis_dir[i];
   }

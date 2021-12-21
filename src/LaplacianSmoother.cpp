@@ -2,8 +2,8 @@
 #include "MeshBC.h"
 #include "Laplacian2D.h"
 #include "Laplacian3D.h"
-#include "SlipBC.h"
-#include "NodeNormal.h"
+#include "MyCoefficient.h"
+#include <dolfin/fem/NodeNormal.h>
 using namespace dolfin::unicorn;
 using namespace dolfin;
 
@@ -16,11 +16,11 @@ LaplacianSmoother::LaplacianSmoother(Mesh& mesh) : mesh(mesh)
 }
 //-----------------------------------------------------------------------------
 void LaplacianSmoother::maph0(Mesh& mesh, Mesh& sub,
-			    MeshFunction<int>& cell_map,
-			    MeshFunction<real>& h0,
-			      MeshFunction<real>& subh0)
+			    MeshValues<int, Cell, 1>& cell_map,
+			    MeshValues<real,Cell,1>& h0,
+			    MeshValues<real,Cell,1>& subh0)
 {
-  subh0.init(sub, sub.topology().dim());
+  //subh0(sub, sub.topology().dim()); TODO:
 
   for (CellIterator c(mesh); !c.end(); ++c)
   {
@@ -30,14 +30,14 @@ void LaplacianSmoother::maph0(Mesh& mesh, Mesh& sub,
 //     cout << "subid: " << subid << endl;
 //     cout << "h0: " << h0.get(cell) << endl;
 
-    if(cell_map.get(cell) != -1)
-      subh0.set(cell_map(cell), h0.get(cell));
+    if(*cell_map[cell] != -1)
+      subh0(cell_map(cell)) = *h0[cell];
   }
 }
 //-----------------------------------------------------------------------------
-void LaplacianSmoother::smooth(MeshFunction<bool>& smoothed_cells,
-			       MeshFunction<bool>& masked_vertices,
-			       MeshFunction<real>& h0,
+void LaplacianSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
+			        MeshValues<bool, Vertex, 1>& masked_vertices,
+			        MeshValues<real, Cell, 1>& h0,
 			       Vector* node_values,
 			       Vector& motionx,
 			       bool reset, Function& viscosity,
@@ -49,16 +49,18 @@ void LaplacianSmoother::smooth(MeshFunction<bool>& smoothed_cells,
 
   Mesh& sub = mesh;
 
-  MeshFunction<int> vertex_map;
-  MeshFunction<int> cell_map;
+  MeshValues<int, Vertex, 1> vertex_map(sub, 0);
+  MeshValues<int, Cell, 1> cell_map(sub, 0);
 
-  MeshFunction<real>& subh0 = h0;
+  MeshValues<real, Cell, 1> subh0 = h0;
  
   MeshQuality q(sub);
-  q.meshQuality();
+  q.compute();
 
   MySource f(sub);
   MyBC bcf(sub);
+
+  MyCoefficient my_coefficient;
 
   DirichletBoundary dboundary;
   DirichletBC bc0(bcf, sub, dboundary);
@@ -69,33 +71,35 @@ void LaplacianSmoother::smooth(MeshFunction<bool>& smoothed_cells,
   Form* a = 0;
   Form* L = 0;
 
-  if(d == 2)
-  {
-    a = new Laplacian2DBilinearForm(viscosity);
-    L = new Laplacian2DLinearForm(f);
-  }
-  else if(d == 3)
-  {
-    a = new Laplacian3DBilinearForm(viscosity);
-    L = new Laplacian3DLinearForm(f);
-  }
+  // if(d == 2)
+  // {
+  //   Laplacian2D::BilinearForm aa(mesh); //TODO: viscosity
+  //   Laplacian2D::LinearForm LL(mesh, my_coefficient); //TODO: f
+  // }
+  // else if(d == 3)
+  // {
+  //   Laplacian3D::BilinearForm aa(mesh);
+  //   Laplacian3D::LinearForm LL(mesh, my_coefficient);
+  // }
   
-  Matrix& A = *storeA;
-  Vector& b = *storeb;
+  GenericMatrix& A = *storeA;
+  GenericVector& b = *storeb;
 
   //bool reset = true;
 
-  Assembler assembler(sub);
-  assembler.assemble(A, *a, reset);
-  assembler.assemble(b, *L, reset);
+  //Assembler assembler(sub);
+  Assembler::assemble(A, *a, reset);
+  Assembler::assemble(b, *L, reset);
+
+  Laplacian2D::BilinearForm aa(mesh);
   if(!solid)
-    bc0.apply(A, b, *a);
+    bc0.apply(A, b, aa); //TODO: all apply(A, b, *a)
   if(solid)
-    bc2.apply(A, b, *a);
-  bc1.apply(A, b, *a);
+    bc2.apply(A, b, aa);
+  bc1.apply(A, b, aa);
  
   KrylovSolver ksolver(bicgstab, default_pc);
-  ksolver.set("Krylov monitor convergence", true);
+  //ksolver.set("Krylov monitor convergence", true); //TODO: 
   MPI::startTimer();
   ksolver.solve(A, motionx, b);
   message("LaplacianSmoother timer smooth: %g", MPI::stopTimer());
@@ -110,7 +114,7 @@ bool LaplacianSmoother::onBoundary(Cell& cell)
 
   for (FacetIterator f(cell); !f.end(); ++f)
   {
-    if(f->numEntities(d) == 1)
+    if(f->num_entities(d) == 1)
     {
       return true;
     }

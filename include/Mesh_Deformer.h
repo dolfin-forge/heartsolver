@@ -14,7 +14,7 @@ class Mesh_Deformer {
 
 	  //virtual void update(real t, Mesh& mesh) = 0;
 	  virtual void Mupdate(real t, 
-			       //			       std::map<dolfin::uint, std::vector<dolfin::uint> > & send_ghost, 
+			       //			       std::map<std::size_t, std::vector<std::size_t> > & send_ghost, 
 			       Function& boolbc,
 			       std::vector<Function*>& testmesh) = 0;
 

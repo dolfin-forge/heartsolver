@@ -57,13 +57,13 @@ namespace dolfin
   // at (time) t
   // TODO
   double polyval(
-      unsigned int n, 
+      std::size_t n, 
       const double* p,
       double t)
   {
     double val = p[n];
 
-    for(unsigned int i = 1; i <= n; i++)
+    for(std::size_t i = 1; i <= n; i++)
     {
       val += p[n - i] * pow(t, i);
     }

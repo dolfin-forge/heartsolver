@@ -10,7 +10,6 @@
 #include <dolfin/function/Function.h>
 #include <dolfin/mesh/Mesh.h>
 #include <dolfin.h>
-#include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
 #include <dolfin.h>
 
@@ -31,7 +30,8 @@ namespace dolfin {
       
       Function* W;
       Form* form;
-      uint *mbc_indices; 
+      std::size_t *mbc_indices; 
+      Mesh* mesh_ptr;
       
     };
  }

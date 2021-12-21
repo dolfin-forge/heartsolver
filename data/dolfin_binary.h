@@ -12,15 +12,15 @@ enum { BINARY_MESH_DATA,
        BINARY_MESH_FUNCTION_DATA};
 
 typedef struct {
-  uint32_t magic;
-  uint32_t bendian;
-  uint32_t pe_size;
-  uint32_t type;
+  std::size_t32_t magic;
+  std::size_t32_t bendian;
+  std::size_t32_t pe_size;
+  std::size_t32_t type;
 } BinaryFileHeader;
 
 typedef struct {
-  uint32_t dim;
-  uint32_t size;
+  std::size_t32_t dim;
+  std::size_t32_t size;
   double t;
   char name[FNAME_LENGTH];     
 } BinaryFunctionHeader;

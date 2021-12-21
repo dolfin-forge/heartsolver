@@ -29,7 +29,7 @@ void FormFactory(Mesh& mesh,
 		 Function& normal, 
 		 Function& alpha);
 		 // Form**& MF,
-		 //		 Array<Function*>& aero_f, 
+		 //		 std::vector<Function*>& aero_f, 
 		 //Function& dtu,
 		 //Form*& E,
 		 //Function& gamma);

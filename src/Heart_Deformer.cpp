@@ -13,7 +13,7 @@
 #include <string>
 
 #include <dolfin/mesh/MeshFunction.h>
-#include <dolfin/mesh/Vertex.h>
+#include <dolfin/mesh/entities/Vertex.h>
 #include <dolfin/mesh/BoundaryMesh.h>
 
 
@@ -32,8 +32,8 @@ namespace hbf
 
 
 Heart_Deformer::Heart_Deformer(Mesh& mesh, 
-			       std::vector<MeshFunction<double>*>& surf_mesh_funcs_dist, 
-			       std::vector<MeshFunction<double>*>& velo_mesh_funcs_dist
+			       std::vector<MeshValues<double, Vertex,1>>& surf_mesh_funcs_dist, 
+			       std::vector<MeshValues<double, Vertex, 1>>& velo_mesh_funcs_dist
 			       ) : Mesh_Deformer(mesh) 
 {
   surf_mesh_funcs = surf_mesh_funcs_dist;
@@ -69,26 +69,30 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
   double alpha = (ms_since_cycle_start - sample_times[j])
     / (sample_times[j+1] - sample_times[j]);
 
-  BoundaryMesh ib;
-  ib.init_local(mesh);
-  MeshFunction<dolfin::uint>* vertex_map_boundary = ib.data().meshFunction("vertex map");;
+  BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
+  MeshValues<std::size_t, Vertex, 1> vertex_map_boundary(ib); //TODO: = ib.data().meshFunction("vertex map");;
   real value = 0.0;
-  uint number = 1;
-  uint gi=0;
+  std::size_t number = 1;
+  std::size_t gi;
   real vertexvalue = 0.0;
   int k =10;
   
   for (VertexIterator v(ib); !v.end(); ++v){
-    Vertex vertex(mesh,  vertex_map_boundary->get(v->index()));
-    gi=(mesh.distdata().get_global(vertex.index(),0));
+    //Vertex vertex(mesh,  vertex_map_boundary[v->index()]);
+    Vertex vertex(mesh,  v->index());
+    //gi=(mesh.distdata().get_global(vertex.index(),0));    //TODO: 
     boolbc.vector().get(&value, number,&gi);
     if(value>0.0){
-      if((!mesh.distdata().is_ghost(vertex.index(), 0))){
+      if(!mesh.distdata()[DIM].is_ghost(vertex.index())){
  	for (int i = 0; i < DIM; ++i) {
-	  vertex.x()[i] = (hbf::h00(alpha) * surf_mesh_funcs[DIM*((m  )%NO_SAMPLES)+i]->get(vertex.index())
-	    + hbf::h01(alpha) * surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i]->get(vertex.index())
-	    + hbf::h10(alpha) * velo_mesh_funcs[DIM*((m  )%NO_SAMPLES)+i]->get(vertex.index())* intervals[j]
-				 + hbf::h11(alpha) * velo_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i]->get(vertex.index()) * intervals[j]);
+	  vertex.x()[i] = (hbf::h00(alpha) * *(surf_mesh_funcs.at(DIM*((m  )%NO_SAMPLES)+i)[vertex.index()])
+    
+	    + hbf::h01(alpha) * *(surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i][vertex.index()])
+      
+	    + hbf::h10(alpha) * *(velo_mesh_funcs[DIM*((m  )%NO_SAMPLES)+i][vertex.index()])
+      * intervals[j]
+				 + hbf::h11(alpha) * *(velo_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i][vertex.index()])
+          * intervals[j]);
 	  testmesh[i]->vector().set(&vertex.x()[i], number,&gi);
 
 	}
@@ -98,16 +102,16 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
 
   for (int l = 0; l<DIM; l++){
     testmesh[l]->vector().apply();
-    testmesh[l]->sync_ghosts();
+    testmesh[l]->sync();
   }  
 
   //communicate the new position of the boundary vertices
   for (VertexIterator v(ib); !v.end(); ++v){
-    Vertex vertex(mesh,  vertex_map_boundary->get(v->index()));
-    gi=(mesh.distdata().get_global(vertex.index(),0));
+    Vertex vertex(mesh,  v->index());
+    //gi=(mesh.distdata().get_global(vertex.index(),0));
     boolbc.vector().get(&value, number,&gi);
     if(value){
-      if((mesh.distdata().is_ghost(vertex.index(), 0))){
+      if(mesh.distdata()[DIM].is_ghost(vertex.index())){
    	for (int i = 0; i < DIM; ++i) {
 	  testmesh[i]->vector().get(&vertexvalue, number,&gi);
 	  vertex.x()[i] = vertexvalue;

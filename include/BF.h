@@ -45,7 +45,7 @@ public:
     // Do nothing
   }
 
-  ~bf_finite_element_0() override
+  ~bf_finite_element_0() 
   {
     // Do nothing
   }
@@ -898,7 +898,7 @@ public:
         evaluate_basis_all(values, x, coordinate_dofs, cell_orientation);
         return;
     }
-    unsigned int num_derivatives = std::pow(3, n);
+    std::size_t num_derivatives = std::pow(3, n);
     // Set values equal to zero.
     std::fill_n(values, num_derivatives * 4, 0.0);
     // If order of derivatives is greater than the maximum polynomial degree, return zeros.
@@ -2953,7 +2953,7 @@ public:
         evaluate_basis_all(values, x, coordinate_dofs, cell_orientation);
         return;
     }
-    unsigned int num_derivatives = std::pow(3, n);
+    std::size_t num_derivatives = std::pow(3, n);
     // Set values equal to zero.
     std::fill_n(values, 3 * num_derivatives * 12, 0.0);
     // If order of derivatives is greater than the maximum polynomial degree, return zeros.

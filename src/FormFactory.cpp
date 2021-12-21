@@ -15,7 +15,6 @@
 //#include "Drag3D_ds.h"
 //#include "Energy.h"
 #include <ufc.h>
-#include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
 
 using namespace dolfin;
@@ -44,24 +43,26 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Function& normal,
 				  Function& alpha) 
 				  //				  Form**& MF, 
-				  // Array<Function*>& aero_f, 
+				  // std::vector<Function*>& aero_f, 
 //				  Function& dtu, 
 				  //Form*& E,
 //				  Function& gamma)
 {
-  Function* lmbda = new Function(mesh, 1.0);
-  Function* mu = new Function(mesh, 1.0);
-  Function* phi = new Function(mesh, 1.0);
-  Function* sigma = new Function(mesh, 1.0);
+  Function lmbda(mesh);
+  Function mu(mesh);
+  Function phi(mesh);
+  Function sigma(mesh);
+  lmbda = 1.0; mu = 1.0; phi = 1.0; sigma = 1.0;
 
-  a = new NavierStokes3DBilinearForm(Um, Wm, nu, d1, d2, *phi, *mu, *lmbda, kf, nu, alpha);
-  L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, *phi, f, *mu, *lmbda, kf, normal, alpha);
-  aC = new NavierStokesPressure3DBilinearForm(d1);
-  LC = new NavierStokesPressure3DLinearForm(U,U0,d1,Um, Wm);
+
+  a = new NavierStokes3D::BilinearForm(Um, Wm, nu, d1, d2, phi, mu, lmbda, kf, nu, alpha);
+  L = new NavierStokes3D::LinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, phi, f, mu, lmbda, kf, normal, alpha);
+  aC = new NavierStokesPressure3D::BilinearForm(d1);
+  LC = new NavierStokesPressure::3DLinearForm(U,U0,d1,Um, Wm);
   // Lres= new ResidualHeart3DLinearForm(U, U0, Um, W, Wm, P,f,kf);
   MeanP=new MeanPressureFunctional(P);
   //  MD = new Drag3D_dsFunctional(normal,U,P,W, kf,*mu);
-  // for(uint i = 0; i < aero_f.size(); i++) {
+  // for(std::size_t i = 0; i < aero_f.size(); i++) {
   //MF[i] = new Drag3DFunctional(*aero_f[i], dtu, U, Um, P, nu, d1, d2, f);
   //}
   //E = new EnergyFunctional(U);

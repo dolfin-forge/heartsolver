@@ -24,24 +24,24 @@ namespace dolfin {
     {
       public:
         Heart_Solver(Function& U, Function& U0, Mesh& mesh,
-            Array<BoundaryCondition*> *bc_mom ,
-            Array<BoundaryCondition*> *bc_con,
+            std::vector<BoundaryCondition*> *bc_mom ,
+            std::vector<BoundaryCondition*> *bc_con,
             Function& f, real viscosity, real density, real time_step_size, real T,
             Mesh_Deformer& mesh_deformer,
             MBC_Function& bcf_mom_wall, 
             MBC_Function& bcf_mom_in,
             BoundaryMesh& boundary_mesh, 
-            MeshFunction<dolfin::uint>& sub_domains_nodes,
-            dolfin::uint& fix_point, 
-            dolfin::uint& fix_point_core,
+            MeshFunction<std::size_t>& sub_domains_nodes,
+            std::size_t& fix_point, 
+            std::size_t& fix_point_core,
             Function& boolbc, 
             Function& testsurface, 
             real centrum[],
             Checkpoint& chkp,
             real& mass_flow_rate, 
-            MeshFunction<dolfin::uint>& sub_domains_facets, 
-            dolfin::uint& mitral_point, 
-            dolfin::uint& mitral_point_core, 
+            MeshFunction<std::size_t>& sub_domains_facets, 
+            std::size_t& mitral_point, 
+            std::size_t& mitral_point_core, 
             real& phi, 
             real& theta,
             InflowProfile &inflow_profile, 
@@ -112,15 +112,15 @@ namespace dolfin {
         std::ofstream volume_out;
         std::vector<double> volumes;
 
-        Array<BoundaryCondition*> _bc_mom, _bc_con;
-        Array<BoundaryCondition*>* bc_con_heart;
-        Array<BoundaryCondition*>* bc_mom_heart;
+        std::vector<BoundaryCondition*> _bc_mom, _bc_con;
+        std::vector<BoundaryCondition*>* bc_con_heart;
+        std::vector<BoundaryCondition*>* bc_mom_heart;
         double ms_since_cycle_start;
         bool sys_dia_start;
         bool sys_dia_end;
         bool dia_sys_start;
         bool dia_sys_end;
-        MeshFunction<dolfin::uint> sub_domains_nodes_solver;
+        MeshFunction<std::size_t> sub_domains_nodes_solver;
 
     };
   }

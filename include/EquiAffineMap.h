@@ -11,7 +11,7 @@
 
 #include <dolfin/common/constants.h>
 #include <dolfin/mesh/Point.h>
-#include <dolfin/mesh/Cell.h>
+#include <dolfin/mesh/entities/Cell.h>
 
 #define RM(row,col,nrow) ((row) + ((nrow)*(col)))
 

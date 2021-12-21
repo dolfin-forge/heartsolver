@@ -1,4 +1,4 @@
-#include <dolfin/fem/UFC.h>
+
 #include <dolfin/mesh/RivaraRefinement.h>
 #include <algorithm>
 #include <cstring>
@@ -16,7 +16,7 @@ using namespace unicorn;
 //-----------------------------------------------------------------------------
 ErrorEstimate::ErrorEstimate(Mesh& mesh, Form* Lres, Form* Lgradphi) :
   mesh(mesh), Lres_1(0), Lres_2(Lres), Lres_3(0), Lgradphi(Lgradphi),
-  e_indx(mesh.numCells()), assembler(mesh),
+  e_indx(mesh.num_cells()),
   Rf(mesh), eif(mesh)
 {
   init(mesh, Lres_1, Lres_2, Lres_3, Lgradphi, Rf, eif);
@@ -25,7 +25,7 @@ ErrorEstimate::ErrorEstimate(Mesh& mesh, Form* Lres, Form* Lgradphi) :
 ErrorEstimate::ErrorEstimate(Mesh& mesh, Form* Lres_1, Form* Lres_2, 
 			     Form* Lres_3, Form* Lgradphi) :
   mesh(mesh), Lres_1(Lres_1), Lres_2(Lres_2), Lres_3(Lres_3), Lgradphi(Lgradphi),
-  e_indx(mesh.numCells()), assembler(mesh),
+  e_indx(mesh.num_cells()),
   Rf(mesh), eif(mesh)
 {
   init(mesh, Lres_1, Lres_2, Lres_3, Lgradphi, Rf, eif);
@@ -52,7 +52,7 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
   }
   else
   {
-    gradphix.init(mesh.numCells());
+    gradphix.init(mesh.num_cells());
   }
 
   Rf.init(mesh.topology().dim());
@@ -61,9 +61,9 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
   Rf = 0.0;
   eif = 0.0;
 
-  if(MPI::numProcesses() > 1) {
-    std::set<uint> eindi;
-    std::map<uint, uint> mapping;
+  if(MPI::size() > 1) {
+    std::set<std::size_t> eindi;
+    std::map<std::size_t, std::size_t> mapping;
     for(CellIterator c(mesh); !c.end(); ++c)
       eindi.insert(mesh.distdata().get_cell_global(c->index()));
     
@@ -82,17 +82,17 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
 void ErrorEstimate::ComputeError(real& error)
 {
   real sum = 0.0;
-  real* eindarr = new real[mesh.numCells()];
-  uint* rows = new uint[mesh.numCells()];
+  real* eindarr = new real[mesh.num_cells()];
+  size_t* rows = new size_t[mesh.num_cells()];
 
-  uint ii = 0;
+  std::size_t ii = 0;
   for(CellIterator cell(mesh); !cell.end(); ++cell) 
-    if(MPI::numProcesses() > 1)
+    if(MPI::size() > 1)
       rows[ii++] = mesh.distdata().get_cell_global(cell->index());
     else
       rows[ii++] = cell->index();
 
-  e_indx.get(eindarr, mesh.numCells(), rows);
+  e_indx.get(eindarr, mesh.num_cells(), rows);
   ii = 0;
 
   for(CellIterator cell(mesh); !cell.end(); ++cell)
@@ -101,7 +101,7 @@ void ErrorEstimate::ComputeError(real& error)
     sum += ei;
   }
 
-  if(MPI::processNumber() == 0)
+  if(MPI::rank() == 0)
     dolfin_set("output destination","terminal");
   real glb_sum = 0;
   MPI_Allreduce(&sum, &glb_sum, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);  
@@ -116,24 +116,24 @@ void ErrorEstimate::ComputeError(real& error)
 void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
 {
   // Fixme: Right now we assume gradient is matrix
-  //  int M = mesh.numCells();
+  //  int M = mesh.num_cells();
 
   int d = mesh.topology().dim();
 
   // Assemble strong residual at time t
   if(Lres_1 != 0)
-    assembler.assemble(res_1x, *Lres_1, false);
+    Assembler::assemble(res_1x, *Lres_1, false);
   if(Lres_2 != 0)
-    assembler.assemble(res_2x, *Lres_2, false);
+    Assembler::assemble(res_2x, *Lres_2, false);
   if(Lres_3 != 0)
-    assembler.assemble(res_3x, *Lres_3, false);
+    Assembler::assemble(res_3x, *Lres_3, false);
 
   // Assemble gradient of phi at time t
   if(Lgradphi != 0)
-    assembler.assemble(gradphix, *Lgradphi, false);
+    Assembler::assemble(gradphix, *Lgradphi, false);
   
-  //UFC ufc(Lgradphi->form(), mesh, Lgradphi->dofMaps());
-  UFC ufc(Lres_2->form(), mesh, Lres_2->dofMaps());
+  //UFC ufc(Lgradphi->form(), mesh, Lgradphi->dofmaps());
+  UFC ufc(Lres_2->form(), mesh, Lres_2->dofmaps());
   
   UFC *ufc_1 = 0;
   UFC *ufc_2 = 0;
@@ -143,40 +143,40 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
   real* res_3arr = 0;
   if(Lres_1 != 0) { 
     res_1arr = new real[1]; 
-    ufc_1 = new UFC(Lres_1->form(), mesh, Lres_1->dofMaps());
+    ufc_1 = new UFC(Lres_1->form(), mesh, Lres_1->dofmaps());
   }
   if(Lres_2 != 0) {
     res_2arr =  new real[d];  
-    ufc_2 = new UFC(Lres_2->form(), mesh, Lres_2->dofMaps());
+    ufc_2 = new UFC(Lres_2->form(), mesh, Lres_2->dofmaps());
   }
   if(Lres_3 != 0)
-    res_3arr = new real[d * mesh.numCells()];
+    res_3arr = new real[d * mesh.num_cells()];
 
-  uint *eindi = new uint[mesh.numCells()];
-  real* eindarr = new real[mesh.numCells()];
-  uint i = 0;
+  size_t *eindi = new size_t[mesh.num_cells()];
+  real* eindarr = new real[mesh.num_cells()];
+  size_t i = 0;
   for(CellIterator c(mesh); !c.end(); ++c)
-    if(MPI::numProcesses() > 1)
+    if(MPI::size() > 1)
       eindi[i++] = mesh.distdata().get_cell_global(c->index());
     else
       eindi[i++] = c->index();
-  e_indx.get(eindarr, mesh.numCells(), eindi);
+  e_indx.get(eindarr, mesh.num_cells(), eindi);
 
 
-  uint *gphii = new uint[d*d];
-  uint *resii = new uint[d];
+  std::size_t *gphii = new std::size_t[d*d];
+  std::size_t *resii = new std::size_t[d];
 
-  uint ii = 0;
+  std::size_t ii = 0;
   // Compute error indicator using end-point quadrature in time
   for (CellIterator c(mesh); !c.end(); ++c)
   {
     ufc.update(*c, mesh.distdata());
     //adaptive
-    //(Lgradphi->dofMaps())[0].tabulate_dofs(gphii, ufc.cell, c->index());
+    //(Lgradphi->dofmaps())[0].tabulate_dofs(gphii, ufc.cell, c->index());
     //gradphix.get(gradphiarr, d*d, gphii);
 
     //adaptive
-    (Lgradphi->dofMaps())[0].tabulate_dofs(gphii, ufc.cell, c->index());
+    (Lgradphi->dofmaps())[0].tabulate_dofs(gphii, ufc.cell, c->index());
     gradphix.get(gradphiarr, d*d, gphii);
  
    Cell& cell = *c;
@@ -215,7 +215,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     if(Lres_1 != 0)
     {
       ufc_1->update(*c, mesh.distdata());
-      (Lres_1->dofMaps())[0].tabulate_dofs(resii, ufc_1->cell, c->index());
+      (Lres_1->dofmaps())[0].tabulate_dofs(resii, ufc_1->cell, c->index());
       res_1x.get(res_1arr, 1, resii);
 
       normR += res_1arr[0] * res_1arr[0] * cell.volume();
@@ -224,7 +224,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     if(Lres_2 != 0) 
     {
       ufc_2->update(*c, mesh.distdata());
-      (Lres_2->dofMaps())[0].tabulate_dofs(resii, ufc_2->cell, c->index());
+      (Lres_2->dofmaps())[0].tabulate_dofs(resii, ufc_2->cell, c->index());
       res_2x.get(res_2arr, d, resii);
       
       for (int i = 0; i < d; i++)
@@ -244,7 +244,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     eif.set(*c, eindarr[ii++]);
   }
 
-  e_indx.set(eindarr, mesh.numCells(), eindi);
+  e_indx.set(eindarr, mesh.num_cells(), eindi);
   e_indx.apply();
   
 
@@ -276,7 +276,7 @@ void ErrorEstimate::ComputeLargestIndicators(std::vector<int>& cells,
 void ErrorEstimate::ComputeLargestIndicators_eind(std::vector<int>& cells,
 						  real percentage)
 {
-  int N = mesh.numCells();
+  int N = mesh.num_cells();
   real eind, sum_e, sum_e_local, max_e, max_e_local, min_e, min_e_local;
   sum_e = sum_e_local = max_e_local = 0.0;
   min_e_local = 1e6;
@@ -288,8 +288,8 @@ void ErrorEstimate::ComputeLargestIndicators_eind(std::vector<int>& cells,
     int id = (*cell).index();
     std::pair<int, real> p;
     p.first = id;
-    uint ci = id;    
-    if(MPI::numProcesses() > 1)
+    std::size_t ci = id;    
+    if(MPI::size() > 1)
       ci = mesh.distdata().get_cell_global(ci);
     e_indx.get(&eind, 1, &ci);      
     p.second = eind;    
@@ -344,13 +344,13 @@ void ErrorEstimate::ComputeLargestIndicators_eind(std::vector<int>& cells,
 void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
 					 real percentage)
 {
-  int N = mesh.numCells();
+  int N = mesh.num_cells();
   int M = std::min((int)(N), 
 		   (int)((real) 
-			 (dolfin::MPI::numProcesses() > 1 ? 
-			  mesh.distdata().global_numCells() : mesh.numCells()) * percentage * 0.01));
+			 (dolfin::MPI::size() > 1 ? 
+			  mesh.distdata().num_global_cells() : mesh.num_cells()) * percentage * 0.01));
   
-  if(MPI::processNumber() == 1)
+  if(MPI::rank() == 1)
     dolfin_set("output destination","terminal");
   message("Computing largest indicators");
   message("percentage: %f", percentage);
@@ -366,8 +366,8 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
     int id = (*cell).index();
     std::pair<int, real> p;
     p.first = id;
-    uint ci = id;    
-    if(MPI::numProcesses() > 1)
+    std::size_t ci = id;    
+    if(MPI::size() > 1)
       ci = mesh.distdata().get_cell_global(ci);
     e_indx.get(&eind, 1, &ci);      
     p.second = eind;    
@@ -391,7 +391,7 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
    *  merge only half of the recived data
    */
 
-  uint M_max, M_tot;
+  std::size_t M_max, M_tot;
   MPI_Allreduce(&M, &M_max, 1, MPI_UNSIGNED, MPI_MAX, dolfin::MPI::DOLFIN_COMM);
   MPI_Allreduce(&M, &M_tot, 1, MPI_UNSIGNED, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
 
@@ -402,15 +402,15 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
   //  std::vector<double> global_eind;
 
   MPI_Status status;
-  uint src,dest;
-  uint rank =  MPI::processNumber();
-  uint size =  MPI::numProcesses();
-  uint nm = M;
+  std::size_t src,dest;
+  std::size_t rank =  MPI::rank();
+  std::size_t size =  MPI::size();
+  std::size_t nm = M;
   int num_recv;
   //  global_eind.insert(global_eind.begin(), local_eind, local_eind + M);
   std::memcpy(global_eind, local_eind, M*sizeof(real));
 
-  for(uint i = 1; i < size; i++) {
+  for(std::size_t i = 1; i < size; i++) {
     src =(rank - i + size) % size;
     dest = (rank + i) % size;
 
@@ -426,8 +426,8 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
 
   //  std::sort(global_eind.begin(), global_eind.end());
   cells.clear();
-  int MM = (int)((real) (dolfin::MPI::numProcesses() > 1 ? 
-			 mesh.distdata().global_numCells() : mesh.numCells()) * percentage * 0.01);
+  int MM = (int)((real) (dolfin::MPI::size() > 1 ? 
+			 mesh.distdata().num_global_cells() : mesh.num_cells()) * percentage * 0.01);
   int i = 0;
   for(int j = 0; j < MM; j++) {
     if( local_eind[M - 1 - i] >= global_eind[M_tot - 1 - j] ) {
@@ -438,7 +438,7 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
   }
 
   dolfin_set("output destination", "terminal");
-  message("%d marked cells on cpu %d", cells.size(), MPI::processNumber());
+  message("%d marked cells on cpu %d", cells.size(), MPI::rank());
   dolfin_set("output destination", "silent");
 
   
@@ -455,7 +455,7 @@ void ErrorEstimate::ComputeRefinementMarkers(real percentage,
   real error = 0.0;
   ComputeError(error);
 
-  if(MPI::processNumber() == 0)
+  if(MPI::rank() == 0)
     dolfin_set("output destination","terminal");
   message("err: %g", error);
   dolfin_set("output destination","silent");  

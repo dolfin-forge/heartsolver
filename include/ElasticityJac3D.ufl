@@ -7,7 +7,7 @@
 # The bilinear form for classical linear elasticity (Navier)
 # Compile this form with FFC: ffc Elasticity.ufl.
 
-cell = tetrahedron
+cell = triangle
 
 K1 = VectorElement("Lagrange", cell, 1)
 # Dimension of domain
@@ -38,7 +38,7 @@ def epsilon(u):
     return 0.5 * (grad(u) + (grad(u)).T)
 
 def E(e, mu, lmbda):
-    Ee = mu*e + lmbda*(tr(e)*Identity(d))
+    Ee = mu*e + (lmbda*(tr(e)*Identity(d)))
     return Ee
         
 eps = epsilon(U_1)
@@ -50,4 +50,5 @@ Fmatrix = tomatrix(B)
 e = 0.5 * (Identity(d) - Fmatrix)
 S = qual*E(e, mu, lmbda)
 
-a = (-inner(qual*beps, grad(v_1)) - k*inner(Eeps, grad(v_1))) * dx
+a = (-inner(qual*beps, grad(v_1)) - \
+         k*inner(Eeps, grad(v_1))) * dx

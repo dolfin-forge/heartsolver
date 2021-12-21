@@ -6,4 +6,5 @@ dolfin_post
 write
 *.swp
 data/heartorg_frida.h
+.vscode/
 .debugstatus
