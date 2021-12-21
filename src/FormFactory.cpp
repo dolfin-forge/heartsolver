@@ -55,10 +55,10 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
   lmbda = 1.0; mu = 1.0; phi = 1.0; sigma = 1.0;
 
 
-  a = new NavierStokes3DBilinearForm(Um, Wm, nu, d1, d2, *phi, *mu, *lmbda, kf, nu, alpha);
-  L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, *phi, f, *mu, *lmbda, kf, normal, alpha);
-  aC = new NavierStokesPressure3DBilinearForm(d1);
-  LC = new NavierStokesPressure3DLinearForm(U,U0,d1,Um, Wm);
+  a = new NavierStokes3D::BilinearForm(Um, Wm, nu, d1, d2, *phi, *mu, *lmbda, kf, nu, alpha);
+  L = new NavierStokes3D::LinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, *phi, f, *mu, *lmbda, kf, normal, alpha);
+  aC = new NavierStokesPressure3D::BilinearForm(d1);
+  LC = new NavierStokesPressure::3DLinearForm(U,U0,d1,Um, Wm);
   // Lres= new ResidualHeart3DLinearForm(U, U0, Um, W, Wm, P,f,kf);
   MeanP=new MeanPressureFunctional(P);
   //  MD = new Drag3D_dsFunctional(normal,U,P,W, kf,*mu);
