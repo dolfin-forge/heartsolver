@@ -103,7 +103,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
 
   //communicate the new position of the boundary vertices
   for (VertexIterator v(ib); !v.end(); ++v){
-    Vertex vertex(mesh,  vertex_map_boundary[v->index()]);
+    Vertex vertex(mesh,  v->index());
     gi=(mesh.distdata().get_global(vertex.index(),0));
     boolbc.vector().get(&value, number,&gi);
     if(value){
