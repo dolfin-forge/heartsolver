@@ -78,11 +78,12 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
   int k =10;
   
   for (VertexIterator v(ib); !v.end(); ++v){
-    Vertex vertex(mesh,  vertex_map_boundary[v->index()]);
-    gi=(mesh.distdata().get_global(vertex.index(),0));
+    //Vertex vertex(mesh,  vertex_map_boundary[v->index()]);
+    Vertex vertex(mesh,  v->index());
+    gi=(mesh.distdata()[vertex.index()]);
     boolbc.vector().get(&value, number,&gi);
     if(value>0.0){
-      if((!mesh.distdata().is_ghost(vertex.index(), 0))){
+      if((!mesh.distdata().is_ghost(vertex.index(),0)){
  	for (int i = 0; i < DIM; ++i) {
 	  vertex.x()[i] = (hbf::h00(alpha) * surf_mesh_funcs[DIM*((m  )%NO_SAMPLES)+i]->get(vertex.index())
 	    + hbf::h01(alpha) * surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i]->get(vertex.index())
@@ -102,7 +103,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
 
   //communicate the new position of the boundary vertices
   for (VertexIterator v(ib); !v.end(); ++v){
-    Vertex vertex(mesh,  vertex_map_boundary->get(v->index()));
+    Vertex vertex(mesh,  vertex_map_boundary[v->index()]);
     gi=(mesh.distdata().get_global(vertex.index(),0));
     boolbc.vector().get(&value, number,&gi);
     if(value){
