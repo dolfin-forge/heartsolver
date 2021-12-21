@@ -48,10 +48,10 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  //Form*& E,
 //				  Function& gamma)
 {
-  Function lmbda = new Function(mesh);
-  Function mu = new Function(mesh);
-  Function phi = new Function(mesh);
-  Function sigma = new Function(mesh);
+  Function lmbda(mesh);
+  Function mu(mesh);
+  Function phi(mesh);
+  Function sigma(mesh);
   lmbda = 1.0; mu = 1.0; phi = 1.0; sigma = 1.0;
 
 
