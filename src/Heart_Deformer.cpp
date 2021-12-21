@@ -80,7 +80,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
   for (VertexIterator v(ib); !v.end(); ++v){
     //Vertex vertex(mesh,  vertex_map_boundary[v->index()]);
     Vertex vertex(mesh,  v->index());
-    gi=(mesh.distdata()[vertex.index()]);
+    //gi=(mesh.distdata().get_global(vertex.index(),0));    //TODO: 
     boolbc.vector().get(&value, number,&gi);
     if(value>0.0){
       if((!mesh.distdata().is_ghost(vertex.index(),0)){
@@ -89,7 +89,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
 	    + hbf::h01(alpha) * surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i]->get(vertex.index())
 	    + hbf::h10(alpha) * velo_mesh_funcs[DIM*((m  )%NO_SAMPLES)+i]->get(vertex.index())* intervals[j]
 				 + hbf::h11(alpha) * velo_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i]->get(vertex.index()) * intervals[j]);
-	  testmesh[i]->vector().set(&vertex.x()[i], number,&gi);
+	  testmesh[i]->vector().set(&vertex.x()[i], number,&gi);¡
 
 	}
       }
@@ -104,7 +104,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
   //communicate the new position of the boundary vertices
   for (VertexIterator v(ib); !v.end(); ++v){
     Vertex vertex(mesh,  v->index());
-    gi=(mesh.distdata().get_global(vertex.index(),0));
+    //gi=(mesh.distdata().get_global(vertex.index(),0));
     boolbc.vector().get(&value, number,&gi);
     if(value){
       if((mesh.distdata().is_ghost(vertex.index(), 0))){
