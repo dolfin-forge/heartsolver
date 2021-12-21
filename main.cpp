@@ -541,7 +541,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       Vertex vertex(fake,  v->index());
       gi=(fake.distdata().get_global(vertex.index(),0));
       testsurface.vector().get(&value, number,&gi);
-      if (!fake.distdata().is_ghost(vertex.index(), 0)) 
+      if (!fake.distdata()[DIM].is_ghost(vertex.index(), 0)) 
       {
         testmeshNEW[DIM]->vector().get(&vertexnumber, number,&gi);
         for (int i = 0; i < DIM; ++i) {
@@ -562,7 +562,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       gi=(fake.distdata().get_global(vertex.index(),0));
       boolbc.vector().get(&value, number,&gi);
       if(value){
-        if((fake.distdata().is_ghost(vertex.index(), 0))){
+        if((fake.distdata()[DIM].is_ghost(vertex.index(), 0))){
           for (int i = 0; i < DIM; ++i) {
             testmeshNEW[i]->vector().get(&vertexvalue, number,&gi);
             vertex.x()[i] = vertexvalue;

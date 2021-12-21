@@ -249,7 +249,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         {
           for (std::size_t i = 0; i < nsd; i++) {
             for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-              if (!ale_vertex.get(*vertex) && !mesh.distdata().is_ghost(vertex->index(), 0)) {
+              if (!ale_vertex.get(*vertex) && !mesh.distdata()[DIM].is_ghost(vertex->index(), 0)) {
                 ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
                 ale_indices[w_i++] = indices[ri];
                 gi_ale=(mesh.distdata().get_global(vertex->index(),0));
@@ -650,7 +650,7 @@ void ALESolver::computeX(Function& XX)
     {
       for(VertexIterator v(*cell); !v.end(); ++v, ii++) 
       {
-        if (!mesh().distdata().is_ghost(v->index(), 0)) 
+        if (!mesh().distdata()[DIM].is_ghost(v->index(), 0)) 
         {
           XX_block[jj] = v->x()[i];
           id[jj++] = idx[ii];
@@ -892,7 +892,7 @@ void ALESolver::preparestep()
   {
     for (std::size_t i = 0; i < nsd; i++) {
       for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-        if (!ale_vertex.get(*vertex) && !mesh().distdata().is_ghost(vertex->index(),0)) {//necessary to check if ghost? apply would overwrite it
+        if (!ale_vertex.get(*vertex) && !mesh().distdata()[DIM].is_ghost(vertex->index(),0)) {//necessary to check if ghost? apply would overwrite it
           ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
           ale_indices[w_i++] = indices[ri];
           gi=(mesh().distdata().get_global(vertex->index(),0));
@@ -1480,14 +1480,14 @@ void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], s
     alesurface.vector().get(&value, number,&gi);
     alebool.vector().get(&bvalue, number,&gi);
     if(bvalue && (value > WALL_BOUNDARY) && (value <INFLOW_BOUNDARY)){
-      if(!mesh.distdata().is_ghost(vb.index(), 0))
+      if(!mesh.distdata()[DIM].is_ghost(vb.index(), 0))
         total_outflow =total_outflow+1.0;
       real point_distance = 0.0;
       has_outflow = true;
       for(int i = 0; i<DIM;i++)
         point_distance += sqr(vb.x()[i]-centrum[i]);
       point_distance = sqrt(point_distance);
-      if(point_distance <distance && !mesh.distdata().is_ghost(vb.index(), 0)){
+      if(point_distance <distance && !mesh.distdata()[DIM].is_ghost(vb.index(), 0)){
         normal_index= vb.index();
         distance= point_distance;
       }

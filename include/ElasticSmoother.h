@@ -670,7 +670,7 @@ namespace dolfin { namespace unicorn
 	    {
 	      for(VertexIterator v(*cell); !v.end(); ++v, ii++) 
 	      {
-		//if (!mesh().distdata().is_ghost(v->index(), 0))  //TODO:
+		//if (!mesh().distdata()[DIM].is_ghost(v->index(), 0))  //TODO:
 		//{
 		  //X_block[jj] = v->x()[i];
 		  //id[jj++] = idx[ii];

@@ -365,7 +365,7 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
       old2new_vertex.set(vertex.index(), current_vertex);
       editor.addVertex(current_vertex, vertex.point());
       distdata.set_map(current_vertex, mesh.distdata().get_global(vertex.index(),0), 0);
-      if(mesh.distdata().is_ghost(vertex.index(), 0))
+      if(mesh.distdata()[DIM].is_ghost(vertex.index()))
       {
 	distdata.set_ghost(current_vertex, 0);
 	distdata.set_ghost_owner(current_vertex, mesh.distdata().get_owner(vertex),0);
@@ -481,7 +481,7 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
     {
       Vertex& vertex = *v;
 
-      if (true || !mesh().distdata().is_ghost(v->index(), 0)) 
+      if (true || !mesh().distdata()[DIM].is_ghost(v->index())) 
       {
 	for(std::size_t i = 0; i < d; i++)
 	{
