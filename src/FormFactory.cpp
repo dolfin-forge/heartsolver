@@ -48,10 +48,12 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  //Form*& E,
 //				  Function& gamma)
 {
-  Function* lmbda = new Function(mesh, 1.0);
-  Function* mu = new Function(mesh, 1.0);
-  Function* phi = new Function(mesh, 1.0);
-  Function* sigma = new Function(mesh, 1.0);
+  Function* lmbda = new Function(mesh);
+  Function* mu = new Function(mesh);
+  Function* phi = new Function(mesh);
+  Function* sigma = new Function(mesh);
+  lmbda = 1.0; mu = 1.0; phi = 1.0; sigma = 1.0;
+
 
   a = new NavierStokes3DBilinearForm(Um, Wm, nu, d1, d2, *phi, *mu, *lmbda, kf, nu, alpha);
   L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, *phi, f, *mu, *lmbda, kf, normal, alpha);
