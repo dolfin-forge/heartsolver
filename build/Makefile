@@ -8,7 +8,7 @@ DATA_DIR = $(PREFIX)/data
 
 # Compiler flags
 #CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1`-I$(INCL_DIR)/ -I$(DATA_DIR)/ -O0 -g  
-CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1` -I$(INCL_DIR)/ -I$(DATA_DIR)/ 
+CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1` -I$(INCL_DIR)/ -I$(DATA_DIR)/ -w
 LIBS    = `pkg-config --libs dolfin` `pkg-config --libs ufc-1`
 CXX     = `pkg-config --variable=compiler dolfin`
 
