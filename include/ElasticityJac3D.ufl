@@ -7,7 +7,7 @@
 # The bilinear form for classical linear elasticity (Navier)
 # Compile this form with FFC: ffc Elasticity.ufl.
 
-cell = triangle
+cell = tetrahedron
 
 K1 = VectorElement("Lagrange", cell, 1)
 # Dimension of domain
