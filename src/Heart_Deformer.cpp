@@ -83,7 +83,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
     //gi=(mesh.distdata().get_global(vertex.index(),0));    //TODO: 
     boolbc.vector().get(&value, number,&gi);
     if(value>0.0){
-      if((!mesh.distdata().is_ghost(vertex.index(),0)){
+      if((!mesh.distdata()[DIM].is_ghost(vertex.index(),0)){
  	for (int i = 0; i < DIM; ++i) {
 	  vertex.x()[i] = (hbf::h00(alpha) * surf_mesh_funcs[DIM*((m  )%NO_SAMPLES)+i]->get(vertex.index())
 	    + hbf::h01(alpha) * surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i]->get(vertex.index())
