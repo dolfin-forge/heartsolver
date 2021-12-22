@@ -1,5 +1,5 @@
 
-#include <dolfin/mesh/RivaraRefinement.h>
+#include <dolfin/mesh/utilities/RivaraRefinement.h>
 #include <algorithm>
 #include <cstring>
 #include <map>
