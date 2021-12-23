@@ -31,7 +31,7 @@ namespace dolfin
   public:
     
     /// Create boundary condition for sub domain
-    MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain, MeshValues<bool,Vertex,1>& meshf_vertices, GenericVector* node_values);
+    MeshBC(std::string const& type, Mesh& mesh, SubDomain& sub_domain, MeshValues<bool,Vertex,1>& meshf_vertices, GenericVector* node_values = NULL);
     
     /// Destructor
     ~MeshBC();
@@ -40,7 +40,7 @@ namespace dolfin
     void apply(GenericMatrix& A, GenericVector& b, const BilinearForm& form);
     
     void apply(GenericMatrix& A, GenericVector& b, const GenericVector& x, 
-   const BilinearForm& form);
+    const BilinearForm& form);
     
     void sync(Time const& t);
     

@@ -291,8 +291,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       std::size_t number = 1;
       std::size_t gi=0;
     
-    for (CellIterator facet(bmesh); !facet.end(); ++facet) 
-    {
+      for (CellIterator facet(bmesh); !facet.end(); ++facet) 
+      {
         int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
         for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) 
         {
@@ -301,7 +301,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
           markers[int(value)] += 1;
         }
 
-        for (int i = 0; i < NO_SUBDOMAINS+1; ++i) 
+        for (int i = 0; i < NO_SUBDOMAINS+1; ++i)
+        {
           if (markers[SUB_DOMAIN_PRIORITIES[i]]) 
           {
             sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[i]);
@@ -318,6 +319,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
             }
             break;
           }
+	}
       }
     }
   }
