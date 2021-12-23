@@ -23,7 +23,7 @@
 #include <dolfin/mesh/BoundaryMesh.h>
 #include <dolfin/mesh/entities/Vertex.h>
 #include <dolfin/mesh/entities/Cell.h>
-#include <ErrorEstimate.h>
+//#include <ErrorEstimate.h>
 #include <init.h>
 #include <util.h>
 #include "UniParameters.h" //Frida, for writing fixed time step to paramters file and reading it upon restart from chkp //TODO 
