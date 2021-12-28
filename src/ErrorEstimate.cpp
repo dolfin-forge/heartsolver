@@ -88,7 +88,7 @@ void ErrorEstimate::ComputeError(real& error)
   std::size_t ii = 0;
   for(CellIterator cell(mesh); !cell.end(); ++cell) 
     if(MPI::size() > 1)
-      rows[ii++] = mesh.distdata().get_cell_global(cell->index());
+      rows[ii++] = mesh().distdata().get_cell_global(cell->index());
     else
       rows[ii++] = cell->index();
 
