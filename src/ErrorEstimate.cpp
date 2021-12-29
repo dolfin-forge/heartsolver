@@ -62,7 +62,7 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
   //Rf.init(mesh.topology().dim());
   //eif.init(mesh.topology().dim());
 
-  Rf(mesh);
+  Rf(mesh, 0);
   eif(mesh;)
 
   Rf = 0.0;
