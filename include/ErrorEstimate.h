@@ -68,9 +68,9 @@ namespace dolfin {
       Vector gradphix;
 
       // Norm of residual
-      MeshFunction<real> Rf;
+      MeshValues<real, Vertex,1> Rf;
       // Error indicator
-      MeshFunction<real> eif;      
+      MeshValues<real, Vertex, 1> eif;      
 
     private:
 
