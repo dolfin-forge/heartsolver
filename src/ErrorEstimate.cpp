@@ -62,9 +62,6 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
   //Rf.init(mesh.topology().dim());
   //eif.init(mesh.topology().dim());
 
-  Rf(mesh, 0);
-  eif(mesh;)
-
   Rf = 0.0;
   eif = 0.0;
 
@@ -72,7 +69,7 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
     std::set<std::size_t> eindi;
     std::map<std::size_t, std::size_t> mapping;
     for(CellIterator c(mesh); !c.end(); ++c)
-      eindi.insert(mesh.distdata().get_cell_global(c->index()));
+      eindi.insert(mesh.distdata()[c->index()]);
     
     e_indx.init_ghosted(eindi.size(), eindi, mapping);
     eindi.clear();
