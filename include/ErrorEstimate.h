@@ -21,7 +21,7 @@ namespace dolfin {
       
       /// Initialize the class
       void init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3, 
-		Form* Lgradphi, MeshFunction<real>& Rf, MeshFunction<real>& eif) ;
+		Form* Lgradphi, MeshValues<real, Vertex, 1>& Rf, MeshValues<real, Vertex, 1>& eif) ;
 
       // Compute error (norm estimate)
       void ComputeError(real& error);
