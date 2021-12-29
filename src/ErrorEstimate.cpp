@@ -42,21 +42,28 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
   if(Lres_1 != 0)
     res.init( *Lres_1, 0);
   if(Lres_2 != 0)
-    res.init(mesh, res_2x, *Lres_2, 0);
+    //res.init(mesh, res_2x, *Lres_2, 0);
+    res.init(*Lres_2, 0);
   if(Lres_3 != 0)
-    res.init(mesh, res_3x, *Lres_3, 0);
+    //res.init(mesh, res_3x, *Lres_3, 0);
+    res.init(*Lres_3, 0);
 
   if(Lgradphi != 0)
   {
-    gradphi.init(mesh, gradphix, *Lgradphi, 0);
+    //gradphi.init(mesh, gradphix, *Lgradphi, 0);
+    gradphi.init( *Lgradphi, 0);
+
   }
   else
   {
     gradphix.init(mesh.num_cells());
   }
 
-  Rf.init(mesh.topology().dim());
-  eif.init(mesh.topology().dim());
+  //Rf.init(mesh.topology().dim());
+  //eif.init(mesh.topology().dim());
+
+  Rf(mesh);
+  eif(mesh;)
 
   Rf = 0.0;
   eif = 0.0;
