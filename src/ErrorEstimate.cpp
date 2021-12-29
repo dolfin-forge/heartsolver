@@ -69,7 +69,7 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
     std::set<std::size_t> eindi;
     std::map<std::size_t, std::size_t> mapping;
     for(CellIterator c(mesh); !c.end(); ++c)
-      eindi.insert(mesh.distdata()[c->index()]);
+      eindi.insert(c->index()]);
     
     e_indx.init_ghosted(eindi.size(), eindi, mapping);
     eindi.clear();
