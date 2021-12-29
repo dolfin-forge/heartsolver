@@ -37,10 +37,10 @@ ErrorEstimate::~ErrorEstimate()
 }
 //-----------------------------------------------------------------------------
 void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3, 
-			 Form* Lgradphi, MeshFunction<real>& Rf, MeshFunction<real>& eif) 
+			 Form* Lgradphi, MeshValues<real, Vertex, 1>& Rf, MeshValues<real, Vertex, 1>& eif) 
 {  
   if(Lres_1 != 0)
-    res.init(mesh, res_1x, *Lres_1, 0);
+    res.init( *Lres_1, 0);
   if(Lres_2 != 0)
     res.init(mesh, res_2x, *Lres_2, 0);
   if(Lres_3 != 0)
