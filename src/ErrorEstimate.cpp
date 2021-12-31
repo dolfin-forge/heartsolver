@@ -138,21 +138,21 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     Assembler::assemble(gradphix, *Lgradphi, false);
   
   //UFC ufc(Lgradphi->form(), mesh, Lgradphi->dofmaps());
-  UFC ufc(Lres_2->form(), mesh, Lres_2->dofmaps());
+  //UFC ufc(Lres_2->form(), mesh, Lres_2->dofmaps());
   
-  UFC *ufc_1 = 0;
-  UFC *ufc_2 = 0;
+  //UFC *ufc_1 = 0;
+  //UFC *ufc_2 = 0;
   real* gradphiarr = new real[d * d];
   real* res_1arr = 0;
   real* res_2arr = 0;
   real* res_3arr = 0;
   if(Lres_1 != 0) { 
     res_1arr = new real[1]; 
-    ufc_1 = new UFC(Lres_1->form(), mesh, Lres_1->dofmaps());
+    //ufc_1 = new UFC(Lres_1->form(), mesh, Lres_1->dofmaps());
   }
   if(Lres_2 != 0) {
     res_2arr =  new real[d];  
-    ufc_2 = new UFC(Lres_2->form(), mesh, Lres_2->dofmaps());
+    //ufc_2 = new UFC(Lres_2->form(), mesh, Lres_2->dofmaps());
   }
   if(Lres_3 != 0)
     res_3arr = new real[d * mesh.num_cells()];
@@ -175,15 +175,17 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
 
   std::size_t ii = 0;
   // Compute error indicator using end-point quadrature in time
+  UFCCell ufc_cell;
   for (CellIterator c(mesh); !c.end(); ++c)
   {
-    ufc.update(*c, mesh.distdata());
+    //ufc.update(*c, mesh.distdata());
+    ufc_cell.update(*c);
     //adaptive
     //(Lgradphi->dofmaps())[0].tabulate_dofs(gphii, ufc.cell, c->index());
     //gradphix.get(gradphiarr, d*d, gphii);
 
     //adaptive
-    (Lgradphi->dofmaps())[0]->ufc().tabulate_dofs(gphii, ufc.cell, c->index());
+    (Lgradphi->dofmaps())[0]->ufc().tabulate_dofs(gphii, c, c->index());
     gradphix.get(gradphiarr, d*d, gphii);
  
    Cell& cell = *c;
@@ -221,21 +223,21 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
 
     if(Lres_1 != 0)
     {
-      ufc_1->update(*c, mesh.distdata());
-      (Lres_1->dofmaps())[0]->ufc().tabulate_dofs(resii, ufc_1->cell, c->index());
-      res_1x.get(res_1arr, 1, resii);
+      //ufc_1->update(*c, mesh.distdata());
+      //(Lres_1->dofmaps())[0]->ufc().tabulate_dofs(resii, ufc_1->cell, c->index());
+      //res_1x.get(res_1arr, 1, resii);
 
-      normR += res_1arr[0] * res_1arr[0] * cell.volume();
+      //normR += res_1arr[0] * res_1arr[0] * cell.volume();
     }
     
     if(Lres_2 != 0) 
     {
-      ufc_2->update(*c, mesh.distdata());
-      (Lres_2->dofmaps())[0]->ufc().tabulate_dofs(resii, ufc_2->cell, c->index());
-      res_2x.get(res_2arr, d, resii);
+      //ufc_2->update(*c, mesh.distdata());
+      //(Lres_2->dofmaps())[0]->ufc().tabulate_dofs(resii, ufc_2->cell, c->index());
+      //res_2x.get(res_2arr, d, resii);
       
-      for (int i = 0; i < d; i++)
-	normR += res_2arr[i] * res_2arr[i] * cell.volume();
+      //for (int i = 0; i < d; i++)
+	//normR += res_2arr[i] * res_2arr[i] * cell.volume();
     }
     
     if(Lres_3 != 0)
@@ -247,7 +249,8 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     eindarr[ii] += ei;//original
     //    eindarr[ii] = ei;//adaptive
 
-    Rf.set(*c, normR);
+    //Rf.set(*c, normR);
+    Rf(*c)=normR;
     eif.set(*c, eindarr[ii++]);
   }
 
