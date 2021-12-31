@@ -297,7 +297,8 @@ void ErrorEstimate::ComputeLargestIndicators_eind(std::vector<int>& cells,
     p.first = id;
     std::size_t ci = id;    
     if(MPI::size() > 1)
-      ci = mesh.distdata().get_cell_global(ci);
+      //ci = mesh.distdata().get_cell_global(ci);
+      ci = ci;
     e_indx.get(&eind, 1, &ci);      
     p.second = eind;    
     indicators[id] = p;
@@ -375,7 +376,8 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
     p.first = id;
     std::size_t ci = id;    
     if(MPI::size() > 1)
-      ci = mesh.distdata().get_cell_global(ci);
+      //ci = mesh.distdata().get_cell_global(ci);
+      ci = ci;
     e_indx.get(&eind, 1, &ci);      
     p.second = eind;    
     indicators[id] = p;
@@ -470,7 +472,7 @@ void ErrorEstimate::ComputeRefinementMarkers(real percentage,
   std::vector<int> cells;
   ComputeLargestIndicators(cells, percentage);
     
-  cell_refinement_marker.init(mesh, mesh.topology().dim());
+  cell_refinement_marker.init(mesh, mesh.dim(), mesh.topology().dim());
   cell_refinement_marker = false;
     
   int M = cells.size();
