@@ -241,17 +241,17 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     }
     
     if(Lres_3 != 0)
-      normR += res_3arr[id] * res_3arr[id] * cell.volume();
+     // normR += res_3arr[id] * res_3arr[id] * cell.volume();
 	
-    real ei = 1.0 / T * k * h*h * Si * normR * w; //original
+    //real ei = 1.0 / T * k * h*h * Si * normR * w; //original
     //    real ei = h*h*normR; //adaptive
     
-    eindarr[ii] += ei;//original
+    //eindarr[ii] += ei;//original
     //    eindarr[ii] = ei;//adaptive
 
     //Rf.set(*c, normR);
-    Rf(*c)=normR;
-    eif.set(*c, eindarr[ii++]);
+    //Rf(*c)=normR;
+    //eif.set(*c, eindarr[ii++]);
   }
 
   e_indx.set(eindarr, mesh.num_cells(), eindi);
@@ -266,8 +266,8 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
   if( res_1arr) delete[] res_1arr;
   if( res_2arr) delete[] res_2arr;
   if( res_3arr) delete[] res_3arr;
-  if( ufc_1)  delete ufc_1;
-  if( ufc_2)  delete ufc_2;
+  //if( ufc_1)  delete ufc_1;
+  //if( ufc_2)  delete ufc_2;
 
 }
 //-----------------------------------------------------------------------------
@@ -461,7 +461,7 @@ void ErrorEstimate::ComputeLargestIndicators_cell(std::vector<int>& cells,
 }
 //-----------------------------------------------------------------------------
 void ErrorEstimate::ComputeRefinementMarkers(real percentage, 
-					     MeshFunction<bool>& cell_refinement_marker)
+					     MeshValues<bool, Cell, 1>& cell_refinement_marker)
 {
 
   real error = 0.0;
@@ -475,14 +475,14 @@ void ErrorEstimate::ComputeRefinementMarkers(real percentage,
   std::vector<int> cells;
   ComputeLargestIndicators(cells, percentage);
     
-  cell_refinement_marker.init(mesh, mesh.dim(), mesh.topology().dim());
+  cell_refinement_marker.init(mesh, mesh.geometry_dimension(), mesh.topology().dim());
   cell_refinement_marker = false;
     
   int M = cells.size();
        
   for(int i = 0; i < M; i++)
   {
-    cell_refinement_marker.set(cells[i], true);
+    cell_refinement_marker(cells[i]) = true);
   }
 
 }

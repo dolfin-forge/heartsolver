@@ -34,7 +34,7 @@ namespace dolfin {
 
       // Refine based on indicators
       void ComputeRefinementMarkers(real percentage, 
-				     MeshFunction<bool>& cell_refinement_marker);
+				     MeshValues<bool, Cell, 1>& comp);
       
       // Comparison operator for index/value pairs
       struct less_pair : public std::binary_function<std::pair<int, real>,
