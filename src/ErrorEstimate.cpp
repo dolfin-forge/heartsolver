@@ -92,7 +92,8 @@ void ErrorEstimate::ComputeError(real& error)
   std::size_t ii = 0;
   for(CellIterator cell(mesh); !cell.end(); ++cell) 
     if(MPI::size() > 1)
-      rows[ii++] = mesh.distdata().get_cell_global(cell->index());
+      //rows[ii++] = mesh.distdata().get_cell_global(cell->index());
+      rows[ii++] = cell->index();
     else
       rows[ii++] = cell->index();
 
@@ -161,7 +162,9 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
   size_t i = 0;
   for(CellIterator c(mesh); !c.end(); ++c)
     if(MPI::size() > 1)
-      eindi[i++] = mesh.distdata().get_cell_global(c->index());
+      //eindi[i++] = mesh.distdata().get_cell_global(c->index());
+      eindi[i++] = c->index();
+
     else
       eindi[i++] = c->index();
   e_indx.get(eindarr, mesh.num_cells(), eindi);
@@ -268,7 +271,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
 void ErrorEstimate::ComputeLargestIndicators(std::vector<int>& cells,
 					 real percentage)
 {
-  const std::string indicator_type = dolfin_get("adapt_type");
+  const std::string indicator_type = dolfin_get<std::string>("adapt_type");
   if(indicator_type == "eind")   
     ComputeLargestIndicators_eind(cells,percentage);
   else if(indicator_type == "cell")
