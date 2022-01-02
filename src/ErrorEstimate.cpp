@@ -185,7 +185,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     //gradphix.get(gradphiarr, d*d, gphii);
 
     //adaptive
-    (Lgradphi->dofmaps())[0]->ufc().tabulate_dofs(gphii, ufc_cell);
+    (Lgradphi->dofmaps())[0]->tabulate_dofs(gphii, ufc_cell);
     gradphix.get(gradphiarr, d*d, gphii);
  
    Cell& cell = *c;
