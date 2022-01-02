@@ -71,7 +71,7 @@ void ErrorEstimate::init(Mesh& mesh, Form* Lres_1, Form* Lres_2, Form* Lres_3,
     for(CellIterator c(mesh); !c.end(); ++c)
       eindi.insert(c->index());
     
-    e_indx.init_ghosted(eindi.size(), eindi, mapping);
+    e_indx.init_ghosted(eindi);
     eindi.clear();
 
   }
@@ -185,7 +185,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
     //gradphix.get(gradphiarr, d*d, gphii);
 
     //adaptive
-    (Lgradphi->dofmaps())[0]->ufc().tabulate_dofs(gphii, c, c->index());
+    (Lgradphi->dofmaps())[0]->ufc().tabulate_dofs(gphii, ufc_cell);
     gradphix.get(gradphiarr, d*d, gphii);
  
    Cell& cell = *c;
@@ -240,7 +240,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
 	//normR += res_2arr[i] * res_2arr[i] * cell.volume();
     }
     
-    if(Lres_3 != 0)
+    if(Lres_3 != 0){}
      // normR += res_3arr[id] * res_3arr[id] * cell.volume();
 	
     //real ei = 1.0 / T * k * h*h * Si * normR * w; //original
@@ -475,7 +475,7 @@ void ErrorEstimate::ComputeRefinementMarkers(real percentage,
   std::vector<int> cells;
   ComputeLargestIndicators(cells, percentage);
     
-  cell_refinement_marker.init(mesh, mesh.geometry_dimension(), mesh.topology().dim());
+  //cell_refinement_marker.init(mesh, mesh.geometry_dimension(), mesh.topology().dim());
   cell_refinement_marker = false;
     
   int M = cells.size();
