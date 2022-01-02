@@ -240,7 +240,7 @@ void ErrorEstimate::ComputeErrorIndicator(real t, real k, real T, real w)
 	//normR += res_2arr[i] * res_2arr[i] * cell.volume();
     }
     
-    if(Lres_3 != 0){}
+  if(Lres_3 != 0){
      // normR += res_3arr[id] * res_3arr[id] * cell.volume();
 	
     //real ei = 1.0 / T * k * h*h * Si * normR * w; //original
