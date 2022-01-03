@@ -64,7 +64,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta){  
 
         rho = density;
-        real beta = dolfin_get("beta");
+        real beta = dolfin_get<real>("beta");
         //which phase
         if(beta>0.0)
           phase = CONTRACTION_PHASE; 
@@ -100,9 +100,12 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         message("savecounter: %d", savecounter);
         setParameters();
 
-        nuf = new Function(mesh, nu);
-        kf = new Function(mesh, k);
+        nuf = new Function(mesh); 
+        nuf = nu;
+        kf = new Function(mesh);
+        kf = k;
         Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
+        lmbdaf = 0.0 * 2.0 / 3.0;
 
         FormFactory(mesh,
             a, L, aC, LC,

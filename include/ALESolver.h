@@ -3,7 +3,7 @@
 #include <ufc.h>
 
 #include <dolfin/fem/Form.h>
-#include <dolfin/mesh/MeshValues
+#include <dolfin/mesh/MeshValues>
 #include <dolfin/mesh/BoundaryMesh.h>
 
 //#include <ErrorEstimate.h>
