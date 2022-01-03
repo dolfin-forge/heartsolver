@@ -60,7 +60,7 @@ void ElasticSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
 
   Mesh& sub = mesh;
 
-  MeshFunction<real>& subh0 = h0;  MeshValues<int, Vertex, 1> vertex_map(sub, 0);
+  MeshValues<int, Vertex, 1> vertex_map(sub, 0);
   MeshValues<int, Cell, 1> cell_map(sub, 0);
 
   MeshValues<real, Cell, 1> subh0 = h0;
@@ -100,10 +100,12 @@ void ElasticSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   DirichletBC bc0(bcf, sub, dboundary);
   MeshBC bc1("Dirichlet", sub, dboundary, masked_vertices);
   
-  Function lmbda(sub, lmbdaval);
+  Function lmbda(sub);
+  lmbda = lmbdaval;
   //Function mu(sub, muval);
-  Function mu;
-  Function beta(sub, betaval);
+  Function mu(sub);
+  Function beta(sub);
+  beta = betaval;
   TimeStep_Function kf(sub);
 
   real T = 1.0e10;
@@ -155,17 +157,17 @@ void ElasticSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   
   if(d == 2)
   {
-    a = new Elasticity2D::BilinearForm(mu, lmbda, beta, qual, kf);
-    L = new Elasticity2D::BilinearForm(U, U0, B, f, mu, lmbda, qual, kf);
-    aS = new ElasticityStress2D::BilinearForm();
-    LS = new ElasticityStress2D::LinearForm(B, U, icv);
+    a = new Elasticity2D::BilinearForm(sub, mu, lmbda, beta, qual, kf);
+    L = new Elasticity2D::LinearForm(sub, U, U0, B, f, mu, lmbda, beta, qual, kf);
+    aS = new ElasticityStress2D::BilinearForm(sub);
+    LS = new ElasticityStress2D::LinearForm(sub, B, U, icv);
   }
   else if(d == 3)
   {
-    a = new Elasticity3D::BilinearForm(mu, lmbda, beta, qual, kf);
-    L = new Elasticity3D::LinearForm(U, U0, B, f, mu, lmbda, qual, kf);
-    aS = new ElasticityStress3D::BilinearForm();
-    LS = new ElasticityStress3D::LinearForm(B, U, icv);
+    a = new Elasticity3D::BilinearForm(sub, mu, lmbda, beta, qual, kf);
+    L = new Elasticity3D::LinearForm(sub, U, U0, B, f, mu, lmbda, beta, qual, kf);
+    aS = new ElasticityStress3D::BilinearForm(sub);
+    LS = new ElasticityStress3D::LinearForm(sub, B, U, icv);
   }
     
   ElasticityPDE pde(a, L, aS, LS, sub, bc, T, U, U0, B, B0, kf, icv,
@@ -174,16 +176,16 @@ void ElasticSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   pde.reset_tensor = reset_tensor;
   //Compute solution
   //pde.timer1.restart();
-  mu.init(mesh, mux, *a, 2); 
+  mu.init(*a, 2); 
   mu.vector().zero();
   real *mu_block= new real[mesh.num_cells()];
   memset(mu_block, 0.0, mesh.num_cells()*sizeof(real));
-  MeshFunction<bool> mu_cells(mesh, d); 
+  MeshValues<bool, Cell, 1> mu_cells(mesh, d); 
   for (CellIterator c(mesh); !c.end(); ++c)
     {
       Cell& cell = *c;
       mu_block[cell.index()] = 10000*muval;//10000.0*muval;
-      mu_cells.set(cell, false); 
+      mu_cells(cell) = false; 
     }
 
   /*  for (CellIterator c(mesh); !c.end(); ++c)
@@ -253,7 +255,7 @@ void ElasticSmoother::worstElement(Mesh& mesh, int& index,
     Cell& cell = *c;
 
     real qual = mqual.mean_ratio(cell);
-    if(qual < mu_min && !onBoundary(cell) && !masked_cells.get(cell))
+    if(qual < mu_min && !onBoundary(cell) && !masked_cells(cell))
       //if(qual < mu_min)
     {
       index = cell.index();
@@ -267,7 +269,7 @@ void ElasticSmoother::elementNhood(Mesh& mesh, Cell& element,
 				   MeshFunction<bool>& elements,
 				   int depth)
 {
-  elements.set(element, true);
+  elements(element) = true;
 
   if(depth == 0)
     return;
@@ -282,15 +284,15 @@ void ElasticSmoother::elementNhood(Mesh& mesh, Cell& element,
 }
 //-----------------------------------------------------------------------------
 void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
-			      MeshFunction<bool>& smoothed_cells,
-			      MeshFunction<int>& old2new_vertex,
-			      MeshFunction<int>& old2new_cell)
+                              MeshFunction<bool>& smoothed_cells,
+                              MeshFunction<int>& old2new_vertex,
+                              MeshFunction<int>& old2new_cell)
 {
   
   dolfin_debug("Entering create submesh");
 
-  old2new_vertex.init(mesh, 0);
-  old2new_cell.init(mesh, mesh.topology().dim());
+//  old2new_vertex.init(mesh, 0);
+//  old2new_cell.init(mesh, mesh.topology().dim());
 
   int ncells = 0;
   int nvertices = 0;
@@ -300,7 +302,7 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
   {
     Cell& cell = *c;
 
-    if(smoothed_cells.get(cell) == true)
+    if(smoothed_cells(cell) == true)
     {
       ncells++;
     }
@@ -316,7 +318,7 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
     {
       Cell& cell = *c;
       
-      if(smoothed_cells.get(cell) == true)
+      if(smoothed_cells(cell) == true)
       {
 	included = true;
       }
@@ -335,14 +337,14 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
   std::size_t current_vertex = 0;
   std::size_t current_cell = 0;
 
-  MeshEditor editor;
-  MeshDistributedData distdata;
-  editor.open(sub, cell_type.cellType(),
-              mesh.topology().dim(), mesh.geometry().dim());
+  MeshEditor editor(mesh, cell_type.cellType(), mesh.topology().dim());
+  MeshDistributedData distdata(mesh.topology().dim());
+//  editor.init(sub, cell_type.cellType(),
+//              mesh.topology().dim(), mesh.geometry().dim());
 
   // Specify number of vertices and cells
-  editor.initVertices(nvertices);
-  editor.initCells(ncells);
+  editor.init_vertices(nvertices);
+  editor.init_cells(ncells);
 
   for (VertexIterator n(mesh); !n.end(); ++n)
   {
@@ -354,7 +356,7 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
     {
       Cell& cell = *c;
       
-      if(smoothed_cells.get(cell) == true)
+      if(smoothed_cells(cell) == true)
       {
 	included = true;
       }
@@ -362,8 +364,8 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
 
     if(included)
     {
-      old2new_vertex.set(vertex.index(), current_vertex);
-      editor.addVertex(current_vertex, vertex.point());
+      old2new_vertex(vertex.index()) = current_vertex;
+      editor.add_vertex(current_vertex, vertex.point());
       distdata.set_map(current_vertex, mesh.distdata().get_global(vertex.index(),0), 0);
       if(mesh.distdata()[DIM].is_ghost(vertex.index()))
       {
@@ -375,7 +377,7 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
     }
     else
     {
-      old2new_vertex.set(vertex.index(), -1);
+      old2new_vertex(vertex.index()) = -1;
     }
   }
 
@@ -384,27 +386,27 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
   {
     Cell& cell = *c;
 
-    if(smoothed_cells.get(cell) == true)
+    if(smoothed_cells(cell) == true)
     {
       int cv_idx = 0;
       for (VertexIterator n(cell); !n.end(); ++n)
       {
-	int id = old2new_vertex.get(n->index());
+	int id = old2new_vertex(n->index());
 	if(id == -1)
 	{
-	  cout << "broken: " << n->index() << endl;
+	  cout << "broken: " << n->index() << std::endl;
 	}
 	cell_vertices[cv_idx++] = id;
       }
 
-      old2new_cell.set(cell.index(), current_cell);
+      old2new_cell(cell.index()) = current_cell;
       distdata.set_map(current_cell, mesh.distdata().get_cell_global(cell.index()), 3);
-      editor.addCell(current_cell++, cell_vertices);    
+      editor.add_cell(current_cell++, cell_vertices);    
 
     }
     else
     {
-      old2new_cell.set(cell.index(), -1);
+      old2new_cell(cell.index()) -1;
     }
   }
 
@@ -420,8 +422,6 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
   
   ///  File submeshfile("submesh.xml");
   //  submeshfile << sub;
-
-
 }
 //-----------------------------------------------------------------------------
 void ElasticSmoother::ElasticityPDE::deform(Mesh& mesh, real k, Function& W)

@@ -6,7 +6,7 @@
 #include <dolfin/mesh/MeshFunction.h>
 #include <dolfin/mesh/BoundaryMesh.h>
 
-#include <ErrorEstimate.h>
+//#include <ErrorEstimate.h>
 #include <TimeDependentPDE.h>
 //#include <ElasticSmoother.h>
 #include <LaplacianSmoother.h>
