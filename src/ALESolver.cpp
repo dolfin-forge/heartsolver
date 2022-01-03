@@ -52,7 +52,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       U(velocity),
       U0(initial_velocity),
       nu(viscosity), 
-      rho(mesh, density),
+      rho(mesh),
       bc_mom(bc_mom), 
       bc_con(bc_con),
       phase(CONTRACTION_PHASE),
@@ -63,6 +63,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta){  
 
+        rho = density;
         real beta = dolfin_get("beta");
         //which phase
         if(beta>0.0)
@@ -234,7 +235,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         real *ale_block = new real[nsd * local_dim * mesh.num_cells()];
         size_t *ale_indices = new size_t[nsd * local_dim * mesh.num_cells()];
-        MeshFunction<bool> ale_vertex;
+        MeshValues<bool,Vertex,1> ale_vertex;
         ale_vertex.init(mesh,0);
         ale_vertex = false;
         std::size_t ri = 0;
@@ -371,7 +372,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         //check
         BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
         
-        MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
+        MeshValues<std::size_t, Vertex, 1>* vertex_map_ib = ib.data().meshFunction("vertex map");
         real value = 0.0;
         std::size_t number = 1;
         std::size_t gi=0;
@@ -526,8 +527,8 @@ void ALESolver::save(Function& U, real t)
     real max = 0;
     Mean_parallel = 0;
     Max_parallel = 0;
-    MeshFunction<bool> used_vertex;
-    used_vertex.init(mesh(),0);
+    MeshValues<bool,Vertex,1> used_vertex(mesh(),0);
+    //used_vertex.init(mesh(),0);
     used_vertex = true;
 
     // Update the mesh
@@ -677,7 +678,7 @@ void ALESolver::deform(Function& XX)
   if(MPI::size() > 1)
     N = mesh().distdata().num_global_vertices();
 
-  MeshFunction<bool> boundary_vertices(mesh(), 0);
+  MeshValues<bool, Vertex, 1> boundary_vertices(mesh(), 0);
   boundary_vertices = false;
   BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
   MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
@@ -738,7 +739,7 @@ void ALESolver::smoothMesh(bool adaptive)
   computeX(Xtmp2);
   qual.compute();
   real q_before = qual.mu_min;
-  MeshFunction<bool> smoothed(mesh(), mesh().topology().dim());
+  MeshValues<bool, Vertex, 1> smoothed(mesh(), mesh().topology().dim());
 
   smoothed = true;
 
@@ -874,7 +875,7 @@ void ALESolver::preparestep()
   // this part can be improved by iterating over inner_boundary instead of whole mesh
   real *ale_block = new real[nsd * local_dim * mesh().num_cells()];
   size_t *ale_indices = new size_t[nsd * local_dim * mesh().num_cells()];
-  MeshFunction<bool> ale_vertex;
+  MeshValues<bool, Vertex, 1> ale_vertex;
   ale_vertex.init(mesh(),0);
   ale_vertex = false;
   std::size_t ri = 0;
@@ -1360,7 +1361,7 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
 
   for(int i = 0; i < DIM; i++)
     space_shift[i] = obs_pos[i] - new_obs_pos[i];
-  MeshFunction<bool> used_vertex;
+  MeshValues<bool, Vertex, 1> used_vertex;
   used_vertex.init(mesh(),0);
   used_vertex = false;
   std::size_t ri = 0;

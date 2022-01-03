@@ -3,7 +3,7 @@
 #include <ufc.h>
 
 #include <dolfin/fem/Form.h>
-#include <dolfin/mesh/MeshFunction.h>
+#include <dolfin/mesh/MeshValues
 #include <dolfin/mesh/BoundaryMesh.h>
 
 //#include <ErrorEstimate.h>
@@ -189,16 +189,16 @@ namespace dolfin {
         std::ofstream ofile;
         std::vector<std::pair<Function*, std::string> > output; // velocity and pressure
 
-        MeshFunction<int> cell_b_marker;
-        MeshFunction<int> cell_marker;
-        MeshFunction<real> alpha_marker;
-        MeshFunction<real> h0;
+        MeshValues<int, Cell, 1> cell_b_marker;
+        MeshValues<int, Cell, 1> cell_marker;
+        MeshValues<real, Cell, 1> alpha_marker;
+        MeshValues<real, Cell, 1> h0;
         MeshQuality qual;
-        MeshFunction<bool> smoothed_cells;
+        MeshValues<bool, Cell, 1> smoothed_cells;
         ElasticSmoother* smoother;
         LaplacianSmoother* lsmoother;
         MeshQuality* mqual;
-        MeshFunction<bool> masked_vertices;
+        MeshValues<bool, Vertex, 1> masked_vertices;
         int smooth_counter;
         real mu_bar;
 
