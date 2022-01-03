@@ -8,6 +8,7 @@
 #include <dolfin/mesh/utilities/MeshQuality.h>
 #include <TimeDependentPDE.h>
 #include <Project.h>
+#include <ufc.h>
 
 #if HAVE_SUNPERF_H
 #include <sunperf.h>
@@ -615,7 +616,6 @@ namespace dolfin { namespace unicorn
 	  M = mesh().num_global_cells();
 
 	{
-	  //ufc ufc(aS->form(), mesh(), aS->dofmaps());
 	  Cell c(mesh(), 0);
 	  UFCCell ufc(c);
 	  std::size_t local_dim = c.num_entities(0);
@@ -650,7 +650,6 @@ namespace dolfin { namespace unicorn
 	}
 
 	{
-	  //UFC ufc(a().form(), mesh(), a().dofmaps());
 	  Cell c(mesh(), 0);
 	  UFCCell ufc(c);
 	  std::size_t local_dim = c.num_entities(0);

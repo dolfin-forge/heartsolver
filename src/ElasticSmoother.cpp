@@ -7,6 +7,7 @@
 #include "ElasticityStress3D.h"
 #include "ElasticityJac3D.h"
 #include <dolfin/fem/NodeNormal.h>
+#include "heart.h"
 
 using namespace dolfin::unicorn;
 using namespace dolfin;
@@ -291,9 +292,6 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
   
   dolfin_debug("Entering create submesh");
 
-//  old2new_vertex.init(mesh, 0);
-//  old2new_cell.init(mesh, mesh.topology().dim());
-
   int ncells = 0;
   int nvertices = 0;
   
@@ -320,7 +318,7 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
       
       if(smoothed_cells(cell) == true)
       {
-	included = true;
+        included = true;
       }
     }
 
@@ -339,8 +337,6 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
 
   MeshEditor editor(mesh, cell_type.cellType(), mesh.topology().dim());
   MeshDistributedData distdata(mesh.topology().dim());
-//  editor.init(sub, cell_type.cellType(),
-//              mesh.topology().dim(), mesh.geometry().dim());
 
   // Specify number of vertices and cells
   editor.init_vertices(nvertices);
@@ -358,19 +354,18 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
       
       if(smoothed_cells(cell) == true)
       {
-	included = true;
+        included = true;
       }
     }
 
     if(included)
     {
       old2new_vertex(vertex.index()) = current_vertex;
-      editor.add_vertex(current_vertex, vertex.point());
-      distdata.set_map(current_vertex, mesh.distdata().get_global(vertex.index(),0), 0);
+      editor.add_vertex(current_vertex, vertex.point().data());
+      distdata[0].set_map(current_vertex, vertex.global_index());
       if(mesh.distdata()[DIM].is_ghost(vertex.index()))
       {
-	distdata.set_ghost(current_vertex, 0);
-	distdata.set_ghost_owner(current_vertex, mesh.distdata().get_owner(vertex),0);
+        distdata[0].set_ghost(current_vertex, mesh.distdata()[0].get_owner(vertex.index()));
       }
 
       current_vertex++;
@@ -391,17 +386,17 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
       int cv_idx = 0;
       for (VertexIterator n(cell); !n.end(); ++n)
       {
-	int id = old2new_vertex(n->index());
-	if(id == -1)
-	{
-	  cout << "broken: " << n->index() << std::endl;
-	}
-	cell_vertices[cv_idx++] = id;
+        int id = old2new_vertex(n->index());
+        if(id == -1)
+        {
+          cout << "broken: " << n->index() << std::endl;
+        }
+        cell_vertices[cv_idx++] = id;
       }
 
       old2new_cell(cell.index()) = current_cell;
-      distdata.set_map(current_cell, mesh.distdata().get_cell_global(cell.index()), 3);
-      editor.add_cell(current_cell++, cell_vertices);    
+      distdata[3].set_map(current_cell, cell.global_index());
+      editor.add_cell(current_cell++, cell_vertices.data());    
 
     }
     else
@@ -413,8 +408,7 @@ void ElasticSmoother::submesh(Mesh& mesh, Mesh& sub,
 
   editor.close();
   sub.distdata() = distdata;
-  sub.distdata().invalid_numbering();
-  sub.renumber();
+  sub.topology().renumber(); // TODO: is this the way to do it?
 
   dolfin_debug("submesh created"); 
   //  File submesh("submesh.pvd");
@@ -445,7 +439,7 @@ void ElasticSmoother::ElasticityPDE::deform(Mesh& mesh, real k, Function& W)
     
     for(std::size_t i = 0; i < mesh.topology().dim(); i++)
     {
-      geometry.x(vertex.index(), i) += k * (Warr[i * N + vertex.index()]);
+      geometry.x(vertex.index())[i] += k * (Warr[i * N + vertex.index()]);
     }
   }
 
@@ -459,10 +453,10 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
   size_t d = mesh().topology().dim();
   size_t N = mesh().num_vertices();
   if(MPI::size() > 1)
-    N = mesh().distdata().num_global_vertices();
+    N = mesh().distdata()[0].global_size();
   
-  UFC ufc(a().form(), mesh(), a().dofmaps());
   Cell c(mesh(), 0);
+  UFCCell ufc_cell(c);
   std::size_t local_dim = c.num_entities(0);
   std::size_t *idx  = new std::size_t[d * local_dim];
   std::size_t *id  = new std::size_t[d * local_dim];
@@ -471,8 +465,8 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
   // Update the mesh
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
-    ufc.update(*cell, mesh().distdata());
-    (a().dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+    ufc_cell.update(*cell);
+    (a().dofmaps())[0]->tabulate_dofs(idx, ufc_cell, *cell);
 
     X.vector().get(X_block, d * local_dim, idx);
 
@@ -483,10 +477,10 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
 
       if (true || !mesh().distdata()[DIM].is_ghost(v->index())) 
       {
-	for(std::size_t i = 0; i < d; i++)
-	{
-	  geometry.x(vertex.index(), i) = X_block[i * local_dim + j];
-	}
+        for(std::size_t i = 0; i < d; i++)
+        {
+          geometry.x(vertex.index())[i] = X_block[i * local_dim + j];
+        }
       }
       j++;
     }
