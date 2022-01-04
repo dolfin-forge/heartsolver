@@ -101,7 +101,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         setParameters();
 
         nuf = new Function(mesh); 
-        nuf = &nu;
+        *nuf = nu;
         kf = new Function(mesh);
         kf = k;
         Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
