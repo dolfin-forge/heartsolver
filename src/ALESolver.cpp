@@ -296,7 +296,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         MPI_Status root_status;
         if(dolfin::MPI::rank() == fix_point_core){
-          Vertex apex_point(mesh,mesh.distdata().get_local(fix_point, 0));
+          Vertex apex_point(mesh,mesh.distdata().get_local(fix_point));
 
           root = dolfin::MPI::rank();
           new_obs_pos[0] = apex_point.x()[0];
@@ -1334,7 +1334,7 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
 
   if(dolfin::MPI::rank() == fix_point_core){
     root = dolfin::MPI::rank();
-    Vertex apex_point(mesh(),mesh().distdata().get_local(fix_point,0));
+    Vertex apex_point(mesh(),mesh().distdata().get_local(fix_point));
     new_obs_pos[0] = apex_point.x()[0];
     new_obs_pos[1] = apex_point.x()[1];
     new_obs_pos[2] = apex_point.x()[2];
