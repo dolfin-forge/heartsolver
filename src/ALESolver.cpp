@@ -49,6 +49,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     real& theta, 
     InflowProfile &inflow_profile) :
       TimeDependentPDE(mesh, bc_mom, T, "real"), 
+      Um(mesh),
       U(velocity),
       U0(initial_velocity),
       nu(viscosity), 
@@ -114,7 +115,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         init(*a, *L, 0,0,0);
         init(U, U0);
 
-        Um.init(mesh, Umx, *L, 3);
+        //Um.init(mesh, Umx, *L, 3);
+        Um.init(*L,3);
+        Um.set_block(UMx);
+
         W.init(mesh, Wx, *L, 0);
         W0.init(mesh, W0x, *L, 0);
         X0.init(mesh, X0x, *L, 0);
