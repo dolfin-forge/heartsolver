@@ -7,7 +7,7 @@
 namespace dolfin { namespace unicorn {
 
 void FormFactory(Mesh& mesh,
-		 Form*& a, Form*& L, 
+		 BilinearForm*& a, Form*& L, 
 		 Form*& aC, Form*& LC, 
 		 //		 Form*& MD, 
 		 Function& U, 
