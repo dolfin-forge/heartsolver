@@ -178,7 +178,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         func.push_back(&alebool);
 
 
-        if(!chkp.restart()){
+        if(!chkp.time()!=0.0){
           alesurface.vector() = testsurface.vector();
           alesurface.sync();
 
@@ -192,11 +192,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           error("indices not initialized for constructor");
         }
 
-        if(chkp.restart()){
-          message("before adding %.50f", (chkp.restart_time()+k)*1000.0*((real)savecounter));
-          real step = (chkp.restart_time()+k)*1000.0+1e-5;
+        if(chkp.time()!=0.0){
+          message("before adding %.50f", (chkp.time()+k)*1000.0*((real)savecounter));
+          real step = (chkp.time()+k)*1000.0+1e-5;
           message("before ceil %.50f", step);
-          real step_2 = (chkp.restart_time()+k)*1000.0+1e-5;
+          real step_2 = (chkp.time()+k)*1000.0+1e-5;
           message("before ceil %.50f", step_2);
           sample = floor(step);
           sample = sample+1;
@@ -282,7 +282,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         //needed to calculate number of points which are included in outflow area
         ALESolver::containsoutflow(mesh, has_outflow, centrum, normal_index, total_outflow);
 
-        if(!chkp.restart())
+        if(!chkp.time()!=0.0)
           MPI_Allreduce(&total_outflow,&total_outflow_parallel, 1, MPI_DOUBLE,MPI_SUM, dolfin::MPI::DOLFIN_COMM); 
 
 
@@ -302,7 +302,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           new_obs_pos[0] = apex_point.x()[0];
           new_obs_pos[1] = apex_point.x()[1];
           new_obs_pos[2] = apex_point.x()[2];
-          if(!chkp.restart()){
+          if(!chkp.time()!=0.0){
             obs_pos[0] = apex_point.x()[0];
             obs_pos[1] = apex_point.x()[1];
             obs_pos[2] = apex_point.x()[2];
@@ -370,7 +370,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           alpha_marker.set(cell, 0.0);
         }
 
-        if(!chkp.restart())
+        if(!chkp.time()!=0.0)
           shift();
 
         //check
@@ -391,7 +391,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           }
         }
 
-        if(!chkp.restart()){
+        if(!chkp.time()!=0.0){
           for(int i = 0; i < 0; i++) 
           {
             qual.compute();
@@ -414,7 +414,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           std::string work_fname = "work_file.m";
           workFile.open(work_fname.c_str(), ios_base::app);
 
-          if(!chkp.restart()){
+          if(!chkp.time()!=0.0){
             mean_pressure_volume_File<< "% time mean_pressure total_volume magnitude_inflow inflow_area mean_outflow max_outflow \n"; 
             mean_pressure_volume_File<< "time_pressure_volume = [\n";
             mean_pressure_volume_File.flush();
@@ -432,7 +432,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         //deformating so that heart can start with systole
         double ms_since_cycle_start = 0;
         std::string Variable_fname = "variables.txt";
-        if(!chkp.restart() && dolfin::MPI::rank() == 0){
+        if(!chkp.time()!=0.0 && dolfin::MPI::rank() == 0){
           VariableFile.open(Variable_fname.c_str());
           VariableFile<<fix_point<<"\n";
           VariableFile<<fix_point_core<<"\n";
@@ -1082,7 +1082,7 @@ void ALESolver::prepareiteration()
 //-----------------------------------------------------------------------------
 void ALESolver::u0()
 {
-  if(!chkp.restart()){
+  if(!chkp.time()!=0.0){
     U.vector().zero();
     P.vector().zero();
     W.vector().zero();
