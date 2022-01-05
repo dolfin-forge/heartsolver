@@ -257,10 +257,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
               if (!ale_vertex[*vertex] && !mesh.distdata()[DIM].is_ghost(vertex->index())) {
                 ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
                 ale_indices[w_i++] = indices[ri];
-                gi_ale=(mesh.distdata()[0].get_global(vertex->index(),0));
+                gi_ale=(mesh.distdata().get_global(vertex->index()));
                 alesurface.vector().get(&value_ale, number_ale,&gi_ale);
                 if ( i == 2)
-                  ale_vertex.set(*vertex, true);	    
+                  ale_vertex[*vertex] = true;	    
               }
               ri++;
             }	  
