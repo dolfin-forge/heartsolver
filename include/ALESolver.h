@@ -169,7 +169,7 @@ namespace dolfin {
         Matrix PM;
         Matrix M;
 
-        Form* a;
+        BilinearForm* a;
         Form* aC;
         Form* LC;
         Form* MeanP;
