@@ -117,7 +117,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         //Um.init(mesh, Umx, *L, 3);
         Um.init(*L,3);
-        Um.set_block(UMx);
+        Um.set_block(Umx);
 
         W.init(mesh, Wx, *L, 0);
         W0.init(mesh, W0x, *L, 0);
