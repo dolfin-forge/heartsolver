@@ -116,27 +116,24 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         init(U, U0);
 
         //Um.init(mesh, Umx, *L, 3);
-        Um.init(*L,3);
-        Um.set_block(Umx);
-
-        W.init(mesh, Wx, *L, 0);
-        W0.init(mesh, W0x, *L, 0);
-        X0.init(mesh, X0x, *L, 0);
-        Xtmp.init(mesh, Xtmpx, *L, 0);
-        Xtmp2.init(mesh, Xtmp2x, *L, 0);
-        X.init(mesh, Xx, *L, 0);
-        Wm.init(mesh, Wmx, *L, 3);
-        P.init(mesh, Px, *aC, 0);
-        d1.init(mesh, d1x, *L, 8);
-        d2.init(mesh, d2x, *L, 9);
-        d3.init(mesh, d3x, *L, 9);
-        U_eval.init(mesh,Uevalx,*L,0);
-        U_eval_mean.init(mesh,Uevalmeanx,*L,3);
-        volume.init(mesh, volumex,*L,9);
-        alpha.init(mesh, Alphax,*L,9);
-        Fake.init(mesh, ALEx,*L,0);
-        dtu.init(mesh, dtux, *L, 0);
-        Ela.init(mesh, Elax, *L, 0);
+        //W.init(mesh, Wx, *L, 0);
+        //W0.init(mesh, W0x, *L, 0);
+        //X0.init(mesh, X0x, *L, 0);
+        //Xtmp.init(mesh, Xtmpx, *L, 0);
+        //Xtmp2.init(mesh, Xtmp2x, *L, 0);
+        //X.init(mesh, Xx, *L, 0);
+        //Wm.init(mesh, Wmx, *L, 3);
+        //P.init(mesh, Px, *aC, 0);
+        //d1.init(mesh, d1x, *L, 8);
+        //d2.init(mesh, d2x, *L, 9);
+        //d3.init(mesh, d3x, *L, 9);
+        //U_eval.init(mesh,Uevalx,*L,0);
+        //U_eval_mean.init(mesh,Uevalmeanx,*L,3);
+        //volume.init(mesh, volumex,*L,9);
+        //alpha.init(mesh, Alphax,*L,9);
+        //Fake.init(mesh, ALEx,*L,0);
+        //dtu.init(mesh, dtux, *L, 0);
+        //Ela.init(mesh, Elax, *L, 0);
 
 
         for (int l = 0; l<DIM; l++){
