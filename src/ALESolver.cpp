@@ -254,7 +254,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         {
           for (std::size_t i = 0; i < nsd; i++) {
             for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-              if (!ale_vertex.get(*vertex) && !mesh.distdata()[DIM].is_ghost(vertex->index(), 0)) {
+              if (!ale_vertex[*vertex] && !mesh.distdata()[DIM].is_ghost(vertex->index())) {
                 ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
                 ale_indices[w_i++] = indices[ri];
                 gi_ale=(mesh.distdata().get_global(vertex->index(),0));
