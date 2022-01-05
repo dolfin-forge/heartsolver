@@ -353,11 +353,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         mqual = new MeshQuality(mesh);
         mqual->compute();
 
-        h0.init(mesh.topology().dim());
-        alpha_marker.init(mesh.topology().dim());
+        //h0.init(mesh.topology().dim());
+        //alpha_marker.init(mesh.topology().dim());
 
-        smoothed_cells.init(mesh.topology().dim());
-        masked_vertices.init(0);
+        //smoothed_cells.init(mesh.topology().dim());
+        //masked_vertices.init(0);
         for (CellIterator c(mesh); !c.end(); ++c)
         {
           Cell& cell = *c;
