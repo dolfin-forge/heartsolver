@@ -103,9 +103,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         nuf = new Function(mesh); 
         *nuf = nu;
         kf = new Function(mesh);
-        kf = k;
+        *kf = k;
         Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
-        lmbdaf = 0.0 * 2.0 / 3.0;
+        *lmbdaf = 0.0 * 2.0 / 3.0;
 
         FormFactory(mesh,
             a, L, aC, LC,
