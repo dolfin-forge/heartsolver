@@ -21,7 +21,7 @@ using namespace dolfin;
 using namespace dolfin::unicorn;
 
 void dolfin::unicorn::FormFactory(Mesh& mesh,
-				  Form*& a, Form*& L,
+				  BilinearForm*& a, Form*& L,
 				  Form*& aC, Form*& LC,
 				  //				  Form*& MD, 
 				  Function& U,
