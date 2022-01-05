@@ -239,8 +239,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         real *ale_block = new real[nsd * local_dim * mesh.num_cells()];
         size_t *ale_indices = new size_t[nsd * local_dim * mesh.num_cells()];
-        MeshValues<bool,Vertex,1> ale_vertex;
-        ale_vertex.init(mesh,0);
+        MeshValues<bool,Vertex,1> ale_vertex(mesh,0);
+        //ale_vertex.init(mesh,0);
         ale_vertex = false;
         std::size_t ri = 0;
         std::size_t w_i = 0;
