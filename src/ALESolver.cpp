@@ -271,7 +271,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         normal_ale.vector().apply();
         normal_ale.sync();
         Presidual.init(P.vector().local_size());
-        cell_marker.init(mesh.topology().dim());
+        //cell_marker.init(mesh.topology().dim());
 
         has_outflow = false;
         normal_index = 0;
@@ -548,7 +548,7 @@ void ALESolver::save(Function& U, real t)
       {
         Vertex& vertex = *v;
         bool check_used = used_vertex.get(vertex);
-        gi=(mesh().distdata().get_global(vertex.index(),0));
+        gi=(mesh().distdata().get_global(vertex.index()));
         alesurface.vector().get(&value, number,&gi);
         mean = 0.0;
         if(value > WALL_BOUNDARY && value < INFLOW_BOUNDARY && check_used){
@@ -691,7 +691,7 @@ void ALESolver::deform(Function& XX)
   std::size_t gi=0;
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
     Vertex vb(mesh(),  vertex_map_ib->get(vertex->index()));
-    gi=(mesh().distdata().get_global(vb.index(),0));
+    gi=(mesh().distdata().get_global(vb.index()));
     alebool.vector().get(&value, number,&gi);
     if(value > 0.0){
       {
@@ -900,7 +900,7 @@ void ALESolver::preparestep()
         if (!ale_vertex.get(*vertex) && !mesh().distdata()[DIM].is_ghost(vertex->index(),0)) {//necessary to check if ghost? apply would overwrite it
           ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
           ale_indices[w_i++] = indices[ri];
-          gi=(mesh().distdata().get_global(vertex->index(),0));
+          gi=(mesh().distdata().get_global(vertex->index()));
           alesurface.vector().get(&value, number,&gi);
           if(value > OUTFLOW_BOUNDARY){
 
@@ -969,7 +969,7 @@ void ALESolver::preparestep()
       (L->dofmaps())[0].tabulate_dofs(all_indices, ufc.cell, cell->index()); 
       int j = 0;
       for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-        gi=(mesh().distdata().get_global(vertex->index(),0));
+        gi=(mesh().distdata().get_global(vertex->index()));
         alesurface.vector().get(&value, number,&gi);
         for (std::size_t i = 0; i < nsd; i++)
           vec_indices[i] = all_indices[j+local_dim*i];	
@@ -1345,7 +1345,7 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
     {
       for (std::size_t i = 0; i < nsd; i++) {
         for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-          if (mesh().distdata().get_global(vertex->index(),0) == fix_point){
+          if (mesh().distdata().get_global(vertex->index()) == fix_point){
             val[i]=w_block[loop];
             ch++;
           }
@@ -1460,7 +1460,7 @@ void ALESolver::savecoordinates(Mesh& mesh, std::vector<Function*>& testmesh){
   std::size_t gi=0;
   for (VertexIterator vertex(mesh); !vertex.end(); ++vertex){
     Vertex vb(mesh,  vertex->index());
-    gi=(mesh.distdata().get_global(vb.index(),0));
+    gi=(mesh.distdata().get_global(vb.index()));
     for (int l = 0; l<DIM; l++)
       testmesh[l]->vector().set(&vb.x()[l], number,&gi);
 
