@@ -8,7 +8,7 @@
 
 //#include <ErrorEstimate.h>
 #include <TimeDependentPDE.h>
-//#include <ElasticSmoother.h>
+#include <ElasticSmoother.h>
 #include <LaplacianSmoother.h>
 
 #include "Mesh_Deformer.h"
