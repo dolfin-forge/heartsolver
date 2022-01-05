@@ -84,11 +84,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         message("sample %f, %d, %d, %f, %d", T, no_samples, NO_CYCLES,
             sample_times[NO_SAMPLES],NO_SAMPLES); // frida - %d - no_samples 
 
-        //if(chkp.restart()){ always true!!!
+        if(chkp.time() != 0.0{ 
           this->t = chkp.time()+k;
           message("set time %f", this->t);
           check_restart = true;
-        //}
+        }
 
 
         numberofcores = dolfin::MPI::size();
