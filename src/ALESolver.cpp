@@ -144,15 +144,15 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           testmesh[l]->sync();
         }
 
-        alesurface.init(mesh, surfacevec, *aC, 0);
-        alebool.init(mesh, boolvec, *aC, 0);
+        //alesurface.init(mesh, surfacevec, *aC, 0);
+        //alebool.init(mesh, boolvec, *aC, 0);
 
 
         // initialize special BC for moving boundaries
         bcf_mom_in.init(W, *L);
         bcf_mom_wall.init(W, *L);
         inflow_profile.init(W, *L); 
-        normal_ale.init(mesh, normalx, *L, 15);
+        //normal_ale.init(mesh, normalx, *L, 15);
         normal_ale.sync();
 
         func.insert({"U", &U});
@@ -259,10 +259,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
               if (!ale_vertex[*vertex] && !mesh.distdata()[DIM].is_ghost(vertex->index())) {
                 ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
                 ale_indices[w_i++] = indices[ri];
-                gi_ale=(mesh.distdata().get_global(vertex->index()));
+                gi_ale=(mesh().distdata().get_global(vertex->index()));
                 alesurface.vector().get(&value_ale, number_ale,&gi_ale);
                 if ( i == 2)
-                  ale_vertex[*vertex] = true;	    
+                  ale_vertex[vertex] = true;	    
               }
               ri++;
             }	  
@@ -298,7 +298,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         MPI_Status root_status;
         if(dolfin::MPI::rank() == fix_point_core){
-          Vertex apex_point(mesh,mesh.distdata().get_local(fix_point,0));
+          Vertex apex_point(mesh,mesh().distdata().get_local(fix_point,0));
 
           root = dolfin::MPI::rank();
           new_obs_pos[0] = apex_point.x()[0];

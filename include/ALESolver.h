@@ -204,7 +204,7 @@ namespace dolfin {
         int smooth_counter;
         real mu_bar;
 
-        NodeNormal node_normal; // TODO: constructor NodeNormal(mesh)
+        NodeNormal node_normal; 
         Mesh_Deformer& mesh_deformer;
         Checkpoint& chkp;
         std::map<std::size_t, std::vector<std::size_t> > send_ghost;
