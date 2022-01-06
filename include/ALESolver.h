@@ -5,6 +5,8 @@
 #include <dolfin/fem/Form.h>
 #include <dolfin/mesh/MeshValues.h>
 #include <dolfin/mesh/BoundaryMesh.h>
+#include <dolfin/io/Checkpoint.h>
+
 
 //#include <ErrorEstimate.h>
 #include <TimeDependentPDE.h>
@@ -208,7 +210,7 @@ namespace dolfin {
         std::map<std::size_t, std::vector<std::size_t> > send_ghost;
         std::vector<Function*> testmesh;
         //std::vector<Function *>func;
-        FunctionMap func;
+        Checkpoint::FunctionMap func;
         std::vector<Vector *> vec;
         std::vector<Vector*> testvec;
 
