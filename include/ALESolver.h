@@ -207,7 +207,8 @@ namespace dolfin {
         Checkpoint& chkp;
         std::map<std::size_t, std::vector<std::size_t> > send_ghost;
         std::vector<Function*> testmesh;
-        std::vector<Function *>func;
+        //std::vector<Function *>func;
+        FunctionMap func;
         std::vector<Vector *> vec;
         std::vector<Vector*> testvec;
 

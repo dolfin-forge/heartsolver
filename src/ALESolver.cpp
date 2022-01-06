@@ -155,6 +155,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         normal_ale.init(mesh, normalx, *L, 15);
         normal_ale.sync();
 
+        func.insert({"U", &U});
         func.push_back(&U);
         func.push_back(&U0);
         func.push_back(&Um);
@@ -296,7 +297,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         MPI_Status root_status;
         if(dolfin::MPI::rank() == fix_point_core){
-          Vertex apex_point(mesh,mesh.distdata().get_local(fix_point));
+          Vertex apex_point(mesh,mesh.distdata().get_local(fix_point,0));
 
           root = dolfin::MPI::rank();
           new_obs_pos[0] = apex_point.x()[0];
@@ -471,7 +472,7 @@ ALESolver::~ALESolver()
     delete smoother;
   if(!lsmoother)
     delete lsmoother;
-}
+}bt
 //-----------------------------------------------------------------------------
 void ALESolver::computeW(bool solid)
 {
@@ -1334,7 +1335,7 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
 
   if(dolfin::MPI::rank() == fix_point_core){
     root = dolfin::MPI::rank();
-    Vertex apex_point(mesh(),mesh().distdata().get_local(fix_point));
+    Vertex apex_point(mesh(),mesh().distdata().get_local(fix_point,0));
     new_obs_pos[0] = apex_point.x()[0];
     new_obs_pos[1] = apex_point.x()[1];
     new_obs_pos[2] = apex_point.x()[2];
