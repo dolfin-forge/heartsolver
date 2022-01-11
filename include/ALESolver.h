@@ -4,6 +4,9 @@
 
 #include <dolfin/fem/Form.h>
 #include <dolfin/mesh/MeshValues.h>
+#include <dolfin/fem/BilinearForm.h>
+#include <dolfin/fem/LinearForm.h>
+#include <dolfin/fem/CoefficientMap.h>
 #include <dolfin/mesh/BoundaryMesh.h>
 
 //#include <ErrorEstimate.h>
@@ -15,6 +18,9 @@
 #include "MBC_Function.h"
 #include "heart.h"
 #include "InflowProfile.h"
+#include "NavierStokes3D.h"
+#include "NavierStokesPressure3D.h"
+#include "MeanPressure.h"
 
 #ifndef __ALE_SOLVER_
 #define __ALE_SOLVER_
@@ -125,11 +131,11 @@ namespace dolfin {
         Function d3;
         Function d1;
         Function d2;
-        Function* kf;
+        Constant kf;
         Function volume;
         Function normal_ale; // normal vectorto heart boundary
-        Function* nuf;
-        Function rho;
+        Constant nuf;
+        Constant rho;
         Function U_eval;
         Function U_eval_mean;
         Function Xtmp;
@@ -139,11 +145,15 @@ namespace dolfin {
         Function dtu; // Time derivative of velocity
         Function alesurface;
         Function alebool;
-        Function Ela; 
+        Function Ela;
+        Constant lmbda;
+        Constant mu;
+        Constant phif;
+        Constant sigma;
 
         Vector boolvec;
         Vector surfacevec;
-        Vector X0x, Xx;
+/*        Vector X0x, Xx;
         Vector U0x, W0x, dtux;
         Vector Px;
         Vector Wx;
@@ -164,16 +174,22 @@ namespace dolfin {
         Vector Alphax;
         Vector Pb;
         Vector nux;
-        Vector Elax; 
+        Vector Elax;*/ 
 
         Matrix PM;
         Matrix M;
 
-        Form* a;
-        Form* aC;
-        Form* LC;
-        Form* MeanP;
-        Form* L;
+        BilinearForm* a;
+        BilinearForm* aC;
+        LinearForm* LC;
+        Functional* MeanP;
+        LinearForm* L;
+
+        CoefficientMap coeff_a;
+        CoefficientMap coeff_L;
+        CoefficientMap coeff_aC;
+        CoefficientMap coeff_LC;
+        CoefficientMap coeff_meanP;
 
         File pfile;
         File afile;
