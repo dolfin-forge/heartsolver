@@ -473,7 +473,7 @@ ALESolver::~ALESolver()
     delete smoother;
   if(!lsmoother)
     delete lsmoother;
-}bt
+}
 //-----------------------------------------------------------------------------
 void ALESolver::computeW(bool solid)
 {
@@ -514,14 +514,15 @@ void ALESolver::save(Function& U, real t)
     std::stringstream mesh_filename;
     mesh_filename << "mesh_file" << mesh_number.str() << ".bin" << std::ends;
     File mesh_file(mesh_filename.str());
-    solutionfile << output;
+    solutionfile<<output;
     mesh_file << mesh();
 
 
     //calculate mean Work/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ComputeVolInv(mesh(), volume);//Check: volume function not necessary
-    volume_pressure=0.0;
-    volume_pressure=assembler->assemble(*MeanP);
+    //volume_pressure=0.0;
+    //volume_pressure=assembler->assemble(*MeanP);
+    Assembler::assemble(volume_pressure, *MeanP, true);
 
     UFC ufc(a->form(), mesh(), a->dofmaps());
     Cell c(mesh(), 0);
@@ -682,7 +683,7 @@ void ALESolver::deform(Function& XX)
   size_t d = mesh().topology().dim();
   size_t N = mesh().num_vertices();
   if(MPI::size() > 1)
-    N = mesh().distdata()[0].num_global_vertices();
+    N = mesh().num_global_vertices();
 
   MeshValues<bool, Vertex, 1> boundary_vertices(mesh(), 0);
   boundary_vertices = false;
@@ -745,7 +746,7 @@ void ALESolver::smoothMesh(bool adaptive)
   computeX(Xtmp2);
   qual.compute();
   real q_before = qual.mu_min;
-  MeshValues<bool, Vertex, 1> smoothed(mesh(), mesh.topology().dim());
+  MeshValues<bool, Vertex, 1> smoothed(mesh(), mesh().topology().dim());
 
   smoothed = true;
 

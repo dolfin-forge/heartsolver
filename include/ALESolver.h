@@ -214,7 +214,7 @@ namespace dolfin {
         std::vector<Vector *> vec;
         std::vector<Vector*> testvec;
 
-        double volume_pressure;
+        Scalar volume_pressure();
         double time_since_cycle_start;
         std::size_t *indices, *c_indices;  
         std::size_t fix_point; // id of apex
