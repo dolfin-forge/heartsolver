@@ -298,7 +298,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         MPI_Status root_status;
         if(dolfin::MPI::rank() == fix_point_core){
-          Vertex apex_point(mesh,mesh.distdata()[0].get_local(fix_point,0));
+          Vertex apex_point(mesh, mesh.distdata()[0].get_local(fix_point));
 
           root = dolfin::MPI::rank();
           new_obs_pos[0] = apex_point.x()[0];
@@ -368,7 +368,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         for (CellIterator c(mesh); !c.end(); ++c)
         {
           Cell& cell = *c;
-          h0.set(cell, MeshQuality::myDiameter(cell));
+          h0.set(cell, cell.diameter());
           alpha_marker.set(cell, 0.0);
         }
 
@@ -514,7 +514,7 @@ void ALESolver::save(Function& U, real t)
     std::stringstream mesh_filename;
     mesh_filename << "mesh_file" << mesh_number.str() << ".bin" << std::ends;
     File mesh_file(mesh_filename.str());
-    solutionfile<<output;
+    solutionfile << output;
     mesh_file << mesh();
 
 
@@ -541,7 +541,7 @@ void ALESolver::save(Function& U, real t)
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
     {
       ufc.update(*cell, mesh.distdata());
-      (a->dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+      (a->dofmaps())[0]->tabulate_dofs(idx, ufc.cell, cell->index());
 
       Fake.vector().get(XX_block, nsd * local_dim, idx);
 
@@ -550,7 +550,7 @@ void ALESolver::save(Function& U, real t)
       {
         Vertex& vertex = *v;
         bool check_used = used_vertex.get(vertex);
-        gi=(mesh.distdata()[0].get_global(vertex.index()));
+        gi=(mesh().distdata()[0].get_global(vertex.index()));
         alesurface.vector().get(&value, number,&gi);
         mean = 0.0;
         if(value > WALL_BOUNDARY && value < INFLOW_BOUNDARY && check_used){
