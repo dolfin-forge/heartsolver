@@ -156,6 +156,8 @@ namespace dolfin {
         Vector boolvec;
         Vector surfacevec;
         Vector Presidual;
+        Vector Pb;
+        Vector Px;
 /*        Vector X0x, Xx;
         Vector U0x, W0x, dtux;
         Vector Px;

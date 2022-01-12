@@ -563,7 +563,7 @@ void ALESolver::save(Function& U, real t)
     std::stringstream mesh_filename;
     mesh_filename << "mesh_file" << mesh_number.str() << ".bin" << std::ends;
     File mesh_file(mesh_filename.str());
-    solutionfile<<output;
+    //solutionfile<<output; //TODO: it looks like the operator leads to an error... maybe never entering the if?
     mesh_file << mesh();
 
 
@@ -640,7 +640,9 @@ void ALESolver::save(Function& U, real t)
     for (std::size_t i = 0; i < nsd; i++) 
       for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
         vertex->x()[i] -= space_shift[i];
-    chkp.write("primal", this->t-k, mesh(), func, vec);//check t+k       
+    //chkp.write("primal", false, this->t-k, mesh(), func, vec, false);//check t+k       
+    chkp.write("primal", 0, func);    
+
 
     sample+=1;
   }
