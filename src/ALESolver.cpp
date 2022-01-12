@@ -204,27 +204,29 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         //normal_ale.init(mesh, normalx, *L, 15);
         normal_ale.sync();
 
-        func.push_back(&U);
-        func.push_back(&U0);
-        func.push_back(&Um);
-        func.push_back(&W);
-        func.push_back(&W0);
-        func.push_back(&Xtmp);
-        func.push_back(&X0);
-        func.push_back(&Wm);
-        func.push_back(&P);
-        func.push_back(&d1);
-        func.push_back(&d2);
-        func.push_back(&U_eval);
-        func.push_back(&U_eval_mean);
-        func.push_back(&volume);
-        func.push_back(&alpha);
-        func.push_back(&Fake);
-        func.push_back(&dtu);
-        func.push_back(&d3);
-        func.push_back(&normal_ale);
-        func.push_back(&alesurface);
-        func.push_back(&alebool);
+        func.insert({"U", &U});
+        func.insert({"U0", &U0});
+        func.insert({"Um", &Um});
+        func.insert({"W", &W});
+        func.insert({"W0", &W0});
+        func.insert({"Xtmp", &Xtmp});
+        func.insert({"X0", &X0});
+        func.insert({"Wm", &Wm});
+        func.insert({"P", &P});
+        func.insert({"d1", &d1});
+        func.insert({"d2", &d2});
+        func.insert({"U_eval", &U_eval});
+        func.insert({"U_eval_mean", &U_eval_mean});
+        func.insert({"volume", &volume});
+        func.insert({"alpha", &alpha});
+        func.insert({"Fake", &Fake});
+        func.insert({"dtu", &dtu});
+        func.insert({"d3", &d3});
+        func.insert({"normal_ale", &normal_ale});
+        func.insert({"alesurface", &alesurface});
+        func.insert({"alebool", &alebool});
+
+        std::ifstream myfile("func_file.txt"); //TODO: should it be empty??
 
 
         if(!chkp.time()!=0.0){
@@ -569,7 +571,7 @@ void ALESolver::save(Function& U, real t)
     ComputeVolInv(mesh(), volume);//Check: volume function not necessary
     //volume_pressure=0.0;
     //volume_pressure=assembler->assemble(*MeanP);
-    Assembler::assemble(volume_pressure(), *MeanP, true);
+    Assembler::assemble(volume_pressure, *MeanP, true);
 
     UFC ufc(a->form(), mesh(), a->dofmaps());
     Cell c(mesh(), 0);
