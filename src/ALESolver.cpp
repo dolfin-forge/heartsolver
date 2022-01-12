@@ -384,7 +384,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         std::size_t gi=0;
         for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
           Vertex vb(mesh,  vertex_map_ib->get(vertex->index()));
-          gi=(mesh.distdata().get_global(vb.index(),0));
+          gi=(mesh.distdata()[0].get_global(vb.index()));
           alebool.vector().get(&value, number,&gi);
           if(value > 0.0){
             {
