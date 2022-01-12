@@ -8,10 +8,12 @@
 #include <dolfin/fem/LinearForm.h>
 #include <dolfin/fem/CoefficientMap.h>
 #include <dolfin/mesh/BoundaryMesh.h>
+#include <dolfin/io/Checkpoint.h>
+
 
 //#include <ErrorEstimate.h>
 #include <TimeDependentPDE.h>
-//#include <ElasticSmoother.h>
+#include <ElasticSmoother.h>
 #include <LaplacianSmoother.h>
 
 #include "Mesh_Deformer.h"
@@ -218,16 +220,17 @@ namespace dolfin {
         int smooth_counter;
         real mu_bar;
 
-        NodeNormal node_normal; // TODO: constructor NodeNormal(mesh)
+        NodeNormal node_normal; 
         Mesh_Deformer& mesh_deformer;
         Checkpoint& chkp;
         std::map<std::size_t, std::vector<std::size_t> > send_ghost;
         std::vector<Function*> testmesh;
-        std::vector<Function *>func;
+        //std::vector<Function *>func;
+        Checkpoint::FunctionMap func;
         std::vector<Vector *> vec;
         std::vector<Vector*> testvec;
 
-        double volume_pressure;
+        Scalar volume_pressure;
         double time_since_cycle_start;
         std::size_t *indices, *c_indices;  
         std::size_t fix_point; // id of apex
