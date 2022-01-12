@@ -262,7 +262,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
                 gi_ale=(mesh.distdata()[0].get_global(vertex->index()));
                 alesurface.vector().get(&value_ale, number_ale,&gi_ale);
                 if ( i == 2)
-                  ale_vertex(vertex) = true;	    
+                  ale_vertex(*vertex) = true;	    
               }
               ri++;
             }	  
@@ -383,7 +383,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         std::size_t number = 1;
         std::size_t gi=0;
         for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
-          Vertex vb(mesh,  vertex_map_ib->get(vertex->index()));
+          Vertex vb(mesh,  vertex_map_ib(vertex->index()));
           gi=(mesh.distdata()[0].get_global(vb.index()));
           alebool.vector().get(&value, number,&gi);
           if(value > 0.0){
@@ -639,7 +639,7 @@ void ALESolver::shift()
 void ALESolver::computeX(Function& XX)
 {
   // Copy mesh coordinates into X std::vector/function
-  int d = mesh.topology().dim();
+  int d = mesh().topology().dim();
   UFC ufc(a->form(), mesh(), a->dofmaps());
   Cell c(mesh(), 0);
   std::size_t local_dim = c.num_entities(0);
@@ -648,8 +648,8 @@ void ALESolver::computeX(Function& XX)
   real *XX_block = new real[d * local_dim];  
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
-    ufc.update(*cell, mesh.distdata());
-    (a->dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+    ufc.update(*cell, mesh().distdata());
+    (a->dofmaps())[0]->tabulate_dofs(idx, ufc.cell, cell->index());
 
     std::size_t ii = 0;
     std::size_t jj = 0;    
@@ -657,7 +657,7 @@ void ALESolver::computeX(Function& XX)
     {
       for(VertexIterator v(*cell); !v.end(); ++v, ii++) 
       {
-        if (!mesh.distdata()[DIM].is_ghost(v->index(), 0)) 
+        if (!mesh().distdata()[DIM].is_ghost(v->index())) 
         {
           XX_block[jj] = v->x()[i];
           id[jj++] = idx[ii];
@@ -678,7 +678,7 @@ void ALESolver::computeX(Function& XX)
 void ALESolver::deform(Function& XX)
 {
 
-  MeshGeometry& geometry = mesh.geometry();
+  MeshGeometry& geometry = mesh().geometry();
   size_t d = mesh.topology().dim();
   size_t N = mesh.num_vertices();
   if(MPI::size() > 1)
