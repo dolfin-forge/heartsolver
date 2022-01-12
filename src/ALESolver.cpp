@@ -679,21 +679,21 @@ void ALESolver::deform(Function& XX)
 {
 
   MeshGeometry& geometry = mesh().geometry();
-  size_t d = mesh.topology().dim();
-  size_t N = mesh.num_vertices();
+  size_t d = mesh().topology().dim();
+  size_t N = mesh().num_vertices();
   if(MPI::size() > 1)
-    N = mesh.distdata().num_global_vertices();
+    N = mesh().distdata()[0].num_global_vertices();
 
   MeshValues<bool, Vertex, 1> boundary_vertices(mesh(), 0);
   boundary_vertices = false;
-  BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
+  BoundaryMesh ib(mesh(), BoundaryMesh::Type::exterior);
   MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
   real value = 0.0;
   std::size_t number = 1;
   std::size_t gi=0;
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
-    Vertex vb(mesh(),  vertex_map_ib->get(vertex->index()));
-    gi=(mesh.distdata()[0].get_global(vb.index()));
+    Vertex vb(mesh(),  vertex_map_ib(vertex->index()));
+    gi=(mesh().distdata()[0].get_global(vb.index()));
     alebool.vector().get(&value, number,&gi);
     if(value > 0.0){
       {
