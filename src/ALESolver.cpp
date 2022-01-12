@@ -283,10 +283,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         u0();
 
         //write files
-        std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
+        /*std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
         std::pair<Function*, std::string> p_output(&P, "Pressure");
         output.push_back(u_output);
-        output.push_back(p_output);
+        output.push_back(p_output);*/
 
         real *ale_block = new real[nsd * local_dim * mesh.num_cells()];
         size_t *ale_indices = new size_t[nsd * local_dim * mesh.num_cells()];
@@ -640,8 +640,9 @@ void ALESolver::save(Function& U, real t)
     for (std::size_t i = 0; i < nsd; i++) 
       for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
         vertex->x()[i] -= space_shift[i];
-    //chkp.write("primal", false, this->t-k, mesh(), func, vec, false);//check t+k       
-    chkp.write("primal", 0, func);    
+    //chkp.write("primal", false, this->t-k, mesh(), func, vec, false);//check t+k   
+    stream_t primal;    
+    chkp.write(primal, 0, func);    
 
 
     sample+=1;
