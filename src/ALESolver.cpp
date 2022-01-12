@@ -17,10 +17,10 @@
 #include <iomanip>
 #include <dolfin.h>
 #include <ufc.h>
-#include <dolfin/fem/Form.h>
-#include "heart.h"
+//#include <dolfin/fem/Form.h>
+//#include "heart.h"
 #include "ALESolver.h"
-#include "FormFactory.h"
+//#include "FormFactory.h"
 
 using namespace dolfin;
 using namespace dolfin::unicorn;
@@ -53,7 +53,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       U(velocity),
       U0(initial_velocity),
       nu(viscosity), 
-      rho(mesh),
+      rho(density),
       bc_mom(bc_mom), 
       bc_con(bc_con),
       phase(CONTRACTION_PHASE),
@@ -101,39 +101,88 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         message("savecounter: %d", savecounter);
         setParameters();
 
-        nuf = new Function(mesh); 
-        *nuf = nu;
-        kf = new Function(mesh);
-        *kf = k;
-        Function* lmbdaf = new Function(mesh );
-        *lmbdaf = 0.0 * 2.0 / 3.0;
+//        nuf = new Function(mesh, nu);
+//        kf = new Function(mesh, k);
+//        Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
+        nuf = nu;
+	kf = k;
+	lmbda = 1.0;
+	mu = 1.0;
+	phif = phi; // In FormFactory this was 1.0, why didn't they use the argument?
+	sigma = 1.0;
 
-        FormFactory(mesh,
-            a, L, aC, LC,
-            U, U0,Um, W, Wm, P, *nuf, d1, d2, d3,rho,*kf,f,volume, MeanP, normal_ale, alpha);
+//        FormFactory(mesh,
+//            a, L, aC, LC,
+//            U, U0,Um, W, Wm, P, *nuf, d1, d2, d3,rho,*kf,f,volume, MeanP, normal_ale, alpha);
+
+        coeff_a["Um"] = &Um;
+        coeff_a["Wm"] = &Wm;
+        coeff_a["nu"] = &nuf;
+        coeff_a["D1"] = &d1;
+        coeff_a["D2"] = &d2;
+        coeff_a["phi"] = &phif;
+        coeff_a["mu"] = &mu;
+        coeff_a["lmbda"] = &lmbda;
+        coeff_a["k"] = &kf;
+	coeff_a["n"] = &nuf; // This is from FormFactory, but it seems very wrong! What's n?
+        coeff_a["alpha"] = &alpha;
+
+        coeff_L["U"] = &U;
+        coeff_L["U0"] = &U0;
+        coeff_L["Um"] = &Um;
+        coeff_L["W"] = &W;
+        coeff_L["Wm"] = &Wm;
+        coeff_L["P"] = &P;
+        coeff_L["nu"] = &nuf;
+        coeff_L["D1"] = &d1;
+        coeff_L["D2"] = &d2;
+        coeff_L["phi"] = &phif;
+        coeff_L["F"] = &f;
+        coeff_L["mu"] = &mu;
+        coeff_L["lmbda"] = &lmbda;
+        coeff_L["k"] = &kf;
+        coeff_L["normal"] = &normal;
+        coeff_L["alpha"] = &alpha;
+
+        coeff_aC["D1"] = d1;
+
+        coeff_LC["U"] = &U;
+        coeff_LC["U0"] = &U0;
+        coeff_LC["D1"] = &d1;
+        coeff_LC["Um"] = &Um;
+        coeff_LC["Wm"] = &Wm;
+
+        coeff_meanP["P"] = &P;
+
+        a = BilinearForm::create<NavierStokes3D>(mesh, coeff_a);
+        L = LinearForm::create<NavierStokes3D>(mesh, coeff_L);
+        aC = BilinearForm::create<NavierStokesPressure3D>(mesh, coeff_aC);
+        LC = LinearForm::create<NavierStokesPressure3D>(mesh, coeff_LC);
+        MeanP = Functional::create<MeanPressure>(mesh, coeff_meanP);
 
         init(*a, *L, 0,0,0);
         init(U, U0);
 
-        //Um.init(mesh, Umx, *L, 3);
-        //W.init(mesh, Wx, *L, 0);
-        //W0.init(mesh, W0x, *L, 0);
-        //X0.init(mesh, X0x, *L, 0);
-        //Xtmp.init(mesh, Xtmpx, *L, 0);
-        //Xtmp2.init(mesh, Xtmp2x, *L, 0);
-        //X.init(mesh, Xx, *L, 0);
-        //Wm.init(mesh, Wmx, *L, 3);
-        //P.init(mesh, Px, *aC, 0);
-        //d1.init(mesh, d1x, *L, 8);
-        //d2.init(mesh, d2x, *L, 9);
-        //d3.init(mesh, d3x, *L, 9);
-        //U_eval.init(mesh,Uevalx,*L,0);
-        //U_eval_mean.init(mesh,Uevalmeanx,*L,3);
-        //volume.init(mesh, volumex,*L,9);
-        //alpha.init(mesh, Alphax,*L,9);
-        //Fake.init(mesh, ALEx,*L,0);
-        //dtu.init(mesh, dtux, *L, 0);
-        //Ela.init(mesh, Elax, *L, 0);
+/*        Um.init(mesh, Umx, *L, 3);
+        W.init(mesh, Wx, *L, 0);
+        W0.init(mesh, W0x, *L, 0);
+        X0.init(mesh, X0x, *L, 0);
+        Xtmp.init(mesh, Xtmpx, *L, 0);
+        Xtmp2.init(mesh, Xtmp2x, *L, 0);
+        X.init(mesh, Xx, *L, 0);
+        Wm.init(mesh, Wmx, *L, 3);
+        P.init(mesh, Px, *aC, 0);
+        d1.init(mesh, d1x, *L, 8);
+        d2.init(mesh, d2x, *L, 9);
+        d3.init(mesh, d3x, *L, 9);
+        U_eval.init(mesh,Uevalx,*L,0);
+        U_eval_mean.init(mesh,Uevalmeanx,*L,3);
+        volume.init(mesh, volumex,*L,9);
+        alpha.init(mesh, Alphax,*L,9);
+        Fake.init(mesh, ALEx,*L,0);
+        dtu.init(mesh, dtux, *L, 0);
+        Ela.init(mesh, Elax, *L, 0);*/
+	P.init(aC->trial_space());
 
 
         for (int l = 0; l<DIM; l++){
@@ -463,15 +512,15 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 //-----------------------------------------------------------------------------
 ALESolver::~ALESolver()
 {
-  FormIncinerationPlant(_a, _Lf, aC, LC, MeanP);
+//  FormIncinerationPlant(_a, _Lf, aC, LC, MeanP);
   delete[] c_indices;
   delete[] indices;
 
-  if(!mqual)
+  if(mqual)
     delete mqual;
-  if(!smoother)
+  if(smoother)
     delete smoother;
-  if(!lsmoother)
+  if(lsmoother)
     delete lsmoother;
 }
 //-----------------------------------------------------------------------------

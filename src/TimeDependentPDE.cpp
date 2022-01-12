@@ -343,10 +343,8 @@ void TimeDependentPDE::init(Function& U, Function& U0)
   if(!J)
     J = new Matrix;
 
-  x = new Vector;
-  x0 = new Vector;
-  U.init(a(), 0);
-  U0.init(a(), 0);
+  U.init(a().trial_space());
+  U0.init(a().trial_space());
   xp = new Vector(x->local_size());
   dotx = new Vector(x->local_size());
   xtmp = new Vector(x->local_size());
@@ -363,8 +361,6 @@ void TimeDependentPDE::free()
 {
   //cout << "TPDE::free()" << endl;
 
-  delete x;
-  delete x0;
   delete xp;
   delete dotx;
   delete xtmp;
