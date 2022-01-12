@@ -540,7 +540,7 @@ void ALESolver::save(Function& U, real t)
     // Update the mesh
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
     {
-      ufc.update(*cell, mesh.distdata());
+      ufc.update(*cell, mesh().distdata());
       (a->dofmaps())[0]->tabulate_dofs(idx, ufc.cell, cell->index());
 
       Fake.vector().get(XX_block, nsd * local_dim, idx);
@@ -555,7 +555,7 @@ void ALESolver::save(Function& U, real t)
         mean = 0.0;
         if(value > WALL_BOUNDARY && value < INFLOW_BOUNDARY && check_used){
           {
-            used_vertex.set(vertex, false);
+            used_vertex(vertex) = false;
             for(std::size_t i = 0; i < nsd; i++)
             {
               mean = mean+sqr(XX_block[i * local_dim + j]);
@@ -697,7 +697,7 @@ void ALESolver::deform(Function& XX)
     alebool.vector().get(&value, number,&gi);
     if(value > 0.0){
       {
-        boundary_vertices.set(vb.index(), true);
+        boundary_vertices(vb.index()) = true;
       }
     }
   }
@@ -911,7 +911,7 @@ void ALESolver::preparestep()
             inflow_counter +=1; 
           }
           if ( i == 2)
-            ale_vertex.set(*vertex, true);	    
+            ale_vertex(*vertex) = true;	    
         }
         ri++;
       }
