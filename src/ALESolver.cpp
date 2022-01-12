@@ -713,7 +713,7 @@ void ALESolver::deform(Function& XX)
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
     ufc.update(*cell, mesh.distdata());
-    (a->dofmaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+    (a->dofmaps())[0]->tabulate_dofs(idx, ufc.cell, cell->index());
 
     XX.vector().get(XX_block, d * local_dim, idx);
 
@@ -722,7 +722,7 @@ void ALESolver::deform(Function& XX)
     {
       Vertex& vertex = *v;
 
-      if(!boundary_vertices.get(vertex))
+      if(!boundary_vertices(vertex))
       {
         for(std::size_t i = 0; i < d; i++)
         {
@@ -968,7 +968,7 @@ void ALESolver::preparestep()
     {  
       local_dim = cell->num_entities(0);
       ufc.update(*cell, mesh.distdata());            
-      (L->dofmaps())[0].tabulate_dofs(all_indices, ufc.cell, cell->index()); 
+      (L->dofmaps())[0]->tabulate_dofs(all_indices, ufc.cell, cell->index()); 
       int j = 0;
       for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
         gi=(mesh.distdata()[0].get_global(vertex->index()));
@@ -1306,7 +1306,7 @@ void ALESolver::definedofs(Form& form){
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
     {      
       ufc.update(*cell, mesh.distdata());            
-      (form.dofmaps())[0].tabulate_dofs(ip, ufc.cell, cell->index());            
+      (form.dofmaps())[0]->tabulate_dofs(ip, ufc.cell, cell->index());            
       ip += nsd * local_dim;      
     }
   }
