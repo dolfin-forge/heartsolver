@@ -641,8 +641,9 @@ void ALESolver::save(Function& U, real t)
       for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
         vertex->x()[i] -= space_shift[i];
     //chkp.write("primal", false, this->t-k, mesh(), func, vec, false);//check t+k   
-    Checkpoint::stream_t primal;    
-    chkp.write(primal, 0, func);    
+    Checkpoint::stream_t primal; 
+    Checkpoint::offset_t offset;   
+    chkp.write(primal, offset, func);    
 
 
     sample+=1;
@@ -952,10 +953,10 @@ void ALESolver::preparestep()
   {
     for (std::size_t i = 0; i < nsd; i++) {
       for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-        if (!ale_vertex.get(*vertex) && !mesh.distdata()[DIM].is_ghost(vertex->index())) {//necessary to check if ghost? apply would overwrite it
+        if (!ale_vertex(*vertex) && !mesh().distdata()[DIM].is_ghost(vertex->index())) {//necessary to check if ghost? apply would overwrite it
           ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
           ale_indices[w_i++] = indices[ri];
-          gi=(mesh.distdata()[0].get_global(vertex->index()));
+          gi=(mesh().distdata()[0].get_global(vertex->index()));
           alesurface.vector().get(&value, number,&gi);
           if(value > OUTFLOW_BOUNDARY){
 
