@@ -737,7 +737,7 @@ void ALESolver::deform(Function& XX)
   MeshValues<bool, Vertex, 1> boundary_vertices(mesh(), 0);
   boundary_vertices = false;
   BoundaryMesh ib(mesh(), BoundaryMesh::Type::exterior);
-  MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
+  MeshValues<std::size_t,Vertex,1> vertex_map_ib = ib.data().meshFunction("vertex map");
   real value = 0.0;
   std::size_t number = 1;
   std::size_t gi=0;
@@ -1525,14 +1525,14 @@ void ALESolver::savecoordinates(Mesh& mesh, std::vector<Function*>& testmesh){
 //-----------------------------------------------------------------------------
 void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], size_t& normal_index, real& total_outflow){
   BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
-  MeshFunction<std::size_t>* vertex_map_ib = ib.data().meshFunction("vertex map");
+  MeshValus<std::size_t, Vertex, 1> vertex_map_ib = ib.data().meshFunction("vertex map");
   real value = 0.0;
   real bvalue = 0.0;
   std::size_t number = 1;
   std::size_t gi=0;
   real distance = 1000.0;
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
-    Vertex vb(mesh, vertex_map_ib->get(vertex->index()));
+    Vertex vb(mesh, vertex_map_ib(vertex->index()));
     gi=(mesh.distdata()[0].get_global(vb.index()));
     alesurface.vector().get(&value, number,&gi);
     alebool.vector().get(&bvalue, number,&gi);
