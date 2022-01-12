@@ -259,7 +259,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
               if (!ale_vertex[*vertex] && !mesh.distdata()[DIM].is_ghost(vertex->index())) {
                 ale_block[w_i]=node_normal.basis()[i][vertex->index()];
                 ale_indices[w_i++] = indices[ri];
-                gi_ale=(mesh().distdata().get_global(vertex->index()));
+                gi_ale=(mesh().distdata()[0].get_global(vertex->index()));
                 alesurface.vector().get(&value_ale, number_ale,&gi_ale);
                 if ( i == 2)
                   ale_vertex[vertex] = true;	    
@@ -298,7 +298,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         MPI_Status root_status;
         if(dolfin::MPI::rank() == fix_point_core){
-          Vertex apex_point(mesh,mesh().distdata().get_local(fix_point,0));
+          Vertex apex_point(mesh,mesh().distdata()[0].get_local(fix_point,0));
 
           root = dolfin::MPI::rank();
           new_obs_pos[0] = apex_point.x()[0];
@@ -550,7 +550,7 @@ void ALESolver::save(Function& U, real t)
       {
         Vertex& vertex = *v;
         bool check_used = used_vertex.get(vertex);
-        gi=(mesh().distdata().get_global(vertex.index()));
+        gi=(mesh().distdata()[0].get_global(vertex.index()));
         alesurface.vector().get(&value, number,&gi);
         mean = 0.0;
         if(value > WALL_BOUNDARY && value < INFLOW_BOUNDARY && check_used){
@@ -693,7 +693,7 @@ void ALESolver::deform(Function& XX)
   std::size_t gi=0;
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
     Vertex vb(mesh(),  vertex_map_ib->get(vertex->index()));
-    gi=(mesh().distdata().get_global(vb.index()));
+    gi=(mesh().distdata()[0].get_global(vb.index()));
     alebool.vector().get(&value, number,&gi);
     if(value > 0.0){
       {
@@ -902,7 +902,7 @@ void ALESolver::preparestep()
         if (!ale_vertex.get(*vertex) && !mesh().distdata()[DIM].is_ghost(vertex->index(),0)) {//necessary to check if ghost? apply would overwrite it
           ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
           ale_indices[w_i++] = indices[ri];
-          gi=(mesh().distdata().get_global(vertex->index()));
+          gi=(mesh().distdata()[0].get_global(vertex->index()));
           alesurface.vector().get(&value, number,&gi);
           if(value > OUTFLOW_BOUNDARY){
 
@@ -971,7 +971,7 @@ void ALESolver::preparestep()
       (L->dofmaps())[0].tabulate_dofs(all_indices, ufc.cell, cell->index()); 
       int j = 0;
       for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-        gi=(mesh().distdata().get_global(vertex->index()));
+        gi=(mesh().distdata()[0].get_global(vertex->index()));
         alesurface.vector().get(&value, number,&gi);
         for (std::size_t i = 0; i < nsd; i++)
           vec_indices[i] = all_indices[j+local_dim*i];	
@@ -1187,7 +1187,7 @@ void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, 
 
     std::size_t cid = 0;
     if ( MPI::size() > 1) 
-      cid = mesh.distdata().get_cell_global((*cell).index());
+      cid = mesh.distdata()[0].get_cell_global((*cell).index());
     else 
       cid = (*cell).index();
 
@@ -1282,7 +1282,7 @@ void ALESolver::ComputeVolInv(Mesh& mesh, Function& volume)
   size_t* rows= new size_t[mesh.num_cells()];
   for (CellIterator cell(mesh); !cell.end(); ++cell){
     vm_block[mi] =1.0/vol_per_core;
-    rows[mi++]=mesh.distdata().get_cell_global((*cell).index());
+    rows[mi++]=mesh.distdata()[0].get_cell_global((*cell).index());
   }
 
   volume.vector().set(vm_block,mesh.num_cells(), rows);
@@ -1336,7 +1336,7 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
 
   if(dolfin::MPI::rank() == fix_point_core){
     root = dolfin::MPI::rank();
-    Vertex apex_point(mesh(),mesh().distdata().get_local(fix_point,0));
+    Vertex apex_point(mesh(),mesh().distdata()[0].get_local(fix_point,0));
     new_obs_pos[0] = apex_point.x()[0];
     new_obs_pos[1] = apex_point.x()[1];
     new_obs_pos[2] = apex_point.x()[2];
@@ -1347,7 +1347,7 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
     {
       for (std::size_t i = 0; i < nsd; i++) {
         for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-          if (mesh().distdata().get_global(vertex->index()) == fix_point){
+          if (mesh().distdata()[0].get_global(vertex->index()) == fix_point){
             val[i]=w_block[loop];
             ch++;
           }
@@ -1462,7 +1462,7 @@ void ALESolver::savecoordinates(Mesh& mesh, std::vector<Function*>& testmesh){
   std::size_t gi=0;
   for (VertexIterator vertex(mesh); !vertex.end(); ++vertex){
     Vertex vb(mesh,  vertex->index());
-    gi=(mesh.distdata().get_global(vb.index()));
+    gi=(mesh.distdata()[0].get_global(vb.index()));
     for (int l = 0; l<DIM; l++)
       testmesh[l]->vector().set(&vb.x()[l], number,&gi);
 
@@ -1483,7 +1483,7 @@ void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], s
   real distance = 1000.0;
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
     Vertex vb(mesh, vertex_map_ib->get(vertex->index()));
-    gi=(mesh.distdata().get_global(vb.index(),0));
+    gi=(mesh.distdata()[0].get_global(vb.index()));
     alesurface.vector().get(&value, number,&gi);
     alebool.vector().get(&bvalue, number,&gi);
     if(bvalue && (value > WALL_BOUNDARY) && (value <INFLOW_BOUNDARY)){
