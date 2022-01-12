@@ -205,7 +205,7 @@ namespace dolfin {
         std::ofstream energyFile;
         std::ofstream workFile;
         std::ofstream ofile;
-        std::vector<std::pair<Function*, std::string> > output; // velocity and pressure
+        Vector<std::pair<Function*, std::string> > output; // velocity and pressure
 
         MeshValues<int, Cell, 1> cell_b_marker;
         MeshValues<int, Cell, 1> cell_marker;
