@@ -427,7 +427,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         //check
         BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
         
-        MeshValues<std::size_t, Vertex, 1> vertex_map_ib = ib.data().meshFunction("vertex map");
+        MeshValues<std::size_t, Vertex, 1> vertex_map_ib = ib.distdata().meshFunction("vertex map");
         real value = 0.0;
         std::size_t number = 1;
         std::size_t gi=0;
