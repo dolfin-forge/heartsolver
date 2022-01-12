@@ -522,7 +522,7 @@ void ALESolver::save(Function& U, real t)
     ComputeVolInv(mesh(), volume);//Check: volume function not necessary
     //volume_pressure=0.0;
     //volume_pressure=assembler->assemble(*MeanP);
-    Assembler::assemble(volume_pressure, *MeanP, true);
+    Assembler::assemble(volume_pressure(), *MeanP, true);
 
     UFC ufc(a->form(), mesh(), a->dofmaps());
     Cell c(mesh(), 0);
@@ -713,7 +713,7 @@ void ALESolver::deform(Function& XX)
   // Update the mesh
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
-    ufc.update(*cell, mesh.distdata());
+    ufc.update(*cell, mesh().distdata());
     (a->dofmaps())[0]->tabulate_dofs(idx, ufc.cell, cell->index());
 
     XX.vector().get(XX_block, d * local_dim, idx);
