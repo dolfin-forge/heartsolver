@@ -641,7 +641,7 @@ void ALESolver::save(Function& U, real t)
       for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
         vertex->x()[i] -= space_shift[i];
     //chkp.write("primal", false, this->t-k, mesh(), func, vec, false);//check t+k   
-    stream_t primal;    
+    Checkpoint::stream_t primal;    
     chkp.write(primal, 0, func);    
 
 
@@ -932,10 +932,10 @@ void ALESolver::preparestep()
 
   //calculate normal to outflow or inflow area
   // this part can be improved by iterating over inner_boundary instead of whole mesh
-  real *ale_block = new real[nsd * local_dim * mesh.num_cells()];
-  size_t *ale_indices = new size_t[nsd * local_dim * mesh.num_cells()];
-  MeshValues<bool, Vertex, 1> ale_vertex;
-  ale_vertex.init(mesh(),0);
+  real *ale_block = new real[nsd * local_dim * mesh().num_cells()];
+  size_t *ale_indices = new size_t[nsd * local_dim * mesh().num_cells()];
+  MeshValues<bool, Vertex, 1> ale_vertex(mesh(), 0);
+  //ale_vertex.init(mesh(),0);
   ale_vertex = false;
   std::size_t ri = 0;
   std::size_t w_i = 0;
@@ -952,7 +952,7 @@ void ALESolver::preparestep()
   {
     for (std::size_t i = 0; i < nsd; i++) {
       for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-        if (!ale_vertex.get(*vertex) && !mesh.distdata()[DIM].is_ghost(vertex->index(),0)) {//necessary to check if ghost? apply would overwrite it
+        if (!ale_vertex.get(*vertex) && !mesh.distdata()[DIM].is_ghost(vertex->index())) {//necessary to check if ghost? apply would overwrite it
           ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
           ale_indices[w_i++] = indices[ri];
           gi=(mesh.distdata()[0].get_global(vertex->index()));
