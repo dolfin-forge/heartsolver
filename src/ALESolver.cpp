@@ -262,7 +262,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
                 gi_ale=(mesh.distdata()[0].get_global(vertex->index()));
                 alesurface.vector().get(&value_ale, number_ale,&gi_ale);
                 if ( i == 2)
-                  ale_vertex[vertex] = true;	    
+                  ale_vertex(vertex) = true;	    
               }
               ri++;
             }	  
@@ -363,13 +363,13 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         for (CellIterator c(mesh); !c.end(); ++c)
         {
           Cell& cell = *c;
-          smoothed_cells.set(cell.index(), true);
+          smoothed_cells(cell.index()) = true;
         }
         for (CellIterator c(mesh); !c.end(); ++c)
         {
           Cell& cell = *c;
-          h0.set(cell, cell.diameter());
-          alpha_marker.set(cell, 0.0);
+          h0(cell) = cell.diameter();
+          alpha_marker(cell) = 0.0;
         }
 
         if(!chkp.time()!=0.0)
@@ -388,7 +388,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           alebool.vector().get(&value, number,&gi);
           if(value > 0.0){
             {
-              masked_vertices.set(vb.index(), true);
+              masked_vertices(vb.index()) = true;
             }
           }
         }
@@ -549,7 +549,7 @@ void ALESolver::save(Function& U, real t)
       for(VertexIterator v(*cell); !v.end(); ++v)
       {
         Vertex& vertex = *v;
-        bool check_used = used_vertex.get(vertex);
+        bool check_used = used_vertex(vertex);
         gi=(mesh().distdata()[0].get_global(vertex.index()));
         alesurface.vector().get(&value, number,&gi);
         mean = 0.0;
