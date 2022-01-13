@@ -642,7 +642,6 @@ void ALESolver::save(Function& U, real t)
     for (std::size_t i = 0; i < nsd; i++) 
       for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
         vertex->x()[i] -= space_shift[i];
-    //chkp.write("primal", false, this->t-k, mesh(), func, vec, false);//check t+k   
     chkp.write("primal", this->t-k, meshmap, func, vectormap);    
 
 
@@ -652,7 +651,7 @@ void ALESolver::save(Function& U, real t)
   if(sample%101 ==0){
     std::stringstream name_chkp; 
     name_chkp <<"Save"<<sample<<"_"; 
-    chkp.write(name_chkp.str(), false, this->t-k, mesh(), func, vec,false);
+    chkp.write(name_chkp.str(), this->t-k, meshmap, func, vectormap);
   }
 
   if(dolfin::MPI::rank() == 0)
