@@ -61,7 +61,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       c_indices(0), node_normal(mesh), cell_b_marker(mesh),
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
-      afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
+      afile("stabi.bin"), chkp(chkp), alpha_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta){  
 
         rho = density;
@@ -780,7 +780,7 @@ void ALESolver::deform(Function& XX)
       {
         for(std::size_t i = 0; i < d; i++)
         {
-          geometry.x(i) = XX_block[i * local_dim + j];
+          geometry.x(i)[vertex.index()] = XX_block[i * local_dim + j];
         }
       }
       j++;

@@ -234,7 +234,7 @@ namespace dolfin {
         //std::vector<Function *>func;
         Checkpoint::FunctionMap func;
         Checkpoint::MeshMap meshmap;
-        Checkpoint::Vectormap vectormap;
+        Checkpoint::VectorMap vectormap;
         //std::vector<Vector *> vec;
         std::vector<Vector*> testvec;
 
