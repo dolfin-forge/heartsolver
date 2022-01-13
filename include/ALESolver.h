@@ -158,10 +158,13 @@ namespace dolfin {
         Vector Presidual;
         Vector Pb;
         Vector Px;
+        Vector motionx;
+        Vector Wx;
+
+
 /*        Vector X0x, Xx;
         Vector U0x, W0x, dtux;
         Vector Px;
-        Vector Wx;
         Vector Wmx;
         Vector Umx;
         Vector d1x;
@@ -172,7 +175,6 @@ namespace dolfin {
         Vector normalx;
         Vector indicatorx;
         Vector Xtmpx, Xtmp2x;
-        Vector motionx;
         Vector ALEx, ALEmx;
         Vector Uevalmeanx,Uevalx;
         Vector Alphax;

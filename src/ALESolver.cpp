@@ -1021,11 +1021,11 @@ void ALESolver::preparestep()
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
     {  
       local_dim = cell->num_entities(0);
-      ufc.update(*cell, mesh.distdata());            
+      ufc.update(*cell, mesh().distdata());            
       (L->dofmaps())[0]->tabulate_dofs(all_indices, ufc.cell, cell->index()); 
       int j = 0;
       for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-        gi=(mesh.distdata()[0].get_global(vertex->index()));
+        gi=(mesh().distdata()[0].get_global(vertex->index()));
         alesurface.vector().get(&value, number,&gi);
         for (std::size_t i = 0; i < nsd; i++)
           vec_indices[i] = all_indices[j+local_dim*i];	
@@ -1049,7 +1049,7 @@ void ALESolver::preparestep()
   real vol_core = 0.0;
   total_area = 0.0;
   BoundaryMesh bmesh(mesh());
-  MeshFunction<std::size_t>* cell_map_bm = bmesh.data().meshFunction("cell map");
+  MeshValues< std::size_t, Cell, 1> cell_map_bm(bmesh, 0); //MeshFunction<std::size_t>* cell_map_bm = bmesh.data().meshFunction("cell map");
   
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
     vol_core += cell->volume();
@@ -1067,7 +1067,7 @@ void ALESolver::preparestep()
     {
       for (CellIterator facet(bmesh); !facet.end(); ++facet) 
       {
-        if(sub_domains_facets_ale.get(cell_map_bm->get(facet->index())) == INFLOW_BOUNDARY)
+        if(sub_domains_facets_ale.get(cell_map_bm(facet->index())) == INFLOW_BOUNDARY)
         {
           real facet_area = facet->volume();
           area += facet_area;
