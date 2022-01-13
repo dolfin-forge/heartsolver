@@ -1349,7 +1349,7 @@ void ALESolver::ComputeVolInv(Mesh& mesh, Function& volume)
 void ALESolver::definedofs(Form& form){
 
   UFC ufc(form.form(), mesh(), form.dofmaps());
-  nsd = mesh.topology().dim(); 
+  nsd = mesh().topology().dim(); 
 
   Cell c(mesh(), 0);
   local_dim = c.num_entities(0);
@@ -1370,7 +1370,7 @@ void ALESolver::definedofs(Form& form){
     size_t *cip = &c_indices[0];
     for(CellIterator c(mesh()); !c.end(); ++c) {
       ufc.update(*c, mesh().distdata());
-      (form.dofmaps())[3].tabulate_dofs(cip, ufc.cell, c->index());
+      (form.dofmaps())[3]->tabulate_dofs(cip, ufc.cell, c->index());
       cip += nsd;
     }
   }
@@ -1378,19 +1378,19 @@ void ALESolver::definedofs(Form& form){
 
 //-----------------------------------------------------------------------------
 void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& space_shift){
-  real* uu_block = new real[nsd*mesh.num_cells()*local_dim];
-  real* uu_block_shift = new real[nsd*mesh.num_cells()*local_dim];
-  real* w_block = new real[nsd*mesh.num_cells()*local_dim];
-  size_t* u_indices = new size_t[nsd * local_dim * mesh.num_cells()];
+  real* uu_block = new real[nsd*mesh().num_cells()*local_dim];
+  real* uu_block_shift = new real[nsd*mesh().num_cells()*local_dim];
+  real* w_block = new real[nsd*mesh().num_cells()*local_dim];
+  size_t* u_indices = new size_t[nsd * local_dim * mesh().num_cells()];
 
-  Fake.vector().get(uu_block,nsd*mesh.num_cells()*local_dim,indices);//function until here
+  Fake.vector().get(uu_block,nsd*mesh().num_cells()*local_dim,indices);//function until here
 
-  W.vector().get(w_block,nsd*mesh.num_cells()*local_dim,indices);
+  W.vector().get(w_block,nsd*mesh().num_cells()*local_dim,indices);
   real val[DIM];
 
   if(dolfin::MPI::rank() == fix_point_core){
     root = dolfin::MPI::rank();
-    Vertex apex_point(mesh(),mesh.distdata()[0].get_local(fix_point,0));
+    Vertex apex_point(mesh(),mesh().distdata()[0].get_local(fix_point,0));
     new_obs_pos[0] = apex_point.x()[0];
     new_obs_pos[1] = apex_point.x()[1];
     new_obs_pos[2] = apex_point.x()[2];
@@ -1401,7 +1401,7 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
     {
       for (std::size_t i = 0; i < nsd; i++) {
         for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-          if (mesh.distdata()[0].get_global(vertex->index()) == fix_point){
+          if (mesh().distdata()[0].get_global(vertex->index()) == fix_point){
             val[i]=w_block[loop];
             ch++;
           }
