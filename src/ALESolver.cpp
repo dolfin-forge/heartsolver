@@ -799,7 +799,7 @@ void ALESolver::smoothMesh(bool adaptive)
   computeX(Xtmp2);
   qual.compute();
   real q_before = qual.mu_min;
-  MeshValues<bool, Vertex, 1> smoothed(mesh(), mesh().topology().dim());
+  MeshValues<bool, Cell, 1> smoothed(mesh(), mesh().topology().dim());
 
   smoothed = true;
 
@@ -1067,7 +1067,7 @@ void ALESolver::preparestep()
     {
       for (CellIterator facet(bmesh); !facet.end(); ++facet) 
       {
-        if(sub_domains_facets_ale.get(cell_map_bm(facet->index())) == INFLOW_BOUNDARY)
+        if(sub_domains_facets_ale(cell_map_bm(facet->index())) == INFLOW_BOUNDARY)
         {
           real facet_area = facet->volume();
           area += facet_area;
@@ -1241,7 +1241,7 @@ void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, 
 
     std::size_t cid = 0;
     if ( MPI::size() > 1) 
-      cid = mesh.distdata()[0].get_cell_global((*cell).index());
+      cid = mesh.get_cell_global((*cell).index());
     else 
       cid = (*cell).index();
 
@@ -1336,7 +1336,7 @@ void ALESolver::ComputeVolInv(Mesh& mesh, Function& volume)
   size_t* rows= new size_t[mesh.num_cells()];
   for (CellIterator cell(mesh); !cell.end(); ++cell){
     vm_block[mi] =1.0/vol_per_core;
-    rows[mi++]=mesh.distdata()[0].get_cell_global((*cell).index());
+    rows[mi++]=mesh.get_cell_global((*cell).index());
   }
 
   volume.vector().set(vm_block,mesh.num_cells(), rows);
@@ -1354,22 +1354,22 @@ void ALESolver::definedofs(Form& form){
   Cell c(mesh(), 0);
   local_dim = c.num_entities(0);
   if(!indices) {
-    indices = new size_t[nsd * local_dim * mesh.num_cells()];
+    indices = new size_t[nsd * local_dim * mesh().num_cells()];
 
     std::size_t *ip = &indices[0];    
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
     {      
-      ufc.update(*cell, mesh.distdata());            
+      ufc.update(*cell, mesh().distdata());            
       (form.dofmaps())[0]->tabulate_dofs(ip, ufc.cell, cell->index());            
       ip += nsd * local_dim;      
     }
   }
 
   if(!c_indices) {
-    c_indices = new size_t[nsd * mesh.num_cells()];
+    c_indices = new size_t[nsd * mesh().num_cells()];
     size_t *cip = &c_indices[0];
     for(CellIterator c(mesh()); !c.end(); ++c) {
-      ufc.update(*c, mesh.distdata());
+      ufc.update(*c, mesh().distdata());
       (form.dofmaps())[3].tabulate_dofs(cip, ufc.cell, c->index());
       cip += nsd;
     }
