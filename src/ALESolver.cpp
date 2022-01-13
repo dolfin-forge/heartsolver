@@ -1466,7 +1466,7 @@ void ALESolver::computeInflowCenter(real inflow_center[3])
   BoundaryMesh bmesh(mesh(), BoundaryMesh::Type::exterior);
   message("ALESolver::computeInflowCenter");
  
-  MeshValues<std::size_t, Cell, 1> cell_map_bmesh(bmesh, 0)
+  MeshValues<std::size_t, Cell, 1> cell_map_bmesh(bmesh, 0);
 
   message("ALESolver::computeInflowCenter");
 
@@ -1528,7 +1528,7 @@ void ALESolver::savecoordinates(Mesh& mesh, std::vector<Function*>& testmesh){
 //-----------------------------------------------------------------------------
 void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], size_t& normal_index, real& total_outflow){
   BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
-  MeshValus<std::size_t, Vertex, 1> vertex_map_ib(ib,0); // = ib.data().meshFunction("vertex map");
+  MeshValues<std::size_t, Vertex, 1> vertex_map_ib(ib,0); // = ib.data().meshFunction("vertex map");
   real value = 0.0;
   real bvalue = 0.0;
   std::size_t number = 1;
