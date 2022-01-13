@@ -626,7 +626,7 @@ namespace dolfin { namespace unicorn
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
 	  {
 	    ufc.update(*cell);
-	    (aS->dofmaps())[3]->ufc().tabulate_dofs(idx, ufc, *cell);
+	    (aS->dofmaps())[3]->tabulate_dofs(idx, ufc, *cell);
 
 	    std::size_t jj = 0;    
 		real val;
@@ -656,7 +656,7 @@ namespace dolfin { namespace unicorn
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
 	  {
 	    ufc.update(*cell);
-	    (a().dofmaps())[3]->ufc().tabulate_dofs(idx, ufc, *cell);
+	    (a().dofmaps())[3]->tabulate_dofs(idx, ufc, *cell);
 	    
 	    std::size_t ii = 0;
 	    std::size_t jj = 0;    
