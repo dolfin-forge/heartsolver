@@ -620,15 +620,13 @@ namespace dolfin { namespace unicorn
 	  UFCCell ufc(c);
 	  std::size_t local_dim = c.num_entities(0);
 	  std::size_t *idx  = new std::size_t[d * d * local_dim];
-	  std::vector<std::size_t> id;
-	  const std::vector<std::vector<std::size_t>> entity_indices;
 
 	  real *B_block = new real[d * d * local_dim];  
 
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
 	  {
 	    ufc.update(*cell);
-	    (aS->dofmaps())[0]->ufc().tabulate_dofs(idx, id, entity_indices);
+	    (aS->dofmaps())[3]->ufc().tabulate_dofs(idx, ufc, *cell);
 
 	    std::size_t jj = 0;    
 		real val;
@@ -645,7 +643,6 @@ namespace dolfin { namespace unicorn
 	  B.vector().apply();
 	  B.sync();
 	  delete[] idx;
-	  //delete[] id;
 	  delete[] B_block;
 	}
 
@@ -654,14 +651,12 @@ namespace dolfin { namespace unicorn
 	  UFCCell ufc(c);
 	  std::size_t local_dim = c.num_entities(0);
 	  std::size_t *idx  = new std::size_t[d * local_dim];
-	  std::vector<std::size_t> id;
-	  const std::vector<std::vector<std::size_t>> entity_indices;
 	  real *X_block = new real[d * local_dim];  
 	  
 	  for (CellIterator cell(mesh()); !cell.end(); ++cell)
 	  {
 	    ufc.update(*cell);
-	    (a().dofmaps())[0]->ufc().tabulate_dofs(idx, id, entity_indices);
+	    (a().dofmaps())[3]->ufc().tabulate_dofs(idx, ufc, *cell);
 	    
 	    std::size_t ii = 0;
 	    std::size_t jj = 0;    
@@ -683,7 +678,6 @@ namespace dolfin { namespace unicorn
 	  X.sync();
 	  delete[] X_block;
 	  delete[] idx;
-	  //delete[] id;
 	}
 
 	U.vector().zero();
