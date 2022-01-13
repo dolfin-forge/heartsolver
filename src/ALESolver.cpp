@@ -780,7 +780,7 @@ void ALESolver::deform(Function& XX)
       {
         for(std::size_t i = 0; i < d; i++)
         {
-          geometry.x(vertex.index(), i) = XX_block[i * local_dim + j];
+          geometry.x(i) = XX_block[i * local_dim + j];
         }
       }
       j++;
