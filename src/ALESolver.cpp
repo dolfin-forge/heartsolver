@@ -1006,7 +1006,8 @@ void ALESolver::preparestep()
 
   MPI_Status root_status;
   if(has_outflow){
-    UFC ufc(L->form(), mesh(), L->dofmaps());
+    Cell c(mesh(),0);
+    UFCCell ufc_cell(c);
     value =0.0;
     real bvalue =0.0;
     number = 1;
@@ -1020,8 +1021,8 @@ void ALESolver::preparestep()
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
     {  
       local_dim = cell->num_entities(0);
-      ufc.update(*cell, mesh().distdata());            
-      (L->dofmaps())[0]->tabulate_dofs(all_indices, ufc.cell, cell->index()); 
+      ufc_cell.update(*cell);            
+      (L->dofmaps())[0]->tabulate_dofs(all_indices, ufc_cell, *cell); 
       int j = 0;
       for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
         gi=(mesh().distdata()[0].get_global(vertex->index()));
@@ -1359,7 +1360,7 @@ void ALESolver::definedofs(Form& form){
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
     {      
       ufc_cell.update(*cell);            
-      (form.dofmaps())[0]->tabulate_dofs(ip, ufc_cell, *cell));            
+      (form.dofmaps())[0]->tabulate_dofs(ip, ufc_cell, *cell);            
       ip += nsd * local_dim;      
     }
   }
@@ -1368,8 +1369,8 @@ void ALESolver::definedofs(Form& form){
     c_indices = new size_t[nsd * mesh().num_cells()];
     size_t *cip = &c_indices[0];
     for(CellIterator c(mesh()); !c.end(); ++c) {
-      ufc_cell(*c);
-      (form.dofmaps())[3]->tabulate_dofs(cip, ufc_cell, *c));
+      ufc_cell.update(*c);
+      (form.dofmaps())[3]->tabulate_dofs(cip, ufc_cell, *c);
       cip += nsd;
     }
   }
