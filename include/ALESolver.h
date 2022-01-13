@@ -53,7 +53,7 @@ namespace dolfin {
             real*,
             Checkpoint& chkp,
             real& mass_flow_rate, 
-            MeshFunction<std::size_t>& sub_domains_facets, 
+            MeshValues<std::size_t, Facet, 1>& sub_domains_facets, 
             std::size_t& mitral_point, 
             std::size_t& mitral_point_core, 
             real&, 

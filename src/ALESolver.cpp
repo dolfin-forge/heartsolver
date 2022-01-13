@@ -1390,7 +1390,7 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
 
   if(dolfin::MPI::rank() == fix_point_core){
     root = dolfin::MPI::rank();
-    Vertex apex_point(mesh(),mesh().distdata()[0].get_local(fix_point,0));
+    Vertex apex_point(mesh(),mesh().distdata()[0].get_local(fix_point));
     new_obs_pos[0] = apex_point.x()[0];
     new_obs_pos[1] = apex_point.x()[1];
     new_obs_pos[2] = apex_point.x()[2];
@@ -1421,8 +1421,7 @@ void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& sp
 
   for(int i = 0; i < DIM; i++)
     space_shift[i] = obs_pos[i] - new_obs_pos[i];
-  MeshValues<bool, Vertex, 1> used_vertex;
-  used_vertex.init(mesh(),0);
+  MeshValues<bool, Vertex, 1> used_vertex(mesh(),0);
   used_vertex = false;
   std::size_t ri = 0;
   std::size_t w_i = 0;
@@ -1464,16 +1463,16 @@ void ALESolver::computeInflowCenter(real inflow_center[3])
 
   // TODO: a boundary mesh is created a lot of times. Better to do it once at each time step
   // and set the boundary_mesh member
-  BoundaryMesh bmesh(mesh());
+  BoundaryMesh bmesh(mesh(), BoundaryMesh::Type::exterior);
   message("ALESolver::computeInflowCenter");
  
-  MeshFunction<std::size_t>* cell_map_bmesh = bmesh.data().meshFunction("cell map");
+  MeshValues<std::size_t, Cell, 1> cell_map_bmesh(bmesh, 0)
 
   message("ALESolver::computeInflowCenter");
 
   for (CellIterator facet(bmesh); !facet.end(); ++facet) 
     {
-      if(sub_domains_facets_ale(cell_map_bmesh->get(facet->index())) == INFLOW_BOUNDARY)
+      if(sub_domains_facets_ale(cell_map_bmesh(facet->index())) == INFLOW_BOUNDARY)
     { 
         real facet_area = facet->volume();
   
