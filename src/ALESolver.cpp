@@ -1540,14 +1540,14 @@ void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], s
     alesurface.vector().get(&value, number,&gi);
     alebool.vector().get(&bvalue, number,&gi);
     if(bvalue && (value > WALL_BOUNDARY) && (value <INFLOW_BOUNDARY)){
-      if(!mesh.distdata()[DIM].is_ghost(vb.index(), 0))
+      if(!mesh.distdata()[DIM].is_ghost(vb.index()))
         total_outflow =total_outflow+1.0;
       real point_distance = 0.0;
       has_outflow = true;
       for(int i = 0; i<DIM;i++)
         point_distance += sqr(vb.x()[i]-centrum[i]);
       point_distance = sqrt(point_distance);
-      if(point_distance <distance && !mesh.distdata()[DIM].is_ghost(vb.index(), 0)){
+      if(point_distance <distance && !mesh.distdata()[DIM].is_ghost(vb.index())){
         normal_index= vb.index();
         distance= point_distance;
       }
