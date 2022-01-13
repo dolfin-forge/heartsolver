@@ -643,7 +643,7 @@ void ALESolver::save(Function& U, real t)
       for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
         vertex->x()[i] -= space_shift[i];
     //chkp.write("primal", false, this->t-k, mesh(), func, vec, false);//check t+k   
-    chkp.write("primal", this->t-k, meshmap, func, vec);    
+    chkp.write("primal", this->t-k, meshmap, func, vectormap);    
 
 
     sample+=1;
