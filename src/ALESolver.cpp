@@ -697,7 +697,7 @@ void ALESolver::computeX(Function& XX)
   UFCCell ufc_cell(c);
   std::size_t local_dim = c.num_entities(0);
   std::size_t *idx  = new std::size_t[d * local_dim];
-  std::vector<std::size_t> id;
+  std::size_t *id = new std::size_t[d * local_dim];
   real *XX_block = new real[d * local_dim];  
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
@@ -950,7 +950,7 @@ void ALESolver::preparestep()
     for (std::size_t i = 0; i < nsd; i++) {
       for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
         if (!ale_vertex(*vertex) && !mesh().distdata()[DIM].is_ghost(vertex->index())) {//necessary to check if ghost? apply would overwrite it
-          ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
+          ale_block[w_i]=node_normal.basis()[i].vector()[vertex->index()];
           ale_indices[w_i++] = indices[ri];
           gi=(mesh().distdata()[0].get_global(vertex->index()));
           alesurface.vector().get(&value, number,&gi);
@@ -1013,7 +1013,7 @@ void ALESolver::preparestep()
     std::size_t* vec_indices = new std::size_t[DIM];
     real* n_core = new real[DIM];
     for (std::size_t i = 0; i < nsd; i++) 
-      n_core[i] = node_normal.basis()[i].vector()[vertex->index()];
+      n_core[i] = node_normal.basis()[i].vector()[normal_index];
 
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
     {  
