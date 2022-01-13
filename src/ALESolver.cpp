@@ -697,10 +697,11 @@ void ALESolver::computeX(Function& XX)
   UFCCell ufc_cell(c);
   std::size_t local_dim = c.num_entities(0);
   std::size_t *idx  = new std::size_t[d * local_dim];
+  std::vector<std::size_t> id;
   real *XX_block = new real[d * local_dim];  
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
-    ufc.update(*cell);
+    ufc_cell.update(*cell);
     (a->dofmaps())[3]->tabulate_dofs(idx, ufc_cell, *cell);
 
     std::size_t ii = 0;
