@@ -1240,7 +1240,7 @@ void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, 
 
     std::size_t cid = 0;
     if ( MPI::size() > 1) 
-      cid = mesh.get_cell_global((*cell).index());
+      cid = mesh.distdata()[3].get_global((*cell).index());
     else 
       cid = (*cell).index();
 
@@ -1335,7 +1335,7 @@ void ALESolver::ComputeVolInv(Mesh& mesh, Function& volume)
   size_t* rows= new size_t[mesh.num_cells()];
   for (CellIterator cell(mesh); !cell.end(); ++cell){
     vm_block[mi] =1.0/vol_per_core;
-    rows[mi++]=mesh.get_cell_global((*cell).index());
+    rows[mi++]=mesh.distdata()[3].get_global((*cell).index());
   }
 
   volume.vector().set(vm_block,mesh.num_cells(), rows);
