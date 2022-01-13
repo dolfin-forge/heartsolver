@@ -233,7 +233,9 @@ namespace dolfin {
         std::vector<Function*> testmesh;
         //std::vector<Function *>func;
         Checkpoint::FunctionMap func;
-        std::vector<Vector *> vec;
+        Checkpoint::MeshMap meshmap;
+        Checkpoint::Vectormap vectormap;
+        //std::vector<Vector *> vec;
         std::vector<Vector*> testvec;
 
         Scalar volume_pressure;

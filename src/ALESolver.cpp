@@ -42,7 +42,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     real centrum[],
     Checkpoint& chkp,
     real& mass_flow_rate,
-    MeshFunction<std::size_t>& sub_domains_facets, 
+    MeshValues<std::size_t, Facet, 1>& sub_domains_facets, 
     std::size_t& mitral_point, 
     std::size_t& mitral_point_core, 
     real& phi, 
@@ -225,6 +225,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         func.insert({"normal_ale", &normal_ale});
         func.insert({"alesurface", &alesurface});
         func.insert({"alebool", &alebool});
+
+        meshmap.insert({"mesh", &mesh});
 
         std::ifstream myfile("func_file.txt"); //TODO: should it be empty??
 
@@ -641,9 +643,7 @@ void ALESolver::save(Function& U, real t)
       for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
         vertex->x()[i] -= space_shift[i];
     //chkp.write("primal", false, this->t-k, mesh(), func, vec, false);//check t+k   
-    Checkpoint::stream_t primal; 
-    Checkpoint::offset_t offset;   
-    chkp.write(primal, offset, func);    
+    chkp.write("primal", this->t-k, meshmap, func, vec);    
 
 
     sample+=1;
