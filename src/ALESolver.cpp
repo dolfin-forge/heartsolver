@@ -1048,7 +1048,7 @@ void ALESolver::preparestep()
   total_volume_ale = 0.0;
   real vol_core = 0.0;
   total_area = 0.0;
-  BoundaryMesh bmesh(mesh());
+  BoundaryMesh bmesh(mesh(),BoundaryMesh::Type::exterior);
   MeshValues< std::size_t, Cell, 1> cell_map_bm(bmesh, 0); //MeshFunction<std::size_t>* cell_map_bm = bmesh.data().meshFunction("cell map");
   
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
@@ -1473,7 +1473,7 @@ void ALESolver::computeInflowCenter(real inflow_center[3])
 
   for (CellIterator facet(bmesh); !facet.end(); ++facet) 
     {
-      if(sub_domains_facets_ale.get(cell_map_bmesh->get(facet->index())) == INFLOW_BOUNDARY)
+      if(sub_domains_facets_ale(cell_map_bmesh->get(facet->index())) == INFLOW_BOUNDARY)
     { 
         real facet_area = facet->volume();
   

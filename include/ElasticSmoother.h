@@ -65,7 +65,7 @@ namespace dolfin { namespace unicorn
 			     //Function& f_bc,
 			     //Function& mu,
 			     //SubDomain& dboundary,
-			     bool solid);
+			     bool solid = false);
 
     void maph0(Mesh& mesh, Mesh& sub,
 			    MeshValues<int, Cell, 1>& cell_map,

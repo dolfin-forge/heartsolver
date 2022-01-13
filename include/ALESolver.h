@@ -160,6 +160,9 @@ namespace dolfin {
         Vector Px;
         Vector motionx;
         Vector Wx;
+        Vector d1x;
+        Vector d2x;
+        Vector d3x;
 
 
 /*        Vector X0x, Xx;
@@ -167,9 +170,7 @@ namespace dolfin {
         Vector Px;
         Vector Wmx;
         Vector Umx;
-        Vector d1x;
-        Vector d2x;
-        Vector d3x;
+
         Vector kfx;
         Vector volumex;
         Vector normalx;
@@ -257,7 +258,7 @@ namespace dolfin {
         real* mass_flow_rate;
         real* phi; 
         real* theta;
-        MeshFunction<std::size_t> sub_domains_facets_ale;
+        MeshValues<std::size_t, Facet, 1> sub_domains_facets_ale;
         real area;
         real qual_min;
         int no_samples;
