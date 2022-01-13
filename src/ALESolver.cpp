@@ -957,7 +957,7 @@ void ALESolver::preparestep()
           if(value > OUTFLOW_BOUNDARY){
 
             for (std::size_t i = 0; i < nsd; i++)
-              n_core_inflow[i] += (node_normal.normal[i]).get(vertex->index());
+              n_core_inflow[i] += node_normal.basis()[i].vector()[vertex->index()];
             inflow_counter +=1; 
           }
           if ( i == 2)
@@ -1013,7 +1013,7 @@ void ALESolver::preparestep()
     std::size_t* vec_indices = new std::size_t[DIM];
     real* n_core = new real[DIM];
     for (std::size_t i = 0; i < nsd; i++) 
-      n_core[i] = (node_normal.normal[i]).get(normal_index);
+      n_core[i] = node_normal.basis()[i].vector()[vertex->index()];
 
     for (CellIterator cell(mesh()); !cell.end(); ++cell)
     {  
