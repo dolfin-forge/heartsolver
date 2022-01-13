@@ -9,6 +9,7 @@
 #include <TimeDependentPDE.h>
 #include <Project.h>
 #include <ufc.h>
+#include <vector>
 
 #if HAVE_SUNPERF_H
 #include <sunperf.h>
