@@ -401,7 +401,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   MBC_Function bcf_mom_in(mesh);
 
   // Boundary condition for continuity equation 
-  Function bcf_con(mesh, 0.0);
+  Function bcf_con(mesh); //0.0
 
   // Inflow profile over the mitral valve, theta and phi are arbitrary 
   // and adjusted during the simulation such that the inflow is 
@@ -620,7 +620,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   Heart_Deformer heart_def_new(mesh, surf_mesh_funcs_dist_new, velo_mesh_funcs_dist_new);
   //-----------------------------------------------------------------------------------------------------------------------
   Function U;
-  Function U0(mesh, 0.0);
+  Function U0(mesh);
+  U0 = 0.0;
 
   real l = 1.0;
   while (floor((hmin)*l)<1.0){
