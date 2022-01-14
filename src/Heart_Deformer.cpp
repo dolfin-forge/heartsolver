@@ -32,8 +32,8 @@ namespace hbf
 
 
 Heart_Deformer::Heart_Deformer(Mesh& mesh, 
-			       std::vector<MeshValues<double, Facet,1>>& surf_mesh_funcs_dist, 
-			       std::vector<MeshValues<double, Facet, 1>>& velo_mesh_funcs_dist
+			       std::vector<MeshValues<double, Vertex,1>>& surf_mesh_funcs_dist, 
+			       std::vector<MeshValues<double, Vertex, 1>>& velo_mesh_funcs_dist
 			       ) : Mesh_Deformer(mesh) 
 {
   surf_mesh_funcs = surf_mesh_funcs_dist;

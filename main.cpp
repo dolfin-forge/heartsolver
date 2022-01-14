@@ -686,13 +686,6 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // and GO!
   pde.solve(U,U0);
 
-  for (int i = 0; i < DIM*NO_SAMPLES; ++i){
-    delete surf_mesh_funcs_dist[i];
-    delete velo_mesh_funcs_dist[i];
-    delete surf_mesh_funcs_dist_new[i];
-    delete velo_mesh_funcs_dist_new[i];
-  }
-
 }
 
 // TODO cleanup: moved here from WriteFile.cpp
