@@ -458,9 +458,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_inflow);   
   */
   std::vector<BoundaryCondition*> bc_mom; 
-  bc_mom.push_back(SlipBC(mesh,ElasticSmoother::DirichletBoundary()));
+  bc_mom.push_back( new SlipBC(mesh,ElasticSmoother::DirichletBoundary()));
   std::vector<BoundaryCondition*> bc_con;
-  bc_con.push_back(SlipBC(mesh,ElasticSmoother::DirichletBoundary()));
+  bc_con.push_back(new SlipBC(mesh,ElasticSmoother::DirichletBoundary()));
 
   /////////////////////////////////////////////////////////////////////////////
 
