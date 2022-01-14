@@ -26,7 +26,7 @@ TimeDependentPDE::TimeDependentPDE(
     Form* aP, 
     Form* LP)
 : _mesh(&mesh),
-  _bcs(&bcs),
+  _bcs(bcs),
   t(0), 
   T(T),
   k(dolfin_get<real>("ODE initial time step")),
@@ -58,7 +58,7 @@ TimeDependentPDE::TimeDependentPDE(
     real T, 
     std::string name) :
   _mesh(&mesh), 
-  _bcs(&bcs),
+  _bcs(bcs),
   t(0), T(T),
   k(dolfin_get<real>("ODE initial time step")),
   solutionfile(dolfin_get<std::string>("solution file name"),t),
