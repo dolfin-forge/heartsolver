@@ -60,7 +60,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   
   MeshValues<std::size_t, Facet, 2> sub_domains_facets(mesh, 2);
   sub_domains_facets=0;
-  MeshValues<std::size_t, Node, 0> sub_domains_nodes(mesh, 0);
+  MeshValues<std::size_t, Vertex, 0> sub_domains_nodes(mesh, 0);
   sub_domains_nodes = 0;
   
   std::vector<MeshValues<double, Facet, 2> > surf_mesh_funcs_dist; //  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
@@ -237,7 +237,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     {
       for (int j = 0; j < DIM; ++j) 
       {
-        surf_mesh_funcs_dist.push_back(new MeshValues<double, Facet, 2>(mesh, 0));
+        surf_mesh_funcs_dist.push_back(MeshValues<double, Facet, 2>(mesh, 0));
         velo_mesh_funcs_dist.push_back(MeshValues<double, Facet, 2>(mesh, 0));
       }
     }
@@ -362,9 +362,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
         std::stringstream buf_osstr;
         int k = (i)*DIM+j;
 
-        surfbin << (*surf_mesh_funcs_dist[k]);
+        surfbin << (surf_mesh_funcs_dist[k]);
 
-        velobin << (*velo_mesh_funcs_dist[k]);
+        velobin << (velo_mesh_funcs_dist[k]);
 
       }
 
@@ -374,7 +374,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   //-----------------------------------------------------------------------------------------------------------------------
   //scale the model such that the volume mesh is in dm
-  if(!chkp.restart()){
+  if(!chkp.time()!=0.0()){
     for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
       Vertex v(mesh, vertex->index());
       for (int j = 0; j < DIM; ++j){ 
@@ -634,7 +634,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Fixed time step
   // Write initial time step to file to be able to read it at restart from chkp (Frida) 
-  if(!chkp.restart())
+  if(!chkp.time()!=0.0())
   {
      if(dolfin::MPI::rank() == 0)
      {
