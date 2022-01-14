@@ -238,19 +238,19 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       for (int j = 0; j < DIM; ++j) 
       {
         surf_mesh_funcs_dist.push_back(new MeshValues<double, Facet, 2>(mesh, 0));
-        velo_mesh_funcs_dist.push_back(new MeshValues<double, Facet, 2>(mesh, 0));
+        velo_mesh_funcs_dist.push_back(MeshValues<double, Facet, 2>(mesh, 0));
       }
     }
 
 
     for (int i = 0; i < NO_SAMPLES; ++i) {
       int m = i+NO_SAMPLES;
-      MeshFunction<double> movevertes(mesh, 0);
+      MeshValues<double, Vertex, 0> movevertes(mesh, 0);
       real value = 0.0;
       std::size_t number = 1;
       std::size_t gi=0;
       BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
-      MeshFunction<std::size_t>* vertex_map_boundary = ib.data().meshFunction("vertex map");
+      MeshValues<std::size_t, Vertex, 0> vertex_map_boundary(ib,0);// = ib.data().meshFunction("vertex map");
 
       for (int j = 0; j < DIM; ++j) {
         std::stringstream buf_osstr;
@@ -260,13 +260,13 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
         surf_file_name<< "surf_nodes_mesh_func" <<buf_osstr.str() << ".bin";
 
         File surfbin(surf_file_name.str());
-        *surf_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j] = 0.0;
-        surfbin >> (*surf_mesh_funcs_dist[k]);//movevertes;//
+        surf_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j] = 0.0;
+        surfbin >> (surf_mesh_funcs_dist[k]);//movevertes;//
         std::stringstream velo_file_name;
         velo_file_name<< "velo_nodes_mesh_func" <<buf_osstr.str() <<".bin";
         File velobin(velo_file_name.str());
-        *velo_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j] = 0.0;
-        velobin >> (*velo_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j]);
+        velo_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j] = 0.0;
+        velobin >> (velo_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j]);
       }
     }
     File surface_file("surface000000.bin");
@@ -296,7 +296,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
         int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
         for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) 
         {
-          gi=(mesh.distdata()[0].get_global(vertex_map->get(vertex->index())));
+          gi=(mesh.distdata()[0].get_global(vertex_map(vertex->index())));
           testsurface.vector().get(&value, number,&gi);
           markers[int(value)] += 1;
         }
