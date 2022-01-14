@@ -58,15 +58,15 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   BoundaryMesh boundary_mesh(mesh, BoundaryMesh::Type::exterior);
   
-  MeshFunction<std::size_t> sub_domains_facets(mesh, 2);
+  MeshValues<std::size_t, Facet, 2> sub_domains_facets(mesh, 2);
   sub_domains_facets=0;
-  MeshFunction<std::size_t> sub_domains_nodes(mesh, 0);
+  MeshValues<std::size_t, Node, 0> sub_domains_nodes(mesh, 0);
   sub_domains_nodes = 0;
   
-  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
-  std::vector<MeshFunction<double>* > velo_mesh_funcs_dist;
-  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist_new;
-  std::vector<MeshFunction<double>* > velo_mesh_funcs_dist_new;
+  std::vector<MeshValues<double, Facet, 2> > surf_mesh_funcs_dist; //  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
+  std::vector<MeshValues<double, Facet, 2> > velo_mesh_funcs_dist;
+  std::vector<MeshValues<double, Facet, 2> > surf_mesh_funcs_dist_new;
+  std::vector<MeshValues<double, Facet, 2>> velo_mesh_funcs_dist_new;
   
   std::size_t fix_point;
   std::size_t fix_point_core;
@@ -145,7 +145,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
   Function boolbc;
-  Form* fform = new BFBilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
+  Form* fform = new BF::BilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
   Vector mf;
   boolbc.init(mesh, mf, *fform, 0);
   boolbc.sync();
@@ -186,7 +186,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // movement of the boundary and surface domains
   /////////////////////////////////////////////////////////////////////////////
   
-  if(chkp.restart())
+  if(chkp.time()!=0.0)
   {
     std::ifstream myfile("variables.txt");
     std::string line; 
@@ -237,8 +237,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     {
       for (int j = 0; j < DIM; ++j) 
       {
-        surf_mesh_funcs_dist.push_back(new MeshFunction<double>(mesh, 0));
-        velo_mesh_funcs_dist.push_back(new MeshFunction<double>(mesh, 0));
+        surf_mesh_funcs_dist.push_back(new MeshValues<double, Facet, 2>(mesh, 0));
+        velo_mesh_funcs_dist.push_back(new MeshValues<double, Facet, 2>(mesh, 0));
       }
     }
 
@@ -277,16 +277,16 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     boolbc.sync();
 
     // Prepare mesh
-    MeshFunction<std::size_t> cell_subdomains_marker(mesh);
-    cell_subdomains_marker.init(mesh.topology().dim());
+    MeshValues<std::size_t, Cell, 3> cell_subdomains_marker(mesh,3);
+    //cell_subdomains_marker.init(mesh.topology().dim());
     cell_subdomains_marker = 0;
     BoundaryMesh bmesh(mesh, BoundaryMesh::Type::exterior);
     
     // Convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
     if(bmesh.num_cells())
     {
-      MeshFunction<std::size_t>* vertex_map = bmesh.data().meshFunction("vertex map");
-      MeshFunction<std::size_t>* cell_map = bmesh.data().meshFunction("cell map");
+      MeshValues<std::size_t, Vertex, 0> vertex_map(bmesh,0); // = bmesh.data().meshFunction("vertex map");
+      MeshValues<std::size_t, Cell, 3> cell_map(bmesh,3);// = bmesh.data().meshFunction("cell map");
       real value = 0.0;
       std::size_t number = 1;
       std::size_t gi=0;
@@ -296,7 +296,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
         int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
         for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) 
         {
-          gi=(mesh.distdata().get_global(vertex_map->get(vertex->index()),0));
+          gi=(mesh.distdata()[0].get_global(vertex_map->get(vertex->index())));
           testsurface.vector().get(&value, number,&gi);
           markers[int(value)] += 1;
         }
@@ -305,16 +305,16 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
         {
           if (markers[SUB_DOMAIN_PRIORITIES[i]]) 
           {
-            sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[i]);
+            sub_domains_facets(cell_map->get(facet->index())) = SUB_DOMAIN_PRIORITIES[i];
             Facet fc(mesh, cell_map->get(facet->index()));
             Cell cc(mesh, fc.entities(mesh.topology().dim())[0]);
-            cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[i]);
+            cell_subdomains_marker(cc.index())=SUB_DOMAIN_PRIORITIES[i];
             if(i == 0)
             {
               if(markers[SUB_DOMAIN_PRIORITIES[i]]<3)
               {
-                sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[1]);
-                cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[1]);
+                sub_domains_facets(cell_map->get(facet->index()))=SUB_DOMAIN_PRIORITIES[1];
+                cell_subdomains_marker(cc.index())=SUB_DOMAIN_PRIORITIES[1];
               }
             }
             break;
@@ -328,7 +328,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // TODO: change order on if and else
   else{
 
-    MeshFunction<std::size_t> cellfunction(mesh, 2);
+    MeshValues<std::size_t, Cell, 0> cellfunction(mesh, 2);
 
     SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
     
