@@ -19,7 +19,7 @@ TimeDependentPDE::TimeDependentPDE(
     BilinearForm& a, 
     Form& L, 
     Mesh& mesh, 
-    std::vector<BoundaryCondition*>& bcs, 
+    std::vector<std::vector<BoundaryCondition>>& bcs, 
     real T,
     std::string name,
     Form* aJac, 
@@ -54,7 +54,7 @@ TimeDependentPDE::TimeDependentPDE(
 //-----------------------------------------------------------------------------
 TimeDependentPDE::TimeDependentPDE(
     Mesh& mesh,
-    std::vector<BoundaryCondition*>& bcs, 
+    std::vector<std::vector<BoundaryCondition>>& bcs, 
     real T, 
     std::string name) :
   _mesh(&mesh), 
@@ -330,7 +330,7 @@ Mesh& TimeDependentPDE::mesh()
   return *_mesh;
 }
 //-----------------------------------------------------------------------------
-std::vector<BoundaryCondition*>& TimeDependentPDE::bc()
+std::vector<std::vector<BoundaryCondition>>& TimeDependentPDE::bc()
 {
   dolfin_assert(_bcs);
   return *_bcs;
