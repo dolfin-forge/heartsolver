@@ -183,8 +183,8 @@ SurfaceDistribution::~SurfaceDistribution()
 
 //------------------------------------------------------------------------------------------------------------------------------------------
 void SurfaceDistribution::readsurface(Mesh& mesh, 
-    std::vector<MeshValues<double, Vertex, 1>>& surf_mesh_funcs, 
-    std::vector<MeshValues<double, Vertex, 1>>& velo_mesh_funcs, 
+    std::vector<MeshValues<double, Facet, 1>>& surf_mesh_funcs, 
+    std::vector<MeshValues<double, Facet, 1>>& velo_mesh_funcs, 
     double intervals[])
 {	// load surface meshes from dolfin files
 
@@ -507,10 +507,10 @@ void SurfaceDistribution::preparesurface(MeshFunction<std::size_t>& sub_domains_
 //-----------------------------------------------------------------------------
 void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh, 
     Mesh& mesh_org,
-    std::vector<MeshValues<double, Vertex, 1>>& surf_mesh_funcs, 
-    std::vector<MeshValues<double, Vertex, 1> >& velo_mesh_funcs,
-    std::vector<MeshValues<double, Vertex, 1> >&  surf_mesh_funcs_old,
-    std::vector<MeshValues<double, Vertex, 1> >&  velo_mesh_funcs_old,
+    std::vector<MeshValues<double, Facet, 1>>& surf_mesh_funcs, 
+    std::vector<MeshValues<double, Facet, 1> >& velo_mesh_funcs,
+    std::vector<MeshValues<double, Facet, 1> >&  surf_mesh_funcs_old,
+    std::vector<MeshValues<double, Facet, 1> >&  velo_mesh_funcs_old,
     double intervals[],
     std::map<std::size_t,EdgeVertex>::iterator& MapIterator, 
     real surf_points[],
