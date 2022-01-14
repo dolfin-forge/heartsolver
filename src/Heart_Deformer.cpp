@@ -32,8 +32,8 @@ namespace hbf
 
 
 Heart_Deformer::Heart_Deformer(Mesh& mesh, 
-			       std::vector<MeshValues<double, Vertex,1>>& surf_mesh_funcs_dist, 
-			       std::vector<MeshValues<double, Vertex, 1>>& velo_mesh_funcs_dist
+			       std::vector<MeshValues<double, Facet,1>>& surf_mesh_funcs_dist, 
+			       std::vector<MeshValues<double, Facet, 1>>& velo_mesh_funcs_dist
 			       ) : Mesh_Deformer(mesh) 
 {
   surf_mesh_funcs = surf_mesh_funcs_dist;
@@ -85,13 +85,13 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
     if(value>0.0){
       if(!mesh.distdata()[DIM].is_ghost(vertex.index())){
  	for (int i = 0; i < DIM; ++i) {
-	  vertex.x()[i] = (hbf::h00(alpha) * *(surf_mesh_funcs.at(DIM*((m  )%NO_SAMPLES)+i)[vertex.index()])
+	  vertex.x()[i] = (hbf::h00(alpha) * (surf_mesh_funcs.at(DIM*((m  )%NO_SAMPLES)+i)[vertex.index()])
     
-	    + hbf::h01(alpha) * *(surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i][vertex.index()])
+	    + hbf::h01(alpha) * (surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i][vertex.index()])
       
-	    + hbf::h10(alpha) * *(velo_mesh_funcs[DIM*((m  )%NO_SAMPLES)+i][vertex.index()])
+	    + hbf::h10(alpha) * (velo_mesh_funcs[DIM*((m  )%NO_SAMPLES)+i][vertex.index()])
       * intervals[j]
-				 + hbf::h11(alpha) * *(velo_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i][vertex.index()])
+				 + hbf::h11(alpha) * (velo_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+i][vertex.index()])
           * intervals[j]);
 	  testmesh[i]->vector().set(&vertex.x()[i], number,&gi);
 

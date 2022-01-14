@@ -579,10 +579,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
           gi=(fake.distdata()[0].get_global(vertex->index()));
           boolbc.vector().get(&value, number,&gi);
           if(value){
-            (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*surf_mesh_funcs_dist[DIM*((m)%NO_SAMPLES)+j](vertex->index());
+            (surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*surf_mesh_funcs_dist[DIM*((m)%NO_SAMPLES)+j](vertex->index());
           }
           else
-            (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = 0.0;
+            (surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = 0.0;
         }
       }
     }
@@ -608,7 +608,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     for (int j = 0; j < DIM; ++j) {
       velo_mesh_funcs_dist_new.push_back(MeshValues<double, Facet,1>(fake, 0));
       for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
-        (*(velo_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
+        ((velo_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
           * (  (mmm1 - mp1m) * ((surf_mesh_funcs_dist_new[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
               + (-mmm1)       * ((surf_mesh_funcs_dist_new[DIM*((m-1)%NO_SAMPLES)+j]))(*vertex)
               + (mp1m)        * ((surf_mesh_funcs_dist_new[DIM*((m+1)%NO_SAMPLES)+j]))(*vertex));
