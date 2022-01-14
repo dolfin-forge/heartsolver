@@ -606,7 +606,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     double mp1m = 1/intervals[m%NO_SAMPLES];
 
     for (int j = 0; j < DIM; ++j) {
-      velo_mesh_funcs_dist_new.push_back(MeshValues<double, Facet,1>(fake, 0));
+      velo_mesh_funcs_dist_new.push_back(MeshValues<double, Vertex,1>(fake, 0));
       for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
         ((velo_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
           * (  (mmm1 - mp1m) * ((surf_mesh_funcs_dist_new[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
