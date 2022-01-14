@@ -24,8 +24,8 @@ namespace dolfin {
     {
       public:
         Heart_Solver(Function& U, Function& U0, Mesh& mesh,
-            std::vector<BoundaryCondition*>& bc_mom ,
-            std::vector<BoundaryCondition*>& bc_con,
+            std::vector<std::vector<BoundaryCondition>>& bc_mom ,
+            std::vector<std::vector<BoundaryCondition>>& bc_con,
             Function& f, real viscosity, real density, real time_step_size, real T,
             Mesh_Deformer& mesh_deformer,
             MBC_Function& bcf_mom_wall, 
@@ -112,9 +112,9 @@ namespace dolfin {
         std::ofstream volume_out;
         std::vector<double> volumes;
 
-        std::vector<BoundaryCondition*> _bc_mom, _bc_con;
-        std::vector<BoundaryCondition*> bc_con_heart;
-        std::vector<BoundaryCondition*> bc_mom_heart;
+        std::vector<std::vector<BoundaryCondition>> _bc_mom, _bc_con;
+        std::vector<std::vector<BoundaryCondition>> bc_con_heart;
+        std::vector<std::vector<BoundaryCondition>> bc_mom_heart;
         double ms_since_cycle_start;
         bool sys_dia_start;
         bool sys_dia_end;
