@@ -58,15 +58,13 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   BoundaryMesh boundary_mesh(mesh, BoundaryMesh::Type::exterior);
   
-  MeshValues<std::size_t, Facet, 2> sub_domains_facets(mesh, 2);
-  sub_domains_facets=0;
-  MeshValues<std::size_t, Vertex, 0> sub_domains_nodes(mesh, 0);
-  sub_domains_nodes = 0;
+  MeshValues<std::size_t, Facet, 1> sub_domains_facets(mesh, 0);
+  MeshValues<std::size_t, Vertex, 1> sub_domains_nodes(mesh, 0);
   
-  std::vector<MeshValues<double, Facet, 2> > surf_mesh_funcs_dist; //  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
-  std::vector<MeshValues<double, Facet, 2> > velo_mesh_funcs_dist;
-  std::vector<MeshValues<double, Facet, 2> > surf_mesh_funcs_dist_new;
-  std::vector<MeshValues<double, Facet, 2>> velo_mesh_funcs_dist_new;
+  std::vector<MeshValues<double, Facet, 1> > surf_mesh_funcs_dist; //  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
+  std::vector<MeshValues<double, Facet, 1> > velo_mesh_funcs_dist;
+  std::vector<MeshValues<double, Facet, 1> > surf_mesh_funcs_dist_new;
+  std::vector<MeshValues<double, Facet, 1>> velo_mesh_funcs_dist_new;
   
   std::size_t fix_point;
   std::size_t fix_point_core;
@@ -145,7 +143,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
   Function boolbc;
-  Form* fform = new BF::BilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
+  Form* fform = new BFBilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
   Vector mf;
   boolbc.init(mesh, mf, *fform, 0);
   boolbc.sync();
@@ -581,7 +579,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
           gi=(fake.distdata()[0].get_global(vertex->index()));
           boolbc.vector().get(&value, number,&gi);
           if(value){
-            (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*surf_mesh_funcs_dist[DIM*((m)%NO_SAMPLES)+j]->get(vertex->index());
+            (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*surf_mesh_funcs_dist[DIM*((m)%NO_SAMPLES)+j](vertex->index());
           }
           else
             (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = 0.0;
