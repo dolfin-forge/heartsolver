@@ -496,13 +496,13 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   real vertexnumber = 0.0;
   for (int i = 0; i < NO_SAMPLES; ++i) {
     for (int j = 0; j < DIM; ++j) {
-      surf_mesh_funcs_dist_new.push_back(new MeshFunction<double>(fake, 0));
-      velo_mesh_funcs_dist_new.push_back(new MeshFunction<double>(fake, 0));
+      surf_mesh_funcs_dist_new.push_back(MeshValues<double, Facet, 2>(fake, 0) );
+      velo_mesh_funcs_dist_new.push_back(MeshValues<double, Facet, 2>(fake, 0) );
     }
   }
 
-  MeshFunction<std::size_t> colors;
-  colors.init(fake,fake.topology().dim());
+  MeshValues<std::size_t,Vertex,0> colors(fake,0);
+  //colors.init(fake,fake.topology().dim());
   colors=dolfin::MPI::rank();
   double intervals[NO_SAMPLES];
 
@@ -515,12 +515,12 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     }
     for (VertexIterator vertex(fake); !vertex.end(); ++vertex){
       {
-        gi=(fake.distdata().get_global(vertex->index(),0));
+        gi=(fake.distdata()[0].get_global(vertex->index()));
         testsurface.vector().get(&value, number,&gi);
         if(value>0.0)
         {
           for (VertexIterator v(*vertex); !v.end(); ++v){
-            gi_neighbor=(fake.distdata().get_global(v->index(),0));
+            gi_neighbor=(fake.distdata()[0].get_global(v->index()));
             boolbc.vector().get(&value, number,&gi_neighbor);
             if(value){
               real num_value = 1.0; 
@@ -541,9 +541,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     for (VertexIterator v(fake); !v.end(); ++v){
       Vertex vertex(fake,  v->index());
-      gi=(fake.distdata().get_global(vertex.index(),0));
+      gi=(fake.distdata()[0].get_global(vertex.index()));
       testsurface.vector().get(&value, number,&gi);
-      if (!fake.distdata()[DIM].is_ghost(vertex.index(), 0)) 
+      if (!fake.distdata()[DIM].is_ghost(vertex.index())) 
       {
         testmeshNEW[DIM]->vector().get(&vertexnumber, number,&gi);
         for (int i = 0; i < DIM; ++i) {
@@ -561,10 +561,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     for (VertexIterator v(fake); !v.end(); ++v){
       Vertex vertex(fake,  v->index());
-      gi=(fake.distdata().get_global(vertex.index(),0));
+      gi=(fake.distdata()[0].get_global(vertex.index()));
       boolbc.vector().get(&value, number,&gi);
       if(value){
-        if((fake.distdata()[DIM].is_ghost(vertex.index(), 0))){
+        if((fake.distdata()[DIM].is_ghost(vertex.index()))){
           for (int i = 0; i < DIM; ++i) {
             testmeshNEW[i]->vector().get(&vertexvalue, number,&gi);
             vertex.x()[i] = vertexvalue;
@@ -578,7 +578,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     if (k==0){
       for (int j = 0; j < DIM; ++j){
         for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
-          gi=(fake.distdata().get_global(vertex->index(),0));
+          gi=(fake.distdata()[0].get_global(vertex->index()));
           boolbc.vector().get(&value, number,&gi);
           if(value){
             (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*surf_mesh_funcs_dist[DIM*((m)%NO_SAMPLES)+j]->get(vertex->index());
@@ -591,7 +591,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     for (int j = 0; j < DIM; ++j){
       for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
-        gi=(fake.distdata().get_global(vertex->index(),0));
+        gi=(fake.distdata([0]).get_global(vertex->index()));
         boolbc.vector().get(&value, number,&gi);
         if(value){
           testmeshNEW[j]->vector().get(&vertexvalue, number,&gi);
@@ -608,7 +608,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     double mp1m = 1/intervals[m%NO_SAMPLES];
 
     for (int j = 0; j < DIM; ++j) {
-      velo_mesh_funcs_dist_new.push_back(new MeshFunction<double>(fake, 0));
+      velo_mesh_funcs_dist_new.push_back(MeshValues<double, Facet,2>(fake, 0));
       for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
         (*(velo_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
           * (  (mmm1 - mp1m) * (*(surf_mesh_funcs_dist_new[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
