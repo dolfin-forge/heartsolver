@@ -143,7 +143,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
   Function boolbc;
-  Form* fform = BilinearForm::create<BF>(mesh,boolbc);//BF is a arbitrary form to define the right dimension for the pressure
+  CoefficientMap coeffmap;
+  Form* fform = BilinearForm::create<BF>(mesh,coeffmap);//BF is a arbitrary form to define the right dimension for the pressure
   Vector mf;
   boolbc.init(mesh, mf, *fform, 0);
   boolbc.sync();
