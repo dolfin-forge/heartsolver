@@ -422,7 +422,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Load the boundary marker for the sub domains: inflow, outflow, wall
   dolfin_debug("sub domains assigned");
-
+  /*
   // Momentum equation (systole)
   DirichletBC bc_mom_sys_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
   DirichletBC bc_mom_sys_inflow(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
@@ -456,6 +456,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_outflow);  
   bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_inflow);   
   bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_inflow);   
+  */
+  std::vector<BoundaryCondition> bc_mom; 
+  bc_mom.push_back(SlipBC(mesh,SubDomain()));
+  std::vector<BoundaryCondition> bc_con;
+  bc_con.push_back(SlipBC(mesh,SubDomain()));
 
   /////////////////////////////////////////////////////////////////////////////
 
