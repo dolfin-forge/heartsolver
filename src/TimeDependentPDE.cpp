@@ -233,7 +233,7 @@ real TimeDependentPDE::iter()
   fu(*x, *dotx, t);
   message("size of bc_mom within time dependent is %d", bc().size());
   for (std::size_t i = 0; i < bc().size(); i++)
-    bc()[i].apply(*J, *dotx, a());
+    bc()[i][0].apply(*J, *dotx, a()); //TODO: 
 
   if(reset_tensor)
   {
