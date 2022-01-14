@@ -113,8 +113,8 @@ namespace dolfin {
         std::vector<double> volumes;
 
         std::vector<BoundaryCondition*> _bc_mom, _bc_con;
-        std::vector<BoundaryCondition*>* bc_con_heart;
-        std::vector<BoundaryCondition*>* bc_mom_heart;
+        std::vector<BoundaryCondition*> bc_con_heart;
+        std::vector<BoundaryCondition*> bc_mom_heart;
         double ms_since_cycle_start;
         bool sys_dia_start;
         bool sys_dia_end;
