@@ -235,20 +235,20 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     {
       for (int j = 0; j < DIM; ++j) 
       {
-        surf_mesh_funcs_dist.push_back(MeshValues<double, Facet, 2>(mesh, 0));
-        velo_mesh_funcs_dist.push_back(MeshValues<double, Facet, 2>(mesh, 0));
+        surf_mesh_funcs_dist.push_back(MeshValues<double, Facet, 1>(mesh, 0));
+        velo_mesh_funcs_dist.push_back(MeshValues<double, Facet, 1>(mesh, 0));
       }
     }
 
 
     for (int i = 0; i < NO_SAMPLES; ++i) {
       int m = i+NO_SAMPLES;
-      MeshValues<double, Vertex, 0> movevertes(mesh, 0);
+      MeshValues<double, Vertex, 1> movevertes(mesh, 0);
       real value = 0.0;
       std::size_t number = 1;
       std::size_t gi=0;
       BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
-      MeshValues<std::size_t, Vertex, 0> vertex_map_boundary(ib,0);// = ib.data().meshFunction("vertex map");
+      MeshValues<std::size_t, Vertex, 1> vertex_map_boundary(ib,0);// = ib.data().meshFunction("vertex map");
 
       for (int j = 0; j < DIM; ++j) {
         std::stringstream buf_osstr;
@@ -372,7 +372,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   //-----------------------------------------------------------------------------------------------------------------------
   //scale the model such that the volume mesh is in dm
-  if(!chkp.time()!=0.0()){
+  if(!chkp.time()!=0.0){
     for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
       Vertex v(mesh, vertex->index());
       for (int j = 0; j < DIM; ++j){ 
@@ -494,8 +494,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   real vertexnumber = 0.0;
   for (int i = 0; i < NO_SAMPLES; ++i) {
     for (int j = 0; j < DIM; ++j) {
-      surf_mesh_funcs_dist_new.push_back(MeshValues<double, Facet, 2>(fake, 0) );
-      velo_mesh_funcs_dist_new.push_back(MeshValues<double, Facet, 2>(fake, 0) );
+      surf_mesh_funcs_dist_new.push_back(MeshValues<double, Facet, 1>(fake, 0) );
+      velo_mesh_funcs_dist_new.push_back(MeshValues<double, Facet, 1>(fake, 0) );
     }
   }
 
@@ -606,7 +606,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     double mp1m = 1/intervals[m%NO_SAMPLES];
 
     for (int j = 0; j < DIM; ++j) {
-      velo_mesh_funcs_dist_new.push_back(MeshValues<double, Facet,2>(fake, 0));
+      velo_mesh_funcs_dist_new.push_back(MeshValues<double, Facet,1>(fake, 0));
       for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
         (*(velo_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
           * (  (mmm1 - mp1m) * (*(surf_mesh_funcs_dist_new[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
