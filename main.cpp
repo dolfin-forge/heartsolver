@@ -720,7 +720,7 @@ int prepare_data()
       std::getline(off, line_lbl);
       
       if(counter < surface_mesh.num_cells()) // FIXME: improve (frida)
-        cellfunction.set(counter, atoi(line_lbl.c_str())); 
+        cellfunction(counter)= atoi(line_lbl.c_str()); 
       
       counter ++;
     }
@@ -761,7 +761,7 @@ int main(int argc, char* argv[])
   Mesh* structure_mesh;
   unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
-  const std::string output_format = dolfin_get("output_format");  
+  const std::string output_format = dolfin_get<std::string>("output_format");  
   
   if(output_format == "vtk")
     dolfin_set("solution file name","solution.pvd");
