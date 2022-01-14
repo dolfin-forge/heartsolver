@@ -589,14 +589,14 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     for (int j = 0; j < DIM; ++j){
       for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
-        gi=(fake.distdata([0]).get_global(vertex->index()));
+        gi=(fake.distdata()[0].get_global(vertex->index()));
         boolbc.vector().get(&value, number,&gi);
         if(value){
           testmeshNEW[j]->vector().get(&vertexvalue, number,&gi);
-          (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*vertexvalue;
+          (surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*vertexvalue;
         }
         else
-          (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = 0.0;
+          (surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = 0.0;
       }
     }
   }
@@ -609,9 +609,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       velo_mesh_funcs_dist_new.push_back(MeshValues<double, Facet,1>(fake, 0));
       for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
         (*(velo_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j]))(*vertex) = 0.5
-          * (  (mmm1 - mp1m) * (*(surf_mesh_funcs_dist_new[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
-              + (-mmm1)       * (*(surf_mesh_funcs_dist_new[DIM*((m-1)%NO_SAMPLES)+j]))(*vertex)
-              + (mp1m)        * (*(surf_mesh_funcs_dist_new[DIM*((m+1)%NO_SAMPLES)+j]))(*vertex));
+          * (  (mmm1 - mp1m) * ((surf_mesh_funcs_dist_new[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
+              + (-mmm1)       * ((surf_mesh_funcs_dist_new[DIM*((m-1)%NO_SAMPLES)+j]))(*vertex)
+              + (mp1m)        * ((surf_mesh_funcs_dist_new[DIM*((m+1)%NO_SAMPLES)+j]))(*vertex));
       }
     }
 
@@ -632,7 +632,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Fixed time step
   // Write initial time step to file to be able to read it at restart from chkp (Frida) 
-  if(!chkp.time()!=0.0())
+  if(!chkp.time()!=0.0)
   {
      if(dolfin::MPI::rank() == 0)
      {
