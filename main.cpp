@@ -305,15 +305,15 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
         {
           if (markers[SUB_DOMAIN_PRIORITIES[i]]) 
           {
-            sub_domains_facets(cell_map->get(facet->index())) = SUB_DOMAIN_PRIORITIES[i];
-            Facet fc(mesh, cell_map->get(facet->index()));
+            sub_domains_facets(cell_map(facet->index())) = SUB_DOMAIN_PRIORITIES[i];
+            Facet fc(mesh, cell_map(facet->index()));
             Cell cc(mesh, fc.entities(mesh.topology().dim())[0]);
             cell_subdomains_marker(cc.index())=SUB_DOMAIN_PRIORITIES[i];
             if(i == 0)
             {
               if(markers[SUB_DOMAIN_PRIORITIES[i]]<3)
               {
-                sub_domains_facets(cell_map->get(facet->index()))=SUB_DOMAIN_PRIORITIES[1];
+                sub_domains_facets(cell_map(facet->index()))=SUB_DOMAIN_PRIORITIES[1];
                 cell_subdomains_marker(cc.index())=SUB_DOMAIN_PRIORITIES[1];
               }
             }
