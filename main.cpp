@@ -142,22 +142,22 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   std::size_t mitral_point_core;	
 
   //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
-  Function boolbc;
-  CoefficientMap coeffmap;
-  Form* fform = BilinearForm::create<BF>(mesh);//BF is a arbitrary form to define the right dimension for the pressure
-  Vector mf;
-  boolbc.init(mesh, mf, *fform, 0);
-  boolbc.sync();
+  Function boolbc(mesh);
+  //CoefficientMap coeffmap;
+  //Form* fform = BilinearForm::create<BF>(mesh, coeffmap);//BF is a arbitrary form to define the right dimension for the pressure
+ // Vector mf;
+  //boolbc.init(mesh, mf, *fform, 0);
+  //boolbc.sync();
 
   //testsurface sets a value to the vertex according to which domain the vertex belongs to
-  Function testsurface;
-  Vector testsurfacevec;
-  testsurface.init(mesh, testsurfacevec, *fform, 0);
-  testsurface.sync();
-  Function backup;
-  Vector backupvec;
-  backup.init(mesh, backupvec, *fform, 0);
-  backup.sync();
+  Function testsurface(mesh);
+  //Vector testsurfacevec;
+  //testsurface.init(mesh, testsurfacevec, *fform, 0);
+  //testsurface.sync();
+  Function backup(mesh);
+  //Vector backupvec;
+  //backup.init(mesh, backupvec, *fform, 0);
+  //backup.sync();
 
   real centrum[DIM];
   for(int i = 0;i<DIM; i++)
