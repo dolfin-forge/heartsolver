@@ -44,8 +44,8 @@ namespace dolfin
     {
     public:
       SurfaceDistribution(Mesh& mesh, 
-			  std::vector<MeshValues<real, Vertex, 1>>& ,
-			  std::vector<MeshValues<real, Vertex, 1>>& ,
+			  std::vector<MeshValues<real, Facet, 1>>& ,
+			  std::vector<MeshValues<real, Facet, 1>>& ,
 			  MeshFunction<std::size_t>& ,
 			  MeshFunction<std::size_t>& ,
 			  std::size_t&,
@@ -63,8 +63,8 @@ namespace dolfin
 
       //Every core read in all surfaces
       void readsurface(Mesh&, 
-		       std::vector<MeshValues<double, Vertex, 1>>&, 
-		       std::vector<MeshValues<double, Vertex, 1>>&, 
+		       std::vector<MeshValues<double, Facet, 1>>&, 
+		       std::vector<MeshValues<double, Facet, 1>>&, 
 		       double*);
 
 
@@ -142,8 +142,8 @@ namespace dolfin
 
   
     private: 
-      std::vector<MeshValues<double, Vertex, 1>> surf_mesh_funcs_old;
-      std::vector<MeshValues<double, Vertex, 1>> velo_mesh_funcs_old;
+      std::vector<MeshValues<double, Facet, 1>> surf_mesh_funcs_old;
+      std::vector<MeshValues<double, Facet, 1>> velo_mesh_funcs_old;
            
       std::map<std::size_t,EdgeVertex> vertex_tree; //saves vertex as key and vertices on original facet are attached
       std::map<std::size_t,EdgeVertex>::iterator MapIterator;

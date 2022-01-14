@@ -33,8 +33,8 @@ using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
 SurfaceDistribution::SurfaceDistribution(Mesh& mesh, 
-    std::vector<MeshValues<real, Vertex, 1>>& surf_mesh_funcs, 
-    std::vector<MeshValues<real, Vertex, 1>>& velo_mesh_funcs, 
+    std::vector<MeshValues<real, Facet, 1>>& surf_mesh_funcs, 
+    std::vector<MeshValues<real, Facet, 1>>& velo_mesh_funcs, 
     MeshFunction<std::size_t>& sub_domains_facets,
     MeshFunction<std::size_t>& sub_domains_nodes,
     std::size_t& fix_point,
