@@ -143,7 +143,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
   Function boolbc;
-  Form* fform = new BFBilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
+  Form* fform = new BilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
   Vector mf;
   boolbc.init(mesh, mf, *fform, 0);
   boolbc.sync();
@@ -402,7 +402,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Boundary condition for continuity equation 
   Function bcf_con(mesh); //0.0
-  bfc_con = 0.0;
+  bcf_con = 0.0;
   // Inflow profile over the mitral valve, theta and phi are arbitrary 
   // and adjusted during the simulation such that the inflow is 
   // perpendicular to the inflow area (averaged)
