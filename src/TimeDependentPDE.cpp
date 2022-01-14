@@ -333,7 +333,7 @@ Mesh& TimeDependentPDE::mesh()
 std::vector<std::vector<BoundaryCondition>>& TimeDependentPDE::bc()
 {
   dolfin_assert(_bcs);
-  return *_bcs;
+  return _bcs;
 }
 //-----------------------------------------------------------------------------
 void TimeDependentPDE::init(Function& U, Function& U0)
