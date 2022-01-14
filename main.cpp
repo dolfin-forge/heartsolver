@@ -477,19 +477,19 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   std::vector<Vector*> testvecNEW;
 
   for (int l = 0; l<DIM; l++){
-    testmesh.push_back(new Function); 
-    testvec.push_back(new Vector);
+    testmesh.push_back(new Function(mesh)); 
+    /*testvec.push_back(new Vector);
     testmesh[l]->init(fake, *testvec[l], *fform, 0);
     testmesh[l]->vector().zero();
-    testmesh[l]->sync();
+    testmesh[l]->sync();*/
   }
 
   for (int l = 0; l<DIM+1; l++){
-    testmeshNEW.push_back(new Function); 
+    /*testmeshNEW.push_back(new Function(mesh)); 
     testvecNEW.push_back(new Vector);
     testmeshNEW[l]->init(fake, *testvecNEW[l], *fform, 0);
     testmeshNEW[l]->vector().zero();
-    testmeshNEW[l]->sync();
+    testmeshNEW[l]->sync();*/
   }
 
   real value = 0.0;
