@@ -24,8 +24,8 @@ namespace dolfin {
     {
       public:
         Heart_Solver(Function& U, Function& U0, Mesh& mesh,
-            std::vector<BoundaryCondition*> bc_mom ,
-            std::vector<BoundaryCondition*> bc_con,
+            std::vector<BoundaryCondition*>& bc_mom ,
+            std::vector<BoundaryCondition*>& bc_con,
             Function& f, real viscosity, real density, real time_step_size, real T,
             Mesh_Deformer& mesh_deformer,
             MBC_Function& bcf_mom_wall, 
