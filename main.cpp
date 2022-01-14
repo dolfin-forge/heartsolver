@@ -61,10 +61,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   MeshValues<std::size_t, Facet, 1> sub_domains_facets(mesh, 0);
   MeshValues<std::size_t, Vertex, 1> sub_domains_nodes(mesh, 0);
   
-  std::vector<MeshValues<double, Facet, 1> > surf_mesh_funcs_dist; //  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
-  std::vector<MeshValues<double, Facet, 1> > velo_mesh_funcs_dist;
-  std::vector<MeshValues<double, Facet, 1> > surf_mesh_funcs_dist_new;
-  std::vector<MeshValues<double, Facet, 1>> velo_mesh_funcs_dist_new;
+  std::vector<MeshValues<double, Vertex, 1> > surf_mesh_funcs_dist; //  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
+  std::vector<MeshValues<double, Vertex, 1> > velo_mesh_funcs_dist;
+  std::vector<MeshValues<double, Vertex, 1> > surf_mesh_funcs_dist_new;
+  std::vector<MeshValues<double, Vertex, 1>> velo_mesh_funcs_dist_new;
   
   std::size_t fix_point;
   std::size_t fix_point_core;
@@ -235,8 +235,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     {
       for (int j = 0; j < DIM; ++j) 
       {
-        surf_mesh_funcs_dist.push_back(MeshValues<double, Facet, 1>(mesh, 0));
-        velo_mesh_funcs_dist.push_back(MeshValues<double, Facet, 1>(mesh, 0));
+        surf_mesh_funcs_dist.push_back(MeshValues<double, Vertex, 1>(mesh, 0));
+        velo_mesh_funcs_dist.push_back(MeshValues<double, Vertex, 1>(mesh, 0));
       }
     }
 
@@ -326,7 +326,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // TODO: change order on if and else
   else{
 
-    MeshValues<std::size_t, Cell, 0> cellfunction(mesh, 2);
+    MeshValues<std::size_t, Cell, 1> cellfunction(mesh, 2);
 
     SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
     
@@ -494,8 +494,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   real vertexnumber = 0.0;
   for (int i = 0; i < NO_SAMPLES; ++i) {
     for (int j = 0; j < DIM; ++j) {
-      surf_mesh_funcs_dist_new.push_back(MeshValues<double, Facet, 1>(fake, 0) );
-      velo_mesh_funcs_dist_new.push_back(MeshValues<double, Facet, 1>(fake, 0) );
+      surf_mesh_funcs_dist_new.push_back(MeshValues<double, Vertex, 1>(fake, 0) );
+      velo_mesh_funcs_dist_new.push_back(MeshValues<double, Vertex, 1>(fake, 0) );
     }
   }
 
@@ -706,8 +706,7 @@ int prepare_data()
 
     Mesh surface_mesh(surface_mesh_name); 
   
-    MeshFunction<int> cellfunction(surface_mesh, 2);
-    cellfunction = 100;
+    MeshValues<int, Cell, 1> cellfunction(surface_mesh, 100);
 
     std::string file_lbl = UMU_DATA_DIR + "label-ellipse.lbl"; 
 

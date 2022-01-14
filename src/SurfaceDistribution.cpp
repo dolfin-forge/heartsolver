@@ -33,8 +33,8 @@ using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
 SurfaceDistribution::SurfaceDistribution(Mesh& mesh, 
-    std::vector<MeshValues<real, Facet, 1>>& surf_mesh_funcs, 
-    std::vector<MeshValues<real, Facet, 1>>& velo_mesh_funcs, 
+    std::vector<MeshValues<real, Vertex, 1>>& surf_mesh_funcs, 
+    std::vector<MeshValues<real, Vertex, 1>>& velo_mesh_funcs, 
     MeshFunction<std::size_t>& sub_domains_facets,
     MeshFunction<std::size_t>& sub_domains_nodes,
     std::size_t& fix_point,
@@ -183,8 +183,8 @@ SurfaceDistribution::~SurfaceDistribution()
 
 //------------------------------------------------------------------------------------------------------------------------------------------
 void SurfaceDistribution::readsurface(Mesh& mesh, 
-    std::vector<MeshValues<double, Facet, 1>>& surf_mesh_funcs, 
-    std::vector<MeshValues<double, Facet, 1>>& velo_mesh_funcs, 
+    std::vector<MeshValues<double, Vertex, 1>>& surf_mesh_funcs, 
+    std::vector<MeshValues<double, Vertex, 1>>& velo_mesh_funcs, 
     double intervals[])
 {	// load surface meshes from dolfin files
 
@@ -206,7 +206,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       if(dolfin::MPI::rank() == 0)
       {
-        MeshValues<double, Facet, 1> mesh_fun(mesh);
+        MeshValues<double, Vertex, 1> mesh_fun(mesh);
         File(surf_file_name) >> mesh_fun;
         surf_mesh_funcs.push_back(mesh_fun);
 
@@ -214,7 +214,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
         for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
         {
-          recv_buff[counter] = *(surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(*vertex);
+          recv_buff[counter] = (surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(*vertex);
           counter +=1;
         }
       }
@@ -223,12 +223,12 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       if(dolfin::MPI::rank() > 0)
       {
-        surf_mesh_funcs.push_back(MeshValues<double, Facet, 1>(mesh,0));
+        surf_mesh_funcs.push_back(MeshValues<double, Vertex, 1>(mesh,0));
         int counter = 0;
 
         for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
         {
-          *(surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(vertex->index()) = recv_buff[counter];
+          (surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(vertex->index()) = recv_buff[counter];
           counter +=1;
         }
       }
@@ -247,10 +247,10 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
     for (int j = 0; j < DIM; ++j) {
       velo_mesh_funcs.push_back(MeshValues<double, Vertex, 1>(mesh, 0));
       for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
-        *(velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(*vertex) = 0.5
-          * (  (mmm1 - mp1m) * (*(surf_mesh_funcs[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
-              + (-mmm1)       * (*(surf_mesh_funcs[DIM*((m-1)%NO_SAMPLES)+j]))(*vertex)
-              + (mp1m)        * (*(surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+j]))(*vertex));
+        (velo_mesh_funcs[DIM*(m%NO_SAMPLES)+j])(*vertex) = 0.5
+          * (  (mmm1 - mp1m) * ((surf_mesh_funcs[DIM*((m  )%NO_SAMPLES)+j]))(*vertex)
+              + (-mmm1)       * ((surf_mesh_funcs[DIM*((m-1)%NO_SAMPLES)+j]))(*vertex)
+              + (mp1m)        * ((surf_mesh_funcs[DIM*((m+1)%NO_SAMPLES)+j]))(*vertex));
       }
     }
   }
@@ -507,10 +507,10 @@ void SurfaceDistribution::preparesurface(MeshFunction<std::size_t>& sub_domains_
 //-----------------------------------------------------------------------------
 void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh, 
     Mesh& mesh_org,
-    std::vector<MeshValues<double, Facet, 1>>& surf_mesh_funcs, 
-    std::vector<MeshValues<double, Facet, 1> >& velo_mesh_funcs,
-    std::vector<MeshValues<double, Facet, 1> >&  surf_mesh_funcs_old,
-    std::vector<MeshValues<double, Facet, 1> >&  velo_mesh_funcs_old,
+    std::vector<MeshValues<double, Vertex, 1>>& surf_mesh_funcs, 
+    std::vector<MeshValues<double, Vertex, 1> >& velo_mesh_funcs,
+    std::vector<MeshValues<double, Vertex, 1> >&  surf_mesh_funcs_old,
+    std::vector<MeshValues<double, Vertex, 1> >&  velo_mesh_funcs_old,
     double intervals[],
     std::map<std::size_t,EdgeVertex>::iterator& MapIterator, 
     real surf_points[],
