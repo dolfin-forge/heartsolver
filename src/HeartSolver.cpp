@@ -71,8 +71,8 @@ int Heart_Solver::check_BC(real t)
   _bc_mom.clear();
   _bc_con.clear();
 
-  for (int k =0; k<bc_mom_heart[phase].size()(); k++){
-    message("size of bc_mom_heart %d", bc_mom_heart[phase].size());		  
+  for (int k =0; k<sizeof(bc_mom_heart[phase]); k++){
+    message("size of bc_mom_heart %d", sizeof(bc_mom_heart[phase]));		  
     _bc_mom.push_back(bc_mom_heart[phase][k]); //TODO: check
   }
 
