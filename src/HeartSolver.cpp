@@ -76,7 +76,7 @@ int Heart_Solver::check_BC(real t)
     _bc_mom.push_back(bc_mom_heart[phase][k]); //TODO: check
   }
 
-  for (int k =0; k<bc_con_heart[phase]->size()(); k++)
+  for (int k =0; k<sizeof(bc_con_heart[phase]); k++)
     _bc_con.push_back(bc_con_heart[phase][k]); //TODO: check
 
   // Update InflowProfile with current time and phase
