@@ -386,7 +386,7 @@ namespace dolfin { namespace unicorn
       ElasticityPDE(Form* a, Form* L,
 		    Form* aS, Form* LS,
 		    Mesh& mesh,
-		    std::vector <std::vector<BoundaryCondition>>& bc, real T,
+		    std::vector <std::vector<BoundaryCondition*>>& bc, real T,
 		    Function& U,
 		    Function& U0,
 		    Function& B,

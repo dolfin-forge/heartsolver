@@ -149,7 +149,7 @@ void ElasticSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   Form* aS = 0;
   Form* LS = 0;
   
-  std::vector <std::vector<BoundaryCondition>> bc;
+  std::vector <std::vector<BoundaryCondition*>> bc;
   if(!solid){
     bc.push_back(&bc0);//changed, uncommented for solid part
     bc.push_back(&bc1); 

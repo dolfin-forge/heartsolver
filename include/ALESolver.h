@@ -37,8 +37,8 @@ namespace dolfin {
         Mesh& mesh, 
         Function& velocity,
         Function& initial_velocity,
-            std::vector <std::vector<BoundaryCondition>>& bc_mom,
-            std::vector <std::vector<BoundaryCondition>>& bc_con,
+            std::vector <std::vector<BoundaryCondition*>>& bc_mom,
+            std::vector <std::vector<BoundaryCondition*>>& bc_con,
             Function& body_force,
             real viscosity, real density,
             real total_time, real time_step_size,
@@ -96,8 +96,8 @@ namespace dolfin {
         // Center of mass of the triangles marked as inflow triangles
         void computeInflowCenter(real inflow_center[3]); 
 
-        std::vector <std::vector<BoundaryCondition>>& bc_mom;
-        std::vector <std::vector<BoundaryCondition>>& bc_con;
+        std::vector <std::vector<BoundaryCondition*>>& bc_mom;
+        std::vector <std::vector<BoundaryCondition*>>& bc_con;
         Function& U; // fluid velocity
         Function W; // mesh velocity
 
