@@ -443,8 +443,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // BC for isovolumetric phase not created in this version. 
   // Thus 2 could be enough instead of 3
-  std::vector<std::vector<BoundaryCondition>> bc_mom[3]; 
-  std::vector<std::vector<BoundaryCondition>> bc_con[3];
+  std::vector<BoundaryCondition*> bc_mom[3]; 
+  std::vector<BoundaryCondition*> bc_con[3];
 
   // BC for Systole
   bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_wall);
@@ -457,9 +457,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_inflow);   
   bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_inflow);   
   */
-  std::vector<std::vector<BoundaryCondition>> bc_mom; 
+  std::vector<BoundaryCondition*> bc_mom; 
   bc_mom.push_back(new SlipBC(mesh,ElasticSmoother::DirichletBoundary()));
-  std::vector<std::vector<BoundaryCondition>> bc_con;
+  std::vector<BoundaryCondition*> bc_con;
   bc_con.push_back(new SlipBC(mesh,ElasticSmoother::DirichletBoundary()));
 
   /////////////////////////////////////////////////////////////////////////////

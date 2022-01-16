@@ -24,13 +24,13 @@ namespace dolfin { namespace unicorn
 
     /// Define a time dependent PDE with boundary conditions
     TimeDependentPDE(BilinearForm& a, Form& L, Mesh& mesh,
-		     std::vector<std::vector<BoundaryCondition>>& bcs, real T,
+		     std::vector<BoundaryCondition*>& bcs, real T,
 		     std::string name,
 		     Form* aJac = 0,
 		     Form* aP = 0,
 		     Form* LP = 0);
 
-    TimeDependentPDE(Mesh& mesh, std::vector<std::vector<BoundaryCondition>>& bcs, real T, std::string name);
+    TimeDependentPDE(Mesh& mesh, std::vector<BoundaryCondition*>& bcs, real T, std::string name);
 
     /// Destructor
     virtual ~TimeDependentPDE();
@@ -84,14 +84,14 @@ namespace dolfin { namespace unicorn
     Mesh& mesh();
 
     /// Return the boundary condition
-    std::vector<std::vector<BoundaryCondition>>& bc();
+    std::vector<BoundaryCondition*>& bc();
 
   protected:
 
     BilinearForm* _a;
     Form* _Lf;
     Mesh* _mesh;
-    std::vector<std::vector<BoundaryCondition>> _bcs;
+    std::vector<BoundaryCondition*> _bcs;
 
     int N;
     real t;
