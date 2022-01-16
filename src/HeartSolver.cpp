@@ -73,11 +73,11 @@ int Heart_Solver::check_BC(real t)
 
   for (int k =0; k<sizeof(bc_mom_heart[phase]); k++){
     message("size of bc_mom_heart %d", sizeof(bc_mom_heart[phase]));		  
-    _bc_mom.push_back(bc_mom_heart[phase][k]); //TODO: check
+    _bc_mom.push_back(new bc_mom_heart[phase][k]); //TODO: check
   }
 
   for (int k =0; k<sizeof(bc_con_heart[phase]); k++)
-    _bc_con.push_back(bc_con_heart[phase][k]); //TODO: check
+    _bc_con.push_back(new bc_con_heart[phase][k]); //TODO: check
 
   // Update InflowProfile with current time and phase
   real time_scale   = 0.001; // Sample times are given in milliseconds
