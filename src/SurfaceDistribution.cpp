@@ -642,7 +642,7 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
       UFCCell ufc_cell(cell);
       ufc_cell.update(cell); // TODO: before ufc_cell.update(cell,mesh.distdata())
       (fform.dofmaps())[0]->tabulate_dofs(cell_dofs, ufc_cell, cell);
-      (fform.dofmaps())[0]->tabulate_facet_dofs(facet_dofs, local_facet);
+      (fform.dofmaps())[0]->ufc().tabulate_facet_dofs(facet_dofs, local_facet);
       int jj = 0;
       for (size_t i = 0; i < (fform.dofmaps())[0]->num_facet_dofs; i++)
       {
