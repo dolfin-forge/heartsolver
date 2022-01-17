@@ -91,7 +91,7 @@ namespace dolfin { namespace unicorn
     BilinearForm* _a;
     Form* _Lf;
     Mesh* _mesh;
-    std::vector<BoundaryCondition*>* _bcs;
+    std::vector<BoundaryCondition*> _bcs;
 
     int N;
     real t;

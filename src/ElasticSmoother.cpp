@@ -149,7 +149,7 @@ void ElasticSmoother::smooth(MeshValues<bool, Cell, 1>& smoothed_cells,
   Form* aS = 0;
   Form* LS = 0;
   
-  std::vector <BoundaryCondition*> bc;
+  std::vector<BoundaryCondition*> bc;
   if(!solid){
     bc.push_back(&bc0);//changed, uncommented for solid part
     bc.push_back(&bc1); 
@@ -459,14 +459,13 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
   UFCCell ufc_cell(c);
   std::size_t local_dim = c.num_entities(0);
   std::size_t *idx  = new std::size_t[d * local_dim];
-  std::size_t *id  = new std::size_t[d * local_dim];
   real *X_block = new real[d * local_dim];  
   
   // Update the mesh
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
     ufc_cell.update(*cell);
-    (a().dofmaps())[0]->tabulate_dofs(idx, ufc_cell, *cell);
+    (a().dofmaps())[3]->tabulate_dofs(idx, ufc_cell, *cell);
 
     X.vector().get(X_block, d * local_dim, idx);
 
@@ -488,7 +487,6 @@ void ElasticSmoother::ElasticityPDE::deform_x(Function& X)
 
   delete[] X_block;
   delete[] idx;
-  delete[] id;
 
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
 }

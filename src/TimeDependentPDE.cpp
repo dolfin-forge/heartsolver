@@ -26,7 +26,7 @@ TimeDependentPDE::TimeDependentPDE(
     Form* aP, 
     Form* LP)
 : _mesh(&mesh),
-  _bcs(&bcs),
+  _bcs(bcs),
   t(0), 
   T(T),
   k(dolfin_get<real>("ODE initial time step")),
@@ -58,7 +58,7 @@ TimeDependentPDE::TimeDependentPDE(
     real T, 
     std::string name) :
   _mesh(&mesh), 
-  _bcs(&bcs),
+  _bcs(bcs),
   t(0), T(T),
   k(dolfin_get<real>("ODE initial time step")),
   solutionfile(dolfin_get<std::string>("solution file name"),t),
@@ -233,7 +233,7 @@ real TimeDependentPDE::iter()
   fu(*x, *dotx, t);
   message("size of bc_mom within time dependent is %d", bc().size());
   for (std::size_t i = 0; i < bc().size(); i++)
-    bc()[i]->apply(*J, *dotx, a());
+    bc()[i][0].apply(*J, *dotx, a()); //TODO: 
 
   if(reset_tensor)
   {
@@ -333,7 +333,7 @@ Mesh& TimeDependentPDE::mesh()
 std::vector<BoundaryCondition*>& TimeDependentPDE::bc()
 {
   dolfin_assert(_bcs);
-  return *_bcs;
+  return _bcs;
 }
 //-----------------------------------------------------------------------------
 void TimeDependentPDE::init(Function& U, Function& U0)

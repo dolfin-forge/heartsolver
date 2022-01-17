@@ -37,8 +37,8 @@ namespace dolfin {
         Mesh& mesh, 
         Function& velocity,
         Function& initial_velocity,
-            std::vector <BoundaryCondition*>& bc_mom,
-            std::vector <BoundaryCondition*>& bc_con,
+            std::vector<BoundaryCondition*>& bc_mom,
+            std::vector<BoundaryCondition*>& bc_con,
             Function& body_force,
             real viscosity, real density,
             real total_time, real time_step_size,
@@ -53,7 +53,7 @@ namespace dolfin {
             real*,
             Checkpoint& chkp,
             real& mass_flow_rate, 
-            MeshFunction<std::size_t>& sub_domains_facets, 
+            MeshValues<std::size_t, Facet, 1>& sub_domains_facets, 
             std::size_t& mitral_point, 
             std::size_t& mitral_point_core, 
             real&, 
@@ -96,8 +96,8 @@ namespace dolfin {
         // Center of mass of the triangles marked as inflow triangles
         void computeInflowCenter(real inflow_center[3]); 
 
-        std::vector <BoundaryCondition*>& bc_mom;
-        std::vector <BoundaryCondition*>& bc_con;
+        std::vector<BoundaryCondition*>& bc_mom;
+        std::vector<BoundaryCondition*>& bc_con;
         Function& U; // fluid velocity
         Function W; // mesh velocity
 
@@ -155,23 +155,28 @@ namespace dolfin {
 
         Vector boolvec;
         Vector surfacevec;
-/*        Vector X0x, Xx;
-        Vector U0x, W0x, dtux;
+        Vector Presidual;
+        Vector Pb;
         Vector Px;
+        Vector motionx;
         Vector Wx;
-        Vector Wmx;
-        Vector Umx;
         Vector d1x;
         Vector d2x;
         Vector d3x;
+
+
+/*        Vector X0x, Xx;
+        Vector U0x, W0x, dtux;
+        Vector Px;
+        Vector Wmx;
+        Vector Umx;
+
         Vector kfx;
         Vector volumex;
         Vector normalx;
         Vector indicatorx;
         Vector Xtmpx, Xtmp2x;
-        Vector motionx;
         Vector ALEx, ALEmx;
-        Vector Presidual;
         Vector Uevalmeanx,Uevalx;
         Vector Alphax;
         Vector Pb;
@@ -205,8 +210,9 @@ namespace dolfin {
         std::ofstream energyFile;
         std::ofstream workFile;
         std::ofstream ofile;
-        std::vector<std::pair<Function*, std::string> > output; // velocity and pressure
+        //Vector<std::pair<Function*, std::string> > output; // velocity and pressure
 
+        Vector output;
         MeshValues<int, Cell, 1> cell_b_marker;
         MeshValues<int, Cell, 1> cell_marker;
         MeshValues<real, Cell, 1> alpha_marker;
@@ -227,7 +233,9 @@ namespace dolfin {
         std::vector<Function*> testmesh;
         //std::vector<Function *>func;
         Checkpoint::FunctionMap func;
-        std::vector<Vector *> vec;
+        Checkpoint::MeshMap meshmap;
+        Checkpoint::VectorMap vectormap;
+        //std::vector<Vector *> vec;
         std::vector<Vector*> testvec;
 
         Scalar volume_pressure;
@@ -252,7 +260,7 @@ namespace dolfin {
         real* mass_flow_rate;
         real* phi; 
         real* theta;
-        MeshFunction<std::size_t> sub_domains_facets_ale;
+        MeshValues<std::size_t, Facet, 1> sub_domains_facets_ale;
         real area;
         real qual_min;
         int no_samples;

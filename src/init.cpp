@@ -53,8 +53,10 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
       mesh = Mesh(optarg);
       break;
     case 'c':
-      //chkp.restart(optarg);  
-      //chkp.load(mesh);
+      //Checkpoint::MeshMap meshmap;
+      //mesh = Mesh(optarg);
+      //meshmap.insert({"mesh", &mesh});
+      //chkp.load(optarg,({"mesh", &mesh}));
       break;
     case 'i':
       iter = atoi(optarg);
