@@ -276,16 +276,15 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     boolbc.sync();
 
     // Prepare mesh
-    MeshValues<std::size_t, Cell, 3> cell_subdomains_marker(mesh,3);
+    MeshValues<std::size_t, Cell, 1> cell_subdomains_marker(mesh,0);
     //cell_subdomains_marker.init(mesh.topology().dim());
-    cell_subdomains_marker = 0;
     BoundaryMesh bmesh(mesh, BoundaryMesh::Type::exterior);
     
     // Convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
     if(bmesh.num_cells())
     {
-      MeshValues<std::size_t, Vertex, 0> vertex_map(bmesh,0); // = bmesh.data().meshFunction("vertex map");
-      MeshValues<std::size_t, Cell, 3> cell_map(bmesh,3);// = bmesh.data().meshFunction("cell map");
+      MeshValues<std::size_t, Vertex, 1> vertex_map(bmesh,0); // = bmesh.data().meshFunction("vertex map");
+      MeshValues<std::size_t, Cell, 1> cell_map(bmesh,0);// = bmesh.data().meshFunction("cell map");
       real value = 0.0;
       std::size_t number = 1;
       std::size_t gi=0;
@@ -327,7 +326,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // TODO: change order on if and else
   else{
 
-    MeshValues<std::size_t, Cell, 1> cellfunction(mesh, 2);
+    MeshValues<std::size_t, Cell, 1> cellfunction(mesh, 2); //TODO: review 2
 
     SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
     
