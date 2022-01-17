@@ -54,6 +54,7 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
       break;
     case 'c':
       Checkpoint::MeshMap meshmap;
+      mesh = Mesh(optarg);
       meshmap.insert({"mesh", &mesh});
       chkp.load(optarg, meshmap);
       break;
