@@ -11,7 +11,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/time.h>
-#include <dolfin.h>
+//#include <dolfin.h>
 #include "UniParameters.h"
 #include "util.h"
 
