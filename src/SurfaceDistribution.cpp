@@ -56,7 +56,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Reading the original surface samples, in serial
   dolfin_set("Mesh read in serial", true);
-  Mesh mesh_org(UMU_DATA_DIR+"InitialSurfaceMesh");//Surface mesh
+  Mesh mesh_org(UMU_DATA_DIR+"InitialSurfaceMesh.bin");//Surface mesh
 
   BoundaryMesh bmesh = mesh_org.exterior_boundary();
   double intervals[NO_SAMPLES];
