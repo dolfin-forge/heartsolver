@@ -42,7 +42,7 @@ const double scale              = 10.0;
 /********************
 *** Data location *** //TODO
 ********************/
-const std::string UMU_DATA_DIR = "/cfs/klemming/nobackup/s/svel/frida/software/fenics-hpc/heartsolver/frida/uq/pat02/30fps/data/";
+const std::string UMU_DATA_DIR = "/cfs/klemming/nobackup/c/carmehp/repos/heartsolver/patient_directory/v0/";
 const std::string SURFACENAME ="30fps-data"; 
 
 /***********************
