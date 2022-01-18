@@ -750,7 +750,7 @@ int main(int argc, char* argv[])
   // Mark mesh surface elements (wall = 1, outflow = 2, inflow = 3)
   if(dolfin::MPI::rank() == 0)
   {
-    prepare_data();
+    //prepare_data();
   }
 
   // Wait for surface data file to be written by master process

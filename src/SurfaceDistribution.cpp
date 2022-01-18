@@ -56,7 +56,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Reading the original surface samples, in serial
   dolfin_set("Mesh read in serial", true);
-  Mesh mesh_org(UMU_DATA_DIR+"InitialSurfaceMesh.xml");//Surface mesh
+  Mesh mesh_org(UMU_DATA_DIR+"InitialSurfaceMesh");//Surface mesh
 
   BoundaryMesh bmesh = mesh_org.exterior_boundary();
   double intervals[NO_SAMPLES];
@@ -201,7 +201,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       buf_osstr << i << "." << static_cast<char>('x'+j); // 0=x 1=y 2=z
 
-      std::string surf_file_name = UMU_DATA_DIR + "frame."+ buf_osstr.str() + ".xml";
+      std::string surf_file_name = UMU_DATA_DIR + "frame."+ buf_osstr.str() + ".bin";
       double *recv_buff = new double[mesh.num_vertices()];
 
       if(dolfin::MPI::rank() == 0)
