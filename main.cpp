@@ -141,13 +141,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   std::size_t mitral_point;
   std::size_t mitral_point_core;	
 
-  //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
+  //TODO: as in remote repo, rm Coefficient map and add sync
   Function boolbc(mesh);
   CoefficientMap coeffmap;
   Form* fform = BilinearForm::create<BF>(mesh, coeffmap);//BF is a arbitrary form to define the right dimension for the pressure
- // Vector mf;
-  //boolbc.init(mesh, mf, *fform, 0);
-  //boolbc.sync();
+
 
   //testsurface sets a value to the vertex according to which domain the vertex belongs to
   Function testsurface(mesh);
@@ -159,233 +157,106 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   //backup.init(mesh, backupvec, *fform, 0);
   //backup.sync();
 
+  //TODO: Function solidvertices?
+
   real centrum[DIM];
   for(int i = 0;i<DIM; i++)
     centrum[i]= 0.0;
 
-  dolfin_set("output destination", "terminal");
+
+  // Define time step
   real hminlocal, hmin;
   getMinimumCellSize(mesh,hminlocal);
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);  
 
   MPI_Allreduce(&hminlocal, &hmin, 1, MPI_DOUBLE,MPI_MIN, dolfin::MPI::DOLFIN_COMM);
+  
   if(dolfin::MPI::rank() == 0)
     dolfin_set("output destination", "terminal");
   else
     dolfin_set("output destination", "silent");
 
   message("hmin is %g", hmin);
-
-  /////////////////////////////////////////////////////////////////////////////
-  /////////////////////////////////////////////////////////////////////////////
-
-
-  /////////////////////////////////////////////////////////////////////////////
-  // Re-start the calculation if needed. Necessary information is defined for 
-  // movement of the boundary and surface domains
-  /////////////////////////////////////////////////////////////////////////////
   
-  if(chkp.time()!=0.0)
+
+
+  MeshValues<std::size_t, Cell, 1> cellfunction(mesh, 2); //TODO: review 2
+
+  SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
+  
+  if (dolfin::MPI::rank() == 0)
   {
-    std::ifstream myfile("variables.txt");
-    std::string line; 
-    int i = 0;
-    std::vector<real> savevalue;
-    std::vector<real>::iterator it;
-    
-    if (myfile.is_open())
-    {
-      while(std::getline(myfile, line)) 
-      {
-        i++;
-        std::stringstream linestream(line);
-        getline(linestream, line);
-        if(i<3)
-          savevalue.push_back(atof(line.c_str()));
-        else
-          savevalue.push_back(atof(line.c_str()));
-      }
-    }
-    
-    it=savevalue.begin();
-    fix_point = (int)*it;
-    it++;
-    fix_point_core = (int)*it;
-    it++;
-    
-    for(int k =0; k<DIM; k++)
-    {
-      centrum[k]=*it;
-      it++;
-    }
-    
-    mitral_point = (int)*it;
-    it++;
-    mitral_point_core = (int)*it;
-    it++;
-    
-    if (dolfin::MPI::rank() == 0)
-    {
-      message("fix_point %d", fix_point);
-      message("fix_point_core %d", fix_point_core);
-      message("centrum %g", centrum[0]);
-      message("centrum %g", centrum[1]);
-      message("centrum %g", centrum[2]);
-    }
-    for (int i = 0; i < NO_SAMPLES; ++i) 
-    {
-      for (int j = 0; j < DIM; ++j) 
-      {
-        surf_mesh_funcs_dist.push_back(MeshValues<double, Vertex, 1>(mesh, 0));
-        velo_mesh_funcs_dist.push_back(MeshValues<double, Vertex, 1>(mesh, 0));
-      }
-    }
-
-
-    for (int i = 0; i < NO_SAMPLES; ++i) {
-      int m = i+NO_SAMPLES;
-      MeshValues<double, Vertex, 1> movevertes(mesh, 0);
-      real value = 0.0;
-      std::size_t number = 1;
-      std::size_t gi=0;
-      BoundaryMesh ib(mesh, BoundaryMesh::Type::exterior);
-      MeshValues<std::size_t, Vertex, 1> vertex_map_boundary(ib,0);// = ib.data().meshFunction("vertex map");
-
-      for (int j = 0; j < DIM; ++j) {
-        std::stringstream buf_osstr;
-        std::stringstream surf_file_name;
-        int k =(i)*DIM+j;
-        buf_osstr <<std::setfill('0') << std::setw(6)<<k;
-        surf_file_name<< "surf_nodes_mesh_func" <<buf_osstr.str() << ".bin";
-
-        File surfbin(surf_file_name.str());
-        surf_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j] = 0.0;
-        surfbin >> (surf_mesh_funcs_dist[k]);//movevertes;//
-        std::stringstream velo_file_name;
-        velo_file_name<< "velo_nodes_mesh_func" <<buf_osstr.str() <<".bin";
-        File velobin(velo_file_name.str());
-        velo_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j] = 0.0;
-        velobin >> (velo_mesh_funcs_dist[DIM*((m )%NO_SAMPLES)+j]);
-      }
-    }
-    File surface_file("surface000000.bin");
-    surface_file>>testsurface;
-    testsurface.sync();
-    File boolbc_file("boundary000000.bin");
-    boolbc_file>>boolbc;
-    boolbc.sync();
-
-    // Prepare mesh
-    MeshValues<std::size_t, Cell, 1> cell_subdomains_marker(mesh,0);
-    //cell_subdomains_marker.init(mesh.topology().dim());
-    BoundaryMesh bmesh(mesh, BoundaryMesh::Type::exterior);
-    
-    // Convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
-    if(bmesh.num_cells())
-    {
-      MeshValues<std::size_t, Vertex, 1> vertex_map(bmesh,0); // = bmesh.data().meshFunction("vertex map");
-      MeshValues<std::size_t, Cell, 1> cell_map(bmesh,0);// = bmesh.data().meshFunction("cell map");
-      real value = 0.0;
-      std::size_t number = 1;
-      std::size_t gi=0;
-    
-      for (CellIterator facet(bmesh); !facet.end(); ++facet) 
-      {
-        int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
-        for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) 
-        {
-          gi=(mesh.distdata()[0].get_global(vertex_map(vertex->index())));
-          testsurface.vector().get(&value, number,&gi);
-          markers[int(value)] += 1;
-        }
-
-        for (int i = 0; i < NO_SUBDOMAINS+1; ++i)
-        {
-          if (markers[SUB_DOMAIN_PRIORITIES[i]]) 
-          {
-            sub_domains_facets(cell_map(facet->index())) = SUB_DOMAIN_PRIORITIES[i];
-            Facet fc(mesh, cell_map(facet->index()));
-            Cell cc(mesh, fc.entities(mesh.topology().dim())[0]);
-            cell_subdomains_marker(cc.index())=SUB_DOMAIN_PRIORITIES[i];
-            if(i == 0)
-            {
-              if(markers[SUB_DOMAIN_PRIORITIES[i]]<3)
-              {
-                sub_domains_facets(cell_map(facet->index()))=SUB_DOMAIN_PRIORITIES[1];
-                cell_subdomains_marker(cc.index())=SUB_DOMAIN_PRIORITIES[1];
-              }
-            }
-            break;
-          }
-        }
-      }
-    }
+    message("fix_point %d", fix_point);
+    message("fix_point_core %d", fix_point_core);
+    message("mitral_point %d", mitral_point);
+    message("mitral_point_core %d", mitral_point_core);
+    message("centrum %g", centrum[0]);
+    message("centrum %g", centrum[1]);
+    message("centrum %g", centrum[2]);
   }
-  //-----------------------------------------------------------------------------------------------------------------------
-  //Define the surface domains and movement for the refined mesh
-  // TODO: change order on if and else
-  else{
 
-    MeshValues<std::size_t, Cell, 1> cellfunction(mesh, 2); //TODO: review 2
-
-    SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
-    
-    if (dolfin::MPI::rank() == 0)
-    {
-      message("fix_point %d", fix_point);
-      message("fix_point_core %d", fix_point_core);
-      message("mitral_point %d", mitral_point);
-      message("mitral_point_core %d", mitral_point_core);
-      message("centrum %g", centrum[0]);
-      message("centrum %g", centrum[1]);
-      message("centrum %g", centrum[2]);
-    }
-
-    File surface_file("surface.bin");
-    surface_file<<testsurface;
-    File boolbc_file("boundary.bin");
-    boolbc_file<<boolbc;
+  File surface_file("surface.bin");
+  surface_file<<testsurface;
+  File boolbc_file("boundary.bin");
+  boolbc_file<<boolbc;
 
 
-    std::stringstream surf_file_name;
-    std::stringstream velo_file_name;
+  std::stringstream surf_file_name;
+  std::stringstream velo_file_name;
 
-    surf_file_name<< "surf_nodes_mesh_func.bin";
-    velo_file_name<< "velo_nodes_mesh_func.bin";
-    File surfbin(surf_file_name.str());
-    File velobin(velo_file_name.str());
-    for (int i = 0; i < NO_SAMPLES; ++i) {
-      int m = i+NO_SAMPLES;
-      for (int j = 0; j < DIM; ++j) {
-        std::stringstream buf_osstr;
-        int k = (i)*DIM+j;
+  surf_file_name<< "surf_nodes_mesh_func.bin";
+  velo_file_name<< "velo_nodes_mesh_func.bin";
+  File surfbin(surf_file_name.str());
+  File velobin(velo_file_name.str());
+  for (int i = 0; i < NO_SAMPLES; ++i) {
+    int m = i+NO_SAMPLES;
+    for (int j = 0; j < DIM; ++j) {
+      std::stringstream buf_osstr;
+      int k = (i)*DIM+j;
 
-        surfbin << (surf_mesh_funcs_dist[k]);
-
-        velobin << (velo_mesh_funcs_dist[k]);
-
-      }
-
+      surfbin << (surf_mesh_funcs_dist[k]);
+      velobin << (velo_mesh_funcs_dist[k]);
     }
 
   }
-
-  //-----------------------------------------------------------------------------------------------------------------------
-  //scale the model such that the volume mesh is in dm
-  if(!chkp.time()!=0.0){
-    for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) {
-      Vertex v(mesh, vertex->index());
-      for (int j = 0; j < DIM; ++j){ 
-        v.x()[j] = scale*v.x()[j];
-      }
-    }
-  }
-
+  
   getMinimumCellSize(mesh,hminlocal);
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);  
 
   MPI_Allreduce(&hminlocal, &hmin, 1, MPI_DOUBLE,MPI_MIN, dolfin::MPI::DOLFIN_COMM);
 
+  //TODO: implement FSI, wip 
+  MeshValues<bool, Cell, 1> solid_cells(mesh);
+  if (existRegionFile) 
+  {
+    message("Region file exists");
+    idetector = new IntersectionDetector(*structure_mesh);
+    std::vector< size_t> overlap_cells;
+    Point mp;
+    bool bfnd = false;
+
+    for( CellIterator c(mesh); !c.end(); ++c){
+      mp = *c.midpoint();        
+      idetector->overlap(mp, overlap_cells);
+      for(int i=0; i < overlap_cells.size(); i++)
+      {	
+        Cell testcell(*structure_mesh, overlap_cells[i]); // TODO: ask! wrong index??
+        if (structure_mesh->type().intersects(testcell,mp))
+        {
+            bfnd = true;
+            bfnd_s=1;
+            dolfin::uint bfnd_s=1;
+            
+            break;
+        }			
+      }
+      solid_cells(*c) = bfnd;
+    }
+  }
+  else
+  {
+    message("Solid mesh is missing");
+  }
 
   if (dolfin::MPI::rank() == 0)
     message("fix point set in main %d", fix_point);
@@ -421,6 +292,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Load the boundary marker for the sub domains: inflow, outflow, wall
   dolfin_debug("sub domains assigned");
+  
+  //TODO: add real BC
+  
   /*
   // Momentum equation (systole)
   DirichletBC bc_mom_sys_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
@@ -694,64 +568,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
 }
 
-// TODO cleanup: moved here from WriteFile.cpp
-int prepare_data() 
-{
-    // Mark surface mesh elements (inflow, outflow, etc)
-    // Write result to the file label.xml
-    std::string surface_mesh_name = UMU_DATA_DIR + "RefinedSurfaceMesh.xml"; 
- 
-    dolfin_set("Mesh read in serial", true);
-
-    Mesh surface_mesh(surface_mesh_name); 
-  
-    MeshValues<int, Cell, 1> cellfunction(surface_mesh, 100);
-
-    std::string file_lbl = UMU_DATA_DIR + "label-ellipse.lbl"; 
-
-    const char *cstr = file_lbl.c_str();
-    std::ifstream off(cstr);
-    if (!off.is_open())
-    {
-      dolfin::error("Unable to open file.");
-    }
-    std::string line_lbl;
-
-    bool comment = true;
-    std::size_t counter = 0; 
-    std::getline(off, line_lbl);
-
-    while (!off.eof())
-    {
-      std::getline(off, line_lbl);
-      
-      if(counter < surface_mesh.num_cells()) // FIXME: improve (frida)
-        cellfunction(counter)= atoi(line_lbl.c_str()); 
-      
-      counter ++;
-    }
-
-    File test(UMU_DATA_DIR + "label.xml"); 
-    test << cellfunction;
-  
-  return 0;
-}
-
 int main(int argc, char* argv[])
 {
   
   // Setup DOLFIN
   dolfin_init(argc, argv); 
-
-  // TODO : temporary solution to remove dependency on WriteFile.cpp
-  //getcwd(UMU_DATA_DIR, sizeof(UMU_DATA_DIR));
-  //strcat(UMU_DATA_DIR, "/data");
-
-  // Mark mesh surface elements (wall = 1, outflow = 2, inflow = 3)
-  if(dolfin::MPI::rank() == 0)
-  {
-    //prepare_data();
-  }
 
   // Wait for surface data file to be written by master process
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);

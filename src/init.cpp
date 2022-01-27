@@ -41,7 +41,7 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
   message("Running on %d %s", dolfin::MPI::size(), 
 	  (dolfin::MPI::size() > 1 ? "nodes" : "node"));
   int c;
-  //bool readInSerial = dolfin_get("Mesh read in serial");
+  //TODO: add checkpoint option
   while( -1 != (c = getopt(argc,argv,"p:m:c:i:l:s:o:")))
   {
     switch(c)
@@ -51,12 +51,6 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
       break;
     case 'm':
       mesh = Mesh(optarg);
-      break;
-    case 'c':
-      //Checkpoint::MeshMap meshmap;
-      //mesh = Mesh(optarg);
-      //meshmap.insert({"mesh", &mesh});
-      //chkp.load(optarg,({"mesh", &mesh}));
       break;
     case 'i':
       iter = atoi(optarg);
@@ -70,7 +64,6 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
       // Read in structure geometry (represented as a mesh of manageable size) in serial
       dolfin_set("Mesh read in serial",true);
       structure_mesh = new Mesh(optarg);
-      //dolfin_set("Mesh read in serial",readInSerial);
       break;
     default:
       if(dolfin::MPI::rank() == 0)
