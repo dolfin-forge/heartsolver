@@ -13,7 +13,6 @@
 
 
 using namespace dolfin;
-using namespace unicorn;
 
 MBC_Function::MBC_Function(Mesh& mesh) : Function(mesh){
   mesh_ptr = &mesh;

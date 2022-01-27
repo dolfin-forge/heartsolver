@@ -13,9 +13,7 @@
 //#include <boost/timer.hpp>
 #include <signal.h>
 #include <sys/time.h>
-namespace dolfin { namespace unicorn
-{
-
+namespace dolfin {
   /// This class implements the solution functionality for time dependent PDEs.
 
   class TimeDependentPDE
@@ -155,5 +153,5 @@ namespace dolfin { namespace unicorn
     real pde_timer2;
   };
 
-}}
+}
 #endif

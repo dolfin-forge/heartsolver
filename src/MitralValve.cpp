@@ -6,7 +6,6 @@
 #include "MitralValve.h" 
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 MitralValve::MitralValve(
     const Leaflet &anterior_leaflet, 

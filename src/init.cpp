@@ -19,10 +19,9 @@
 #include "init.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
-void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
+void unicorn_init(int& argc, char* argv[], Mesh& mesh,
 			   Checkpoint& chkp, long& w_limit, int& iter, 
 			   Mesh*& structure_mesh)
 {

@@ -10,28 +10,27 @@
 
 namespace dolfin 
 {
-  namespace unicorn 
+
+  class InflowProfile : public MBC_Function
   {
-    class InflowProfile : public MBC_Function
-    {
-      public:
-        InflowProfile(
-            Mesh& mesh, 
-            const real& theta, 
-            const real& phi, 
-            const real& mass_flow_rate, 
-            const MitralValve *mitral_valve = NULL);
+    public:
+      InflowProfile(
+          Mesh& mesh, 
+          const real& theta, 
+          const real& phi, 
+          const real& mass_flow_rate, 
+          const MitralValve *mitral_valve = NULL);
 
-        void eval(real* values, const real* x) const;
+      void eval(real* values, const real* x) const;
 
-        const real* mass_flow_rate;
-        const real* theta;
-        const real* phi;
+      const real* mass_flow_rate;
+      const real* theta;
+      const real* phi;
 
-      private:
-        const MitralValve* mitral_valve; 
-     };
-  }
+    private:
+      const MitralValve* mitral_valve; 
+    };
+
 }
 
 #endif

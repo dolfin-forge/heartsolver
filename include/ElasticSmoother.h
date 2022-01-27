@@ -33,8 +33,7 @@ extern "C" {
 
 #define RM(row,col,nrow) ((row) + ((nrow)*(col)))
 
-namespace dolfin { namespace unicorn
-{
+namespace dolfin { 
 //-----------------------------------------------------------------------------
   class TimeStep_Function : public Function
   {
@@ -818,6 +817,6 @@ namespace dolfin { namespace unicorn
     };
   };
 //-----------------------------------------------------------------------------
-}}
+}
 
 #endif

@@ -15,7 +15,6 @@
 #include "UniParameters.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
 void UniParameters::parse_parameters(std::string fname)

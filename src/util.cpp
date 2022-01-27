@@ -16,10 +16,9 @@
 #include "util.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
-void unicorn::unicorn_solve(Mesh& mesh, Checkpoint& chkp, 
+void unicorn_solve(Mesh& mesh, Checkpoint& chkp, 
 			    long& w_limit, timeval& s_time, int& iter,
 			    void (*pre)(Mesh&), void (*post)(Mesh&),
 			    void (*solver)(Mesh&, Checkpoint&, long&, timeval&, Mesh*),

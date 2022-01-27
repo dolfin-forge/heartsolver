@@ -12,7 +12,6 @@
 #include "TimeDependentPDE.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
 TimeDependentPDE::TimeDependentPDE(

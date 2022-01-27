@@ -13,31 +13,29 @@
 
 namespace dolfin
 {
-  namespace unicorn 
+  class UniParameters 
   {
-    class UniParameters 
-    {
-    public:
-      
-      static void parse_parameters(std::string);
+  public:
+    
+    static void parse_parameters(std::string);
 
-      static bool parse_time_step(std::string, real&);
-      
-    private:
-      
-      enum Type { _INT_, _REAL_, _STR_, _BOOL_};
-      
-      template<typename T>
-      static bool parse_numeric(T* i, std::string s)
-      {
-	std::istringstream ss(s);
-	if(ss>>*i)
-	  return true;
-	else
-	  return false;
-      }        
-    };
-  }
+    static bool parse_time_step(std::string, real&);
+    
+  private:
+    
+    enum Type { _INT_, _REAL_, _STR_, _BOOL_};
+    
+    template<typename T>
+    static bool parse_numeric(T* i, std::string s)
+    {
+std::istringstream ss(s);
+if(ss>>*i)
+  return true;
+else
+  return false;
+    }        
+  };
+
 }
 
 #endif

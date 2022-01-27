@@ -4,7 +4,7 @@
 #include "Laplacian3D.h"
 #include "MyCoefficient.h"
 #include <dolfin/fem/NodeNormal.h>
-using namespace dolfin::unicorn;
+
 using namespace dolfin;
 
 //-----------------------------------------------------------------------------
