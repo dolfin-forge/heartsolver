@@ -101,20 +101,15 @@ std::size_t TimeDependentPDE::solve(Function& U, Function& U0)
   dolfin_assert(_Lf);
   dolfin_assert(_mesh);
 
-  pde_timer = time(); //.start();
 
   message("Solving time dependent PDE.");
 
-  //if (t == 0) {
-  u0(U.vector()); //change for chkp
-  //U.vector().zero();
-  //}
-
+  
+  u0(U.vector()); //TODO: does this do anything?
   save(U, t); 
-  // Start time-stepping
+
   while(t < T) {
 
-    total_timer = time(); //.start();
 
     preparestep();
 
@@ -135,49 +130,37 @@ std::size_t TimeDependentPDE::solve(Function& U, Function& U0)
 
   }
 
-  //message("TPDE total PDE timer:  %g", time() - pde_timer);
-  //pde_timer.stop();
-
   return 0;
 }
 //-----------------------------------------------------------------------------
 void TimeDependentPDE::u0(GenericVector& x0)
 {
-  //x0.zero();
+  //x0.zero(); 
 }
 //-----------------------------------------------------------------------------
 void TimeDependentPDE::step()
 {
   const real tol = dolfin_get<real>("ODE discrete tolerance");
-  //cout << "discrete tolerance: " << tol<<endl;
-  //cout << "TimeDependentPDE::step" << endl;
+  const int maxit = dolfin_get<int>("ODE maximum iterations");
 
   real res0 = 0;
-  int maxit = dolfin_get<int>("ODE maximum iterations");
+
   for(int it = 0; it < maxit; it++)
   {
     incr = 0;
     res0 = res;
     res = 0;
-    local2_timer = time(); //.start();
 
     prepareiteration();
-    /*
-       cout << "TPDE prepareiteration timer: " << time() - local2_timer << endl;
-       cout << "maxit: " << maxit << endl;
-       cout << "number of it: " << it << endl;*/
+
     incr += iter();
     itercounter++;
-    postiteration();
 
-
-    /*cout << name << " increment: " << incr << " " << it << endl;
-      cout << "res: " << res << endl;*/
     message("increment: %g, it %d", incr, it);
     message("res %g", res);
-    if(incr < tol)
+
+    if(incr < tol) //TODO: why converged??? res never actualised
     {
-      //cout << "increment: iteration converged" << endl;
       message("increment: iteration converged %f, %f", tol, incr);
       break;
     }

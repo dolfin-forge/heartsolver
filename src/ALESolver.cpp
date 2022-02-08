@@ -29,9 +29,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     std::vector<BoundaryCondition*>& bc_mom,
     std::vector<BoundaryCondition*>& bc_con,
     Function& f,
-    real viscosity, real density,
+    real viscosity, real density, //TODO: not in AV
     real T, real time_step_size,
-    Mesh_Deformer&  mesh_deformer, 
+    Mesh_Deformer&  mesh_deformer, //TODO: not in AV
     MBC_Function& bcf_mom_wall, 
     MBC_Function& bcf_mom_in, 
     BoundaryMesh& boundary_mesh,
@@ -76,6 +76,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           dolfin_set("output destination", "terminal");
         else
           dolfin_set("output destination", "silent");
+        
         cfl=dolfin_get<real>("adapt_tol");
         k = cfl*time_step_size;
 
@@ -528,7 +529,7 @@ ALESolver::~ALESolver()
 //-----------------------------------------------------------------------------
 void ALESolver::computeW(bool solid)
 {
-  W.vector() = X.vector();
+  W.vector() = X.vector(); 
   W.vector().apply();
   W.sync();
   W.vector() -= X0.vector();
@@ -717,7 +718,8 @@ void ALESolver::computeX(Function& XX)
         }
       }
     }
-    XX.vector().set(XX_block, jj, id);
+    XX.vector().set(XX_block, jj, id);//TODO: what is this setting??
+
   }
   XX.vector().apply();
 
@@ -725,6 +727,102 @@ void ALESolver::computeX(Function& XX)
 
   delete[] XX_block;
   delete[] idx;
+  delete[] id;
+}
+
+void computeXinc() //TODO: added now! k is not defined
+{
+  Xinc.vector() = U.vector();
+  Xinc.vector().apply(); 
+  Xinc.sync(); 
+
+  Xinc.vector() += W0.vector();
+  Xinc.vector().apply(); 
+  Xinc.sync(); 
+
+  
+  Xinc.vector() *= 0.5*k;
+  Xinc.vector().apply(); 
+  Xinc.sync(); 
+
+  Xinc.vector() += X0.vector();
+  Xinc.vector().apply(); 
+  Xinc.sync();  
+
+}
+
+void NSESolver::computeS() //TODO: added now! Sresidual is not defined
+
+  Sresidual = S.vector();
+
+  //ComputeVolInv(vol_invx);
+  //Stmp.zero();
+  Assembler::assemble(Sdot.vector(), L(), reset_tensor);
+
+  S.vector() = Sdot.vector();
+  S.vector().apply(); 
+  S.sync(); 
+
+  S.vector() += Sdot0.vector();
+  S.vector().apply(); 
+  S.sync(); 
+
+  S.vector() *= 0.5*k;
+  S.vector().apply(); 
+  S.sync(); 
+
+  S.vector() += S0.vector();
+  S.vector().apply(); 
+  S.sync(); 
+
+  
+  // FIXME: Zero out stress in fluid cells, why is this necessary? //TODO: update to dolfin9
+  if(true)
+  {
+    int d = mesh().topology().dim();
+    int N = mesh().numVertices();
+    if(MPI::numProcesses() > 1)
+      N = mesh().distdata().global_numVertices();
+    int M = mesh().numCells();
+    if(MPI::numProcesses() > 1)
+      M = mesh().distdata().global_numCells();
+    
+    UFC ufc(aS->form(), mesh(), aS->dofMaps());
+    Cell c(mesh(), 0);
+    uint local_dim = c.numEntities(0);
+    uint *idx  = new uint[d * d * local_dim];
+    uint *id  = new uint[d * d * local_dim];
+    real *S_block = new real[d * d * local_dim];  
+    
+    for (CellIterator cell(mesh()); !cell.end(); ++cell)
+    {
+        ufc.update(*cell, mesh().distdata());
+        (aS->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+
+        uint jj = 0;    
+        for(int ii = 0; ii < d * d; ii++)
+        {
+          S_block[jj] = 0.0;
+          id[jj++] = idx[ii];
+        }
+        if(!solid_cells.get(*cell))
+          S.vector().set(S_block, jj, id);
+    }
+    
+    S.vector().apply();
+    delete[] S_block;
+    delete[] idx;
+    delete[] id;
+    
+  }
+  
+  Sresidual -= S.vector();
+
+  real relincr = 0.0;
+  if(S.vector().norm(l2) > 1.0e-8)
+    relincr = Sresidual.norm(l2) / S.vector().norm(l2);
+
+  incr += relincr;
 }
 //-----------------------------------------------------------------------------
 void ALESolver::deform(Function& XX)
@@ -924,8 +1022,8 @@ void ALESolver::preparestep()
   message("--------------------------------------------------");
   qual.disp();
   computeX(X);
-  computeW(true);
-  message("W0 norm: %f" ,W.vector().norm(linf));
+  computeW(true); //TODO: can we get rid of the argument??
+  message("W0 norm: %f" ,W.vector().norm(linf)); // TODO: why w0?
 
   //calculate normal to outflow or inflow area
   // this part can be improved by iterating over inner_boundary instead of whole mesh
@@ -1123,7 +1221,7 @@ void ALESolver::preparestep()
 //-----------------------------------------------------------------------------
 void ALESolver::prepareiteration()
 {
-
+  //TODO: add solid
 
   computeMean(mesh(), Um, U);
   computeMean(mesh(), Wm, W);
@@ -1313,7 +1411,7 @@ void ALESolver::setParameters()
   dolfin_set("ODE save solution", false);
   dolfin_set("ODE monitor convergence", true);
   dolfin_set("ODE fixed time step", true);
-  dolfin_set("ODE initial time step", k);
+  dolfin_set("ODE initial time step", k); 
   dolfin_set("ODE maximum time step", k);
   dolfin_set("ODE maximum iterations", 300);
   dolfin_set("Krylov relative tolerance", 1e-9);//-9

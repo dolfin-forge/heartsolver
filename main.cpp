@@ -58,13 +58,13 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   BoundaryMesh boundary_mesh(mesh, BoundaryMesh::Type::exterior);
   
-  MeshValues<std::size_t, Facet, 1> sub_domains_facets(mesh, 0);
+  MeshValues<std::size_t, Facet, 1> sub_domains_facets(mesh, 0); //TODO: why not boundary mesh??
   MeshValues<std::size_t, Vertex, 1> sub_domains_nodes(mesh, 0);
   
   std::vector<MeshValues<double, Vertex, 1> > surf_mesh_funcs_dist; //  std::vector<MeshFunction<double>* > surf_mesh_funcs_dist;
   std::vector<MeshValues<double, Vertex, 1> > velo_mesh_funcs_dist;
   std::vector<MeshValues<double, Vertex, 1> > surf_mesh_funcs_dist_new;
-  std::vector<MeshValues<double, Vertex, 1>> velo_mesh_funcs_dist_new;
+  std::vector<MeshValues<double, Vertex, 1> > velo_mesh_funcs_dist_new;
   
   std::size_t fix_point;
   std::size_t fix_point_core;
@@ -101,31 +101,6 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       &cos_alpha, 
       &sin_alpha);
 
- 
-  if(dolfin::MPI::rank() == 0)
-  {
-    // Test implementation of leaflet short axis length TODO: remove
-    double time_init    = 0.3906;                                                  
-    double time_final   = 0.8301;                                                            
-    int n_test          = 49;                                                                   
-    double delta_test   = (time_final - time_init) / (n_test - 1);
-    
-    FILE *fp;
-    fp = fopen("leaflets.txt", "wb");
-
-    double t_test_curr = time_init;
-    for(int k = 0; k < n_test; k++)
-    {
-      fprintf(fp, "%.6e %.6e %.6e\n",
-        t_test_curr,
-        anteriorLeafletShortAxisLength(t_test_curr), 
-        posteriorLeafletShortAxisLength(t_test_curr));
-
-        t_test_curr += delta_test;
-    }
-
-    fclose(fp);
-  }
 
   // Create the mitral valve from the two (elliptic) leaflets 
   MitralValve mitral_valve(
@@ -141,21 +116,20 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   std::size_t mitral_point;
   std::size_t mitral_point_core;	
 
-  //TODO: as in remote repo, rm Coefficient map and add sync
-  Function boolbc(mesh);
-  CoefficientMap coeffmap;
-  Form* fform = BilinearForm::create<BF>(mesh, coeffmap);//BF is a arbitrary form to define the right dimension for the pressure
+  Form* fform = new BF::BilinearForm(mesh);
 
+  Function boolbc(mesh);
+  boolbc.init(*fform,0);
+  boolbc.sync();
 
   //testsurface sets a value to the vertex according to which domain the vertex belongs to
   Function testsurface(mesh);
-  //Vector testsurfacevec;
-  //testsurface.init(mesh, testsurfacevec, *fform, 0);
-  //testsurface.sync();
+  testsurface.init(*fform, 0);
+  testsurface.sync();
+  
   Function backup(mesh);
-  //Vector backupvec;
-  //backup.init(mesh, backupvec, *fform, 0);
-  //backup.sync();
+  backup.init(*fform, 0);
+  backup.sync();
 
   //TODO: Function solidvertices?
 
@@ -179,8 +153,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   message("hmin is %g", hmin);
   
 
-
-  MeshValues<std::size_t, Cell, 1> cellfunction(mesh, 2); //TODO: review 2
+  //MeshValues<std::size_t, Cell, 1> cellfunction(mesh, 2); //TODO: review 2
 
   SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
   
@@ -226,7 +199,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   MPI_Allreduce(&hminlocal, &hmin, 1, MPI_DOUBLE,MPI_MIN, dolfin::MPI::DOLFIN_COMM);
 
   //TODO: implement FSI, wip 
-  MeshValues<bool, Cell, 1> solid_cells(mesh);
+  MeshValues<bool, Cell, 1> solid_cells(mesh, false);
+  MeshValues<bool, Vertex, 1> solid_vertices(mesh, false);
+
   if (existRegionFile) 
   {
     message("Region file exists");
@@ -234,24 +209,29 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     std::vector< size_t> overlap_cells;
     Point mp;
     bool bfnd = false;
+    std::size_t gi;
 
     for( CellIterator c(mesh); !c.end(); ++c){
       mp = *c.midpoint();        
       idetector->overlap(mp, overlap_cells);
       for(int i=0; i < overlap_cells.size(); i++)
       {	
-        Cell testcell(*structure_mesh, overlap_cells[i]); // TODO: ask! wrong index??
+        Cell testcell(*structure_mesh, overlap_cells[i]); 
         if (structure_mesh->type().intersects(testcell,mp))
         {
-            bfnd = true;
-            bfnd_s=1;
-            dolfin::uint bfnd_s=1;
-            
-            break;
-        }			
+          bfnd = true;
+          break;
+        }
       }
       solid_cells(*c) = bfnd;
+      for (VertexIterator v(*c); !v.end(); ++v){
+	      gi=(mesh.distdata()[0].get_global(v->index()));
+	      solid_vertices.set(gi, true); /
+	    }		
+      
     }
+    solid_vertices.vector().apply();// TODO: review
+    solid_vertices.sync_ghosts();
   }
   else
   {
@@ -265,7 +245,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Set initial and boundary conditions 
   ///////////////////////////////////////////////////////////////////////////// 
 
-  Function f(mesh); // Source function
+  Function f(mesh); // Source function  TODO: try Function f(mesh) = 0.0;
   f = 0.0;
   // Boundary conditions for momentum equation 
   MBC_Function bcf_mom_wall(mesh);
@@ -288,12 +268,21 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       mass_flow_rate_inflow, 
       &mitral_valve);
 
-  
-
-  // Load the boundary marker for the sub domains: inflow, outflow, wall
+  // Load the boundary marker for the sub domains: inflow, outflow, wall //TODO: how???
   dolfin_debug("sub domains assigned");
   
-  //TODO: add real BC
+  //TODO: approach with subdomains. Open questions, sub_domain_facets is not full, what does mark do?
+  
+  SubDomain wall_boundary;
+  wall_boundary.mark(sub_domain_facets, WALL_BOUNDARY);
+  SubDomain inflow_boundary;
+  inflow_boundary.mark(sub_domain_facets, INFLOW_BOUNDARY);
+  SubDomain outflow_boundary;
+  outflow_boundary.mark(sub_domain_facets, OUTFLOW_BOUNDARY);
+  
+  DirichletBC bc_mom_sys_wall(bcf_mom_wall, mesh, wall_boundary;)
+
+//TODO: add real BC
   
   /*
   // Momentum equation (systole)
@@ -331,7 +320,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_inflow);   
   */
   std::vector<BoundaryCondition*> bc_mom; 
-  bc_mom.push_back(new SlipBC(mesh,ElasticSmoother::DirichletBoundary()));
+  bc_mom.push_back(new SlipBC(mesh,ElasticSmoother::DirichletBoundary())); //TODO: dummy conditions, must be replaced!
   std::vector<BoundaryCondition*> bc_con;
   bc_con.push_back(new SlipBC(mesh,ElasticSmoother::DirichletBoundary()));
 
@@ -510,27 +499,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   real time_step_size=1.0/l;
   const real T = sample_times[NO_SAMPLES]*0.001;  // time for one cycle in seconds
 
-  // Fixed time step
-  // Write initial time step to file to be able to read it at restart from chkp (Frida) 
-  if(!chkp.time()!=0.0)
-  {
-     if(dolfin::MPI::rank() == 0)
-     {
-       message("adding fixed time step to parameters file");
-       FILE *fp;
-       fp = fopen("../parameters", "a");
-       fprintf(fp, "%.6f time_step\n", time_step_size);
-       fclose(fp);
-     }
-  }
-  else 
-  {
-    message("reading fixed time step from parameters file");
-    UniParameters::parse_time_step("../parameters", time_step_size); 
-  }
-
   message("timestep: %f, final T %f", time_step_size, T);  
-
+  
+  
+  //TODO: ADD SOLID CELLS HERE
   Heart_Solver pde(
       U, 
       U0,

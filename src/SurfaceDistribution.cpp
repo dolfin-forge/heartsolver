@@ -29,7 +29,6 @@
 //#include <AdaptiveRefinementProjectVector.h>
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
 SurfaceDistribution::SurfaceDistribution(Mesh& mesh, 
@@ -134,27 +133,27 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   message("detect");
 
 
-  //For the new vertices, find the area (inflow, outflow) they belong to  
+  //TODO: redone 31.01.22
   dolfin_set("Mesh read in serial", true);
-  Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.xml"); 
-  MeshValues<double, Cell , 1> sub(mesh_surf);
-  File(UMU_DATA_DIR + "label.bin") >> sub;
+  Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.bin"); 
+  MeshValues<size_t, Facet , 1> sub(mesh_surf);
+  File(UMU_DATA_DIR + "label.bin") >> sub; //write subdomains in surface facets
 
   MeshValues<size_t, Vertex, 1> sub_domains_nodes_Org(mesh_surf, 0);
-  MeshValues<int, Vertex, 1> cell_refinement_marker(mesh_surf, 0);
+  MeshValues<size_t, Cell, 1> cell_refinement_marker(mesh_surf, 0);
+
+  std::size_t boundary;
 
   for (CellIterator facet(mesh_surf); !facet.end(); ++facet) 
   {
-    int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
-    std::size_t boundary = sub(*facet);
-
+    boundary = sub(*facet);
     if(boundary > 0)
     {
       Facet fc(mesh_surf,facet->index());
-      cell_refinement_marker(fc.index()) = boundary;
+      cell_refinement_marker(fc.index()) = boundary; //mark subdomain in surface cells
 
       for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) {
-        sub_domains_nodes_Org(vertex->index()) = boundary;
+        sub_domains_nodes_Org(vertex->index()) = boundary; //mark subdomain in surface vertices
       }
     }
   }
@@ -480,7 +479,7 @@ void SurfaceDistribution::preparesurface(MeshFunction<std::size_t>& sub_domains_
       int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
       for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) {
         Vertex vb(mesh, bmesh.vertex_index(*vertex));
-	gi = vb.global_index();
+	      gi = vb.global_index();
         testsurface.vector().get(&value, number,&gi);
         markers[int(value)] += 1;
       }
@@ -621,12 +620,6 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
   BoundaryMesh bm(mesh, BoundaryMesh::Type::exterior ); //TODO: exterior??
   Cell c(mesh, 0);
   std::size_t local_dim = c.num_entities(0);
-
-//TODO: just because of tabulate dofs
-  std::vector<std::size_t> num_global_entities;
-  std::vector<std::vector<std::size_t>> num_global_entities_vector;
-
-
 
   if(bm.num_cells()){
     real *XX_block = new real[(fform.dofmaps())[0]->num_facet_dofs]; 
