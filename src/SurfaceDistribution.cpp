@@ -29,7 +29,6 @@
 //#include <AdaptiveRefinementProjectVector.h>
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
 SurfaceDistribution::SurfaceDistribution(Mesh& mesh, 
