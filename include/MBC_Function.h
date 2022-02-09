@@ -17,23 +17,23 @@
 #define __MBC_FUNCTION_H
 
 namespace dolfin {
-  namespace unicorn {
-    class MBC_Function : public Function
-    {
-    public:
-      
-      MBC_Function(Mesh& mesh);
-      
-      void eval(real* values, const real* p) const;
-      
-      void init(Function& W, Form& form);
-      
-      Function* W;
-      Form* form;
-      std::size_t *mbc_indices; 
-      Mesh* mesh_ptr;
-      
-    };
- }
+
+  class MBC_Function : public Function
+  {
+  public:
+    
+    MBC_Function(Mesh& mesh);
+    
+    void eval(real* values, const real* p) const;
+    
+    void init(Function& W, Form& form);
+    
+    Function* W;
+    Form* form;
+    std::size_t *mbc_indices; 
+    Mesh* mesh_ptr;
+    
+  };
+ 
 }
 #endif

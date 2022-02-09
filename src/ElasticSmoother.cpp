@@ -9,7 +9,6 @@
 #include <dolfin/fem/NodeNormal.h>
 #include "heart.h"
 
-using namespace dolfin::unicorn;
 using namespace dolfin;
 
 //-----------------------------------------------------------------------------

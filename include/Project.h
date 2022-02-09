@@ -9,12 +9,11 @@
 #ifndef __PROJECT_H
 #define __PROJECT_H
 
-namespace dolfin { namespace unicorn
-{
+namespace dolfin { 
 
   Function pproject(Form& aP, Form& LP,
 		    Mesh& mesh);
 
-}}
+}
 
 #endif

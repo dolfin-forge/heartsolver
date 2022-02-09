@@ -6,7 +6,7 @@
 #include "Leaflet.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
+
 
 Leaflet::Leaflet(
     const real ic_axis_center[3],

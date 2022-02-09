@@ -2,7 +2,6 @@
 #include "InflowProfile.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
 InflowProfile::InflowProfile(
     Mesh& mesh, 

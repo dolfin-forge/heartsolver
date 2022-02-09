@@ -11,12 +11,9 @@
 
 #include "Heart_Solver.h"
 
-//using namespace dolfin;
-//using namespace unicorn;
 using namespace std;
 
 namespace dolfin {
-  namespace unicorn {
 
 void getMinimumCellSize(Mesh& mesh, real& hmin)
 {
@@ -155,6 +152,4 @@ void Heart_Solver::updateICAxisCenter()
   mitral_valve.updateICAxisCenter(inflow_center);
 }
 
-
-  }
 }

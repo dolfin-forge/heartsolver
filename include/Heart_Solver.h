@@ -16,113 +16,112 @@
 #define __HEART_SOLVER_
 
 namespace dolfin {
-  namespace unicorn {
 
-    void getMinimumCellSize(Mesh &mesh, real& hmin);
+  void getMinimumCellSize(Mesh &mesh, real& hmin);
 
-    class Heart_Solver : public ALESolver
+  class Heart_Solver : public ALESolver
+  {
+    public:
+      Heart_Solver(Function& U, Function& U0, Mesh& mesh,
+          std::vector<BoundaryCondition*>& bc_mom ,
+          std::vector<BoundaryCondition*>& bc_con,
+          Function& f, real viscosity, real density, real time_step_size, real T,
+          Mesh_Deformer& mesh_deformer,
+          MBC_Function& bcf_mom_wall, 
+          MBC_Function& bcf_mom_in,
+          BoundaryMesh& boundary_mesh, 
+          MeshFunction<std::size_t>& sub_domains_nodes,
+          std::size_t& fix_point, 
+          std::size_t& fix_point_core,
+          Function& boolbc, 
+          Function& testsurface, 
+          real centrum[],
+          Checkpoint& chkp,
+          real& mass_flow_rate, 
+          MeshValues<std::size_t, Facet,1>& sub_domains_facets, 
+          std::size_t& mitral_point, 
+          std::size_t& mitral_point_core, 
+          real& phi, 
+          real& theta,
+          InflowProfile &inflow_profile, 
+          MitralValve &mitral_valve) : 
+            ALESolver(mesh,
+                U, 
+                U0,
+                _bc_mom, 
+                _bc_con,
+                f, 
+                viscosity, 
+                density, 
+                T, 
+                time_step_size, 
+                mesh_deformer, 
+                bcf_mom_wall, 
+                bcf_mom_in, 
+                boundary_mesh, 
+                fix_point,
+                fix_point_core, 
+                boolbc, 
+                testsurface,
+                centrum,
+                chkp,
+                mass_flow_rate,
+                sub_domains_facets, 
+                mitral_point,
+                mitral_point_core, 
+                phi, 
+                theta,
+                inflow_profile),
+                inflow_profile(inflow_profile),
+                mitral_valve(mitral_valve),
+                volume_out("volume.m"),
+                sub_domains_nodes_solver(sub_domains_nodes),
+                bc_mom_heart(bc_mom), 
+                bc_con_heart(bc_con)
     {
-      public:
-        Heart_Solver(Function& U, Function& U0, Mesh& mesh,
-            std::vector<BoundaryCondition*>& bc_mom ,
-            std::vector<BoundaryCondition*>& bc_con,
-            Function& f, real viscosity, real density, real time_step_size, real T,
-            Mesh_Deformer& mesh_deformer,
-            MBC_Function& bcf_mom_wall, 
-            MBC_Function& bcf_mom_in,
-            BoundaryMesh& boundary_mesh, 
-            MeshFunction<std::size_t>& sub_domains_nodes,
-            std::size_t& fix_point, 
-            std::size_t& fix_point_core,
-            Function& boolbc, 
-            Function& testsurface, 
-            real centrum[],
-            Checkpoint& chkp,
-            real& mass_flow_rate, 
-            MeshValues<std::size_t, Facet,1>& sub_domains_facets, 
-            std::size_t& mitral_point, 
-            std::size_t& mitral_point_core, 
-            real& phi, 
-            real& theta,
-            InflowProfile &inflow_profile, 
-            MitralValve &mitral_valve) : 
-              ALESolver(mesh,
-                  U, 
-                  U0,
-                  _bc_mom, 
-                  _bc_con,
-                  f, 
-                  viscosity, 
-                  density, 
-                  T, 
-                  time_step_size, 
-                  mesh_deformer, 
-                  bcf_mom_wall, 
-                  bcf_mom_in, 
-                  boundary_mesh, 
-                  fix_point,
-                  fix_point_core, 
-                  boolbc, 
-                  testsurface,
-                  centrum,
-                  chkp,
-                  mass_flow_rate,
-                  sub_domains_facets, 
-                  mitral_point,
-                  mitral_point_core, 
-                  phi, 
-                  theta,
-                  inflow_profile),
-                  inflow_profile(inflow_profile),
-                  mitral_valve(mitral_valve),
-                  volume_out("volume.m"),
-                  sub_domains_nodes_solver(sub_domains_nodes),
-                  bc_mom_heart(bc_mom), 
-                  bc_con_heart(bc_con)
+    }
+
+      ~Heart_Solver() 
       {
       }
 
-        ~Heart_Solver() 
-        {
-        }
+    private:
+      // Prepare for a new time step
+      void preparestep(); 
+      
+      // Update the time dependent boundary conditions of the equations
+      // governing the blood flow in the heart 
+      int check_BC(real t);
+      
+      // Save the state of the HeartSolver before the next time step 
+      void save(Function& U, real t);
 
-      private:
-        // Prepare for a new time step
-        void preparestep(); 
-        
-        // Update the time dependent boundary conditions of the equations
-        // governing the blood flow in the heart 
-        int check_BC(real t);
-       
-        // Save the state of the HeartSolver before the next time step 
-        void save(Function& U, real t);
+      // Move the center of the IC axis of the mitral valve as the heart
+      // geometry moves 
+      void updateICAxisCenter(); 
+      
 
-        // Move the center of the IC axis of the mitral valve as the heart
-        // geometry moves 
-        void updateICAxisCenter(); 
-       
+      // Member variables
+      Function bcf_mom;
+      InflowProfile& inflow_profile;  // For update of time dependent 
+      // inflow profile TODO: reference? Problem with copy constructor
+      MitralValve& mitral_valve;      // For representation of the time
+      // dependent open part of the mitral valve 
 
-        // Member variables
-        Function bcf_mom;
-        InflowProfile& inflow_profile;  // For update of time dependent 
-        // inflow profile TODO: reference? Problem with copy constructor
-        MitralValve& mitral_valve;      // For representation of the time
-        // dependent open part of the mitral valve 
+      std::ofstream volume_out;
+      std::vector<double> volumes;
 
-        std::ofstream volume_out;
-        std::vector<double> volumes;
+      std::vector<BoundaryCondition*> _bc_mom, _bc_con;
+      std::vector<BoundaryCondition*> bc_con_heart;
+      std::vector<BoundaryCondition*> bc_mom_heart;
+      double ms_since_cycle_start;
+      bool sys_dia_start;
+      bool sys_dia_end;
+      bool dia_sys_start;
+      bool dia_sys_end;
+      MeshFunction<std::size_t> sub_domains_nodes_solver;
 
-        std::vector<BoundaryCondition*> _bc_mom, _bc_con;
-        std::vector<BoundaryCondition*> bc_con_heart;
-        std::vector<BoundaryCondition*> bc_mom_heart;
-        double ms_since_cycle_start;
-        bool sys_dia_start;
-        bool sys_dia_end;
-        bool dia_sys_start;
-        bool dia_sys_end;
-        MeshFunction<std::size_t> sub_domains_nodes_solver;
-
-    };
-  }
+  };
+  
 }
 #endif

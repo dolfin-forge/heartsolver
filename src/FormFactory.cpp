@@ -18,9 +18,8 @@
 #include <dolfin/fem/Form.h>
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 
-void dolfin::unicorn::FormFactory(Mesh& mesh,
+void dolfin::FormFactory(Mesh& mesh,
 				  BilinearForm*& a, Form*& L,
 				  Form*& aC, Form*& LC,
 				  //				  Form*& MD, 
@@ -68,7 +67,7 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
   //E = new EnergyFunctional(U);
 }
 
-void dolfin::unicorn::FormIncinerationPlant(Form* a, 
+void dolfin::FormIncinerationPlant(Form* a, 
 					    Form* L, 
 					    Form* aC, 
 					    Form* LC, 

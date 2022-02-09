@@ -4,7 +4,7 @@
 
 #include <dolfin.h>
 
-namespace dolfin { namespace unicorn {
+namespace dolfin { 
 
 void FormFactory(Mesh& mesh,
 		 BilinearForm*& a, Form*& L, 
@@ -42,6 +42,6 @@ void FormFactory(Mesh& mesh,
 			    Form* MeanP);
  
 
-}}
+}
 
 #endif

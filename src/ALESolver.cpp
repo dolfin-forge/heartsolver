@@ -23,7 +23,6 @@
 //#include "FormFactory.h"
 
 using namespace dolfin;
-using namespace dolfin::unicorn;
 using namespace std;
 ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     std::vector<BoundaryCondition*>& bc_mom,

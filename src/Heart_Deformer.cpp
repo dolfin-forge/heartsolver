@@ -20,7 +20,6 @@
 #include "heart.h"
 #include "Heart_Deformer.h"
 using namespace dolfin;
-using namespace unicorn;
 
 namespace hbf
 {
