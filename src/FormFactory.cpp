@@ -42,7 +42,9 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Function& volume,
 				  Form*& MeanP,
 				  Function& normal,
-				  Function& alpha) 
+				  Function& alpha,
+				  Function& phi,
+				  Function& mu) 
 				  //				  Form**& MF, 
 				  // Array<Function*>& aero_f, 
 //				  Function& dtu, 
@@ -50,12 +52,12 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 //				  Function& gamma)
 {
   Function* lmbda = new Function(mesh, 1.0);
-  Function* mu = new Function(mesh, 1.0);
-  Function* phi = new Function(mesh, 1.0);
+  //Function* mu = new Function(mesh, 1.0);
+  //Function* phi = new Function(mesh, 1.0);
   Function* sigma = new Function(mesh, 1.0);
 
-  a = new NavierStokes3DBilinearForm(Um, Wm, nu, d1, d2, *phi, *mu, *lmbda, kf, nu, alpha);
-  L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, *phi, f, *mu, *lmbda, kf, normal, alpha);
+  a = new NavierStokes3DBilinearForm(Um, Wm, nu, d1, d2, phi, mu, *lmbda, kf, nu, alpha);
+  L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, phi, f, mu, *lmbda, kf, normal, alpha);
   aC = new NavierStokesPressure3DBilinearForm(d1);
   LC = new NavierStokesPressure3DLinearForm(U,U0,d1,Um, Wm);
   // Lres= new ResidualHeart3DLinearForm(U, U0, Um, W, Wm, P,f,kf);

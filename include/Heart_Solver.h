@@ -42,10 +42,13 @@ namespace dolfin {
             MeshFunction<dolfin::uint>& sub_domains_facets, 
             dolfin::uint& mitral_point, 
             dolfin::uint& mitral_point_core, 
-            real& phi, 
+            real& phi_inflow, 
             real& theta,
             InflowProfile &inflow_profile,
-            MitralValve &mitral_valve) : 
+            MitralValve &mitral_valve,
+            MeshFunction<int>& int_solid_vertices,
+            MeshFunction<bool>& solid_cells,
+            MeshFunction<bool>& solid_vertices) : 
               ALESolver(mesh,
                   U, 
                   U0,
@@ -70,15 +73,18 @@ namespace dolfin {
                   sub_domains_facets, 
                   mitral_point,
                   mitral_point_core, 
-                  phi, 
+                  phi_inflow, 
                   theta,
-                  inflow_profile),
+                  inflow_profile, int_solid_vertices, 
+                  solid_cells,
+		              solid_vertices),                  
                   inflow_profile(inflow_profile),
                   mitral_valve(mitral_valve),
                   volume_out("volume.m"),
                   sub_domains_nodes_solver(sub_domains_nodes),
                   bc_mom_heart(bc_mom), 
                   bc_con_heart(bc_con)
+      		  
       {
       }
 
@@ -108,7 +114,6 @@ namespace dolfin {
         // inflow profile TODO: reference? Problem with copy constructor
         MitralValve& mitral_valve;      // For representation of the time
         // dependent open part of the mitral valve 
-
         std::ofstream volume_out;
         std::vector<double> volumes;
 

@@ -21,7 +21,7 @@ ElasticSmoother::ElasticSmoother(Mesh& mesh) : mesh(mesh),
   //  cout<< "ElasticSmoother ctor" << endl;
   if(!ParameterSystem::parameters.defined("Smoother max time steps"))
     dolfin_add("Smoother max time steps", 100);
-  dolfin_set("Krylov maximum iterations", 100000);
+  dolfin_set("Krylov maximum iterations", 100);
   J = new Matrix;
 
 }
@@ -96,11 +96,11 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
   MyBC bcf(sub);
   InitialValue u0(sub, subh0);
 
-  //NodeNormal node_normal(mesh);
+  NodeNormal node_normal(mesh);
 
   DirichletBoundary dboundary;
-  //  SlipBC bc0(sub, dboundary, node_normal);
-  DirichletBC bc0(bcf, sub, dboundary);
+  SlipBC bc0(sub, dboundary, node_normal);
+  //DirichletBC bc0(bcf, sub, dboundary);
   MeshBC bc1(sub, dboundary, masked_vertices);
   
   Function lmbda(sub, lmbdaval);
@@ -189,7 +189,7 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
       mu_cells.set(cell, false); 
     }
 
-  /*  for (CellIterator c(mesh); !c.end(); ++c)
+  for (CellIterator c(mesh); !c.end(); ++c)
     {
       Cell& cell = *c;
       
@@ -201,7 +201,7 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
 	  }
 	}
       }
-      }*/
+      }
   
   mu.vector().set(mu_block);
   mu.vector().apply();

@@ -130,7 +130,7 @@ dolfin::uint TimeDependentPDE::solve(Function& U, Function& U0)
 
     preparestep();
 
-    *x0 = *x;
+    //*x0 = *x;
     MPI::startTimer();
     step();
     message(name);

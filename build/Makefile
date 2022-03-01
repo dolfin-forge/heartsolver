@@ -13,8 +13,8 @@ LIBS    = `pkg-config --libs dolfin`
 CXX     = `pkg-config --variable=compiler dolfin`
 
 # Patient specific parameters for local installation
-PATIENT_NAME=cleanup
-PATIENT_DIRECTORY=/cfs/klemming/projects/snic/heartsolver/joel/${PATIENT_NAME}
+PATIENT_NAME=stiffness
+PATIENT_DIRECTORY=/cfs/klemming/projects/snic/heartsolver/carme/simulations/${PATIENT_NAME}
 
 TARGET  = heartsolver
 

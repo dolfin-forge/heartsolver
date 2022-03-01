@@ -1,0 +1,17 @@
+<?xml version="1.0"?> 
+<VTKFile type="PUnstructuredGrid" version="0.1">
+<PUnstructuredGrid GhostLevel="0">
+<PCellData>
+<PDataArray  type="UInt32"  Name="connectivity" />
+<PDataArray  type="UInt32"  Name="offsets" />
+<PDataArray  type="UInt8"  Name="types" />
+</PCellData>
+<PPoints>
+<PDataArray  type="Float32"  NumberOfComponents="3" />
+</PPoints>
+<PCellData Scalars="U">
+<PDataArray  type="Float32"  Name="U" />
+</PCellData>
+<Piece Source="solid000000_0.vtu"/>
+</PUnstructuredGrid>
+</VTKFile>

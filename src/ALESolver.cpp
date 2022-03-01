@@ -46,9 +46,12 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     MeshFunction<dolfin::uint>& sub_domains_facets, 
     dolfin::uint& mitral_point, 
     dolfin::uint& mitral_point_core, 
-    real& phi, 
+    real& phi_inflow, 
     real& theta, 
-    InflowProfile &inflow_profile) :
+    InflowProfile &inflow_profile,
+    MeshFunction<int>& int_solid_vertices, 
+    MeshFunction<bool>& solid_cells,
+    MeshFunction<bool>& solid_vertices) :
       TimeDependentPDE(mesh, bc_mom, T, "real"), 
       U(velocity),
       U0(initial_velocity),
@@ -62,7 +65,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
-      fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta){  
+      solid_cells(solid_cells), solid_vertices(solid_vertices),int_solid_cells(int_solid_vertices),
+      fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi_inflow(&phi_inflow), theta(&theta){  
 
         real beta = dolfin_get("beta");
         //which phase
@@ -89,7 +93,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
           check_restart = true;
         }
 
-
         numberofcores = dolfin::MPI::numProcesses();
         area = 0;
 
@@ -106,7 +109,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         FormFactory(mesh,
             a, L, aC, LC,
-            U, U0,Um, W, Wm, P, *nuf, d1, d2, d3,rho,*kf,f,volume, MeanP, normal_ale, alpha);
+            U, U0,Um, W, Wm, P, *nuf, d1, d2, d3,rho,*kf,f,volume, MeanP, normal_ale, alpha, phi, mu);
 
         init(*a, *L, 0,0,0);
         init(U, U0);
@@ -118,7 +121,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         Xtmp.init(mesh, Xtmpx, *L, 0);
         Xtmp2.init(mesh, Xtmp2x, *L, 0);
         X.init(mesh, Xx, *L, 0);
-        Wm.init(mesh, Wmx, *L, 3);
+	      Xinc.init(mesh, Xincx, *L, 0);        
+	      Wm.init(mesh, Wmx, *L, 3);
         P.init(mesh, Px, *aC, 0);
         d1.init(mesh, d1x, *L, 8);
         d2.init(mesh, d2x, *L, 9);
@@ -130,7 +134,30 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         Fake.init(mesh, ALEx,*L,0);
         dtu.init(mesh, dtux, *L, 0);
         Ela.init(mesh, Elax, *L, 0);
+        phi.init(mesh, phi_vector, *L, 9);
+        mu.init(mesh, mu_vector, *L, 9);
 
+        double phi_value;
+        double solid_stiffness = 6.5e3;
+        real* phi_block = new real[mesh.numCells()];
+        real* mu_block = new real[mesh.numCells()];
+
+        for (CellIterator cell(mesh); !cell.end(); ++cell){
+          phi_value = int_solid_cells.get(cell->index());
+          phi_block[cell->index()] = 1.0; //phi_value;
+          if (phi_value < 1.0){
+            mu_block[cell->index()] = 1.0; //solid_stiffness;
+          }else{
+            mu_block[cell->index()] = 1.0;
+            }
+        }
+        phi.vector().set(phi_block);        
+        phi.vector().apply();
+        phi.sync_ghosts();
+
+        mu.vector().set(mu_block);        
+        mu.vector().apply();
+        mu.sync_ghosts();
 
         for (int l = 0; l<DIM; l++){
           testmesh.push_back(new Function); 
@@ -230,8 +257,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         //write files
         std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
         std::pair<Function*, std::string> p_output(&P, "Pressure");
+        std::pair<Function*, std::string> phi_output(&phi, "Phi");
         output.push_back(u_output);
         output.push_back(p_output);
+        output.push_back(phi_output);
+
 
         real *ale_block = new real[nsd * local_dim * mesh.numCells()];
         uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
@@ -469,8 +499,10 @@ ALESolver::~ALESolver()
     delete lsmoother;
 }
 //-----------------------------------------------------------------------------
-void ALESolver::computeW(bool solid)
+void ALESolver::computeW()
 {
+
+
   W.vector() = X.vector();
   W.vector().apply();
   W.sync_ghosts();
@@ -480,6 +512,9 @@ void ALESolver::computeW(bool solid)
   W.vector() /=k;
   W.vector().apply();
   W.sync_ghosts();
+
+
+
 }
 //-----------------------------------------------------------------------------
 void ALESolver::save(Function& U, real t)
@@ -508,6 +543,7 @@ void ALESolver::save(Function& U, real t)
     std::stringstream mesh_filename;
     mesh_filename << "mesh_file" << mesh_number.str() << ".bin" << std::ends;
     File mesh_file(mesh_filename.str());
+
     solutionfile<<output;
     mesh_file << mesh();
 
@@ -735,7 +771,7 @@ void ALESolver::deform(Function& XX)
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
 }
 //-----------------------------------------------------------------------------
-void ALESolver::smoothMesh(bool adaptive)
+void ALESolver::smoothMesh(bool elastic)
 {
   computeX(Xtmp2);
   qual.meshQuality();
@@ -783,33 +819,17 @@ void ALESolver::smoothMesh(bool adaptive)
   message("Mesh quality after laplace: %g, time %f", qual.mu_min, t);
   Ela.vector().zero();
 
-  if(true )
+  if(elastic)
   {
 
     dolfin_set("ODE discrete tolerance", 1e-5);
     dolfin_set("ODE maximum iterations", 50);
 
-    if(qual.mu_min < 0.5 * mu_bar)
-    {
-      dolfin_set("Smoother max time steps", 10);
-      message("worst quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
-      did_smoothing = true;
-    }
-    else if(qual.mu_min < 0.75 * mu_bar)
-    {
-      dolfin_set("Smoother max time steps", 5);
-      message("improve quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
-      did_smoothing = true;
-    }
-    else
-    {
-      dolfin_set("Smoother max time steps", 2);
-      message("keep quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
-      did_smoothing = true;
-    }
+    dolfin_set("Smoother max time steps",10 );
+    message("keep quality");
+    smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
+    did_smoothing = true;
+
 
     if(!smoother->reset_tensor)
       smoother->J->zero();
@@ -837,13 +857,6 @@ void ALESolver::preparestep()
   setParameters();
   //shift functions in time
   shift();
-  /*  Array<MeshFunction<real>*> old_coords;
-
-      for(uint i = 0; i < _mesh->topology().dim(); i++){
-      old_coords.push_back(new MeshFunction<real>(mesh(),0));
-      for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
-      old_coords[i]->set(vertex->index(),vertex->x()[i]);
-      }*/
 
   computeX(X0);
   qual.meshQuality();
@@ -856,21 +869,22 @@ void ALESolver::preparestep()
   if(t > 0.0)
   {
     mesh_deformer.Mupdate(t,alebool, testmesh);
-    smoothMesh(true);
+    smoothMesh(false);
   }
 
   dolfin_set("ODE discrete tolerance", tolerance);
-  dolfin_set("Krylov relative tolerance", 1e-9);//-9
-  dolfin_set("Krylov absolute tolerance", 1e-20);//-20
-  dolfin_set("ODE maximum iterations", 300);
+  dolfin_set("Krylov relative tolerance", 1e-6);//-9
+  dolfin_set("Krylov absolute tolerance", 1e-12);//-20
+  dolfin_set("ODE maximum iterations", 100);
   qual.meshQuality();
 
   message("Mesh quality after: %f", qual.mu_min);
   message("--------------------------------------------------");
   qual.disp();
   computeX(X);
-  computeW(true);
-  message("W0 norm: %f" ,W.vector().norm(linf));
+  computeW(); //compute it only for the fluid cells
+  //message("W0 norm: %f" ,W.vector().norm(linf));
+  X0 = X;
 
   //calculate normal to outflow or inflow area
   // this part can be improved by iterating over inner_boundary instead of whole mesh
@@ -940,9 +954,9 @@ void ALESolver::preparestep()
     n_core_norm +=sqr(n_core_inflow[i]);
   n_core_norm =  sqrt(n_core_norm);
   *theta = acos(n_core_inflow[1]/n_core_norm);//y coordinate is height
-  *phi = acos(n_core_inflow[0]/sqrt(sqr(n_core_inflow[0]) +sqr(n_core_inflow[2]))); 
+  *phi_inflow = acos(n_core_inflow[0]/sqrt(sqr(n_core_inflow[0]) +sqr(n_core_inflow[2]))); 
 
-  message("node x %f, y %f, z %f, theta %f, phi %f",  n_core_inflow[0],n_core_inflow[1],n_core_inflow[2],(180/M_PI)*(*theta), (180/M_PI)*acos(n_core_inflow[0]/sqrt(sqr(n_core_inflow[0]) +sqr(n_core_inflow[2]))));
+  message("node x %f, y %f, z %f, theta %f, phi_inflow %f",  n_core_inflow[0],n_core_inflow[1],n_core_inflow[2],(180/M_PI)*(*theta), (180/M_PI)*acos(n_core_inflow[0]/sqrt(sqr(n_core_inflow[0]) +sqr(n_core_inflow[2]))));
 
 
 
@@ -1073,7 +1087,11 @@ void ALESolver::preparestep()
 //-----------------------------------------------------------------------------
 void ALESolver::prepareiteration()
 {
-
+  //computeXinc();
+  //deform_solid(Xinc);
+  //smoothMesh(false);
+  //computeX(X);
+  //computeW(); //W = W + W', where W' affects solid only
 
   computeMean(mesh(), Um, U);
   computeMean(mesh(), Wm, W);
@@ -1081,6 +1099,72 @@ void ALESolver::prepareiteration()
       d1x, d2x,d3x);
   computeP();
   reassemble = true;
+}
+//-----------------------------------------------------------------------------
+void ALESolver::computeXinc()
+{
+  Xinc.vector() = U.vector();
+  Xinc.vector().apply(); 
+  Xinc.sync_ghosts(); 
+  Xinc.vector() += U0.vector();
+  Xinc.vector().apply(); 
+  Xinc.sync_ghosts(); 
+  Xinc.vector() *= k/2;
+  Xinc.vector().apply();
+  Xinc.sync_ghosts();
+  Xinc.vector() += X0.vector();
+  Xinc.vector().apply();
+  Xinc.sync_ghosts();
+}
+//-----------------------------------------------------------------------------
+void ALESolver::deform_solid(Function& XX)
+{
+  MeshGeometry& geometry = mesh().geometry();
+  
+  uint d = mesh().topology().dim();
+  uint N = mesh().numVertices();
+  if(MPI::numProcesses() > 1)
+    N = mesh().distdata().global_numVertices();
+  
+  UFC ufc(a->form(), mesh(), a->dofMaps());
+  Cell c(mesh(), 0);
+  uint local_dim = c.numEntities(0);
+  uint *idx  = new uint[d * local_dim];
+  uint *id  = new uint[d * local_dim];
+  real *XX_block = new real[d * local_dim];  
+  real value = 0.0;
+  uint number = 1;
+  uint gi=0;
+  // Update the mesh
+  for (CellIterator cell(mesh()); !cell.end(); ++cell)
+  {
+    ufc.update(*cell, mesh().distdata());
+    (a->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+
+    XX.vector().get(XX_block, d * local_dim, idx);
+
+    uint j = 0;
+    for(VertexIterator v(*cell); !v.end(); ++v)
+    {
+      Vertex& vertex = *v;
+      gi=(mesh().distdata().get_global(vertex.index(),0));
+      alebool.vector().get(&value, number,&gi);
+      if(solid_vertices.get(vertex) && value<1.0)
+      {
+	      for(unsigned int i = 0; i < d; i++)
+	      {
+	        geometry.x(vertex.index(), i) = XX_block[i * local_dim + j];
+	      }
+      }
+      j++;
+    }
+  }
+
+  delete[] XX_block;
+  delete[] idx;
+  delete[] id;
+
+  MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
 }
 //-----------------------------------------------------------------------------
 void ALESolver::u0()
@@ -1133,8 +1217,6 @@ void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, 
   real C1 = 4.0;
 
   real C2 = 2.0;
-
-  real C3 = 1.0;
 
   real normw; 
   real *d1_block = new real[mesh.numCells()];
@@ -1265,9 +1347,9 @@ void ALESolver::setParameters()
   dolfin_set("ODE fixed time step", true);
   dolfin_set("ODE initial time step", k);
   dolfin_set("ODE maximum time step", k);
-  dolfin_set("ODE maximum iterations", 300);
-  dolfin_set("Krylov relative tolerance", 1e-9);//-9
-  dolfin_set("Krylov absolute tolerance", 1e-20);//-20
+  dolfin_set("ODE maximum iterations", 100);
+  dolfin_set("Krylov relative tolerance", 1e-6);//-9
+  dolfin_set("Krylov absolute tolerance", 1e-12);//-20
 }
 
 //-----------------------------------------------------------------------------
