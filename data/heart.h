@@ -43,7 +43,7 @@ const double scale              = 10.0;
 /********************
 *** Data location *** //TODO
 ********************/
-const std::string UMU_DATA_DIR = "/cfs/klemming/nobackup/j/joelkro/repos/heartsolver/patient_directory/v0/";
+const std::string UMU_DATA_DIR = "/cfs/klemming/nobackup/c/carmehp/mesh_files/";
 const std::string SURFACENAME ="30fps-data"; 
 
 /***********************

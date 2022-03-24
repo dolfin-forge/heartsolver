@@ -7,14 +7,14 @@ using namespace dolfin::unicorn;
 InflowProfile::InflowProfile(
     Mesh& mesh, 
     const real& theta, 
-    const real& phi, 
+    const real& phi_valve, 
     const real& mass_flow_rate,
     const MitralValve *mitral_valve): 
   MBC_Function(mesh)
 {
   this->mass_flow_rate  = &mass_flow_rate;
   this->theta           = &theta; 
-  this->phi             = &phi;
+  this->phi_valve            = &phi_valve;
   this->mitral_valve    = mitral_valve;
 }
 
@@ -33,8 +33,8 @@ void InflowProfile::eval(real* values, const real* x) const
 
         message("InflowProfile::eval opening area: %.6f", mitral_valve->getOpeningArea());
 
-        values[0] = velocity_magnitude * cos(*phi) * sin(*theta);
-        values[2] = velocity_magnitude * sin(*phi) * sin(*theta);
+        values[0] = velocity_magnitude * cos(*phi_valve) * sin(*theta);
+        values[2] = velocity_magnitude * sin(*phi_valve) * sin(*theta);
         values[1] = velocity_magnitude * cos(*theta);
 
       }

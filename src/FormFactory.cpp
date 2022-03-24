@@ -7,9 +7,10 @@
 //FormFactory.cpp defines the function spaces via the form files 
 
 #include "FormFactory.h"
-#include "NavierStokes3D.h"
+//#include "NavierStokes3D.h"
 #include "NavierStokesPressure3D.h"
-//#include "ResidualHeart3D.h"
+#include "NSEMomentum3D.h"
+#include "NavierStokesStress3D.h"
 #include "MeanPressure.h"
 //#include "Drag3D.h"
 //#include "Drag3D_ds.h"
@@ -24,67 +25,62 @@ using namespace dolfin::unicorn;
 void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Form*& a, Form*& L,
 				  Form*& aC, Form*& LC,
-				  //				  Form*& MD, 
+				  Form*& aS, Form*& LS,
+				  Form*& MeanP,
 				  Function& U,
 				  Function& U0,
+				  Function& Uc,
 				  Function& Um,
 				  Function& W,
 				  Function& Wm,
 				  Function& P,
-				  Function& nu,
 				  Function& d1,
 				  Function& d2,
-				  Function& d3,
 				  Function& rho,
 				  Function& kf,
-				  Function& f,
-				  // Form*& Lres,
-				  Function& volume,
-				  Form*& MeanP,
-				  Function& normal,
-				  Function& alpha) 
-				  //				  Form**& MF, 
-				  // Array<Function*>& aero_f, 
-//				  Function& dtu, 
-				  //Form*& E,
-//				  Function& gamma)
+				  Function& phi,
+				  Function& mu,
+				  Function& vol_inv,
+				  Function& S,
+				  Function& f) 
 {
   Function* lmbda = new Function(mesh, 1.0);
-  Function* mu = new Function(mesh, 1.0);
-  Function* phi = new Function(mesh, 1.0);
-  Function* sigma = new Function(mesh, 1.0);
+  Function* bf = new Function(mesh, 0.0); //nu_s solid damping
+  //Function* f = new Function(mesh, 0.0); //external force
 
-  a = new NavierStokes3DBilinearForm(Um, Wm, nu, d1, d2, *phi, *mu, *lmbda, kf, nu, alpha);
-  L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, *phi, f, *mu, *lmbda, kf, normal, alpha);
+
+  a = new NSEMomentum3DBilinearForm(Uc, Um, d1, d2, kf,
+				     rho, phi, mu, *lmbda, W, Wm, *bf);
+
+  L = new NSEMomentum3DLinearForm(U, U0, Uc, Um, P, 
+				   d2, d2, f, kf,
+				   rho, phi, S, mu, *lmbda, W, Wm, *bf);
+
+  aS = new NavierStokesStress3DBilinearForm;
+  LS = new NavierStokesStress3DLinearForm(S, U, mu, vol_inv);
+
   aC = new NavierStokesPressure3DBilinearForm(d1);
   LC = new NavierStokesPressure3DLinearForm(U,U0,d1,Um, Wm);
-  // Lres= new ResidualHeart3DLinearForm(U, U0, Um, W, Wm, P,f,kf);
-  MeanP=new MeanPressureFunctional(P);
-  //  MD = new Drag3D_dsFunctional(normal,U,P,W, kf,*mu);
-  // for(uint i = 0; i < aero_f.size(); i++) {
-  //MF[i] = new Drag3DFunctional(*aero_f[i], dtu, U, Um, P, nu, d1, d2, f);
-  //}
-  //E = new EnergyFunctional(U);
+  MeanP =new MeanPressureFunctional(P);
+
 }
 
 void dolfin::unicorn::FormIncinerationPlant(Form* a, 
-					    Form* L, 
-					    Form* aC, 
-					    Form* LC, 
-					    //Form* Lres, 
-					    Form* MeanP)
-					    //			clean	    Form* MD, 
-					    //					    Form** MF,
-//					    Form* E)
-					    
-{
+		    Form* L, 
+			    Form* aC, 
+			    Form* LC, 
+			    Form* aS, 
+			    Form* LS, 			    
+				Form* MeanP){
+
   if (a) delete a;
   if (L) delete L;
   if (aC) delete aC;
   if (LC) delete LC;
-  //if (Lres) delete Lres;
+  if (aS) delete aS;
+  if (LS) delete LS;
+
   if (MeanP) delete MeanP;
-  //  if (MD) delete MD;
-  //  if(E) delete E;
+
   
 }

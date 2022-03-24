@@ -27,7 +27,7 @@
 #include <NodeNormal.h>
 #include <ErrorEstimate.h>
 #include <init.h>
-#include "/cfs/klemming/nobackup/j/joelkro/repos/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
+#include "/cfs/klemming/nobackup/c/carmehp/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
 #include "UniParameters.h" //Frida, for writing fixed time step to paramters file and reading it upon restart from chkp //TODO 
 
 #include "BF.h"
@@ -39,7 +39,7 @@
 
 #include "leaflet_motion_v0.h"  
 
-char DATA_DIR[256] = "/cfs/klemming/nobackup/j/joelkro/repos/heartsolver/patient_directory/v0/"; 
+char DATA_DIR[256] = "/cfs/klemming/nobackup/c/carmehp/mesh_files/"; 
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;
@@ -89,7 +89,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
                                             // between the ic_axis and the local
                                             // x axis (describes the rotation of
                                             // the ellipse) 
-  bool mitraclip          = true;          // TODO: Make this a setting in a settings file
+  bool mitraclip          = false;          // TODO: Make this a setting in a settings file
   real clip_pos           = 1.0;            // Set on the far right edge of the mitral valve to simulate clipless
   real clip_width         = 0.0;            // Width 0 to simulate clipless
   real scale_anterior     = 1.0;            // Scale 1 to simulate clipless
@@ -648,6 +648,47 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   Function U;
   Function U0(mesh, 0.0);
 
+  
+  MeshFunction<bool> solid_vertices(mesh, 0); // true if solid
+  MeshFunction<int> int_solid_cells(mesh, 3); // 1.0 if fluid, function phi
+ 
+  solid_vertices = false;
+  int_solid_cells = 1; // 1 if fluid, 0 if solid -> phi
+  bool existRegionFile = structure_mesh;
+     
+  if (existRegionFile) 
+  {
+    message("Region file exists");
+    
+    Array<unsigned int> overlap_cells;
+    Array<real> phi_values;
+    GTSInterface gts_interface(*structure_mesh);
+    for (CellIterator c(mesh); !c.end(); ++c)
+    {
+      Cell& cell = *c;
+      Point mp = cell.midpoint();
+      overlap_cells.clear();
+      gts_interface.overlap(mp,overlap_cells);
+
+      if (overlap_cells.size()> 0){
+        
+        int_solid_cells.set(cell,0);
+        for (VertexIterator cell_vertices(cell); !cell_vertices.end(); ++cell_vertices){
+          Vertex& vertex = *cell_vertices;
+          solid_vertices.set(vertex, true);
+        }
+      }
+    }
+
+  }
+  else
+  {
+    message("Region file does not exist");
+  }
+
+  File solid_mesh("solid_cells.pvd");
+  solid_mesh<<int_solid_cells;
+
   real l = 1.0;
   while (floor((hmin)*l)<1.0){
     l=l*10;
@@ -706,7 +747,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       phi_inflow, 
       theta_inflow,
       bcf_mom_inflow, 
-      mitral_valve); 
+      mitral_valve,
+      int_solid_cells,
+      solid_vertices); 
 
   dolfin_set("PDE reassemble matrix",true);  
   // and GO!
@@ -778,7 +821,7 @@ int main(int argc, char* argv[])
   // Mark mesh surface elements (wall = 1, outflow = 2, inflow = 3)
   if(dolfin::MPI::processNumber() == 0)
   {
-    prepare_data();
+    //prepare_data();
   }
 
   // Wait for surface data file to be written by master process
@@ -792,7 +835,7 @@ int main(int argc, char* argv[])
   dolfin_set("Mesh read in serial", false);
 
   Mesh mesh;
-  Mesh* structure_mesh;
+  Mesh* structure_mesh = nullptr;
   unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
   const std::string output_format = dolfin_get("output_format");  
@@ -802,7 +845,7 @@ int main(int argc, char* argv[])
   else if(output_format == "binary")
     dolfin_set("solution file name","solution.bin"); 
 
-  unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve);
+  unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve, structure_mesh);
 
   dolfin_finalize();
   return 0;
