@@ -18,7 +18,7 @@ namespace dolfin
         InflowProfile(
             Mesh& mesh, 
             const real& theta, 
-            const real& phi, 
+            const real& phi_valve, 
             const real& mass_flow_rate, 
             const MitralValve *mitral_valve = NULL);
 
@@ -26,7 +26,7 @@ namespace dolfin
 
         const real* mass_flow_rate;
         const real* theta;
-        const real* phi;
+        const real* phi_valve;
 
       private:
         const MitralValve* mitral_valve;

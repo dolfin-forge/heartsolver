@@ -52,7 +52,9 @@ namespace dolfin {
             dolfin::uint& mitral_point_core, 
             real&, 
             real&,
-            InflowProfile &inflow_profile);
+            InflowProfile &inflow_profile,
+            MeshFunction<int>& int_solid_cells,
+            MeshFunction<bool>& solid_vertices);
         ~ALESolver();
 
         int sample;
@@ -102,7 +104,12 @@ namespace dolfin {
 
       private:
         //Computing the mesh velocity
-        void computeW(bool solid);
+        void computeW();
+        void computeW0(Function&);
+        //Integrate coordinates
+        void computeXinc();
+        //deform solid coordinates
+        void deform_solid(Function&);
         //Computing the pressure
         void computeP();
         //Shifting the function for time stepping
@@ -132,7 +139,7 @@ namespace dolfin {
         Function* kf;
         Function volume;
         Function normal_ale; // normal vectorto heart boundary
-        Function* nuf;
+        Function *nuf;
         Function rho;
         Function U_eval;
         Function U_eval_mean;
@@ -144,6 +151,11 @@ namespace dolfin {
         Function alesurface;
         Function alebool;
         Function Ela; 
+        Function phi;
+        Function mu; 
+        Function Xinc; 
+        Function Xtmp1;
+        //Function Xtmp1;
 
         Vector boolvec;
         Vector surfacevec;
@@ -169,6 +181,11 @@ namespace dolfin {
         Vector Pb;
         Vector nux;
         Vector Elax; 
+        Vector phix;
+        Vector mux;
+        Vector Xincx;
+        Vector Xtmp1x;
+
 
         Matrix PM;
         Matrix M;
@@ -203,6 +220,8 @@ namespace dolfin {
         LaplacianSmoother* lsmoother;
         MeshQuality* mqual;
         MeshFunction<bool> masked_vertices;
+        MeshFunction<bool> solid_vertices;
+
         int smooth_counter;
         real mu_bar;
 
@@ -235,7 +254,7 @@ namespace dolfin {
         real old_volume;
         real total_Entry; 
         real* mass_flow_rate;
-        real* phi; 
+        real* phi_valve; 
         real* theta;
         MeshFunction<dolfin::uint> sub_domains_facets_ale;
         real area;
