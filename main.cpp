@@ -39,7 +39,7 @@
 
 #include "leaflet_motion_v0.h"  
 
-char DATA_DIR[256] = "/cfs/klemming/nobackup/j/joelkro/repos/heartsolver/patient_directory/v0/"; 
+char DATA_DIR[256] = "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/v0/";
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;

@@ -9,11 +9,11 @@ DATA_DIR = $(PREFIX)/data
 # Compiler flags
 #CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1` -I$(INCL_DIR)/ -I$(DATA_DIR)/ -g  
 CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1` -I$(INCL_DIR)/ -I$(DATA_DIR)/ 
-LIBS    = `pkg-config --libs dolfin`
+LIBS    = `pkg-config --libs dolfin` `pkg-config --libs petsc`
 CXX     = `pkg-config --variable=compiler dolfin`
 
 # Patient specific parameters for local installation
-PATIENT_NAME=cleanup
+PATIENT_NAME=dardel
 PATIENT_DIRECTORY=/cfs/klemming/projects/snic/heartsolver/joel/${PATIENT_NAME}
 
 TARGET  = heartsolver
