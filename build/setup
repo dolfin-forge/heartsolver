@@ -4,7 +4,6 @@ ml ParMETIS/4.0.3-cpeGNU-21.11
 ml libxml2/2.9.9
 ml libtool
 ml Automake
-#ml gcc/10.3.0
 
 export CC="cc -I/pdc/software/21.11/other/petsc/3.16.2/build/include/"
 export CXX="CC -I/pdc/software/21.11/other/petsc/3.16.2/build/include/"
