@@ -27,7 +27,7 @@
 #include <NodeNormal.h>
 #include <ErrorEstimate.h>
 #include <init.h>
-#include "/cfs/klemming/nobackup/j/joelkro/repos/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
+#include "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
 #include "UniParameters.h" //Frida, for writing fixed time step to paramters file and reading it upon restart from chkp //TODO 
 
 #include "BF.h"
@@ -89,7 +89,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
                                             // between the ic_axis and the local
                                             // x axis (describes the rotation of
                                             // the ellipse) 
-  bool mitraclip          = true;          // TODO: Make this a setting in a settings file
+  bool mitraclip          = false;          // TODO: Make this a setting in a settings file
   real clip_pos           = 1.0;            // Set on the far right edge of the mitral valve to simulate clipless
   real clip_width         = 0.0;            // Width 0 to simulate clipless
   real scale_anterior     = 1.0;            // Scale 1 to simulate clipless
