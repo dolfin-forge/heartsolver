@@ -152,6 +152,5 @@ void Heart_Solver::updateICAxisCenter()
   mitral_valve.updateICAxisCenter(inflow_center);
 }
 
-
-  }
 }
+
