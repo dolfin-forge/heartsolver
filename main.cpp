@@ -37,7 +37,7 @@
 
 #include "leaflet_motion_v0.h"  
 
-char DATA_DIR[256] = "/home/joelkro/repos/heart/heartsolver/patient_directory/v0/"; 
+char DATA_DIR[256] = "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/v0/"; 
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;
@@ -698,7 +698,7 @@ int prepare_data()
 {
     // Mark surface mesh elements (inflow, outflow, etc)
     // Write result to the file label.xml
-    std::string surface_mesh_name = UMU_DATA_DIR + "RefinedSurfaceMesh.xml"; 
+    std::string surface_mesh_name = UMU_DATA_DIR + "RefinedSurfaceMesh.bin"; 
  
     dolfin_set("Mesh read in serial", true);
 

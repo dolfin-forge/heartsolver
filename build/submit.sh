@@ -1,11 +1,12 @@
 #!/bin/bash -l
-#SBATCH -A 2018-3-296
+#SBATCH -A 2022-5-23
 #SBATCH -J heartsimulation
 #SBATCH -t 24:00:00
-#SBATCH -N 5
-#SBATCH --ntasks-per-node=32
-#SBATCH -n 160
+#SBATCH -N 1
+#SBATCH --ntasks-per-node=120
+#SBATCH -n 120
 #SBATCH -e error_file.e
 #SBATCH -o output_file.o
-srun -n 160 ./heartsolver -m data/VolumeMesh.xml -p parameters> log 2>&1
-#aprun -n 160 ./heartsolver -c iter_0/primal0 -p parameters> log 2>&1
+#SBATCH -p main
+srun ./heartsolver -m /cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/v0/VolumeMesh.xml -p parameters> log_$SLURM_JOB_ID 2>&1
+# srun -n 120 ./heartsolver -c iter_0/primal0 -p parameters> log_c_$SLURM_JOB_ID 2>&1

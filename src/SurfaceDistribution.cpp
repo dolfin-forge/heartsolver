@@ -135,7 +135,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //For the new vertices, find the area (inflow, outflow) they belong to  
   dolfin_set("Mesh read in serial", true);
-  Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.xml"); 
+  Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.bin"); 
   MeshValues<double, Cell , 1> sub(mesh_surf);
   File(UMU_DATA_DIR + "label.bin") >> sub;
 
