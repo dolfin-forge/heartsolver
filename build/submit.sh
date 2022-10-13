@@ -1,5 +1,5 @@
 #!/bin/bash -l
-#SBATCH -A 2022-5-23
+#SBATCH -A snic2022-5-23
 #SBATCH -J heartsimulation
 #SBATCH -t 24:00:00
 #SBATCH -N 1
@@ -8,5 +8,5 @@
 #SBATCH -e error_file.e
 #SBATCH -o output_file.o
 #SBATCH -p main
-srun ./heartsolver -m /cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/v0/VolumeMesh.xml -p parameters> log_$SLURM_JOB_ID 2>&1
+srun ./heartsolver -m /cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/v0/VolumeMesh.bin -p parameters> log_$SLURM_JOB_ID 2>&1
 # srun -n 120 ./heartsolver -c iter_0/primal0 -p parameters> log_c_$SLURM_JOB_ID 2>&1
