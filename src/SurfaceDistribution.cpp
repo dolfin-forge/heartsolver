@@ -54,13 +54,19 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
     dolfin_set("output destination", "silent");
 
   //Reading the original surface samples, in serial
-  dolfin_set("Mesh read in serial", true);
+  dolfin_set("Mesh read in serial", false);
+//  Mesh* mesh_org = 0;
+//  if(dolfin::MPI::rank() == 0)
   Mesh mesh_org(UMU_DATA_DIR+"InitialSurfaceMesh.bin");//Surface mesh
+
+  MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
 
   BoundaryMesh bmesh = mesh_org.exterior_boundary();
   double intervals[NO_SAMPLES];
   SurfaceDistribution::readsurface(mesh_org, surf_mesh_funcs_old, velo_mesh_funcs_old, &intervals[0]); 
   dolfin_set("Mesh read in serial", false);
+
+  MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
 
   //Calculating the fix point  
   BoundaryMesh boundary_mesh = mesh.exterior_boundary();
@@ -134,7 +140,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
 
   //For the new vertices, find the area (inflow, outflow) they belong to  
-  dolfin_set("Mesh read in serial", true);
+//  dolfin_set("Mesh read in serial", true);
   Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.bin"); 
   MeshValues<double, Cell , 1> sub(mesh_surf);
   File(UMU_DATA_DIR + "label.bin") >> sub;
@@ -197,13 +203,13 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
       std::ostringstream buf_osstr;
       if (i < 10) 
         buf_osstr << "0";
-
+      message("reading frames");
       buf_osstr << i << "." << static_cast<char>('x'+j); // 0=x 1=y 2=z
 
       std::string surf_file_name = UMU_DATA_DIR + "frame."+ buf_osstr.str() + ".bin";
       double *recv_buff = new double[mesh.num_vertices()];
 
-      if(dolfin::MPI::rank() == 0)
+//      if(dolfin::MPI::rank() == 0)
       {
         MeshValues<double, Vertex, 1> mesh_fun(mesh);
         File(surf_file_name) >> mesh_fun;
@@ -220,7 +226,8 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       MPI_Bcast(&recv_buff[0], mesh.num_vertices(),MPI_DOUBLE, 0 , dolfin::MPI::DOLFIN_COMM);
 
-      if(dolfin::MPI::rank() > 0)
+//      if(dolfin::MPI::rank() > 0)
+      if(false)
       {
         surf_mesh_funcs.push_back(MeshValues<double, Vertex, 1>(mesh,0));
         int counter = 0;

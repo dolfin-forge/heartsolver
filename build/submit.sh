@@ -3,8 +3,8 @@
 #SBATCH -J heartsimulation
 #SBATCH -t 24:00:00
 #SBATCH -N 1
-#SBATCH --ntasks-per-node=120
-#SBATCH -n 120
+#SBATCH --ntasks-per-node=12
+#SBATCH -n 12
 #SBATCH -e error_file.e
 #SBATCH -o output_file.o
 #SBATCH -p main

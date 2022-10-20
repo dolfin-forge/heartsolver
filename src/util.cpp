@@ -28,19 +28,17 @@ void dolfin::unicorn_solve(Mesh& mesh, Checkpoint& chkp,
   for(int i = iter; i < dolfin_get<int>("adapt_iter") ; i++) 
     {
       if(dolfin::MPI::rank() == 0)
-	dolfin_set("output destination", "terminal");
+        dolfin_set("output destination", "terminal");
       message("Running iteration %d of %d", i, dolfin_get<int>("adapt_iter"));
       dolfin_set("output destination", "silent");
       snprintf(itername, sizeof(itername), "iter_%d", i);
-      
-      if (dolfin::MPI::rank() == 0) 
-	mkdir(itername);
-      
+
+//      if (dolfin::MPI::rank() == 0) 
+      mkdir(itername);
       MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
-      
       if(chdir(itername) < 0)
-	perror("chdir failed");
-      
+        perror("chdir failed");
+
       if (pre)
       	(*pre)(mesh);
 	  
@@ -48,9 +46,9 @@ void dolfin::unicorn_solve(Mesh& mesh, Checkpoint& chkp,
 
       if (post)
       	(*post)(mesh);
-      
+
       if(chdir("../") < 0)
-	perror("chdir failed");
+        perror("chdir failed");
       
     }  
 }
