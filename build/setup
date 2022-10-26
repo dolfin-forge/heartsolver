@@ -2,6 +2,7 @@
 ml PDC/21.11
 ml ParMETIS/4.0.3-cpeGNU-21.11
 ml petsc/3.16.2
+ml GTS
 
 # Link against ufc [needed when unicorn is no longer a dependency]
 export PKG_CONFIG_PATH=/cfs/klemming/home/j/joelkro/Private/dolfin_installation/lib/pkgconfig:/pdc/software/21.11/other/dolfin_hpc/ufc2-hpc/lib/pkgconfig/:/pdc/software/21.11/other/petsc/3.16.2/build/lib/pkgconfig/:$PKG_CONFIG_PATH;
