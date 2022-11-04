@@ -394,14 +394,14 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   ///////////////////////////////////////////////////////////////////////////// 
 
   Function f(mesh); // Source function
-  f = 0.0;
+  f.init(*fform, 0); // fform should probably not be BF class, but it's arbitrary...
   // Boundary conditions for momentum equation 
   MBC_Function bcf_mom_wall(mesh);
   MBC_Function bcf_mom_in(mesh);
 
   // Boundary condition for continuity equation 
-  Function bcf_con(mesh); //0.0
-  bcf_con = 0.0;
+//  Function bcf_con(mesh); //0.0
+//  bcf_con = 0.0;
   // Inflow profile over the mitral valve, theta and phi are arbitrary 
   // and adjusted during the simulation such that the inflow is 
   // perpendicular to the inflow area (averaged)

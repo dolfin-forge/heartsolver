@@ -140,8 +140,8 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
 
   //For the new vertices, find the area (inflow, outflow) they belong to  
-//  dolfin_set("Mesh read in serial", true);
-  Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.bin"); 
+  dolfin_set("Mesh read in serial", true);
+  Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.stl"); 
   MeshValues<double, Cell , 1> sub(mesh_surf);
   File(UMU_DATA_DIR + "label.bin") >> sub;
 
@@ -150,7 +150,6 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   for (CellIterator facet(mesh_surf); !facet.end(); ++facet) 
   {
-    int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
     std::size_t boundary = sub(*facet);
 
     if(boundary > 0)
@@ -175,7 +174,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //define surface domains (2-dim)
   dolfin_set("Geometrical Tolerance Triangle", 0.0);
-  SurfaceDistribution::preparesurface(sub_domains_nodes,sub_domains_facets, boundary_mesh, mesh, receive_surface, testsurface);
+  SurfaceDistribution::preparesurface(sub_domains_facets, boundary_mesh, mesh, receive_surface, testsurface);
 
 
 }
@@ -465,49 +464,54 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
 }
 
 //-----------------------------------------------------------------------------
-void SurfaceDistribution::preparesurface(MeshFunction<std::size_t>& sub_domains_nodes, 
-    MeshFunction<std::size_t>& sub_domains_facets, 
+void SurfaceDistribution::preparesurface(MeshFunction<std::size_t>& sub_domains_facets, 
     BoundaryMesh& bmesh, 
     Mesh& mesh, 
     std::map<std::size_t, std::size_t >& receive_surface, 
     Function& testsurface)
-{  
-  MeshValues<size_t, Vertex, 1> cell_subdomains_marker(mesh, 0);
+{
+  MeshValues<size_t, Cell, 1> cell_subdomains_marker(mesh, 0);
   // load the boundary marker for the sub domains: inflow, outflow, wall
   std::map<std::size_t, std::size_t >::iterator ghost_surface_it;
   ghost_surface_it = receive_surface.begin();
   // convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
-  if(bmesh.num_cells()){
+  if(bmesh.num_cells())
+  {
     real value = 0.0;
     std::size_t number = 1;
     std::size_t gi=0;
 
-    for (CellIterator facet(bmesh); !facet.end(); ++facet) {
+    for (CellIterator facet(bmesh); !facet.end(); ++facet)
+    {
       int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
-      for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) {
+      for (VertexIterator vertex(*facet); !vertex.end(); ++vertex)
+      {
         Vertex vb(mesh, bmesh.vertex_index(*vertex));
 	gi = vb.global_index();
         testsurface.vector().get(&value, number,&gi);
         markers[int(value)] += 1;
       }
-
-      for (int i = 0; i < NO_SUBDOMAINS+1; ++i) 
-        if (markers[SUB_DOMAIN_PRIORITIES[i]]) {
+      for (int i = 0; i < NO_SUBDOMAINS+1; ++i)
+      {
+        if (markers[SUB_DOMAIN_PRIORITIES[i]])
+        {
           sub_domains_facets(bmesh.facet_index(*facet)) = SUB_DOMAIN_PRIORITIES[i];
           Facet fc(mesh, bmesh.facet_index(*facet));
           Cell cc(mesh, fc.entities(mesh.topology().dim())[0]);
           cell_subdomains_marker(cc.index()) = SUB_DOMAIN_PRIORITIES[i];
-          if(i == 0){
-            if(markers[SUB_DOMAIN_PRIORITIES[i]]<3){
+          if(i == 0)
+          {
+            if(markers[SUB_DOMAIN_PRIORITIES[i]]<3)
+            {
               sub_domains_facets(bmesh.facet_index(*facet)) = SUB_DOMAIN_PRIORITIES[1];
               cell_subdomains_marker(cc.index()) = SUB_DOMAIN_PRIORITIES[1];
             }
           }
           break;
         }
+      }
     }
   }
-
 }
 
 //-----------------------------------------------------------------------------

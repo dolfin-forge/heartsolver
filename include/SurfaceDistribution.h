@@ -104,8 +104,7 @@ public:
 			real& z_outflow_apex);
 	
 	//The information of surface meshes attached to vertices are converted to information attached to surface elements
-	void preparesurface(MeshFunction<std::size_t>&,
-			MeshFunction<std::size_t>& , 
+	void preparesurface(MeshFunction<std::size_t>& , 
 			BoundaryMesh& , 
 			Mesh&, 
 			std::map<std::size_t, std::size_t >&,
