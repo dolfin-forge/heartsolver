@@ -1,4 +1,4 @@
-ml PDCTEST/22.06
+ml PDC/22.06
 ml petsc/3.16.2-cpeGNU-22.06
 ml parmetis/4.0.3-cpeGNU-22.06
 ml libxml2/2.9.9
