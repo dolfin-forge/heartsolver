@@ -1,14 +1,13 @@
-ml PDC/21.11
-ml petsc/3.16.2
-ml ParMETIS/4.0.3-cpeGNU-21.11
+ml PDC/22.06
+ml petsc/3.16.2-cpeGNU-22.06
+ml parmetis/4.0.3-cpeGNU-22.06
 ml libxml2/2.9.9
-ml libtool
-ml Automake
+ml buildtools/22.06
 
-export CC="cc -I/pdc/software/21.11/other/petsc/3.16.2/build/include/"
-export CXX="CC -I/pdc/software/21.11/other/petsc/3.16.2/build/include/"
-export MPICXX="CC -I/pdc/software/21.11/other/petsc/3.16.2/build/include/"
+export CC="cc -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/"
+export CXX="CC -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/"
+export MPICXX="CC -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/"
 
-PKG_CONFIG_PATH=/pdc/software/21.11/other/petsc/3.16.2/build/lib/pkgconfig/:/cfs/klemming/home/j/joelkro/Private/old/dolfin_installation/ufc-1.1/lib/pkgconfig/:/cfs/klemming/home/j/joelkro/Private/old/dolfin_installation/glib-2.4.0/lib/pkgconfig/:/cfs/klemming/home/j/joelkro/Private/old/dolfin_installation/gts-0.7.6/lib/pkgconfig/:/cfs/klemming/home/j/joelkro/Private/old/repos/dolfin-hpc/src/:$PKG_CONFIG_PATH
+PKG_CONFIG_PATH=/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/lib/pkgconfig/:/cfs/klemming/home/j/joelkro/Private/old/dolfin_installation/ufc-1.1/lib/pkgconfig/:/cfs/klemming/home/j/joelkro/Private/old/dolfin_installation/glib-2.4.0/lib/pkgconfig/:/cfs/klemming/home/j/joelkro/Private/old/dolfin_installation/gts-0.7.6/lib/pkgconfig/:/cfs/klemming/home/j/joelkro/Private/old/repos/dolfin-hpc/src/:$PKG_CONFIG_PATH
 export LD_LIBRARY_PATH=/cfs/klemming/home/j/joelkro/Private/old/dolfin_installation/ufc-1.1/lib/:/cfs/klemming/home/j/joelkro/Private/old/dolfin_installation/glib-2.4.0/lib/:/cfs/klemming/home/j/joelkro/Private/old/dolfin_installation/gts-0.7.6/lib/:$LD_LIBRARY_PATH
-export ACLOCAL_PATH=/pdc/software/21.11/eb/software/CP2K/9.1-cpeGNU-21.11/tools/autotools/m4/:$ACLOCAL_PATH
+export ACLOCAL_PATH=/pdc/software/22.06/eb/software/cp2k/2022.2-cpeGNU-22.06/tools/autotools/m4/:$ACLOCAL_PATH
