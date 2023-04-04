@@ -106,7 +106,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
         FormFactory(mesh,
             a, L, aC, LC,
-            U, U0,Um, W, Wm, P, *nuf, d1, d2, d3,rho,*kf,f,volume, MeanP, normal_ale, alpha);
+            U, U0, Um, W, Wm, P, *nuf, d1, d2, d3, rho, phi_b, *kf, f, volume, MeanP, normal_ale, alpha);
 
         init(*a, *L, 0,0,0);
         init(U, U0);
@@ -130,7 +130,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         Fake.init(mesh, ALEx,*L,0);
         dtu.init(mesh, dtux, *L, 0);
         Ela.init(mesh, Elax, *L, 0);
-
+        phi_b.init(mesh, phi_bx, *L, 17); // What is the index supposed to be? Set it to the number of the arg to L now. 
 
         for (int l = 0; l<DIM; l++){
           testmesh.push_back(new Function); 
@@ -172,6 +172,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
         func.push_back(&normal_ale);
         func.push_back(&alesurface);
         func.push_back(&alebool);
+        func.push_back(&phi_b);	// Order probably matters here, but I don't know where to put this
 
 
         if(!chkp.restart()){
