@@ -62,399 +62,397 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
-      fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta){  
+      fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta)
+{
+  real beta = dolfin_get("beta");
+  //which phase
+  if(beta>0.0)
+    phase = CONTRACTION_PHASE; 
+  else
+    phase = EXPANSION_PHASE;
 
-        real beta = dolfin_get("beta");
-        //which phase
-        if(beta>0.0)
-          phase = CONTRACTION_PHASE; 
-        else
-          phase = EXPANSION_PHASE;
+  if(dolfin::MPI::processNumber() == 0)
+    dolfin_set("output destination", "terminal");
+  else
+    dolfin_set("output destination", "silent");
+  cfl=dolfin_get("adapt_tol");
+  k = cfl*time_step_size;
 
-        if(dolfin::MPI::processNumber() == 0)
-          dolfin_set("output destination", "terminal");
-        else
-          dolfin_set("output destination", "silent");
-        cfl=dolfin_get("adapt_tol");
-        k = cfl*time_step_size;
+  message("k %f, timestep: %f, final T %f, cfl %f", k, time_step_size, T, cfl);  
+  no_samples = NO_CYCLES*sample_times[NO_SAMPLES];
+  message("sample %f, %d, %d, %f, %d", T, no_samples, NO_CYCLES,
+      sample_times[NO_SAMPLES],NO_SAMPLES); // frida - %d - no_samples 
 
-        message("k %f, timestep: %f, final T %f, cfl %f", k, time_step_size, T, cfl);  
-        no_samples = NO_CYCLES*sample_times[NO_SAMPLES];
-        message("sample %f, %d, %d, %f, %d", T, no_samples, NO_CYCLES,
-            sample_times[NO_SAMPLES],NO_SAMPLES); // frida - %d - no_samples 
+  if(chkp.restart()){
+    this->t = chkp.restart_time()+k;
+    message("set time %f", this->t);
+    check_restart = true;
+  }
 
-        if(chkp.restart()){
-          this->t = chkp.restart_time()+k;
-          message("set time %f", this->t);
-          check_restart = true;
+
+  numberofcores = dolfin::MPI::numProcesses();
+  area = 0;
+
+  savecounter = 1;
+  while((time_step_size*savecounter)<1e-3)
+    savecounter=10.0*savecounter;
+
+  message("savecounter: %d", savecounter);
+  setParameters();
+
+  nuf = new Function(mesh, nu);
+  kf = new Function(mesh, k);
+  Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
+
+  FormFactory(mesh,
+      a, L, aC, LC,
+      U, U0, Um, W, Wm, P, *nuf, d1, d2, d3, rho, phi_b, *kf, f, volume, MeanP, normal_ale, alpha);
+
+  init(*a, *L, 0,0,0);
+  init(U, U0);
+
+  Um.init(mesh, Umx, *L, 3);
+  W.init(mesh, Wx, *L, 0);
+  W0.init(mesh, W0x, *L, 0);
+  X0.init(mesh, X0x, *L, 0);
+  Xtmp.init(mesh, Xtmpx, *L, 0);
+  Xtmp2.init(mesh, Xtmp2x, *L, 0);
+  X.init(mesh, Xx, *L, 0);
+  Wm.init(mesh, Wmx, *L, 3);
+  P.init(mesh, Px, *aC, 0);
+  d1.init(mesh, d1x, *L, 8);
+  d2.init(mesh, d2x, *L, 9);
+  d3.init(mesh, d3x, *L, 9);
+  U_eval.init(mesh,Uevalx,*L,0);
+  U_eval_mean.init(mesh,Uevalmeanx,*L,3);
+  volume.init(mesh, volumex,*L,9);
+  alpha.init(mesh, Alphax,*L,9);
+  Fake.init(mesh, ALEx,*L,0);
+  dtu.init(mesh, dtux, *L, 0);
+  Ela.init(mesh, Elax, *L, 0);
+  phi_b.init(mesh, phi_bx, *L, 17); // What is the index supposed to be? Set it to the number of the arg to L now. 
+
+  for (int l = 0; l<DIM; l++){
+    testmesh.push_back(new Function); 
+    testvec.push_back(new Vector);
+    testmesh[l]->init(mesh, *testvec[l], *aC, 0);
+    testmesh[l]->vector().zero();
+    testmesh[l]->sync_ghosts();
+  }
+
+  alesurface.init(mesh, surfacevec, *aC, 0);
+  alebool.init(mesh, boolvec, *aC, 0);
+
+
+  // initialize special BC for moving boundaries
+  bcf_mom_in.init(W, *L);
+  bcf_mom_wall.init(W, *L);
+  inflow_profile.init(W, *L);
+  normal_ale.init(mesh, normalx, *L, 15);
+  normal_ale.sync_ghosts();
+
+  func.push_back(&U);
+  func.push_back(&U0);
+  func.push_back(&Um);
+  func.push_back(&W);
+  func.push_back(&W0);
+  func.push_back(&Xtmp);
+  func.push_back(&X0);
+  func.push_back(&Wm);
+  func.push_back(&P);
+  func.push_back(&d1);
+  func.push_back(&d2);
+  func.push_back(&U_eval);
+  func.push_back(&U_eval_mean);
+  func.push_back(&volume);
+  func.push_back(&alpha);
+  func.push_back(&Fake);
+  func.push_back(&dtu);
+  func.push_back(&d3);
+  func.push_back(&normal_ale);
+  func.push_back(&alesurface);
+  func.push_back(&alebool);
+  func.push_back(&phi_b);	// Order probably matters here, but I don't know where to put this
+
+
+  if(!chkp.restart()){
+    alesurface.vector() = testsurface.vector();
+    alesurface.sync_ghosts();
+
+    alebool.vector() = boolbc.vector();
+    alebool.sync_ghosts();
+  }
+
+  //init(*a, *L, 0,0,0);
+  definedofs(*L);
+  if(!indices) {
+    error("indices not initialized for constructor");
+  }
+
+  if(chkp.restart()){
+    message("before adding %.50f", (chkp.restart_time()+k)*1000.0*((real)savecounter));
+    real step = (chkp.restart_time()+k)*1000.0+1e-5;
+    message("before ceil %.50f", step);
+    real step_2 = (chkp.restart_time()+k)*1000.0+1e-5;
+    message("before ceil %.50f", step_2);
+    sample = floor(step);
+    sample = sample+1;
+    int solution_sample = floor(step); //floor(step_2)+1;
+    chkp.load(func);
+    solutionfile.set_counter(solution_sample+1);
+    message("before ceil %.50f", step_2);
+
+    if(beta){
+      if (step<iso_sys_dia[1])
+        phase= CONTRACTION_PHASE;
+      if (step>=iso_sys_dia[1])
+        phase = EXPANSION_PHASE;
+    }
+
+    else{
+      real time_phase =(t*1000)/sample_times[NO_SAMPLES];
+      time_phase = time_phase + 1e-7;
+      int l=floor(time_phase);
+      double L =floor(time_phase);  //(double) l; 
+      real ms_since_cycle_start = t*1000.0-L*sample_times[NO_SAMPLES]+1e-7;
+
+      if (iso_sys_dia[0]<=ms_since_cycle_start && ms_since_cycle_start<iso_sys_dia[1])
+        phase= CONTRACTION_PHASE;
+      else
+        phase = EXPANSION_PHASE;
+    }
+
+    message("before ceil %.50f", step_2);
+    message("solution %d, sample %d, phase %d",solution_sample, sample, phase);
+  }
+
+  u0();
+
+  //write files
+  std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
+  std::pair<Function*, std::string> p_output(&P, "Pressure");
+  output.push_back(u_output);
+  output.push_back(p_output);
+
+  real *ale_block = new real[nsd * local_dim * mesh.numCells()];
+  uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
+  MeshFunction<bool> ale_vertex;
+  ale_vertex.init(mesh,0);
+  ale_vertex = false;
+  uint ri = 0;
+  uint w_i = 0;
+  uint gi_ale = 0;
+  real value_ale =0.0;
+  uint number_ale = 0;
+  outflowindex = 0;
+  bool outbool = true;
+
+  for (CellIterator cell(mesh); !cell.end(); ++cell)
+  {
+    for (uint i = 0; i < nsd; i++) {
+      for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
+        if (!ale_vertex.get(*vertex) && !mesh.distdata().is_ghost(vertex->index(), 0)) {
+          ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
+          ale_indices[w_i++] = indices[ri];
+          gi_ale=(mesh.distdata().get_global(vertex->index(),0));
+          alesurface.vector().get(&value_ale, number_ale,&gi_ale);
+          if ( i == 2)
+            ale_vertex.set(*vertex, true);	    
         }
+        ri++;
+      }	  
+    }
+  }
+
+  normal_ale.vector().set(ale_block,w_i, ale_indices);
+  normal_ale.vector().apply();
+  normal_ale.sync_ghosts();
+  Presidual.init(P.vector().local_size());
+  cell_marker.init(mesh.topology().dim());
+
+  has_outflow = false;
+  normal_index = 0;
+  total_outflow = 0.0;
+  total_outflow_parallel = 0.0;
+  Mean_parallel = 0;
+
+  //needed to calculate number of points which are included in outflow area
+  ALESolver::containsoutflow(mesh, has_outflow, centrum, normal_index, total_outflow);
+
+  if(!chkp.restart())
+    MPI_Allreduce(&total_outflow,&total_outflow_parallel, 1, MPI_DOUBLE,MPI_SUM, dolfin::MPI::DOLFIN_COMM); 
 
 
-        numberofcores = dolfin::MPI::numProcesses();
-        area = 0;
+  for (int i=0;i<DIM;i++){
+    obs_velo.push_back(0.0);
+    obs_pos.push_back(0.0);
+    space_shift.push_back(0.0);
+    new_obs_pos.push_back(0.0);
+    n_core_inflow.push_back(0.0);
+  }
 
-        savecounter = 1;
-        while((time_step_size*savecounter)<1e-3)
-          savecounter=10.0*savecounter;
+  MPI_Status root_status;
+  if(dolfin::MPI::processNumber() == fix_point_core){
+    Vertex apex_point(mesh,mesh.distdata().get_local(fix_point, 0));
 
-        message("savecounter: %d", savecounter);
-        setParameters();
-
-        nuf = new Function(mesh, nu);
-        kf = new Function(mesh, k);
-        Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
-
-        FormFactory(mesh,
-            a, L, aC, LC,
-            U, U0, Um, W, Wm, P, *nuf, d1, d2, d3, rho, phi_b, *kf, f, volume, MeanP, normal_ale, alpha);
-
-        init(*a, *L, 0,0,0);
-        init(U, U0);
-
-        Um.init(mesh, Umx, *L, 3);
-        W.init(mesh, Wx, *L, 0);
-        W0.init(mesh, W0x, *L, 0);
-        X0.init(mesh, X0x, *L, 0);
-        Xtmp.init(mesh, Xtmpx, *L, 0);
-        Xtmp2.init(mesh, Xtmp2x, *L, 0);
-        X.init(mesh, Xx, *L, 0);
-        Wm.init(mesh, Wmx, *L, 3);
-        P.init(mesh, Px, *aC, 0);
-        d1.init(mesh, d1x, *L, 8);
-        d2.init(mesh, d2x, *L, 9);
-        d3.init(mesh, d3x, *L, 9);
-        U_eval.init(mesh,Uevalx,*L,0);
-        U_eval_mean.init(mesh,Uevalmeanx,*L,3);
-        volume.init(mesh, volumex,*L,9);
-        alpha.init(mesh, Alphax,*L,9);
-        Fake.init(mesh, ALEx,*L,0);
-        dtu.init(mesh, dtux, *L, 0);
-        Ela.init(mesh, Elax, *L, 0);
-        phi_b.init(mesh, phi_bx, *L, 17); // What is the index supposed to be? Set it to the number of the arg to L now. 
-
-        for (int l = 0; l<DIM; l++){
-          testmesh.push_back(new Function); 
-          testvec.push_back(new Vector);
-          testmesh[l]->init(mesh, *testvec[l], *aC, 0);
-          testmesh[l]->vector().zero();
-          testmesh[l]->sync_ghosts();
+    root = dolfin::MPI::processNumber();
+    new_obs_pos[0] = apex_point.x()[0];
+    new_obs_pos[1] = apex_point.x()[1];
+    new_obs_pos[2] = apex_point.x()[2];
+    if(!chkp.restart()){
+      obs_pos[0] = apex_point.x()[0];
+      obs_pos[1] = apex_point.x()[1];
+      obs_pos[2] = apex_point.x()[2];
+    }
+    else
+    {
+      std::ifstream myfile("variables.txt");
+      std::string line;
+      int i = 0;
+      std::vector<real> savevalue;
+      std::vector<real>::iterator it;
+      if (myfile.is_open())
+      {
+        while(std::getline(myfile, line)) {
+          i++;
+          std::stringstream linestream(line);
+          getline(linestream, line);
+          savevalue.push_back(atof(line.c_str()));
         }
-
-        alesurface.init(mesh, surfacevec, *aC, 0);
-        alebool.init(mesh, boolvec, *aC, 0);
-
-
-        // initialize special BC for moving boundaries
-        bcf_mom_in.init(W, *L);
-        bcf_mom_wall.init(W, *L);
-        inflow_profile.init(W, *L);
-        normal_ale.init(mesh, normalx, *L, 15);
-        normal_ale.sync_ghosts();
-
-        func.push_back(&U);
-        func.push_back(&U0);
-        func.push_back(&Um);
-        func.push_back(&W);
-        func.push_back(&W0);
-        func.push_back(&Xtmp);
-        func.push_back(&X0);
-        func.push_back(&Wm);
-        func.push_back(&P);
-        func.push_back(&d1);
-        func.push_back(&d2);
-        func.push_back(&U_eval);
-        func.push_back(&U_eval_mean);
-        func.push_back(&volume);
-        func.push_back(&alpha);
-        func.push_back(&Fake);
-        func.push_back(&dtu);
-        func.push_back(&d3);
-        func.push_back(&normal_ale);
-        func.push_back(&alesurface);
-        func.push_back(&alebool);
-        func.push_back(&phi_b);	// Order probably matters here, but I don't know where to put this
-
-
-        if(!chkp.restart()){
-          alesurface.vector() = testsurface.vector();
-          alesurface.sync_ghosts();
-
-          alebool.vector() = boolbc.vector();
-          alebool.sync_ghosts();
-        }
-
-        //init(*a, *L, 0,0,0);
-        definedofs(*L);
-        if(!indices) {
-          error("indices not initialized for constructor");
-        }
-
-        if(chkp.restart()){
-          message("before adding %.50f", (chkp.restart_time()+k)*1000.0*((real)savecounter));
-          real step = (chkp.restart_time()+k)*1000.0+1e-5;
-          message("before ceil %.50f", step);
-          real step_2 = (chkp.restart_time()+k)*1000.0+1e-5;
-          message("before ceil %.50f", step_2);
-          sample = floor(step);
-          sample = sample+1;
-          int solution_sample = floor(step); //floor(step_2)+1;
-          chkp.load(func);
-          solutionfile.set_counter(solution_sample+1);
-          message("before ceil %.50f", step_2);
-
-          if(beta){
-            if (step<iso_sys_dia[1])
-              phase= CONTRACTION_PHASE;
-            if (step>=iso_sys_dia[1])
-              phase = EXPANSION_PHASE;
-          }
-
-          else{
-            real time_phase =(t*1000)/sample_times[NO_SAMPLES];
-            time_phase = time_phase + 1e-7;
-            int l=floor(time_phase);
-            double L =floor(time_phase);  //(double) l; 
-            real ms_since_cycle_start = t*1000.0-L*sample_times[NO_SAMPLES]+1e-7;
-
-            if (iso_sys_dia[0]<=ms_since_cycle_start && ms_since_cycle_start<iso_sys_dia[1])
-              phase= CONTRACTION_PHASE;
-            else
-              phase = EXPANSION_PHASE;
-          }
-
-          message("before ceil %.50f", step_2);
-          message("solution %d, sample %d, phase %d",solution_sample, sample, phase);
-        }
-
-        u0();
-
-        //write files
-        std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
-        std::pair<Function*, std::string> p_output(&P, "Pressure");
-        output.push_back(u_output);
-        output.push_back(p_output);
-
-        real *ale_block = new real[nsd * local_dim * mesh.numCells()];
-        uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
-        MeshFunction<bool> ale_vertex;
-        ale_vertex.init(mesh,0);
-        ale_vertex = false;
-        uint ri = 0;
-        uint w_i = 0;
-        uint gi_ale = 0;
-        real value_ale =0.0;
-        uint number_ale = 0;
-        outflowindex = 0;
-        bool outbool = true;
-
-        for (CellIterator cell(mesh); !cell.end(); ++cell)
-        {
-          for (uint i = 0; i < nsd; i++) {
-            for (VertexIterator vertex(*cell); !vertex.end(); ++vertex){
-              if (!ale_vertex.get(*vertex) && !mesh.distdata().is_ghost(vertex->index(), 0)) {
-                ale_block[w_i]=(node_normal.normal[i]).get(vertex->index());
-                ale_indices[w_i++] = indices[ri];
-                gi_ale=(mesh.distdata().get_global(vertex->index(),0));
-                alesurface.vector().get(&value_ale, number_ale,&gi_ale);
-                if ( i == 2)
-                  ale_vertex.set(*vertex, true);	    
-              }
-              ri++;
-            }	  
-          }
-        }
-
-        normal_ale.vector().set(ale_block,w_i, ale_indices);
-        normal_ale.vector().apply();
-        normal_ale.sync_ghosts();
-        Presidual.init(P.vector().local_size());
-        cell_marker.init(mesh.topology().dim());
-
-        has_outflow = false;
-        normal_index = 0;
-        total_outflow = 0.0;
-        total_outflow_parallel = 0.0;
-        Mean_parallel = 0;
-
-        //needed to calculate number of points which are included in outflow area
-        ALESolver::containsoutflow(mesh, has_outflow, centrum, normal_index, total_outflow);
-
-        if(!chkp.restart())
-          MPI_Allreduce(&total_outflow,&total_outflow_parallel, 1, MPI_DOUBLE,MPI_SUM, dolfin::MPI::DOLFIN_COMM); 
-
-
-        for (int i=0;i<DIM;i++){
-          obs_velo.push_back(0.0);
-          obs_pos.push_back(0.0);
-          space_shift.push_back(0.0);
-          new_obs_pos.push_back(0.0);
-          n_core_inflow.push_back(0.0);
-        }
-
-        MPI_Status root_status;
-        if(dolfin::MPI::processNumber() == fix_point_core){
-          Vertex apex_point(mesh,mesh.distdata().get_local(fix_point, 0));
-
-          root = dolfin::MPI::processNumber();
-          new_obs_pos[0] = apex_point.x()[0];
-          new_obs_pos[1] = apex_point.x()[1];
-          new_obs_pos[2] = apex_point.x()[2];
-          if(!chkp.restart()){
-            obs_pos[0] = apex_point.x()[0];
-            obs_pos[1] = apex_point.x()[1];
-            obs_pos[2] = apex_point.x()[2];
-          }
-          else
-          {
-            std::ifstream myfile("variables.txt");
-            std::string line;
-            int i = 0;
-            std::vector<real> savevalue;
-            std::vector<real>::iterator it;
-            if (myfile.is_open())
-            {
-              while(std::getline(myfile, line)) {
-                i++;
-                std::stringstream linestream(line);
-                getline(linestream, line);
-                savevalue.push_back(atof(line.c_str()));
-              }
-            }
-            it=savevalue.begin();
-            for(int k =0; k<5; k++)
-              it++;
-            for(int k =0; k<DIM; k++){
-              obs_pos[k] = *it;
-              it++;
-            }
-            for(int k =0; k<2; k++)
-              it++;
-            total_outflow_parallel =*it;
-          }
-
-          for (int i = 0; i < dolfin::MPI::numProcesses(); i++)
-            if (i != root)
-              MPI_Send(&root, 1, MPI_UNSIGNED, i, 0, dolfin::MPI::DOLFIN_COMM);
-        }
-        else
-          MPI_Recv(&root, 1, MPI_UNSIGNED, MPI_ANY_SOURCE, 0, dolfin::MPI::DOLFIN_COMM, &root_status);
-
-        MPI_Bcast(&obs_pos[0], obs_pos.size(),MPI_DOUBLE, root , dolfin::MPI::DOLFIN_COMM);
-        MPI_Bcast(&total_outflow_parallel, obs_pos.size(),MPI_DOUBLE, root , dolfin::MPI::DOLFIN_COMM);
-
-
-        delete[] ale_indices;
-        delete[] ale_block;
-        //elastic smoother
-
-        mqual = new MeshQuality(mesh);
-        mqual->meshQuality();
-
-        h0.init(mesh.topology().dim());
-        alpha_marker.init(mesh.topology().dim());
-
-        smoothed_cells.init(mesh.topology().dim());
-        masked_vertices.init(0);
-        for (CellIterator c(mesh); !c.end(); ++c)
-        {
-          Cell& cell = *c;
-          smoothed_cells.set(cell.index(), true);
-        }
-        for (CellIterator c(mesh); !c.end(); ++c)
-        {
-          Cell& cell = *c;
-          h0.set(cell, MeshQuality::myDiameter(cell));
-          alpha_marker.set(cell, 0.0);
-        }
-
-        if(!chkp.restart())
-          shift();
-
-        //check
-        BoundaryMesh ib;
-        ib.init_local(mesh);
-        MeshFunction<dolfin::uint>* vertex_map_ib = ib.data().meshFunction("vertex map");
-        real value = 0.0;
-        uint number = 1;
-        uint gi=0;
-        for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
-          Vertex vb(mesh,  vertex_map_ib->get(vertex->index()));
-          gi=(mesh.distdata().get_global(vb.index(),0));
-          alebool.vector().get(&value, number,&gi);
-          if(value > 0.0){
-            {
-              masked_vertices.set(vb.index(), true);
-            }
-          }
-        }
-
-        if(!chkp.restart()){
-          for(int i = 0; i < 0; i++) 
-          {
-            qual.meshQuality();
-            smoothMesh(false);
-            qual.meshQuality();
-          }
-        }
-        qual.meshQuality();
-
-        mu_bar = qual.mu_min;
-
-        if(dolfin::MPI::processNumber() == 0){
-
-          std::string mean_pressure_file="mean_pressure_volume.m";
-          mean_pressure_volume_File.open(mean_pressure_file.c_str(),ios_base::app);
-          //std::string force_fname = "force_file.m";
-          //    forceFile.open(force_fname.c_str(), ios_base::app);
-          //std::string energy_fname = "energy_file.m";
-          //    energyFile.open(energy_fname.c_str(), ios_base::app);
-          std::string work_fname = "work_file.m";
-          workFile.open(work_fname.c_str(), ios_base::app);
-
-          if(!chkp.restart()){
-            mean_pressure_volume_File<< "% time mean_pressure total_volume magnitude_inflow inflow_area mean_outflow max_outflow \n"; 
-            mean_pressure_volume_File<< "time_pressure_volume = [\n";
-            mean_pressure_volume_File.flush();
-            //energyFile<< "data = [\n";
-            //energyFile.flush();
-            //workFile<< "data = [\n";
-            //workFile.flush();
-          }
-        }
-
-        ALESolver::savecoordinates(mesh, testmesh);
-
-
-        message("total outflow number %f", total_outflow_parallel);
-        //deformating so that heart can start with systole
-        // double ms_since_cycle_start = 0;
-        std::string Variable_fname = "variables.txt";
-        if(!chkp.restart() && dolfin::MPI::processNumber() == 0){
-          VariableFile.open(Variable_fname.c_str());
-          VariableFile<<fix_point<<"\n";
-          VariableFile<<fix_point_core<<"\n";
-          VariableFile<<centrum[0]<<"\n";
-          VariableFile<<centrum[1]<<"\n";
-          VariableFile<<centrum[2]<<"\n";
-          VariableFile<< obs_pos[0]<<"\n";
-          VariableFile<<obs_pos[1]<<"\n";
-          VariableFile<<obs_pos[2]<<"\n";
-          VariableFile<<mitral_point<<"\n";
-          VariableFile<<mitral_point_core<<"\n";
-          VariableFile<< total_outflow_parallel<<"\n";
-          VariableFile.close();
-        }
-
-        total_volume_ale = 0.0;
-        real vol_core = 0.0;
-
-        for (CellIterator cell(mesh); !cell.end(); ++cell)
-          vol_core += cell->volume();
-        MPI_Allreduce(&vol_core, &total_volume_ale, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
-        old_volume = total_volume_ale;
-
-
       }
+      it=savevalue.begin();
+      for(int k =0; k<5; k++)
+        it++;
+      for(int k =0; k<DIM; k++){
+        obs_pos[k] = *it;
+        it++;
+      }
+      for(int k =0; k<2; k++)
+        it++;
+      total_outflow_parallel =*it;
+    }
+
+    for (int i = 0; i < dolfin::MPI::numProcesses(); i++)
+      if (i != root)
+        MPI_Send(&root, 1, MPI_UNSIGNED, i, 0, dolfin::MPI::DOLFIN_COMM);
+  }
+  else
+    MPI_Recv(&root, 1, MPI_UNSIGNED, MPI_ANY_SOURCE, 0, dolfin::MPI::DOLFIN_COMM, &root_status);
+
+  MPI_Bcast(&obs_pos[0], obs_pos.size(),MPI_DOUBLE, root , dolfin::MPI::DOLFIN_COMM);
+  MPI_Bcast(&total_outflow_parallel, obs_pos.size(),MPI_DOUBLE, root , dolfin::MPI::DOLFIN_COMM);
+
+
+  delete[] ale_indices;
+  delete[] ale_block;
+  //elastic smoother
+
+  mqual = new MeshQuality(mesh);
+  mqual->meshQuality();
+
+  h0.init(mesh.topology().dim());
+  alpha_marker.init(mesh.topology().dim());
+
+  smoothed_cells.init(mesh.topology().dim());
+  masked_vertices.init(0);
+  for (CellIterator c(mesh); !c.end(); ++c)
+  {
+    Cell& cell = *c;
+    smoothed_cells.set(cell.index(), true);
+  }
+  for (CellIterator c(mesh); !c.end(); ++c)
+  {
+    Cell& cell = *c;
+    h0.set(cell, MeshQuality::myDiameter(cell));
+    alpha_marker.set(cell, 0.0);
+  }
+
+  if(!chkp.restart())
+    shift();
+
+  //check
+  BoundaryMesh ib;
+  ib.init_local(mesh);
+  MeshFunction<dolfin::uint>* vertex_map_ib = ib.data().meshFunction("vertex map");
+  real value = 0.0;
+  uint number = 1;
+  uint gi=0;
+  for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
+    Vertex vb(mesh,  vertex_map_ib->get(vertex->index()));
+    gi=(mesh.distdata().get_global(vb.index(),0));
+    alebool.vector().get(&value, number,&gi);
+    if(value > 0.0){
+      {
+        masked_vertices.set(vb.index(), true);
+      }
+    }
+  }
+
+  if(!chkp.restart()){
+    for(int i = 0; i < 0; i++) 
+    {
+      qual.meshQuality();
+      smoothMesh(false);
+      qual.meshQuality();
+    }
+  }
+  qual.meshQuality();
+
+  mu_bar = qual.mu_min;
+
+  if(dolfin::MPI::processNumber() == 0){
+
+    std::string mean_pressure_file="mean_pressure_volume.m";
+    mean_pressure_volume_File.open(mean_pressure_file.c_str(),ios_base::app);
+    //std::string force_fname = "force_file.m";
+    //    forceFile.open(force_fname.c_str(), ios_base::app);
+    //std::string energy_fname = "energy_file.m";
+    //    energyFile.open(energy_fname.c_str(), ios_base::app);
+    std::string work_fname = "work_file.m";
+    workFile.open(work_fname.c_str(), ios_base::app);
+
+    if(!chkp.restart()){
+      mean_pressure_volume_File<< "% time mean_pressure total_volume magnitude_inflow inflow_area mean_outflow max_outflow \n"; 
+      mean_pressure_volume_File<< "time_pressure_volume = [\n";
+      mean_pressure_volume_File.flush();
+      //energyFile<< "data = [\n";
+      //energyFile.flush();
+      //workFile<< "data = [\n";
+      //workFile.flush();
+    }
+  }
+
+  ALESolver::savecoordinates(mesh, testmesh);
+
+
+  message("total outflow number %f", total_outflow_parallel);
+  //deformating so that heart can start with systole
+  // double ms_since_cycle_start = 0;
+  std::string Variable_fname = "variables.txt";
+  if(!chkp.restart() && dolfin::MPI::processNumber() == 0){
+    VariableFile.open(Variable_fname.c_str());
+    VariableFile<<fix_point<<"\n";
+    VariableFile<<fix_point_core<<"\n";
+    VariableFile<<centrum[0]<<"\n";
+    VariableFile<<centrum[1]<<"\n";
+    VariableFile<<centrum[2]<<"\n";
+    VariableFile<< obs_pos[0]<<"\n";
+    VariableFile<<obs_pos[1]<<"\n";
+    VariableFile<<obs_pos[2]<<"\n";
+    VariableFile<<mitral_point<<"\n";
+    VariableFile<<mitral_point_core<<"\n";
+    VariableFile<< total_outflow_parallel<<"\n";
+    VariableFile.close();
+  }
+
+  total_volume_ale = 0.0;
+  real vol_core = 0.0;
+
+  for (CellIterator cell(mesh); !cell.end(); ++cell)
+    vol_core += cell->volume();
+  MPI_Allreduce(&vol_core, &total_volume_ale, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
+  old_volume = total_volume_ale;
+}
 //-----------------------------------------------------------------------------
 ALESolver::~ALESolver()
 {
@@ -573,7 +571,7 @@ void ALESolver::save(Function& U, real t)
     delete[] XX_block;
     delete[] idx;
 
-  //TODO: calculate max diameter
+    //TODO: calculate max diameter
 
     if(dolfin::MPI::processNumber() == 0)
     {
@@ -992,7 +990,7 @@ void ALESolver::preparestep()
   total_area = 0.0;
   BoundaryMesh bmesh(mesh());
   MeshFunction<dolfin::uint>* cell_map_bm = bmesh.data().meshFunction("cell map");
-  
+
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
     vol_core += cell->volume();
 
@@ -1005,47 +1003,47 @@ void ALESolver::preparestep()
   //if(phase == EXPANSION_PHASE) //Frida
   //{ 
 
-    if(bmesh.numCells()) 
+  if(bmesh.numCells()) 
+  {
+    for (CellIterator facet(bmesh); !facet.end(); ++facet) 
     {
-      for (CellIterator facet(bmesh); !facet.end(); ++facet) 
+      if(sub_domains_facets_ale.get(cell_map_bm->get(facet->index())) == INFLOW_BOUNDARY)
       {
-        if(sub_domains_facets_ale.get(cell_map_bm->get(facet->index())) == INFLOW_BOUNDARY)
-        {
-          real facet_area = facet->volume();
-          area += facet_area;
+        real facet_area = facet->volume();
+        area += facet_area;
 
-          for(uint i = 0; i < nsd; i++) // Frida
-          {
-            Point centroid = facet->midpoint();
-            inflow_center_local[i] += facet_area * centroid[i];
-          }
+        for(uint i = 0; i < nsd; i++) // Frida
+        {
+          Point centroid = facet->midpoint();
+          inflow_center_local[i] += facet_area * centroid[i];
         }
       }
     }
+  }
   //}
 
   MPI_Allreduce(&vol_core, &total_volume_ale, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
   MPI_Allreduce(&area, &total_area, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
 
-  
+
   // Inflow center
   real inflow_center[3];
   // Calculate center of mass of the inflow triangles
   MPI_Allreduce(&inflow_center_local[0], inflow_center, nsd, MPI_DOUBLE, MPI_SUM,
       dolfin::MPI::DOLFIN_COMM); // Frida
-  
+
   for(uint i = 0; i < nsd; i++) // Frida
   {
     *(inflow_center + i) /= total_area;
   } 
- 
+
   if(dolfin::MPI::processNumber() == 0)
   {
     FILE *fp;
     fp = fopen("inflow_center_old.txt", "ab");
 
     fprintf(fp, "%.6e %.6e %.6e %.6e\n", t,
-      inflow_center[0], inflow_center[1], inflow_center[2]);
+        inflow_center[0], inflow_center[1], inflow_center[2]);
 
     fclose(fp);
   }
@@ -1053,13 +1051,13 @@ void ALESolver::preparestep()
 
   // Mass flow rate
   if(old_volume > total_volume_ale){
-      *mass_flow_rate = 0;
+    *mass_flow_rate = 0;
   }
   else {
-      *mass_flow_rate = (fabs(old_volume - total_volume_ale)) / k; // (k * total_area);
+    *mass_flow_rate = (fabs(old_volume - total_volume_ale)) / k; // (k * total_area);
   }
 
-  
+
   // Update previous time step volume
   old_volume = total_volume_ale;
 
@@ -1126,9 +1124,9 @@ void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, 
   /*
      normw = sqrt(normw);
 
-  or(uint i =0; i < (3 * local_dim) ; i++, wp += local_dim) 
-  normw += sqr( (*(wp) + *(wp + 1) + *(wp + 2) + *(wp + 3)) / local_dim);    
-  normw = sqrt(normw);
+     or(uint i =0; i < (3 * local_dim) ; i++, wp += local_dim) 
+     normw += sqr( (*(wp) + *(wp + 1) + *(wp + 2) + *(wp + 3)) / local_dim);    
+     normw = sqrt(normw);
    */
 
   real C1 = 4.0;
@@ -1471,43 +1469,43 @@ void ALESolver::computeInflowCenter(real inflow_center[3])
 {
   message("ALESolver::computeInflowCenter");
   real inflow_center_local[nsd]; 
-  
+
   for(uint i = 0; i < nsd; i++)
   {
     inflow_center_local[i] = 0.0;
   }
- message("ALESolver::computeInflowCenter");
+  message("ALESolver::computeInflowCenter");
 
   // TODO: a boundary mesh is created a lot of times. Better to do it once at each time step
   // and set the boundary_mesh member
   BoundaryMesh bmesh(mesh());
   message("ALESolver::computeInflowCenter");
- 
+
   MeshFunction<dolfin::uint>* cell_map_bmesh = bmesh.data().meshFunction("cell map");
 
   message("ALESolver::computeInflowCenter");
 
   for (CellIterator facet(bmesh); !facet.end(); ++facet) 
-    {
-      if(sub_domains_facets_ale.get(cell_map_bmesh->get(facet->index())) == INFLOW_BOUNDARY)
+  {
+    if(sub_domains_facets_ale.get(cell_map_bmesh->get(facet->index())) == INFLOW_BOUNDARY)
     { 
-        real facet_area = facet->volume();
-  
-        for(uint i = 0; i < nsd; i++) 
-        {
-          Point centroid = facet->midpoint();
-          inflow_center_local[i] += facet_area * centroid[i];
-        }
+      real facet_area = facet->volume();
+
+      for(uint i = 0; i < nsd; i++) 
+      {
+        Point centroid = facet->midpoint();
+        inflow_center_local[i] += facet_area * centroid[i];
       }
     }
+  }
 
-message("ALESolver::computeInflowCenter");
+  message("ALESolver::computeInflowCenter");
 
   // Collect center of mass contribution from each PE 
   MPI_Allreduce(&inflow_center_local[0], inflow_center, nsd, MPI_DOUBLE, MPI_SUM,
       dolfin::MPI::DOLFIN_COMM);
- 
-message("ALESolver::computeInflowCenter");
+
+  message("ALESolver::computeInflowCenter");
 
   for(uint i = 0; i < nsd; i++)
   {
