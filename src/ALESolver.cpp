@@ -32,34 +32,38 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     Function& f,
     real viscosity, real density,
     real T, real time_step_size,
-    Mesh_Deformer&  mesh_deformer, 
-    MBC_Function& bcf_mom_wall, 
-    MBC_Function& bcf_mom_in, 
+    Mesh_Deformer&  mesh_deformer,
+    MBC_Function& bcf_mom_wall,
+    MBC_Function& bcf_mom_in,
     BoundaryMesh& boundary_mesh,
-    dolfin::uint& fix_point, 
+    dolfin::uint& fix_point,
     dolfin::uint& fix_point_core,
     Function& boolbc,
+    MeshFunction<bool>& solid_cells,
+    Function& solid_vertices,
+    MeshFunction<bool>& solidvertices,
     Function& testsurface,
     real centrum[],
     Checkpoint& chkp,
     real& mass_flow_rate,
-    MeshFunction<dolfin::uint>& sub_domains_facets, 
-    dolfin::uint& mitral_point, 
-    dolfin::uint& mitral_point_core, 
-    real& phi, 
-    real& theta, 
+    MeshFunction<dolfin::uint>& sub_domains_facets,
+    dolfin::uint& mitral_point,
+    dolfin::uint& mitral_point_core,
+    real& phi,
+    real& theta,
     InflowProfile &inflow_profile) :
-      TimeDependentPDE(mesh, bc_mom, T, "real"), 
+      TimeDependentPDE(mesh, bc_mom, T, "real"),
       U(velocity),
       U0(initial_velocity),
-      nu(viscosity), 
+      nu(viscosity),
       rho(mesh, density),
-      bc_mom(bc_mom), 
+      bc_mom(bc_mom),
       bc_con(bc_con),
       phase(CONTRACTION_PHASE),
       mesh_deformer(mesh_deformer),sample(0),cell_marker(mesh), indices(0),
       c_indices(0), node_normal(mesh), cell_b_marker(mesh),
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
+      solid_cells(solid_cells), solid_vertices(solid_vertices),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta)
@@ -172,8 +176,60 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&normal_ale);
   func.push_back(&alesurface);
   func.push_back(&alebool);
-  func.push_back(&phi_b);	// Order probably matters here, but I don't know where to put this
+  func.push_back(&phi_b); // Order probably matters here, but I don't know where to put this
 
+  // Initialize phi_b, copied from heart-valves
+  Cell c(mesh, 0);
+  uint local_dim = c.numEntities(0);
+  if(!chkp.restart())
+  {
+    UFC ufc(L->form(), mesh, L->dofMaps());
+    uint *idx  = new uint[local_dim];
+    uint *id  = new uint[local_dim];
+    real *phi_b_block = new real[local_dim];
+//    real phi_b_val;
+    for (CellIterator cell(mesh); !cell.end(); ++cell)
+    {
+      ufc.update(*cell, mesh.distdata());
+      (L->dofMaps())[6].tabulate_dofs(idx, ufc.cell, cell->index());
+      // Only one dof
+      uint ii = 0;
+      uint jj = 0;
+/*      if(solid_cells.get(*cell))
+      {
+        phi_b_val = 0.0;
+      }
+      else
+      {
+        phi_b_val = 1.0;
+      }
+      phi_b_block[jj] = phi_b_val;*/
+      phi_b_block[jj] = real(solid_cells.get(*cell)); // Set to 1 if fluid, 0 if solid
+
+      id[jj++] = idx[ii];
+      phi_b.vector().set(phi_b_block, jj, id);
+    }
+    phi_b.vector().apply();
+    delete[] phi_b_block;
+    delete[] idx;
+    delete[] id;
+
+    // Are theta_cells and thetaVertices needed without contact?
+/*    for (CellIterator cell(mesh); !cell.end(); ++cell){
+      if(theta_cells.get(*cell)){
+        for (VertexIterator v(*cell); !v.end(); ++v){
+          value = 1.0;
+          gi=(mesh.distdata().get_global(v->index(),0));
+          thetaVertices.vector().set(&value, number,&gi);
+        }
+      }
+    }
+    thetaVertices.vector().apply();
+
+    File cylinder_file("cylinder.bin");
+    cylinder_file<<thetaVertices;*/
+  }
+  // End phi_b initialization copied from heart-valves
 
   if(!chkp.restart()){
     alesurface.vector() = testsurface.vector();

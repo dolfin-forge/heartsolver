@@ -176,6 +176,15 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   Vector testsurfacevec;
   testsurface.init(mesh, testsurfacevec, *fform, 0);
   testsurface.sync_ghosts();
+
+  // to mark solid vertices
+  Function solidvertices;
+  Vector solverticesvec;
+  solidvertices.init(mesh, solidverticesvec, *fform, 0);
+  solidvertices.sync_ghosts();
+  solidvertices.vector().zero();
+
+  // TODO: Write a comment explaining this
   Function backup;
   Vector backupvec;
   backup.init(mesh, backupvec, *fform, 0);
@@ -201,6 +210,26 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   /////////////////////////////////////////////////////////////////////////////
   /////////////////////////////////////////////////////////////////////////////
 
+  // Attempt at defining solid region, copied from heart-valves
+  MeshFunction<bool> solid_cells(mesh, mesh.topology().dim());
+  MeshFunction<bool> intersection_cells(mesh, mesh.topology().dim());
+  MeshFunction<bool> solid_vertices(mesh, 0);
+  solid_vertices = false;
+  bool existRegionFile = structure_mesh;
+  dolfin_set("GTS Tolerance", 1.0e-2);
+  dolfin_set("Geometrical Tolerance Triangle", 1.0e-2);
+
+  IntersectionDetector *idetector;
+
+  if (existRegionFile)
+  {
+    message("Region file exists");
+    idetector = new IntersectionDetector(*structure_mesh);
+  }
+  else
+  {
+    message("Region file doesn't exist");
+  }
 
   /////////////////////////////////////////////////////////////////////////////
   // Re-start the calculation if needed. Necessary information is defined for 
@@ -346,11 +375,70 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   //-----------------------------------------------------------------------------------------------------------------------
   //Define the surface domains and movement for the refined mesh
   // TODO: change order on if and else
-  else{
+  else
+  {
+    // Solid regions, copied from heart-valves
+    if(existRegionFile)
+    {
+      for (CellIterator c(mesh); !c.end(); ++c)
+      {
+        Cell& cell = *c;
+        Point mp = cell.midpoint();
+
+        bool bfnd = false;
+        dolfin::uint bfnd_s=0;
+
+        Array<unsigned int> overlap_cells;
+        overlap_cells.clear();
+        idetector->overlap(mp, overlap_cells);
+
+        for(int i=0; i < overlap_cells.size(); i++)
+        {
+          Cell testcell(*structure_mesh, overlap_cells[i]);
+          if (structure_mesh->type().intersects(testcell,mp))
+          {
+            bfnd = true;
+            bfnd_s=1;
+            dolfin::uint bfnd_s=1;
+
+            break;
+          }
+        }
+        solid_cells.set(cell, bfnd);
+      }
+    }
+
+    for (CellIterator c(mesh); !c.end(); ++c)
+    {
+      Cell& cell = *c;
+      if(solid_cells.get(c->index()))
+      {
+        for (VertexIterator v(cell); !v.end(); ++v)
+        {
+          gi=(mesh.distdata().get_global(v->index(),0));
+          value = 1.0;
+          solidvertices.vector().add(&value, number, &gi);
+          // solid_vertices.set(v->index(), true); 
+        }
+      }
+    }
+    solidvertices.vector().apply();
+    solidvertices.sync_ghosts();
+
+    for (VertexIterator v(mesh); !v.end(); ++v)
+    {
+      gi=(mesh.distdata().get_global(v->index(),0));
+      solidvertices.vector().get(&value, number, &gi);
+      if(value>0.0)
+      {
+        solid_vertices.set(v->index(), true);
+      }
+    }
+    // Solid regions finished
 
     MeshFunction<dolfin::uint> cellfunction(mesh, 2);
 
-    SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
+    SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point, fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point, mitral_point_core, backup, hmin, solid_vertices);
     
     if (dolfin::MPI::processNumber() == 0)
     {
@@ -362,12 +450,15 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       message("centrum %g", centrum[1]);
       message("centrum %g", centrum[2]);
     }
-
+    File solid_file("solid.bin");
+    solid_file<<solidvertices;
     File surface_file("surface.bin");
     surface_file<<testsurface;
     File boolbc_file("boundary.bin");
     boolbc_file<<boolbc;
 
+    File Test("solid.pvd");
+    Test<<solid_cells;
 
     std::stringstream surf_file_name;
     std::stringstream velo_file_name;
@@ -672,41 +763,44 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   else 
   {
     message("reading fixed time step from parameters file");
-    UniParameters::parse_time_step("../parameters", time_step_size); 
+    UniParameters::parse_time_step("../parameters", time_step_size);
   }
 
-  message("timestep: %f, final T %f", time_step_size, T);  
+  message("timestep: %f, final T %f", time_step_size, T);
 
   Heart_Solver pde(
-      U, 
+      U,
       U0,
-      mesh, 
-      &bc_mom[0], 
-      &bc_con[0], 
-      f, 
+      mesh,
+      &bc_mom[0],
+      &bc_con[0],
+      f,
       BLOOD_VISCOSITY,
       BLOOD_DENSITY,
-      time_step_size, 
-      T*double(NO_CYCLES), 
+      time_step_size,
+      T*double(NO_CYCLES),
       heart_def_new,
-      bcf_mom_wall, 
+      bcf_mom_wall,
       bcf_mom_in,
-      boundary_mesh, 
-      sub_domains_nodes, 
+      boundary_mesh,
+      sub_domains_nodes,
       fix_point,
-      fix_point_core, 
-      boolbc, 
-      testsurface, 
-      centrum, 
+      fix_point_core,
+      boolbc,
+      solid_cells,    // MeshFunction
+      solid_vertices, // Function
+      solidvertices,  // MeshFunction. Why both?
+      testsurface,
+      centrum,
       chkp,
       mass_flow_rate_inflow,
-      sub_domains_facets, 
+      sub_domains_facets,
       mitral_point,
-      mitral_point_core, 
-      phi_inflow, 
+      mitral_point_core,
+      phi_inflow,
       theta_inflow,
-      bcf_mom_inflow, 
-      mitral_valve); 
+      bcf_mom_inflow,
+      mitral_valve);
 
   dolfin_set("PDE reassemble matrix",true);  
   // and GO!
@@ -718,7 +812,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     delete surf_mesh_funcs_dist_new[i];
     delete velo_mesh_funcs_dist_new[i];
   }
-
+  if(existRegionFile){
+    delete structure_mesh;
+    delete idetector;
+  }
 }
 
 // TODO cleanup: moved here from WriteFile.cpp
@@ -778,7 +875,7 @@ int main(int argc, char* argv[])
   // Mark mesh surface elements (wall = 1, outflow = 2, inflow = 3)
   if(dolfin::MPI::processNumber() == 0)
   {
-    prepare_data();
+    //prepare_data();
   }
 
   // Wait for surface data file to be written by master process
@@ -802,7 +899,7 @@ int main(int argc, char* argv[])
   else if(output_format == "binary")
     dolfin_set("solution file name","solution.bin"); 
 
-  unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve);
+  unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve, structure_mesh);
 
   dolfin_finalize();
   return 0;

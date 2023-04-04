@@ -28,31 +28,34 @@ namespace dolfin {
     {
       public:
         ALESolver(
-        Mesh& mesh, 
-        Function& velocity,
-        Function& initial_velocity,
+            Mesh& mesh,
+            Function& velocity,
+            Function& initial_velocity,
             Array <BoundaryCondition*>& bc_mom,
             Array <BoundaryCondition*>& bc_con,
             Function& body_force,
             real viscosity, real density,
             real total_time, real time_step_size,
-            Mesh_Deformer& mesh_deformer, 
-            MBC_Function& bcf_mom_wall, 
-            MBC_Function& bcf_mom_in, 
+            Mesh_Deformer& mesh_deformer,
+            MBC_Function& bcf_mom_wall,
+            MBC_Function& bcf_mom_in,
             BoundaryMesh& boundary_mesh,
             dolfin::uint& fix_point,
-            dolfin::uint& , 
-            Function& ,
-            Function&,
-            real*,
+            dolfin::uint& fix_point_core,
+            Function& boolbc,
+            MeshFunction<bool>& solid_cells,
+            Function& solid_vertices,
+            MeshFunction<bool>& solidvertices,
+            Function& testsurface,
+            real* centrum,
             Checkpoint& chkp,
-            real& mass_flow_rate, 
-            MeshFunction<dolfin::uint>& sub_domains_facets, 
-            dolfin::uint& mitral_point, 
-            dolfin::uint& mitral_point_core, 
-            real&, 
-            real&,
-            InflowProfile &inflow_profile);
+            real& mass_flow_rate,
+            MeshFunction<dolfin::uint>& sub_domains_facets,
+            dolfin::uint& mitral_point,
+            dolfin::uint& mitral_point_core,
+            real& phi,    // Inflow angle
+            real& theta,  // Inflow angle
+            InflowProfile& inflow_profile);
         ~ALESolver();
 
         int sample;
@@ -116,34 +119,35 @@ namespace dolfin {
         //Shifting the velocity for calculating the relative velocity
         void positionshift(Function& , Function&, std::vector<real>&);
 
-        real nu;
+        real nu;              // Dynamic viscosity
         real Presnorm;
 
-        Function P; // pressure
+        Function P;           // pressure
         Function alpha;
-        Function Um;
-        Function Wm;
+        Function Um;          // Velocity mean, Um=(U-U0)/2
+        Function Wm;          // Mesh veolcity mean, Wm=(W-W0)/2
         Function Fake;
-        Function U0;
-        Function W0;
-        Function d3;
-        Function d1;
-        Function d2;
-        Function* kf;
+        Function U0;          // Velocity from last time step
+        Function W0;          // Mesh velocity from last time step
+        Function d3;          // Stabilization parameter
+        Function d1;          // Stabilization parameter
+        Function d2;          // Stabilization parameter
+        Function* kf;         // Time step (f is for function)
         Function volume;
-        Function normal_ale; // normal vectorto heart boundary
-        Function* nuf;
-        Function rho;
+        Function normal_ale;  // Normal vector to heart boundary
+        Function* nuf;        // Dynamic viscosity (f is for function)
+        Function rho;         // Density
         Function U_eval;
         Function U_eval_mean;
         Function Xtmp;
         Function Xtmp2;
         Function X0;
         Function X;
-        Function dtu; // Time derivative of velocity
+        Function dtu;         // Time derivative of velocity
         Function alesurface;
         Function alebool;
-        Function Ela; 
+        Function Ela;
+        Function phi_b;       // Phase function for porous subdomain
 
         Vector boolvec;
         Vector surfacevec;
@@ -168,7 +172,8 @@ namespace dolfin {
         Vector Alphax;
         Vector Pb;
         Vector nux;
-        Vector Elax; 
+        Vector Elax;
+        Vector phi_bx;
 
         Matrix PM;
         Matrix M;
@@ -214,6 +219,9 @@ namespace dolfin {
         std::vector<Function *>func;
         std::vector<Vector *> vec;
         std::vector<Vector*> testvec;
+
+        MeshFunction<bool>& solid_cells;
+        MeshFunction<bool>& solid_vertices;
 
         double volume_pressure;
         double time_since_cycle_start;

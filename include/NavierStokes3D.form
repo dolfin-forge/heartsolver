@@ -126,5 +126,5 @@ a = (dFdu(U1, U0, k, v))*dx + mult(alpha,mult(k,mult(nu,dot(dSdu(U1, U0, k, v),v
 #L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
 
 #with pressure on wall
-L = dFdu(UP, U0, k, v)*dx + mult(alpha, mult(k,mult(nu,dot(dSdu(UP, U0, k, v),v))))*ds- F(UP, U0, k, v) * dx+mult(alpha,mult(k,dot(Sn,v)))*ds-mult(alpha,mult(k,mult(nu,dot(S(UP, U0, k, v),v))))*ds
+L = dFdu(UP, U0, k, v)*dx + mult(alpha, mult(k,mult(nu,dot(dSdu(UP, U0, k, v),v))))*ds - F(UP, U0, k, v)*dx + mult(alpha,mult(k,dot(Sn,v)))*ds - mult(alpha,mult(k,mult(nu,dot(S(UP, U0, k, v),v))))*ds
 
