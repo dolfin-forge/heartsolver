@@ -179,7 +179,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // to mark solid vertices
   Function solidvertices;
-  Vector solverticesvec;
+  Vector solidverticesvec;
   solidvertices.init(mesh, solidverticesvec, *fform, 0);
   solidvertices.sync_ghosts();
   solidvertices.vector().zero();
@@ -211,6 +211,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   /////////////////////////////////////////////////////////////////////////////
 
   // Attempt at defining solid region, copied from heart-valves
+  real value = 0.0;
+  uint number = 1;
+  uint gi = 0;
+
   MeshFunction<bool> solid_cells(mesh, mesh.topology().dim());
   MeshFunction<bool> intersection_cells(mesh, mesh.topology().dim());
   MeshFunction<bool> solid_vertices(mesh, 0);
@@ -438,8 +442,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     MeshFunction<dolfin::uint> cellfunction(mesh, 2);
 
-    SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point, fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point, mitral_point_core, backup, hmin, solid_vertices);
-    
+    SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point, fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point, mitral_point_core, backup, hmin);
+
     if (dolfin::MPI::processNumber() == 0)
     {
       message("fix_point %d", fix_point);
@@ -603,9 +607,6 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     testmeshNEW[l]->sync_ghosts();
   }
 
-  real value = 0.0;
-  uint number = 1;
-  uint gi=0;
   uint gi_neighbor; 
   real vertexvalue = 0.0;
   real vertexnumber = 0.0;
@@ -788,8 +789,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       fix_point_core,
       boolbc,
       solid_cells,    // MeshFunction
-      solid_vertices, // Function
-      solidvertices,  // MeshFunction. Why both?
+      solid_vertices, // MeshFunction
+      solidvertices,  // Function. Why both?
       testsurface,
       centrum,
       chkp,
@@ -823,7 +824,7 @@ int prepare_data()
 {
     // Mark surface mesh elements (inflow, outflow, etc)
     // Write result to the file label.xml
-    std::string surface_mesh_name = UMU_DATA_DIR + "RefinedSurfaceMesh.xml"; 
+    std::string surface_mesh_name = UMU_DATA_DIR + "../porous/PM_RefinedSurfaceMesh.xml"; 
  
     dolfin_set("Mesh read in serial", true);
 
@@ -889,7 +890,7 @@ int main(int argc, char* argv[])
   dolfin_set("Mesh read in serial", false);
 
   Mesh mesh;
-  Mesh* structure_mesh;
+  Mesh* structure_mesh = 0;
   unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
 
   const std::string output_format = dolfin_get("output_format");  

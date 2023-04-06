@@ -55,7 +55,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Reading the original surface samples, in serial
   dolfin_set("Mesh read in serial", true);
-  Mesh mesh_org(UMU_DATA_DIR+"InitialSurfaceMesh.xml");//Surface mesh
+  Mesh mesh_org(UMU_DATA_DIR+"../porous/PM_InitialSurfaceMesh.xml");//Surface mesh
 
   BoundaryMesh bmesh(mesh_org);
   double intervals[NO_SAMPLES];
@@ -152,7 +152,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //For the new vertices, find the area (inflow, outflow) they belong to  
   dolfin_set("Mesh read in serial", true);
-  Mesh mesh_surf(UMU_DATA_DIR+"RefinedSurfaceMesh.xml"); 
+  Mesh mesh_surf(UMU_DATA_DIR+"../porous/PM_RefinedSurfaceMesh.xml"); 
   MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); 
   MeshFunction<dolfin::uint> sub_domains_nodes_Org(mesh_surf);
   sub_domains_nodes_Org.init(mesh_surf, 0);
