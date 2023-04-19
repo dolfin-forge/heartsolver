@@ -116,7 +116,7 @@ def dSdu(u, u0, k, v):
  
 
 # Brinkman term
-K = mult(100.0, Identity(d))
+K = mult(10000.0, Identity(d))
 def brink(u, v):
     #return [dot(K[i],u) for i in range(d)]
     return mult(mult(0.5, nu), dot([dot(K[i],u) for i in range(d)],v))
@@ -134,7 +134,7 @@ a = (dFdu(U1, U0, k, v))*dx + mult(alpha,mult(k,mult(nu,dot(dSdu(U1, U0, k, v),v
 #L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
 
 #with pressure on wall
-L = dFdu(UP, U0, k, v)*dx + mult(alpha, mult(k,mult(nu,dot(dSdu(UP, U0, k, v),v))))*ds- F(UP, U0, k, v) * dx+mult(alpha,mult(k,dot(Sn,v)))*ds-mult(alpha,mult(k,mult(nu,dot(S(UP, U0, k, v),v))))*ds
+L = dFdu(UP, U0, k, v)*dx + mult(alpha, mult(k,mult(nu,dot(dSdu(UP, U0, k, v),v))))*ds - F(UP, U0, k, v)*dx + mult(alpha,mult(k,dot(Sn,v)))*ds - mult(alpha,mult(k,mult(nu,dot(S(UP, U0, k, v),v))))*ds
 
 
 compile([a, L, M, element], "NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})

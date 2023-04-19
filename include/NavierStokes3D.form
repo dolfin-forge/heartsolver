@@ -108,7 +108,7 @@ def dSdu(u, u0, k, v):
  
 
 # Brinkman term
-K = mult(100.0, Identity(d))
+K = mult(10000.0, Identity(d))
 def brink(u, v):
     #return [dot(K[i],u) for i in range(d)]
     return mult(mult(0.5, nu), dot([dot(K[i],u) for i in range(d)],v))
