@@ -55,7 +55,8 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Reading the original surface samples, in serial
   dolfin_set("Mesh read in serial", true);
-  Mesh mesh_org(UMU_DATA_DIR+"InitialSurfaceMesh.xml");//Surface mesh
+   
+  Mesh mesh_org(UMU_DATA_DIR+"InitialSurfaceMesh.xml");//Surface mesh  
 
   BoundaryMesh bmesh(mesh_org);
   double intervals[NO_SAMPLES];
@@ -157,6 +158,9 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   MeshFunction<dolfin::uint> sub_domains_nodes_Org(mesh_surf);
   sub_domains_nodes_Org.init(mesh_surf, 0);
 
+  File test("sub.pvd");
+  test << sub;
+
   MeshFunction<int> cell_refinement_marker(mesh_surf);
   cell_refinement_marker.init(mesh_surf.topology().dim());
   cell_refinement_marker = 0;
@@ -193,8 +197,8 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   dolfin_set("Geometrical Tolerance Triangle", 0.0);
   SurfaceDistribution::preparesurface(sub_domains_nodes,sub_domains_facets, boundary_mesh, mesh, receive_surface, testsurface);
 
-
 }
+
 
 //------------------------------------------------------------------------------------------------------------------------------------------
 SurfaceDistribution::~SurfaceDistribution()

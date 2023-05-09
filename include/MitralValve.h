@@ -55,7 +55,9 @@ namespace dolfin
         void setOpeningArea(const real &area);
 
         real getOpeningArea() const {return opening_area;}
-
+        
+        // real getVelocity() const {return velocity_atrium;} Marwin
+        
         // Center of the Intercommissural (IC) axis of the mitral valve
         void getICAxisCenter(real ic_axis_center[3]) const;
 
@@ -82,7 +84,9 @@ namespace dolfin
                                     // TODO: who should keep track of this? 
         const Mesh &mesh;           // The mesh of which the mitral valve
                                     // opening is a subdomain
-        real opening_area;          // Area of MV opening 
+        real opening_area;          // Area of MV opening
+
+        // real velocity_atrium;       // Marwin
     };
   }
 }

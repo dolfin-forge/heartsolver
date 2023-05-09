@@ -56,6 +56,17 @@ real MitralValve::openingArea() const
     posterior_leaflet.openingArea(t_cycle);
 }
 
+//--------------------------- AL HAJAR --------------------------//
+/*
+real MitralValve::getVelocity() const
+{ 
+  //int t_index = static_cast<int>(t_cycle * 1000);
+  //return bc_velocity_values[t_index];
+    return 0.5
+}
+*/
+//--------------------------- AL HAJAR --------------------------//
+
 bool MitralValve::pointIsPosterior(const real* x) const 
 {
   // Check dot product between the vector from the IC axis center to the point 

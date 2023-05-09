@@ -27,7 +27,7 @@
 #include <NodeNormal.h>
 #include <ErrorEstimate.h>
 #include <init.h>
-#include "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
+#include "/cfs/klemming/home/m/marwinh/Private/old/repos/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
 #include "UniParameters.h" //Frida, for writing fixed time step to paramters file and reading it upon restart from chkp //TODO 
 
 #include "BF.h"
@@ -39,7 +39,7 @@
 
 #include "leaflet_motion_v0.h"  
 
-char DATA_DIR[256] = "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/v0/";
+char DATA_DIR[256] = "/cfs/klemming/home/m/marwinh/Private/old/repos/heartsolver/patient_directory/v0_LA/";
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;
@@ -345,13 +345,30 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   }
   //-----------------------------------------------------------------------------------------------------------------------
   //Define the surface domains and movement for the refined mesh
-  // TODO: change order on if and else
+  // TODO: change order on if and else'
+
   else{
 
     MeshFunction<dolfin::uint> cellfunction(mesh, 2);
 
     SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point,fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point,mitral_point_core, backup, hmin);
-    
+   
+    // print sub domain nodes - Marwin
+  message("HAJAR BEGIN");
+  message("Sub domains NODES:");
+  for (VertexIterator v(mesh); !v.end(); ++v)
+  {
+    message("Node %u: %u", v->index(), sub_domains_nodes(*v));
+  }
+
+  message("Sub domains FACETS");
+  for (FacetIterator f(mesh); !f.end(); ++f)
+  {
+    message("Facet %d: %d", f->index(), sub_domains_facets(*f));
+  }
+  message("HAJAR END");
+
+ 
     if (dolfin::MPI::processNumber() == 0)
     {
       message("fix_point %d", fix_point);
@@ -421,14 +438,16 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // Boundary conditions for momentum equation 
   MBC_Function bcf_mom_wall(mesh);
   MBC_Function bcf_mom_in(mesh);
+  // MBC_Function bcf_mom_MV(mesh);
 
   // Boundary condition for continuity equation 
-  Function bcf_con(mesh, 0.0);
+  Function bcf_con_pv(mesh, 10000.0); //----------------------------------------------------------------------- pushin p // marwin
+  Function bcf_con_mv(mesh, 0.0);
 
   // Inflow profile over the mitral valve, theta and phi are arbitrary 
   // and adjusted during the simulation such that the inflow is 
   // perpendicular to the inflow area (averaged)
-  real theta_inflow = 160.0;
+  real theta_inflow = 0.0; //160.0;
   real phi_inflow = 60.0;
   real mass_flow_rate_inflow = 10.0;
   
@@ -440,30 +459,23 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       &mitral_valve);
 
 
-  
-
   // Load the boundary marker for the sub domains: inflow, outflow, wall
   dolfin_debug("sub domains assigned");
 
   // Momentum equation (systole)
   DirichletBC bc_mom_sys_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
-  DirichletBC bc_mom_sys_inflow(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
-
+  // DirichletBC bc_mom_sys_inflow(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
+    
   // Continuity equation (systole)
-  DirichletBC bc_con_sys_outflow(bcf_con, sub_domains_facets, OUTFLOW_BOUNDARY);
+  DirichletBC bc_con_sys_outflow(bcf_con_pv, sub_domains_facets, OUTFLOW_BOUNDARY);
+  DirichletBC bc_con_sys_inflow(bcf_con_mv, sub_domains_facets, INFLOW_BOUNDARY);  
 
   // Momentum equation (diastole)
   DirichletBC bc_mom_dia_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
-  // DirichletBC bc_mom_dia_wall(bcf_mom_inflow, sub_domains_facets, WALL_BOUNDARY); //TODO: use this one to check all boundary facets for inflow
-  // and not only bc_mom_dia_inflow. Currently not pushed to array of BC
-  DirichletBC bc_mom_dia_outflow(bcf_mom_in, sub_domains_facets, OUTFLOW_BOUNDARY); 
-  DirichletBC bc_mom_dia_inflow(bcf_mom_inflow, sub_domains_facets, INFLOW_BOUNDARY);
-  // DirichletBC bc_mom_dia_no_inflow(bcf_mom_no_inflow, sub_domains_facets, INFLOW_BOUNDARY);
-
 
   // Continuity equation (diastole)
-  DirichletBC bc_con_dia_inflow(bcf_con, mesh, mitral_valve);
-  // DirichletBC bc_con_dia_inflow(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
+  DirichletBC bc_con_dia_outflow(bcf_con_pv, sub_domains_facets, OUTFLOW_BOUNDARY);
+  DirichletBC bc_con_dia_inflow(bcf_con_mv, sub_domains_facets, INFLOW_BOUNDARY);
 
   // BC for isovolumetric phase not created in this version. 
   // Thus 2 could be enough instead of 3
@@ -472,14 +484,13 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // BC for Systole
   bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_wall);
-  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_inflow);
+  // bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_inflow);
   bc_con[CONTRACTION_PHASE].push_back(&bc_con_sys_outflow);
+  bc_con[CONTRACTION_PHASE].push_back(&bc_con_sys_inflow);
 
   // BC for Diastole
   bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_wall);
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_outflow);
-  bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_inflow);
-  // bc_mom[EXPANSION_PHASE].push_back(&bc_mom_dia_no_inflow);
+  bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_outflow);
   bc_con[EXPANSION_PHASE].push_back(&bc_con_dia_inflow);
 
   /////////////////////////////////////////////////////////////////////////////
@@ -532,7 +543,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   for (int i = 0; i < NO_SAMPLES; ++i)
     intervals[i] = (sample_times[i+1] - sample_times[i])/1000.0;
-  for(int k = 0; k<NO_SAMPLES; k++){
+   
+for(int k = 0; k<NO_SAMPLES; k++){
     heart_def.Mupdate(sample_times[k]*0.001, boolbc, testmesh);
     for (int l = 0; l<DIM+1; l++){
       testmeshNEW[l]->vector().zero();
@@ -626,6 +638,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       }
     }
   }
+
   for(int k = 0; k<NO_SAMPLES; k++){
     int m = k+NO_SAMPLES;
     double mmm1 = 1/intervals[(m-1)%NO_SAMPLES];
@@ -676,7 +689,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   }
 
   message("timestep: %f, final T %f", time_step_size, T);  
-
+  
   Heart_Solver pde(
       U, 
       U0,
@@ -726,6 +739,7 @@ int prepare_data()
 {
     // Mark surface mesh elements (inflow, outflow, etc)
     // Write result to the file label.xml
+
     std::string surface_mesh_name = UMU_DATA_DIR + "RefinedSurfaceMesh.xml"; 
  
     dolfin_set("Mesh read in serial", true);
@@ -733,8 +747,10 @@ int prepare_data()
     Mesh surface_mesh(surface_mesh_name); 
   
     MeshFunction<int> cellfunction(surface_mesh, 2);
-    cellfunction = 100;
+    cellfunction = 500;
 
+    // Commenting out section below since we already have label.xml and do not need label-ellipse.lbl - Marwin
+    
     std::string file_lbl = UMU_DATA_DIR + "label-ellipse.lbl"; 
 
     const char *cstr = file_lbl.c_str();
@@ -783,7 +799,7 @@ int main(int argc, char* argv[])
 
   // Wait for surface data file to be written by master process
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
-  
+
   timeval s_time;
   gettimeofday(&s_time, NULL);
   Checkpoint chkp;

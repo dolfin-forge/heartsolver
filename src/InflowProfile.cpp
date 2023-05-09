@@ -23,6 +23,19 @@ void InflowProfile::eval(real* values, const real* x) const
   // Calculate time dependent opening of the mitral valve (Frida)
     message("................. In InflowProfile::eval ................");
 
+  
+  bool dirichlet = true;
+  if (dirichlet){
+
+    // real velocity_magnitude = *mass_flow_rate/BLOOD_DENSITY/mitral_valve->getOpeningArea(); // mitral_valve->openingArea();
+    real velocity_magnitude = -10.0; // Marwin
+
+    message("InflowProfile::eval opening area: %.6f", mitral_valve->getOpeningArea());
+ 
+    values[0] = velocity_magnitude * cos(*phi) * sin(*theta);
+    values[2] = velocity_magnitude * sin(*phi) * sin(*theta);
+    values[1] = velocity_magnitude * cos(*theta);
+  }
 
   if(mitral_valve and mitral_valve->isOpen(x)) 
   {
@@ -30,6 +43,8 @@ void InflowProfile::eval(real* values, const real* x) const
       if (dirichlet){
 
         real velocity_magnitude = *mass_flow_rate/BLOOD_DENSITY/mitral_valve->getOpeningArea(); // mitral_valve->openingArea();
+
+	// real velocity_magnitude = 10.0; // Marwin - Set velocity to something high to see if it impacts results
 
         message("InflowProfile::eval opening area: %.6f", mitral_valve->getOpeningArea());
 

@@ -854,8 +854,9 @@ void ALESolver::preparestep()
   ALESolver::savecoordinates(mesh(), testmesh);
 
   if(t > 0.0)
-  {
-    mesh_deformer.Mupdate(t,alebool, testmesh);
+  { 
+    // Commented out to remove deformation of mesh - Marwin
+    // mesh_deformer.Mupdate(t,alebool, testmesh);
     smoothMesh(true);
   }
 
