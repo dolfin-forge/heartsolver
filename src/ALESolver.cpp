@@ -870,6 +870,8 @@ void ALESolver::preparestep()
   computeW(true);
   message("W0 norm: %f" ,W.vector().norm(linf));
 
+  computeAlpha();
+
   //calculate normal to outflow or inflow area
   // this part can be improved by iterating over inner_boundary instead of whole mesh
   real *ale_block = new real[nsd * local_dim * mesh().numCells()];
@@ -1320,75 +1322,75 @@ void ALESolver::definedofs(Form& form){
     }
   }
 }
-// //-----------------------------------------------------------------------------
-// void ALESolver::computeAlpha(MeshFunction<dolfin::uint>& sub_domains_nodes){
-//   BoundaryMesh boundary_mesh_alpha;
-//   boundary_mesh_alpha.init(mesh());
-//   alpha.vector().zero(); 
-//   for (CellIterator c(mesh()); !c.end(); ++c)
-//     {
-//       Cell& cell = *c;
-//       alpha_marker.set(cell, 0.0);
-//     }
 
-//   if(boundary_mesh_alpha.numCells()){
-//     real value = 0.0;
-//     uint number = 1;
-//     uint gi=0;
-//     MeshFunction<dolfin::uint>* cell_map_alpha = boundary_mesh_alpha.data().meshFunction("cell map");
-//     MeshFunction<dolfin::uint>* vertex_map_alpha = boundary_mesh_alpha.data().meshFunction("vertex map");
+//-----------------------------------------------------------------------------
+void ALESolver::computeAlpha(){
+  BoundaryMesh boundary_mesh_alpha;
+  boundary_mesh_alpha.init(mesh());
+  alpha.vector().zero(); 
+  for (CellIterator c(mesh()); !c.end(); ++c)
+  {
+    Cell& cell = *c;
+    alpha_marker.set(cell, 0.0);
+  }
 
-//     real *alpha_block= new real[mesh().numCells()];
-//     memset(alpha_block, 0.0, mesh().numCells()*sizeof(real));
+  if(boundary_mesh_alpha.numCells()){
+    real value = 0.0;
+    uint number = 1;
+    uint gi=0;
+    MeshFunction<dolfin::uint>* cell_map_alpha = boundary_mesh_alpha.data().meshFunction("cell map");
+    MeshFunction<dolfin::uint>* vertex_map_alpha = boundary_mesh_alpha.data().meshFunction("vertex map");
 
-//     if(phase == CONTRACTION_PHASE) {
-//       for (VertexIterator v(boundary_mesh_alpha); !v.end(); ++v){
-// 	Vertex vb(mesh(),  vertex_map_alpha->get(v->index()));
-// 	gi=(mesh().distdata().get_global(vb.index(),0));
-// 	alesurface.vector().get(&value, number,&gi);
-//        	if( value > (real) WALL_BOUNDARY && value < (real)INFLOW_BOUNDARY){
-// 	  for(CellIterator cell(*v); !cell.end(); ++cell){
-// 	    Facet fc(mesh(), cell_map_alpha->get((*cell).index()));
-// 	    Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
-// 	    alpha_marker.set(cc.index(), 1.0);
-// 	    uint cid = mesh().distdata().get_cell_global(cc.index());
-// 	    alpha_block[cc.index()] = 1.0;
-// 	  }
-// 	}
-//       }
-//     }
-//     else if(phase == EXPANSION_PHASE) {
-//       for (VertexIterator v(boundary_mesh_alpha); !v.end(); ++v){
-// 	Vertex vb(mesh(),  vertex_map_alpha->get(v->index()));
-// 	gi=(mesh().distdata().get_global(vb.index(),0));
-// 	alesurface.vector().get(&value, number,&gi);
-// 	if((int)value == INFLOW_BOUNDARY){
-// 	  for(CellIterator cell(*v); !cell.end(); ++cell){
-// 	    Facet fc(mesh(), cell_map_alpha->get((*cell).index()));
-// 	    Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
-// 	    uint cid = mesh().distdata().get_cell_global(cc.index());
-// 	    alpha_block[cc.index()] = 1.0;
-// 	  }
-// 	}
-//       }
-//     }
-//     else{
-//       for (VertexIterator v(boundary_mesh_alpha); !v.end(); ++v){
-// 	for(CellIterator cell(*v); !cell.end(); ++cell){
-// 	    Facet fc(mesh(), cell_map_alpha->get((*cell).index()));
-// 	    Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
-// 	    uint cid = mesh().distdata().get_cell_global(cc.index());
-// 	    alpha_block[cc.index()] = 0.0;//check 1.0?
-// 	  }
-//       }
-//     }
-//     alpha.vector().set(alpha_block);
-//     delete[] alpha_block;
-//   }
-//   alpha.vector().apply();
+    real *alpha_block= new real[mesh().numCells()];
+    memset(alpha_block, 0.0, mesh().numCells()*sizeof(real));
 
+    if(phase == CONTRACTION_PHASE) {
+      for (VertexIterator v(boundary_mesh_alpha); !v.end(); ++v){
+	Vertex vb(mesh(),  vertex_map_alpha->get(v->index()));
+	gi=(mesh().distdata().get_global(vb.index(),0));
+	alesurface.vector().get(&value, number,&gi);
+       	if( value > (real) WALL_BOUNDARY && value < (real)INFLOW_BOUNDARY){
+	  for(CellIterator cell(*v); !cell.end(); ++cell){
+	    Facet fc(mesh(), cell_map_alpha->get((*cell).index()));
+	    Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
+	    alpha_marker.set(cc.index(), 1.0);
+	    uint cid = mesh().distdata().get_cell_global(cc.index());
+	    alpha_block[cc.index()] = 1.0;
+	  }
+	}
+      }
+    }
+    else if(phase == EXPANSION_PHASE) {
+      for (VertexIterator v(boundary_mesh_alpha); !v.end(); ++v){
+	Vertex vb(mesh(),  vertex_map_alpha->get(v->index()));
+	gi=(mesh().distdata().get_global(vb.index(),0));
+	alesurface.vector().get(&value, number,&gi);
+	if((int)value == INFLOW_BOUNDARY){
+	  for(CellIterator cell(*v); !cell.end(); ++cell){
+	    Facet fc(mesh(), cell_map_alpha->get((*cell).index()));
+	    Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
+	    uint cid = mesh().distdata().get_cell_global(cc.index());
+	    alpha_block[cc.index()] = 1.0;
+	  }
+	}
+      }
+    }
+    else{
+      for (VertexIterator v(boundary_mesh_alpha); !v.end(); ++v){
+	for(CellIterator cell(*v); !cell.end(); ++cell){
+	    Facet fc(mesh(), cell_map_alpha->get((*cell).index()));
+	    Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
+	    uint cid = mesh().distdata().get_cell_global(cc.index());
+	    alpha_block[cc.index()] = 0.0;//check 1.0?
+	  }
+      }
+    }
+    alpha.vector().set(alpha_block);
+    delete[] alpha_block;
+  }
+  alpha.vector().apply();
+}
 
-// }
 //-----------------------------------------------------------------------------
 void ALESolver::positionshift(Function& Fake, Function& W, std::vector<real>& space_shift){
   real* uu_block = new real[nsd*mesh().numCells()*local_dim];

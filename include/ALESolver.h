@@ -81,7 +81,7 @@ namespace dolfin {
         //Defining the dofs map according the forms
         void definedofs(Form& );
         //Computing alpha for marking the domains for different boundary conditions
-        void computeAlpha(MeshFunction<dolfin::uint>& );
+        void computeAlpha();
         //Computing the time derivative
         void ComputeTimeDerivative(Mesh& mesh, Function& w, Function& w0, real k, Function& dtw);
         //Saving the coordinates for communicatin in parallel
