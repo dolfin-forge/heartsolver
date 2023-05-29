@@ -11,8 +11,9 @@ element = None
 #
 # First added:  2005
 # Last changed: 2006-03-28
-# Last modified: 2011-02-10 by Jeannette Spuhler
-# The bilinear form for the incompressible Navier-Stokes equations
+# Last modified: 2017-06-25 by Jeannette Spuhler
+
+# The bilinear form for the incompressible Navier-Stokes equations (velocity)
 # Compile this form with FFC: ffc -l dolfin -f split_implementation NavierStokes3.form
 
 #import Numeric
@@ -79,7 +80,7 @@ Ss = mult(P, Identity(d)) - mult(1.0, sigmaM)
 S = mult(phi, Sf) + mult(1.0 - phi, Ss)
 
 def f(u, v):
-    return -(dot(ugradu(UPale, u), v) - dot(mult(nu, grad(u)), grad(v))) + mult(P, div(v))\
+    return -dot(ugradu(UPale, u), v) - dot(mult(nu, grad(u)), grad(v)) + mult(P, div(v))\
         -dot(mult(d2, div(u)), div(v)) + \
 	-mult(d1, dot(ugradu(UPalem, u), ugradu(UPalem, v))) +  dot(mult(1.0 - phi, ff), v)
 
@@ -116,20 +117,15 @@ SP = mult(P, Identity(d))
 
 Sn = [dot(SP[i], n) for i in range(d)]
 UC=mult(0.5,U0+UP)
-#SS=[dot(n, grad(UC[i])) for i in range(d)]
 
 #with pressure on wall
 a = (dFdu(U1, U0, k, v)) * dx+mult(alpha,mult(k,mult(nu,dot(dSdu(U1, U0, k, v),v))))*ds
 #a = (dFdu(U1, U0, k, v)) * dx
 
 #L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
-#L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx+mult(k,dot(Sn,v))*ds+mult(k,dot(SS,mult(nu,v)))*ds
-#L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx+mult(k,mult(PressureSetter,dot(n,v)))*ds
 
 #with pressure on wall
 L = dFdu(UP, U0, k, v)*dx +mult(alpha, mult(k,mult(nu,dot(dSdu(UP, U0, k, v),v))))*ds- F(UP, U0, k, v) * dx+mult(alpha,mult(k,dot(Sn,v)))*ds-mult(alpha,mult(k,mult(nu,dot(S(UP, U0, k, v),v))))*ds
 
-
-#L = (-F(UP, U0, k, v)) * dx
 
 compile([a, L, M, element], "NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})
