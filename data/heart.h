@@ -47,7 +47,7 @@ const double scale              = 10.0;
 /cfs/klemming/home/m/marwinh/Private/old/repos/heartsolver/patient_directory/v0/
 /cfs/klemming/projects/snic/heartsolver/kex/marwin_noel/marwin/heartsolver/patient_directory/v0/
 */
-const std::string UMU_DATA_DIR = "/cfs/klemming/home/m/marwinh/Private/old/repos/heartsolver/patient_directory/v0_LA/";
+const std::string UMU_DATA_DIR = "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/v0_LA/";
 const std::string SURFACENAME ="30fps-data"; 
 
 /***********************

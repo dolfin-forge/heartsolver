@@ -230,7 +230,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       buf_osstr << i << "." << static_cast<char>('x'+j); // 0=x 1=y 2=z
 
-      std::string surf_file_name = UMU_DATA_DIR + "frame."+buf_osstr.str() + ".xml";
+      std::string surf_file_name = UMU_DATA_DIR + "frame.00.x.xml";
       double *recv_buff = new double[mesh.numVertices()];
 
       if(dolfin::MPI::processNumber() == 0)
