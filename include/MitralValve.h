@@ -20,14 +20,41 @@ namespace dolfin
     {
       public:
         MitralValve(
-            const Leaflet &anterioir_leaflet, 
+            const Leaflet &anterior_leaflet, 
             const Leaflet &posterior_leaflet, 
             const real &t_cycle, 
             const real ic_axis_center[3], 
-            const real *ic_axis_dir,
-            const real *short_axis_dir,
+            real *ic_axis_dir,
+            real *short_axis_dir,
             Mesh &mesh);
- 
+
+        // Copy constructor
+        MitralValve(const MitralValve& other) :
+          SubDomain(other),   // Call the base class copy constructor
+          anterior_leaflet(other.anterior_leaflet),
+          posterior_leaflet(other.posterior_leaflet),
+          t_cycle(other.t_cycle),
+          mesh(other.mesh),
+          opening_area(other.opening_area)
+        {
+          // Deep copy of ic_axis_center
+          ic_axis_center[0] = other.ic_axis_center[0];
+          ic_axis_center[1] = other.ic_axis_center[1];
+          ic_axis_center[2] = other.ic_axis_center[2];
+
+          // Deep copy of ic_axis_dir
+          ic_axis_dir = new real[3];
+          ic_axis_dir[0] = other.ic_axis_dir[0];
+          ic_axis_dir[1] = other.ic_axis_dir[1];
+          ic_axis_dir[2] = other.ic_axis_dir[2];
+
+          // Deep copy of short_axis_dir
+          short_axis_dir = new real[3];
+          short_axis_dir[0] = other.short_axis_dir[0];
+          short_axis_dir[1] = other.short_axis_dir[1];
+          short_axis_dir[2] = other.short_axis_dir[2];
+        }
+
         // Redefine virtual inside method in the parent SubDomain class
         bool inside(const real* x, bool on_boundary) const;
         
@@ -62,14 +89,14 @@ namespace dolfin
       private:
 
         real ic_axis_center[3];     // Center of intercommissural (IC) axis
-        const real *ic_axis_dir;    // Normalized direction of IC axis.
+        real *ic_axis_dir;          // Normalized direction of IC axis.
                                     // Direction that makes the local coordinate
                                     // system of the MV "plane" right handed,  
                                     // assuming that short_axis_dir is the 
                                     // y-axis in the local coordinate system
                                     // Or, direction of the ic axis pointing
                                     // towards the anterolateral commissure
-        const real *short_axis_dir; // Normalized direction of short axis. 
+        real *short_axis_dir;       // Normalized direction of short axis. 
                                     // From ic_axis_center to the "top" of the
                                     // posterior leaflet
 
