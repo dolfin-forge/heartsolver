@@ -745,7 +745,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     l=l*10;
   }
 
-  real time_step_size=1.0/l;
+  real time_step_size=10.0/l;
   const real T = sample_times[NO_SAMPLES]*0.001;  // time for one cycle in seconds
 
   // Fixed time step
