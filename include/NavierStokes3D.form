@@ -72,7 +72,7 @@ Ss = mult(P, Identity(d)) - mult(1.0, sigmaM)
 S = mult(phi, Sf) + mult(1.0 - phi, Ss)
 
 def f(u, v):
-    return -(dot(ugradu(UPale, u), v) - dot(mult(nu, grad(u)), grad(v))) + mult(P, div(v))\
+    return -dot(ugradu(UPale, u), v) - dot(mult(nu, grad(u)), grad(v)) + mult(P, div(v))\
         -dot(mult(d2, div(u)), div(v)) + \
 	-mult(d1, dot(ugradu(UPalem, u), ugradu(UPalem, v))) +  dot(mult(1.0 - phi, ff), v)
 
