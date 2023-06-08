@@ -92,18 +92,15 @@ namespace dolfin
 				Function&,
 				MeshFunction<dolfin::uint>&,
 				Function&);
-      
-      void findSurface(Mesh& , 
-		       BoundaryMesh&, 
-		       Mesh&, 
-		       BoundaryMesh& ,
-		       real,				
-		       std::vector<dolfin::uint>::iterator& ,
-		       Function&,
-		       Function&,
-		       MeshFunction<dolfin::uint>&,
-		       real& z_outflow_apex);
-      
+
+      void findSurface(Mesh& mesh_org,
+		       Mesh& mesh,
+		       real gmarg,
+		       std::vector<dolfin::uint>::iterator& Iter,
+		       Function& boolbc,
+		       Function& testsurface,
+		       MeshFunction<dolfin::uint>& sub_domains_nodes_org);
+
       //The information of surface meshes attached to vertices are converted to information attached to surface elements
       void preparesurface(MeshFunction<dolfin::uint>&,
 			  MeshFunction<dolfin::uint>& , 

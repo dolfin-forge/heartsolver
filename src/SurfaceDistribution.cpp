@@ -165,7 +165,6 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   for (CellIterator facet(mesh_surf); !facet.end(); ++facet) 
   {
-    int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
     uint boundary = sub.get(*facet);
 
     if(boundary > 0)
@@ -181,8 +180,8 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   }
   dolfin_set("Mesh read in serial", false);
 
-  gmarg = hmin*1.0-4;//Defines size of detection cube-4
-  SurfaceDistribution::findSurface(mesh_surf, bmesh, mesh, boundary_mesh, gmarg, Iter,boolbc, testsurface, sub_domains_nodes_Org, z_outflow_total);
+  gmarg = hmin*1.0e-2;//Defines size of detection cube-4.
+  SurfaceDistribution::findSurface(mesh_surf, mesh, gmarg, Iter,boolbc, testsurface, sub_domains_nodes_Org);
   testsurface.vector().apply();
 
   //Define the new surface functions
@@ -192,8 +191,6 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   //define surface domains (2-dim)
   dolfin_set("Geometrical Tolerance Triangle", 0.0);
   SurfaceDistribution::preparesurface(sub_domains_nodes,sub_domains_facets, boundary_mesh, mesh, receive_surface, testsurface);
-
-
 }
 
 //------------------------------------------------------------------------------------------------------------------------------------------
@@ -306,7 +303,6 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
   real ivalue = real(INFLOW_BOUNDARY);
   real ovalue = real(OUTFLOW_BOUNDARY);
   real wvalue = real(WALL_BOUNDARY);
-  real wovalue = real(WALL_OUTFLOW_BOUNDARY);
 
   MeshFunction<dolfin::uint>* vertex_map_org = bmesh.data().meshFunction("vertex map");
   MeshFunction<dolfin::uint>* vertex_map = 0;
@@ -504,7 +500,7 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains
     std::map<dolfin::uint, dolfin::uint >& receive_surface, 
     Function& testsurface)
 {  
-
+  // cell_subdomains_marker is only for debugging. It can be directly printed to vtk file.
   MeshFunction<dolfin::uint> cell_subdomains_marker(mesh);
   cell_subdomains_marker.init(mesh.topology().dim());
   cell_subdomains_marker = 0;
@@ -512,38 +508,49 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains
   std::map<dolfin::uint, dolfin::uint >::iterator ghost_surface_it;
   ghost_surface_it = receive_surface.begin();
   // convert from 0-dim mesh function (nodes) to 2-dim mesh function (faces)
-  if(bmesh.numCells()){
+  if(bmesh.numCells())
+  {
     MeshFunction<dolfin::uint>* vertex_map = bmesh.data().meshFunction("vertex map");
     MeshFunction<dolfin::uint>* cell_map = bmesh.data().meshFunction("cell map");
     real value = 0.0;
     uint number = 1;
     uint gi=0;
 
-    for (CellIterator facet(bmesh); !facet.end(); ++facet) {
+    for (CellIterator facet(bmesh); !facet.end(); ++facet)
+    {
+      // For each facet in the boundary mesh, count how many of its vertices belong to each subdomain
       int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
-      for (VertexIterator vertex(*facet); !vertex.end(); ++vertex) {
+      for (VertexIterator vertex(*facet); !vertex.end(); ++vertex)
+      {
         gi=(mesh.distdata().get_global(vertex_map->get(vertex->index()),0));
         testsurface.vector().get(&value, number,&gi);
         markers[int(value)] += 1;
       }
 
-      for (int i = 0; i < NO_SUBDOMAINS+1; ++i) 
-        if (markers[SUB_DOMAIN_PRIORITIES[i]]) {
+      // Loop through subdomains in priority order. If any vertex belongs to the subdomain, set the facet subdomain to it.
+      for (int i = 0; i < NO_SUBDOMAINS+1; ++i)
+      {
+        if (markers[SUB_DOMAIN_PRIORITIES[i]])
+        {
           sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[i]);
           Facet fc(mesh, cell_map->get(facet->index()));
           Cell cc(mesh, fc.entities(mesh.topology().dim())[0]);
           cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[i]);
-          if(i == 0){
-            if(markers[SUB_DOMAIN_PRIORITIES[i]]<3){
+
+          // If the facet touches the inflow boundary with only 1 or 2 vertices, mark it as wall instead
+          if(i == 0)
+          {
+            if(markers[SUB_DOMAIN_PRIORITIES[i]]<3)
+            {
               sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[1]);
               cell_subdomains_marker.set(cc.index(),SUB_DOMAIN_PRIORITIES[1]);
             }
           }
           break;
         }
+      }
     }
   }
-
 }
 
 //-----------------------------------------------------------------------------
@@ -701,27 +708,16 @@ void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, 
 }
 //-----------------------------------------------------------------------------
 void SurfaceDistribution::findSurface(Mesh& mesh_org, 
-    BoundaryMesh& bmesh,
     Mesh& mesh, 
-    BoundaryMesh& boundary_mesh, 
     real gmarg, 
     std::vector<dolfin::uint>::iterator& Iter,
     Function& boolbc,
     Function& testsurface,
-    MeshFunction<dolfin::uint>& sub_domains_nodes_org,
-    real& z_outflow_total)
+    MeshFunction<dolfin::uint>& sub_domains_nodes_org)
 {
   real ivalue = real(INFLOW_BOUNDARY);
   real ovalue = real(OUTFLOW_BOUNDARY);
-  real wvalue = real(WALL_BOUNDARY);
-  real wovalue = real(WALL_OUTFLOW_BOUNDARY);
-  MeshFunction<dolfin::uint>* vertex_map_org = bmesh.data().meshFunction("vertex map");
   MeshFunction<dolfin::uint>* vertex_map = 0;
-  MeshFunction<dolfin::uint>* cell_map_org_p = bmesh.data().meshFunction("cell map");
-  MeshFunction<dolfin::uint>* cell_map_p = 0;
-
-  MeshFunction<dolfin::uint>& cell_map_org = *cell_map_org_p;//FIX ME_: double function
-  MeshFunction<dolfin::uint> cell_map_inv;
 
   BoundaryMesh ib;
   ib.init(mesh);
@@ -749,8 +745,6 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
         for (int m = 0; m < DIM; m++)
           pref[m]=vb.x()[m];
 
-        bool found = false;
-
         for(int ii = -1; ii <= 1; ii++)
         {
           for(int jj = -1; jj <= 1; jj++)
@@ -760,34 +754,31 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
               Point p(pref[0] + gmarg*ii, pref[1] + gmarg*jj, pref[2] + gmarg*kk);
               Array<dolfin::uint> cells;  
               detector.overlap(p, cells);
-              if(!found)
+              if(cells.size()>0)
               {
-                if(cells.size()>0)
+
+                for ( Iter =cells.begin( ) ; Iter !=cells.end( ) ; Iter++ )
                 {
 
-                  for ( Iter =cells.begin( ) ; Iter !=cells.end( ) ; Iter++ )
                   {
+                    inflow_counter = 0;
+                    outflow_counter = 0;
+                    Cell c(mesh_org, *Iter);
 
-                    {
-                      inflow_counter = 0;
-                      outflow_counter = 0;
-                      Cell c(mesh_org, *Iter);
-
-                      for (VertexIterator vl(c); !vl.end();++vl){
-                        Vertex vx(mesh_org, vl->index());
-                        if(sub_domains_nodes_org.get(vx) == INFLOW_BOUNDARY){
-                          inflow_counter+=1;
-                        }
-                        else if(sub_domains_nodes_org.get(vx) == OUTFLOW_BOUNDARY){
-                          outflow_counter+=1;
-                        }
-
+                    for (VertexIterator vl(c); !vl.end();++vl){
+                      Vertex vx(mesh_org, vl->index());
+                      if(sub_domains_nodes_org.get(vx) == INFLOW_BOUNDARY){
+                        inflow_counter+=1;
                       }
-                      if(inflow_counter==3)
-                        testsurface.vector().set(&ivalue, number,&gi); 
-                      else if(outflow_counter>1)
-                        testsurface.vector().set(&ovalue, number,&gi);
+                      else if(sub_domains_nodes_org.get(vx) == OUTFLOW_BOUNDARY){
+                        outflow_counter+=1;
+                      }
+
                     }
+                    if(inflow_counter==3)
+                      testsurface.vector().set(&ivalue, number,&gi); 
+                    else if(outflow_counter>1)
+                      testsurface.vector().set(&ovalue, number,&gi);
                   }
                 }
               }
