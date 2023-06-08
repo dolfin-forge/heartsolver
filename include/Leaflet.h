@@ -27,11 +27,33 @@ namespace dolfin
             const real* ic_axis_length,
             real (*calcShortAxisLength)(const real &t),
             const real &short_axis_max,
-            const real* cos_alpha, 
-            const real* sin_alpha,
+            real cos_alpha, 
+            real sin_alpha,
             const real clip_pos,
             const real clip_width,
             const real scale);
+
+        // Copy constructor
+        Leaflet(const Leaflet& other) :
+          ic_axis_length(other.ic_axis_length),
+          calcShortAxisLength(other.calcShortAxisLength),
+          short_axis_max(other.short_axis_max),
+          cos_alpha(other.cos_alpha),
+          sin_alpha(other.sin_alpha),
+          clip_pos(other.clip_pos),
+          clip_width(other.clip_width),
+          scale(other.scale),
+          left_width(other.left_width),
+          right_width(other.right_width),
+          scaleL(other.scaleL),
+          scaleR(other.scaleR),
+          short_min(other.short_min)
+        {
+          // Deep copy of ic_axis_center
+          ic_axis_center[0] = other.ic_axis_center[0];
+          ic_axis_center[1] = other.ic_axis_center[1];
+          ic_axis_center[2] = other.ic_axis_center[2];
+        }
 
         // Function describing whether the point x is encapsulated by the
         // curvature of the leaflet at time t
@@ -73,13 +95,10 @@ namespace dolfin
         real ic_axis_center[3];       // Center of the elliptic leaflet 
                                       // (center of IC axis)
 
-        const real *cos_alpha;        // The mitral valve is assumed to lie in a
-        const real *sin_alpha;        // plane, and alpha is the angle between the IC axis
+        real cos_alpha;        // The mitral valve is assumed to lie in a
+        real sin_alpha;        // plane, and alpha is the angle between the IC axis
                                       // and the x-axis in the coordinate system  
                                       // of the plane
-
-        const real *short_axis_dir;   // Normalized direction of short axis. From
-                                      // center to max point
 
         // Function returning the length [dm] of the short axis at time t 
         real (*calcShortAxisLength)(const real &t); 

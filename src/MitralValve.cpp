@@ -15,8 +15,8 @@ MitralValve::MitralValve(
     const Leaflet &posterior_leaflet, 
     const real &t_cycle, 
     const real ic_axis_center[3], 
-    const real *ic_axis_dir,
-    const real *short_axis_dir,
+    real *ic_axis_dir,
+    real *short_axis_dir,
     Mesh &mesh):
   SubDomain(), 
   anterior_leaflet(anterior_leaflet), 

@@ -108,8 +108,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       &ic_axis_length, 
       &anteriorLeafletShortAxisLength,
       short_axis_ant_max,
-      &cos_alpha, 
-      &sin_alpha,
+      cos_alpha, 
+      sin_alpha,
       clip_pos,
       clip_width,
       scale_anterior);
@@ -118,8 +118,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       &ic_axis_length,
       &posteriorLeafletShortAxisLength, 
       short_axis_post_max,
-      &cos_alpha, 
-      &sin_alpha,
+      cos_alpha, 
+      sin_alpha,
       clip_pos,
       clip_width,
       scale_posterior);
@@ -220,8 +220,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   MeshFunction<bool> solid_vertices(mesh, 0);
   solid_vertices = false;
   bool existRegionFile = structure_mesh;
-  dolfin_set("GTS Tolerance", 1.0e-2);
-  dolfin_set("Geometrical Tolerance Triangle", 1.0e-2);
+  dolfin_set("GTS Tolerance", hmin*1.0e-2);
+  dolfin_set("Geometrical Tolerance Triangle", hmin*1.0e-2);
 
   IntersectionDetector *idetector;
 

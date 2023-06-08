@@ -15,8 +15,8 @@ Leaflet::Leaflet(
     const real* ic_axis_length,
     real (*calcShortAxisLength)(const real &t),
     const real &short_axis_max,
-    const real *cos_alpha,
-    const real *sin_alpha,
+    real cos_alpha,
+    real sin_alpha,
     const real clip_pos,
     const real clip_width,
     const real scale):
@@ -92,8 +92,8 @@ bool Leaflet::pointIsInsideOpening(const real *x, const real &t) const
   
   real x0 = x[x_local]; 
   real x1 = x[y_local];
-  real u = ((x0 - h) * *cos_alpha + (x1 - k) * *sin_alpha);
-  real v = ((x0 - h) * *sin_alpha - (x1 - k) * *cos_alpha);
+  real u = ((x0 - h) * cos_alpha + (x1 - k) * sin_alpha);
+  real v = ((x0 - h) * sin_alpha - (x1 - k) * cos_alpha);
   
 
   if (short_min>0) //If the length is defined without direction everything is flipped for the posterior leaflet

@@ -165,7 +165,6 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   for (CellIterator facet(mesh_surf); !facet.end(); ++facet) 
   {
-    int markers[NO_SUBDOMAINS+1] = {0, 0, 0, 0, 0};
     uint boundary = sub.get(*facet);
 
     if(boundary > 0)
@@ -181,7 +180,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   }
   dolfin_set("Mesh read in serial", false);
 
-  gmarg = hmin*1.0-4;//Defines size of detection cube-4
+  gmarg = hmin*1.0e-2;//Defines size of detection cube-4
   SurfaceDistribution::findSurface(mesh_surf, bmesh, mesh, boundary_mesh, gmarg, Iter,boolbc, testsurface, sub_domains_nodes_Org, z_outflow_total);
   testsurface.vector().apply();
 
@@ -192,8 +191,6 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   //define surface domains (2-dim)
   dolfin_set("Geometrical Tolerance Triangle", 0.0);
   SurfaceDistribution::preparesurface(sub_domains_nodes,sub_domains_facets, boundary_mesh, mesh, receive_surface, testsurface);
-
-
 }
 
 //------------------------------------------------------------------------------------------------------------------------------------------
@@ -527,7 +524,8 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains
         markers[int(value)] += 1;
       }
 
-      for (int i = 0; i < NO_SUBDOMAINS+1; ++i) 
+      for (int i = 0; i < NO_SUBDOMAINS+1; ++i)
+      { 
         if (markers[SUB_DOMAIN_PRIORITIES[i]]) {
           sub_domains_facets.set(cell_map->get(facet->index()),SUB_DOMAIN_PRIORITIES[i]);
           Facet fc(mesh, cell_map->get(facet->index()));
@@ -541,9 +539,9 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains
           }
           break;
         }
+      }
     }
   }
-
 }
 
 //-----------------------------------------------------------------------------
