@@ -870,8 +870,6 @@ void ALESolver::preparestep()
   computeW(true);
   message("W0 norm: %f" ,W.vector().norm(linf));
 
-  computeAlpha();
-
   //calculate normal to outflow or inflow area
   // this part can be improved by iterating over inner_boundary instead of whole mesh
   real *ale_block = new real[nsd * local_dim * mesh().numCells()];
