@@ -54,7 +54,7 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
   Function* phi = new Function(mesh, 1.0);
   Function* sigma = new Function(mesh, 1.0);
 
-  a = new NavierStokes3DBilinearForm(Um, Wm, nu, d1, d2, *phi, *mu, *lmbda, kf, nu, alpha);
+  a = new NavierStokes3DBilinearForm(Um, Wm, nu, d1, d2, *phi, *mu, *lmbda, kf, normal, alpha);
   L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, *phi, f, *mu, *lmbda, kf, normal, alpha);
   aC = new NavierStokesPressure3DBilinearForm(d1);
   LC = new NavierStokesPressure3DLinearForm(U,U0,d1,Um, Wm);
