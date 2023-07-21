@@ -115,6 +115,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   init(*a, *L, 0,0,0);
   init(U, U0);
 
+  // The index (4th arg) is for the dofmap. Has to match when setting vector values later
   Um.init(mesh, Umx, *L, 3);
   W.init(mesh, Wx, *L, 0);
   W0.init(mesh, W0x, *L, 0);
@@ -134,7 +135,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   Fake.init(mesh, ALEx,*L,0);
   dtu.init(mesh, dtux, *L, 0);
   Ela.init(mesh, Elax, *L, 0);
-  phi_b.init(mesh, phi_bx, *L, 17); // What is the index supposed to be? Set it to the number of the arg to L now. 
+  phi_b.init(mesh, phi_bx, *L, 9); 
 
   for (int l = 0; l<DIM; l++){
     testmesh.push_back(new Function); 
@@ -177,59 +178,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&alesurface);
   func.push_back(&alebool);
   func.push_back(&phi_b); // Order probably matters here, but I don't know where to put this
-
-  // Initialize phi_b, copied from heart-valves
-  Cell c(mesh, 0);
-  uint local_dim = c.numEntities(0);
-  if(!chkp.restart())
-  {
-    UFC ufc(L->form(), mesh, L->dofMaps());
-    uint *idx  = new uint[local_dim];
-    uint *id  = new uint[local_dim];
-    real *phi_b_block = new real[local_dim];
-//    real phi_b_val;
-    for (CellIterator cell(mesh); !cell.end(); ++cell)
-    {
-      ufc.update(*cell, mesh.distdata());
-      (L->dofMaps())[6].tabulate_dofs(idx, ufc.cell, cell->index());
-      // Only one dof
-      uint ii = 0;
-      uint jj = 0;
-/*      if(solid_cells.get(*cell))
-      {
-        phi_b_val = 0.0;
-      }
-      else
-      {
-        phi_b_val = 1.0;
-      }
-      phi_b_block[jj] = phi_b_val;*/
-      phi_b_block[jj] = real(solid_cells.get(*cell)); // Set to 1 if fluid, 0 if solid
-
-      id[jj++] = idx[ii];
-      phi_b.vector().set(phi_b_block, jj, id);
-    }
-    phi_b.vector().apply();
-    delete[] phi_b_block;
-    delete[] idx;
-    delete[] id;
-
-    // Are theta_cells and thetaVertices needed without contact?
-/*    for (CellIterator cell(mesh); !cell.end(); ++cell){
-      if(theta_cells.get(*cell)){
-        for (VertexIterator v(*cell); !v.end(); ++v){
-          value = 1.0;
-          gi=(mesh.distdata().get_global(v->index(),0));
-          thetaVertices.vector().set(&value, number,&gi);
-        }
-      }
-    }
-    thetaVertices.vector().apply();
-
-    File cylinder_file("cylinder.bin");
-    cylinder_file<<thetaVertices;*/
-  }
-  // End phi_b initialization copied from heart-valves
 
   if(!chkp.restart()){
     alesurface.vector() = testsurface.vector();
@@ -287,8 +235,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   //write files
   std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
   std::pair<Function*, std::string> p_output(&P, "Pressure");
+  std::pair<Function*, std::string> s_output(&phi_b, "Solid");
   output.push_back(u_output);
   output.push_back(p_output);
+  output.push_back(s_output);
 
   real *ale_block = new real[nsd * local_dim * mesh.numCells()];
   uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
@@ -899,6 +849,9 @@ void ALESolver::preparestep()
       for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
       old_coords[i]->set(vertex->index(),vertex->x()[i]);
       }*/
+
+  // Initialize phi_b
+  init_brinkman();
 
   computeX(X0);
   qual.meshQuality();
@@ -1625,5 +1578,61 @@ void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], u
       }
     }
   }
+}
+
+// Sets the vector of the Function phi_b to 0 for solid and 1 for fluid. This 
+// is done by looping through all cells and checking if they can be found in 
+// the MeshFunction solid_cells.
+// This code was copied from heart-valves.
+void ALESolver::init_brinkman()
+{
+  Cell c(mesh(), 0);
+  uint local_dim = c.numEntities(0);
+  UFC ufc(L->form(), mesh(), L->dofMaps());
+  uint *idx  = new uint[local_dim];
+  uint *id  = new uint[local_dim];
+  real *phi_b_block = new real[local_dim];
+  real phi_b_val;
+  for (CellIterator cell(mesh()); !cell.end(); ++cell)
+  {
+    ufc.update(*cell, mesh().distdata());
+
+    // Index has to be same as index used in phi_b.init()
+    (L->dofMaps())[9].tabulate_dofs(idx, ufc.cell, cell->index());
+
+    // Only one dof
+    uint ii = 0;
+    uint jj = 0;
+
+    // solid_cells should be 1 for solid, phi_b 1 for fluid, but currently they are both 1 for fluid. Don't know why.
+    if(solid_cells.get(*cell))
+    {
+      phi_b_val = 1.0;
+    }
+    else
+    {
+      phi_b_val = 0.0;
+    }
+    phi_b_block[jj] = phi_b_val;
+
+    id[jj++] = idx[ii];
+    phi_b.vector().set(phi_b_block, jj, id);
+  }
+  phi_b.vector().apply();
+  delete[] phi_b_block;
+  delete[] idx;
+  delete[] id;
+
+  // theta_cells and thetaVertices are only needed for contact
+/*  for (CellIterator cell(mesh); !cell.end(); ++cell){
+    if(theta_cells.get(*cell)){
+      for (VertexIterator v(*cell); !v.end(); ++v){
+        value = 1.0;
+        gi=(mesh.distdata().get_global(v->index(),0));
+        thetaVertices.vector().set(&value, number,&gi);
+      }
+    }
+  }
+  thetaVertices.vector().apply();*/
 }
 

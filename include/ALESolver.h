@@ -118,6 +118,8 @@ namespace dolfin {
         void computeMean(Mesh&, Function&, Function&);
         //Shifting the velocity for calculating the relative velocity
         void positionshift(Function& , Function&, std::vector<real>&);
+        // Initialize Brinkman function phi_b to enable porous regions
+        void init_brinkman();
 
         real nu;              // Dynamic viscosity
         real Presnorm;

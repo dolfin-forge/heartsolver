@@ -32,28 +32,28 @@ K = K1
 
 v = TestFunction(K)
 U1 = TrialFunction(K)
-UP = Function(K)
-U0 = Function(K)
+UP = Function(K)        # Velocity previous iteration
+U0 = Function(K)        # Velocity previous time step
 
-UPm = Function(K4)
-WP = Function(K)
-WPm = Function(K4)
-P = Function(K2)
-nu = Function(K3)
-d1 = Function(K3)
-d2 = Function(K3)
-rho = Function(K3)
-phi = Function(K3)
+UPm = Function(K4)      # Average velocity previous iteration
+WP = Function(K)        # Mesh velocity previous iteration
+WPm = Function(K4)      # Average mesh velocity previous iteration
+P = Function(K2)        # Pressure
+nu = Function(K3)       # Kinematic viscosity
+d1 = Function(K3)       # Stabilization parameter
+d2 = Function(K3)       # Stabilization parameter
+rho = Function(K3)      # Density
+phi = Function(K3)      # Phase function to mark solid and fluid subdomains
 sigma = Function(K5)
-ff = Function(K)
-mu = Function(K3)
+ff = Function(K)        # Source function
+mu = Function(K3)       # Dynamic viscosity
 lmbda = Function(K3)
-k = Function(K3)
-n   = Function(vector)
-alpha =  Function(K3)
+k = Function(K3)        # Time step size
+n = Function(vector)    # Facet normal
+alpha =  Function(K3)   # Phase function to mark open/closed part of boundary
 #alpha =  Function(K4)
 indicator =  Function(K2)
-phi_b = Function(K3) # marks porous parts
+phi_b = Function(K3)    # Phase function to mark porous parts
 
 def tomatrix(q):
     return [ [q[d * i + j] for i in range(d)] for j in range(d) ]
@@ -82,7 +82,7 @@ S = mult(phi, Sf) + mult(1.0 - phi, Ss)
 
 def f(u, v):
     return -dot(ugradu(UPale, u), v) - dot(mult(nu, grad(u)), grad(v)) + mult(P, div(v)) + \
-        -mult(1.0 - phi_b, mult(k, brink(u, v))) + \
+        -mult(phi_b, brink(u, v)) + \
         -dot(mult(d2, div(u)), div(v)) + \
         -mult(d1, dot(ugradu(UPalem, u), ugradu(UPalem, v))) +  dot(mult(1.0 - phi, ff), v)
 
@@ -91,7 +91,7 @@ def dfdu(u, k, v):
     return -dot(ugradu(UPalem, u), v) + \
         -mult(1 - phi, mult(k, dot(E(epsilon(u), mu, lmbda), grad(v)))) + \
         -mult(phi, mult(nu, dot(grad(u), grad(v)))) + \
-        -mult(1.0 - phi_b, mult(k, brink(u, v))) + \
+        -mult(phi_b, brink(u, v)) + \
         -mult(d2, dot(div(u), div(v))) + \
         -mult(d1, dot(ugradu(UPalem, u), ugradu(UPalem, v)))
         
@@ -116,7 +116,7 @@ def dSdu(u, u0, k, v):
  
 
 # Brinkman term
-K = mult(10000.0, Identity(d))
+K = mult(100000000.0, Identity(d))
 def brink(u, v):
     #return [dot(K[i],u) for i in range(d)]
     return mult(mult(0.5, nu), dot([dot(K[i],u) for i in range(d)],v))
