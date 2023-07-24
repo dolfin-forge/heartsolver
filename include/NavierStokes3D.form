@@ -74,7 +74,7 @@ S = mult(phi, Sf) + mult(1.0 - phi, Ss)
 
 def f(u, v):
     return -dot(ugradu(UPale, u), v) - dot(mult(nu, grad(u)), grad(v)) + mult(P, div(v)) + \
-        -mult(phi_b, brink(u, v)) + \
+        -mult((1.0 - phi_b), brink(u, v)) + \
         -dot(mult(d2, div(u)), div(v)) + \
         -mult(d1, dot(ugradu(UPalem, u), ugradu(UPalem, v))) +  dot(mult(1.0 - phi, ff), v)
 
@@ -83,7 +83,7 @@ def dfdu(u, k, v):
     return -dot(ugradu(UPalem, u), v) + \
         -mult(1 - phi, mult(k, dot(E(epsilon(u), mu, lmbda), grad(v)))) + \
         -mult(phi, mult(nu, dot(grad(u), grad(v)))) + \
-        -mult(phi_b, brink(u, v)) + \
+        -mult((1.0 - phi_b), brink(u, v)) + \
         -mult(d2, dot(div(u), div(v))) + \
         -mult(d1, dot(ugradu(UPalem, u), ugradu(UPalem, v)))
         

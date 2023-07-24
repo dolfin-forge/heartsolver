@@ -1607,11 +1607,11 @@ void ALESolver::init_brinkman()
     // solid_cells should be 1 for solid, phi_b 1 for fluid, but currently they are both 1 for fluid. Don't know why.
     if(solid_cells.get(*cell))
     {
-      phi_b_val = 1.0;
+      phi_b_val = 0.0;
     }
     else
     {
-      phi_b_val = 0.0;
+      phi_b_val = 1.0;
     }
     phi_b_block[jj] = phi_b_val;
 
