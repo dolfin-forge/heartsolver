@@ -82,7 +82,7 @@ S = mult(phi, Sf) + mult(1.0 - phi, Ss)
 
 def f(u, v):
     return -dot(ugradu(UPale, u), v) - dot(mult(nu, grad(u)), grad(v)) + mult(P, div(v)) + \
-        -mult((1.0 - phi_b), brink(u, v)) + \
+        -mult((1.0 - phi_b), mult(nu, brink(u, v))) + \
         -dot(mult(d2, div(u)), div(v)) + \
         -mult(d1, dot(ugradu(UPalem, u), ugradu(UPalem, v))) +  dot(mult(1.0 - phi, ff), v)
 
@@ -91,7 +91,7 @@ def dfdu(u, k, v):
     return -dot(ugradu(UPalem, u), v) + \
         -mult(1 - phi, mult(k, dot(E(epsilon(u), mu, lmbda), grad(v)))) + \
         -mult(phi, mult(nu, dot(grad(u), grad(v)))) + \
-        -mult((1.0 - phi_b), brink(u, v)) + \
+        -mult((1.0 - phi_b), mult(nu, brink(u, v))) + \
         -mult(d2, dot(div(u), div(v))) + \
         -mult(d1, dot(ugradu(UPalem, u), ugradu(UPalem, v)))
         
@@ -116,10 +116,9 @@ def dSdu(u, u0, k, v):
  
 
 # Brinkman term
-K = mult(100000000.0, Identity(d))
+K_inv = mult(1000000.0, Identity(d))
 def brink(u, v):
-    #return [dot(K[i],u) for i in range(d)]
-    return mult(mult(0.5, nu), dot([dot(K[i],u) for i in range(d)],v))
+    return dot([dot(K_inv[i],u) for i in range(d)],v)
 
 
 SP = mult(P, Identity(d))
