@@ -7,42 +7,35 @@
 namespace dolfin { namespace unicorn {
 
 void FormFactory(Mesh& mesh,
-		 Form*& a, Form*& L, 
-		 Form*& aC, Form*& LC, 
-		 //		 Form*& MD, 
-		 Function& U, 
+		 Form*& a, Form*& L,
+		 Form*& aC, Form*& LC,
+     Form*& aS, Form*& LS,
+		 Function& U,
 		 Function& U0,
 		 Function& Um,
-		 Function& W, 
+		 Function& W,
 		 Function& Wm,
-		 Function& P, 
+		 Function& P,
 		 Function& nu,
-		 Function& d1, 
-		 Function& d2, 
+		 Function& d1,
+		 Function& d2,
 		 Function& d3,
 		 Function& rho,
-                 Function& phi_b, 
+                 Function& phi_b,
 		 Function& kf,
-		 Function& f, 
-		 //		 Form*& Lres, 
-		 Function& volume, 
-		 Form*& MeanP, 
-		 Function& normal, 
-		 Function& alpha);
-		 // Form**& MF,
-		 //		 Array<Function*>& aero_f, 
-		 //Function& dtu,
-		 //Form*& E,
-		 //Function& gamma);
+		 Function& f,
+		 Function& volume,
+		 Form*& MeanP,
+		 Function& normal,
+		 Function& alpha,
+     Function& S,
+     Function& vol_inv);
  
  void FormIncinerationPlant(Form* a, 
 			    Form* L, 
 			    Form* aC, 
 			    Form* LC, 
-			    //    Form* Lres, 
 			    Form* MeanP);
- 
-
 }}
 
 #endif

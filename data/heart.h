@@ -27,11 +27,12 @@ enum { INNER = 0, WALL_BOUNDARY = 1, OUTFLOW_BOUNDARY = 2, INFLOW_BOUNDARY = 3};
 const dolfin::uint  WALL_OUTFLOW_BOUNDARY=4;
 const int SUB_DOMAIN_PRIORITIES[NO_SUBDOMAINS+1] = {INFLOW_BOUNDARY,WALL_BOUNDARY, WALL_OUTFLOW_BOUNDARY, OUTFLOW_BOUNDARY, INNER};
 
+// Blood properties are now set in the parameters file
 /***********************
 *** Blood properties *** //TODO
 ***********************/
-const dolfin::real BLOOD_DENSITY = 1.06e+0; // in meter scale: 1060.0
-const dolfin::real BLOOD_VISCOSITY = 2.7e-4; // in meter scale: 0.0027
+//const dolfin::real BLOOD_DENSITY = 1.06e+0; // in meter scale: 1060.0
+//const dolfin::real BLOOD_VISCOSITY = 2.7e-4; // in meter scale: 0.0027
 
 /*************************
 *** Scaling parameters *** //TODO

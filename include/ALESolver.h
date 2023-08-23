@@ -34,7 +34,10 @@ namespace dolfin {
             Array <BoundaryCondition*>& bc_mom,
             Array <BoundaryCondition*>& bc_con,
             Function& body_force,
-            real viscosity, real density,
+            real viscosity,
+            real shear_modulus,
+            real density_f,
+            real density_s,
             real total_time, real time_step_size,
             Mesh_Deformer& mesh_deformer,
             MBC_Function& bcf_mom_wall,
@@ -74,7 +77,7 @@ namespace dolfin {
 
       protected:
         //Computing the inverse of volume
-        void ComputeVolInv(Mesh&, Function&);	
+//        void ComputeVolInv(Mesh&, Function&);
         void preparestep();
         void prepareiteration();
         void save(Function&, real);
@@ -108,12 +111,16 @@ namespace dolfin {
         void computeW(bool solid);
         //Computing the pressure
         void computeP();
+        //Computing the stress tensor
+        void computeS();
+        //Computing the inverse of the volume, used for computing stress tensor
+        void ComputeVolInv();
         //Shifting the function for time stepping
         void shift();
         void u0();
         //Computing the stabilization
-        void computeStabilization(Mesh&, Function&, Function&, 
-            real, real, Vector&, Vector&, Vector&);
+        void computeStabilization(Mesh& mesh, Function& w, Function& wmesh, 
+            real k, Vector& d1vector, Vector& d2vector, Vector& d3vector);
         //Computing the mean of a function
         void computeMean(Mesh&, Function&, Function&);
         //Shifting the velocity for calculating the relative velocity
@@ -121,7 +128,10 @@ namespace dolfin {
         // Initialize Brinkman function phi_b to enable porous regions
         void init_brinkman();
 
-        real nu;              // Dynamic viscosity
+        real mu_f;            // Dynamic viscosity
+        real mu_s;            // Shear modulus
+        real rho_f;           // Fluid density
+        real rho_s;           // Solid density
         real Presnorm;
 
         Function P;           // pressure
@@ -137,7 +147,7 @@ namespace dolfin {
         Function* kf;         // Time step (f is for function)
         Function volume;
         Function normal_ale;  // Normal vector to heart boundary
-        Function* nuf;        // Dynamic viscosity (f is for function)
+        Function mu;          // Dynamic viscosity (fluid)/shear modulus (solid), (f is for function)
         Function rho;         // Density
         Function U_eval;
         Function U_eval_mean;
@@ -150,6 +160,10 @@ namespace dolfin {
         Function alebool;
         Function Ela;
         Function phi_b;       // Phase function for porous subdomain
+        Function S;           // Stress tensor
+        Function S0;          // Stress tensor from the last time step
+        Function Sdot;        // Time derivative of stress tensor. Fluid equation is solved for velocity, so solid must also be for velocity rather than displacement.
+        Function Sdot0;       // Time derivative of stress tensor from last time step
 
         Vector boolvec;
         Vector surfacevec;
@@ -165,6 +179,8 @@ namespace dolfin {
         Vector kfx;
         Vector volumex;
         Vector normalx;
+        Vector mux;
+        Vector rhox;
         Vector indicatorx;
         Vector Xtmpx, Xtmp2x;
         Vector motionx;
@@ -173,9 +189,14 @@ namespace dolfin {
         Vector Uevalmeanx,Uevalx;
         Vector Alphax;
         Vector Pb;
-        Vector nux;
         Vector Elax;
         Vector phi_bx;
+        Vector Sx;
+        Vector S0x;
+        Vector Sdotx;
+        Vector Sdot0x;
+        Vector Stmp;
+        Vector Sresidual;
 
         Matrix PM;
         Matrix M;
@@ -185,6 +206,8 @@ namespace dolfin {
         Form* LC;
         Form* MeanP;
         Form* L;
+        Form* aS;
+        Form* LS;
 
         File pfile;
         File afile;

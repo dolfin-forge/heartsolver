@@ -30,7 +30,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     Array <BoundaryCondition*>& bc_mom,
     Array <BoundaryCondition*>& bc_con,
     Function& f,
-    real viscosity, real density,
+    real viscosity,
+    real shear_modulus,
+    real density_f,
+    real density_s,
     real T, real time_step_size,
     Mesh_Deformer&  mesh_deformer,
     MBC_Function& bcf_mom_wall,
@@ -55,8 +58,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       TimeDependentPDE(mesh, bc_mom, T, "real"),
       U(velocity),
       U0(initial_velocity),
-      nu(viscosity),
-      rho(mesh, density),
+      mu_f(viscosity),
+      mu_s(shear_modulus),
+      rho_f(density_f),
+      rho_s(density_s),
       bc_mom(bc_mom),
       bc_con(bc_con),
       phase(CONTRACTION_PHASE),
@@ -104,18 +109,18 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   message("savecounter: %d", savecounter);
   setParameters();
 
-  nuf = new Function(mesh, nu);
+//  nuf = new Function(mesh, nu);
   kf = new Function(mesh, k);
   Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
 
   FormFactory(mesh,
-      a, L, aC, LC,
-      U, U0, Um, W, Wm, P, *nuf, d1, d2, d3, rho, phi_b, *kf, f, volume, MeanP, normal_ale, alpha);
+      a, L, aC, LC, as, LS,
+      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, phi_b, *kf, f, volume, MeanP, normal_ale, alpha, S, vol_inv);
 
   init(*a, *L, 0,0,0);
   init(U, U0);
 
-  // The index (4th arg) is for the dofmap. Has to match when setting vector values later
+  // The index (4th arg) is for the dofmap. Has to match when setting values in the Function's vector later
   Um.init(mesh, Umx, *L, 3);
   W.init(mesh, Wx, *L, 0);
   W0.init(mesh, W0x, *L, 0);
@@ -135,7 +140,16 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   Fake.init(mesh, ALEx,*L,0);
   dtu.init(mesh, dtux, *L, 0);
   Ela.init(mesh, Elax, *L, 0);
-  phi_b.init(mesh, phi_bx, *L, 9); 
+  phi_b.init(mesh, phi_bx, *L, 9);
+  mu.init(mesh, mux, *L, 9);
+  rho.init(mesh, rhox, *L, 9);
+  S.init(mesh, Sx, *aS, 0);
+  S0.init(mesh, S0x, *aS, 0);
+  Sdot.init(mesh, Sdotx, *aS, 0);
+  Sdot0.init(mesh, Sdot0x, *aS, 0);
+  Stmp.init(S.vector().size());
+  Sresidual.init(S.vector().size());
+  vol_inv.init(mesh, vol_invx, *LS, 4); // Index? Might not matter here.
 
   for (int l = 0; l<DIM; l++){
     testmesh.push_back(new Function); 
@@ -177,7 +191,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&normal_ale);
   func.push_back(&alesurface);
   func.push_back(&alebool);
-  func.push_back(&phi_b); // Order probably matters here, but I don't know where to put this
+  func.push_back(&phi_b); // Order probably matters here, but I don't know where to put this. Is func purely for checkpoint?
+  func.push_back(&mu);
+  func.push_back(&rho);
+  func.push_back(&S);
+  func.push_back(&Sdot);
 
   if(!chkp.restart()){
     alesurface.vector() = testsurface.vector();
@@ -624,7 +642,159 @@ void ALESolver::computeP()
   Presidual -= Pb;
   P.sync_ghosts();
   message("ComputeP took %f time",MPI::stopTimer());
+}
+//-----------------------------------------------------------------------------
+// Copied from heart-valves
+void NSESolver::computeS()
+{
+  //tic();
+  int d = mesh().topology().dim();
+  Sresidual = S.vector();
 
+  ComputeVolInv();
+  Stmp.zero();
+  assembler->assemble(Sdot.vector(), *LS, reset_tensor);
+
+  S.vector() = Sdot.vector();
+  S.vector() += Sdot0.vector();
+
+  S.vector() *= 0.5*k;
+  S.vector() += S0.vector();
+  real vonMises = 0.0;
+  real wall_stress = 0.0;
+  real *quality_block= new real[d*d];
+  // FIXME: Zero out stress in fluid cells, why is this necessary?
+  if(true)
+  {
+    int d = mesh().topology().dim();
+    int N = mesh().numVertices();
+    if(MPI::numProcesses() > 1)
+      N = mesh().distdata().global_numVertices();
+    int M = mesh().numCells();
+    if(MPI::numProcesses() > 1)
+      M = mesh().distdata().global_numCells();
+
+    {
+      UFC ufc(aS->form(), mesh(), aS->dofMaps());
+      Cell c(mesh(), 0);
+      uint local_dim = c.numEntities(0);
+      uint *idx  = new uint[d * d * local_dim];
+      uint *id  = new uint[d * d * local_dim];
+      real *S_block = new real[d * d * local_dim];
+      real Stress = 0.0;
+      for (CellIterator cell(mesh()); !cell.end(); ++cell)
+      {
+        ufc.update(*cell, mesh().distdata());
+        (aS->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+        S.vector().get(quality_block,d*d, idx);
+        vonMises = 0.0;
+        uint jj = 0;
+
+        Point normal;
+        Point SigmaN;
+        wall_stress = 1.0e12;
+        meshf_WallStress.set(*cell, wall_stress);
+        meshf_TWallStress.set(*cell, wall_stress);
+        Stress = 0.0;
+
+        for(int l = 0; l< 3; l++)
+          normal[l]=0.0;
+
+        if(mark_stress.get(cell->index())>0)
+        {
+          for (FacetIterator fc(*cell); !fc.end(); ++fc){
+            Stress = stress_facets.get(fc->index());
+            if(Stress>0){
+              uint counter = 0;
+              Point q1, q2, q3;
+              for(VertexIterator v(*fc); !v.end(); ++v){
+                Point s(v->x()[0], v->x()[1], v->x()[2]);
+                if (counter ==0)
+                  q1 = s;
+                else if (counter ==1)
+                  q2=s;
+                else if(counter ==2)
+                  q3 = s;
+                counter +=1;
+              }
+              Point v1 = q2-q1;
+              Point v2 = q3-q1;
+              Point v3 = v1.cross(v2);
+              real normallength = v3.norm();
+              normal = v3/normallength;
+              //normal = cell->normal(fc->index());
+              SigmaN[0]=quality_block[0]*normal[0]+quality_block[1]*normal[1]+quality_block[2]*normal[2];
+              SigmaN[1]=quality_block[3]*normal[0]+quality_block[4]*normal[1]+quality_block[5]*normal[2];
+              SigmaN[2]=quality_block[6]*normal[0]+quality_block[7]*normal[1]+quality_block[8]*normal[2];
+
+              wall_stress = SigmaN.norm();
+              meshf_WallStress.set(*cell, wall_stress);
+              wall_stress =sqrt(SigmaN.dot(SigmaN)-sqr(SigmaN.dot(normal)));
+              meshf_TWallStress.set(*cell, wall_stress);
+            }
+          }
+        }
+
+
+        for(int ii = 0; ii < d * d; ii++)
+        {
+          S_block[jj] = 0.0;
+          id[jj++] = idx[ii];
+          if(ii%4 == 0){
+            vonMises += 0.0;
+          }
+          else
+            vonMises += quality_block[ii]*quality_block[ii];
+        }
+
+        /* vonMises += sqr(quality_block[0]*quality_block[0]-(1/3)*(quality_block[0]*quality_block[0]+quality_block[4]*quality_block[4]+quality_block[8]*quality_block[8]));
+           vonMises += sqr(quality_block[4]*quality_block[4]-(1/3)*(quality_block[0]*quality_block[0]+quality_block[4]*quality_block[4]+quality_block[8]*quality_block[8]));
+           vonMises += sqr(quality_block[8]*quality_block[8]-(1/3)*(quality_block[0]*quality_block[0]+quality_block[4]*quality_block[4]+quality_block[8]*quality_block[8]));
+           vonMises = sqrt(vonMises);*/
+        vonMises += sqr(quality_block[0]-(1/3)*(quality_block[0]+quality_block[4]+quality_block[8]));
+        vonMises += sqr(quality_block[4]-(1/3)*(quality_block[0]+quality_block[4]+quality_block[8]));
+        vonMises += sqr(quality_block[8]-(1/3)*(quality_block[0]+quality_block[4]+quality_block[8]));
+        vonMises = sqrt(vonMises);
+
+        if(!solid_cells.get(*cell)){
+          S.vector().set(S_block, jj, id);
+          vonMises = 1.0e12;
+        }
+        meshf_vonMises.set(*cell, vonMises);
+      }
+
+      S.vector().apply();
+      delete[] S_block;
+      delete[] idx;
+      delete[] id;
+      delete[] quality_block;
+    }
+  }
+
+  Sresidual -= S.vector();
+
+  real relincr = 0.0;
+  if(S.vector().norm(l2) > 1.0e-8)
+    relincr = Sresidual.norm(l2) / S.vector().norm(l2);
+
+  incr += relincr;
+}
+//-----------------------------------------------------------------------------
+// Copied from heart-valves
+void NSESolver::ComputeVolInv()
+{
+  vol_invx.init(mesh().numCells());
+
+  real* icvarr = new real[vol_invx.local_size()];
+
+  for (CellIterator cell(mesh()); !cell.end(); ++cell)
+  {
+    icvarr[cell->index()] = 1.0 / (cell->volume());
+  }
+  vol_invx.set(icvarr);
+  vol_invx.apply();
+
+  delete[] icvarr;
 }
 //-----------------------------------------------------------------------------
 void ALESolver::shift()
@@ -852,6 +1022,12 @@ void ALESolver::preparestep()
 
   // Initialize phi_b
   init_brinkman();
+
+  // copied from heart-valves
+  S0.vector() = S.vector();
+  Sdot0.vector() = Sdot.vector();
+  S0.sync_ghosts();
+  Sdot0.sync_ghosts();
 
   computeX(X0);
   qual.meshQuality();
@@ -1085,9 +1261,10 @@ void ALESolver::prepareiteration()
 
   computeMean(mesh(), Um, U);
   computeMean(mesh(), Wm, W);
-  computeStabilization(mesh(), U, W, nu, k,
+  computeStabilization(mesh(), U, W, k,
       d1x, d2x,d3x);
   computeP();
+  computeS();
   reassemble = true;
 }
 //-----------------------------------------------------------------------------
@@ -1097,6 +1274,8 @@ void ALESolver::u0()
     U.vector().zero();
     P.vector().zero();
     W.vector().zero();
+    S.vector().zero();
+    Sdot.vector().zero();
   }
 
   d1.vector().zero();
@@ -1118,7 +1297,7 @@ void ALESolver::u0()
  *	 d2 = C2 * h^2  
  */
 
-void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, real nu, real k, 
+void ALESolver::computeStabilization(Mesh& mesh, Function& w, Function& wmesh, real k, 
     Vector& d1vector, Vector& d2vector,
     Vector& d3vector)
 {
@@ -1137,6 +1316,8 @@ void ALESolver::computeStabilization(Mesh& mesh, Function& w,  Function& wmesh, 
      normw += sqr( (*(wp) + *(wp + 1) + *(wp + 2) + *(wp + 3)) / local_dim);    
      normw = sqrt(normw);
    */
+
+  real nu = mu_f/rho_f;
 
   real C1 = 4.0;
 
@@ -1277,8 +1458,7 @@ void ALESolver::setParameters()
   dolfin_set("Krylov relative tolerance", 1e-9);//-9
   dolfin_set("Krylov absolute tolerance", 1e-20);//-20
 }
-
-//-----------------------------------------------------------------------------
+/*//-----------------------------------------------------------------------------
 void ALESolver::ComputeVolInv(Mesh& mesh, Function& volume)
 {
   double vol_per_core = 0.0;
@@ -1299,7 +1479,7 @@ void ALESolver::ComputeVolInv(Mesh& mesh, Function& volume)
 
   delete[] rows;
   delete[] vm_block;
-}
+}*/
 //-----------------------------------------------------------------------------
 void ALESolver::definedofs(Form& form){
 
@@ -1592,7 +1772,9 @@ void ALESolver::init_brinkman()
   uint *idx  = new uint[local_dim];
   uint *id  = new uint[local_dim];
   real *phi_b_block = new real[local_dim];
-  real phi_b_val;
+  real *mu_block = new real[local_dim];
+  real *rho_block = new real[nsd * local_dim];
+  real phi_b_val, mu_val, rho_val;
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
     ufc.update(*cell, mesh().distdata());
@@ -1604,22 +1786,34 @@ void ALESolver::init_brinkman()
     uint ii = 0;
     uint jj = 0;
 
-    // solid_cells should be 1 for solid, phi_b 1 for fluid, but currently they are both 1 for fluid. Don't know why.
+    // solid_cells should be 1 for solid, phi_b 1 for fluid
     if(solid_cells.get(*cell))
     {
       phi_b_val = 0.0;
+      mu_val = mu_s;
+      rho_val = rho_s;
     }
     else
     {
       phi_b_val = 1.0;
+      mu_val = mu_f;
+      rho_val = rho_f;
     }
     phi_b_block[jj] = phi_b_val;
+    mu_block[jj] = mu_val;
+    rho_block[jj] = rho_val;
 
     id[jj++] = idx[ii];
     phi_b.vector().set(phi_b_block, jj, id);
+    mu.vector().set(mu_block, jj, id);
+    rho.vector().set(rho_block, jj, id);
   }
   phi_b.vector().apply();
+  mu.vector().apply();
+  rho.vector().apply();
   delete[] phi_b_block;
+  delete[] mu_block;
+  delete[] rho_block;
   delete[] idx;
   delete[] id;
 

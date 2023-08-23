@@ -1,0 +1,62 @@
+from ffc import *
+
+# Reserved variables for forms
+(a, L, M) = (None, None, None)
+
+# Reserved variable for element
+element = None
+
+# Copyright (c) 2005 Johan Jansson (johanjan@math.chalmers.se)
+# Licensed under the GNU GPL Version 2
+#
+# First added:  2005
+# Last changed: 2006-03-28
+#
+# The bilinear form for classical linear elasticity (Navier)
+# Compile this form with FFC: ffc Elasticity.form.
+
+cell = "tetrahedron"
+
+K1 = VectorElement("Lagrange", cell, 1)
+
+# Dimension of domain
+d = K1.cell_dimension()
+
+K2 = VectorElement("Lagrange", cell, 1)
+K3 = VectorElement("Discontinuous Lagrange", cell, 0, d * d)
+K4 = FiniteElement("Discontinuous Lagrange", cell, 0)
+
+K = K3
+
+v = TestFunction(K)
+dotS = TrialFunction(K)
+S = Function(K)
+U = Function(K2)
+
+mu = Function(K4)
+lmbda = Function(K4)
+
+icv = Function(K4)
+
+def tomatrix(q):
+    return [ [q[d * i + j] for i in range(d)] for j in range(d) ]
+
+def epsilon(u):
+    return 0.5 * (grad(u) + transp(grad(u)))
+
+def E(e, mu, lmbda):
+    Ee = 2.0 * mult(mu, e)
+    return Ee
+
+Sm = tomatrix(S)
+vm = tomatrix(v)
+
+eps = epsilon(U)
+Eeps = E(eps, mu, lmbda)
+#Dobj = mult(1.0, mult(Sm, grad(U)) + mult(transp(grad(U)), Sm))
+Dobj = mult(1.0, mult(grad(U), Sm) + mult(Sm, transp(grad(U))))
+
+a = (dot(dotS, v)) * dx
+L = (mult(icv, dot(Eeps + Dobj, vm))) * dx
+
+compile([a, L, M, element], "NavierStokesStress3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})

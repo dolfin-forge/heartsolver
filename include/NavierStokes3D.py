@@ -39,15 +39,15 @@ UPm = Function(K4)      # Average velocity previous iteration
 WP = Function(K)        # Mesh velocity previous iteration
 WPm = Function(K4)      # Average mesh velocity previous iteration
 P = Function(K2)        # Pressure
-nu = Function(K3)       # Kinematic viscosity
+#nu = Function(K3)       # Kinematic viscosity
 d1 = Function(K3)       # Stabilization parameter
 d2 = Function(K3)       # Stabilization parameter
 rho = Function(K3)      # Density
 phi = Function(K3)      # Phase function to mark solid and fluid subdomains
 sigma = Function(K5)
 ff = Function(K)        # Source function
-mu = Function(K3)       # Dynamic viscosity
-lmbda = Function(K3)
+mu = Function(K3)       # Dynamic viscosity (fluid)/Shear modulus (solid)
+lmbda = Function(K3)    # Lame parameter
 k = Function(K3)        # Time step size
 n = Function(vector)    # Facet normal
 alpha =  Function(K3)   # Phase function to mark open/closed part of boundary
@@ -76,35 +76,35 @@ UPalem = UPm - WPm
 
 sigmaM = tomatrix(sigma)
 
-Sf = mult(P, Identity(d)) - mult(nu, grad(UP))
+Sf = mult(P, Identity(d)) - mult(mu, grad(UP))
 Ss = mult(P, Identity(d)) - mult(1.0, sigmaM)
 S = mult(phi, Sf) + mult(1.0 - phi, Ss)
 
 def f(u, v):
-    return -dot(ugradu(UPale, u), v) - dot(mult(nu, grad(u)), grad(v)) + mult(P, div(v)) + \
-        -mult((1.0 - phi_b), mult(nu, brink(u, v))) + \
+    return -dot(mult(rho, ugradu(UPale, u)), v) - dot(mult(mu, grad(u)), grad(v)) + mult(P, div(v)) + \
+        -mult((1.0 - phi_b), mult(mu, brink(u, v))) + \
         -dot(mult(d2, div(u)), div(v)) + \
-        -mult(d1, dot(ugradu(UPalem, u), ugradu(UPalem, v))) +  dot(mult(1.0 - phi, ff), v)
+        -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v)))) +  dot(mult(1.0 - phi, ff), v)
 
 
 def dfdu(u, k, v):
-    return -dot(ugradu(UPalem, u), v) + \
+    return -dot(mult(rho, ugradu(UPalem, u)), v) + \
         -mult(1 - phi, mult(k, dot(E(epsilon(u), mu, lmbda), grad(v)))) + \
-        -mult(phi, mult(nu, dot(grad(u), grad(v)))) + \
-        -mult((1.0 - phi_b), mult(nu, brink(u, v))) + \
+        -mult(phi, mult(mu, dot(grad(u), grad(v)))) + \
+        -mult((1.0 - phi_b), mult(mu, brink(u, v))) + \
         -mult(d2, dot(div(u), div(v))) + \
-        -mult(d1, dot(ugradu(UPalem, u), ugradu(UPalem, v)))
+        -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v))))
         
 
 
 # cG(1)
 def F(u, u0, k, v):
     uc = mult(0.5, u + u0)
-    return (-dot(u, v) + dot(u0, v) + mult(k, f(uc, v)))
+    return (-dot(mult(rho, u), v) + dot(mult(rho, u0), v) + mult(k, f(uc, v)))
 
 def dFdu(u, u0, k, v):
     uc = mult(0.5, u)
-    return (-dot(u, v) + mult(k, dfdu(uc, k, v)))
+    return (-dot(mult(rho, u), v) + mult(k, dfdu(uc, k, v)))
 
 def S(u, u0, k, v):
     uc = mult(0.5, u+u0)
@@ -127,13 +127,13 @@ Sn = [dot(SP[i], n) for i in range(d)]
 UC=mult(0.5,U0+UP)
 
 #with pressure on wall
-a = (dFdu(U1, U0, k, v))*dx + mult(alpha,mult(k,mult(nu,dot(dSdu(U1, U0, k, v),v))))*ds
+a = (dFdu(U1, U0, k, v))*dx + mult(alpha,mult(k,mult(mu,dot(dSdu(U1, U0, k, v),v))))*ds
 #a = (dFdu(U1, U0, k, v)) * dx
 
 #L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
 
 #with pressure on wall
-L = dFdu(UP, U0, k, v)*dx + mult(alpha, mult(k,mult(nu,dot(dSdu(UP, U0, k, v),v))))*ds - F(UP, U0, k, v)*dx + mult(alpha,mult(k,dot(Sn,v)))*ds - mult(alpha,mult(k,mult(nu,dot(S(UP, U0, k, v),v))))*ds
+L = dFdu(UP, U0, k, v)*dx + mult(alpha, mult(k,mult(mu,dot(dSdu(UP, U0, k, v),v))))*ds - F(UP, U0, k, v)*dx + mult(alpha,mult(k,dot(Sn,v)))*ds - mult(alpha,mult(k,mult(mu,dot(S(UP, U0, k, v),v))))*ds
 
 
 compile([a, L, M, element], "NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})

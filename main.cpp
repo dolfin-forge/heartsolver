@@ -54,6 +54,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   else
     dolfin_set("output destination", "silent");
 
+  real viscosity = dolfin_get("nu");
+  real shear_modulus = dolfin_get("mu");
+  real density_f = dolfin_get("rho_f");
+  real density_s = dolfin_get("rho_s");
+
   /////////////////////////////////////////////////////////////////////////////
   // Define the heart (geometry)  
   /////////////////////////////////////////////////////////////////////////////
@@ -776,8 +781,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       &bc_mom[0],
       &bc_con[0],
       f,
-      BLOOD_VISCOSITY,
-      BLOOD_DENSITY,
+      viscosity,
+      shear_modulus,
+      density_f,
+      density_s,
       time_step_size,
       T*double(NO_CYCLES),
       heart_def_new,
