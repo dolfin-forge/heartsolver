@@ -28,8 +28,9 @@ void InflowProfile::eval(real* values, const real* x) const
   {
       bool dirichlet = true;
       if (dirichlet){
-
-        real velocity_magnitude = *mass_flow_rate/BLOOD_DENSITY/mitral_valve->getOpeningArea(); // mitral_valve->openingArea();
+        
+        real blood_density = dolfin_get("rho_f");
+        real velocity_magnitude = *mass_flow_rate/blood_density/mitral_valve->getOpeningArea(); // mitral_valve->openingArea();
 
         message("InflowProfile::eval opening area: %.6f", mitral_valve->getOpeningArea());
 

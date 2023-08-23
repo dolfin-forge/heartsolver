@@ -25,9 +25,9 @@ void UniParameters::parse_parameters(std::string fname)
   
   parameters["alpha"] = _REAL_;
   parameters["beta"] = _REAL_;
-  parameters["nu"] = _REAL_;
+  parameters["mu_f"] = _REAL_;
   parameters["Ma"] = _REAL_;
-  parameters["mu"] = _REAL_;
+  parameters["mu_s"] = _REAL_;
   parameters["nu_s"] = _REAL_;
   parameters["rho_s"] = _REAL_;
   parameters["rho_f"] = _REAL_;

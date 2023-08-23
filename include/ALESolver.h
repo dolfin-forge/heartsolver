@@ -145,7 +145,6 @@ namespace dolfin {
         Function d1;          // Stabilization parameter
         Function d2;          // Stabilization parameter
         Function* kf;         // Time step (f is for function)
-        Function volume;
         Function normal_ale;  // Normal vector to heart boundary
         Function mu;          // Dynamic viscosity (fluid)/shear modulus (solid), (f is for function)
         Function rho;         // Density
@@ -164,6 +163,7 @@ namespace dolfin {
         Function S0;          // Stress tensor from the last time step
         Function Sdot;        // Time derivative of stress tensor. Fluid equation is solved for velocity, so solid must also be for velocity rather than displacement.
         Function Sdot0;       // Time derivative of stress tensor from last time step
+        Function vol_inv;
 
         Vector boolvec;
         Vector surfacevec;
@@ -177,7 +177,6 @@ namespace dolfin {
         Vector d2x;
         Vector d3x;
         Vector kfx;
-        Vector volumex;
         Vector normalx;
         Vector mux;
         Vector rhox;
@@ -197,6 +196,7 @@ namespace dolfin {
         Vector Sdot0x;
         Vector Stmp;
         Vector Sresidual;
+        Vector vol_invx;
 
         Matrix PM;
         Matrix M;

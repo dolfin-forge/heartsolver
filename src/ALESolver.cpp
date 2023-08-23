@@ -114,8 +114,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
 
   FormFactory(mesh,
-      a, L, aC, LC, as, LS,
-      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, phi_b, *kf, f, volume, MeanP, normal_ale, alpha, S, vol_inv);
+      a, L, aC, LC, aS, LS,
+      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, phi_b, *kf, f, MeanP, normal_ale, alpha, S, vol_inv);
 
   init(*a, *L, 0,0,0);
   init(U, U0);
@@ -135,7 +135,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   d3.init(mesh, d3x, *L, 9);
   U_eval.init(mesh,Uevalx,*L,0);
   U_eval_mean.init(mesh,Uevalmeanx,*L,3);
-  volume.init(mesh, volumex,*L,9);
   alpha.init(mesh, Alphax,*L,9);
   Fake.init(mesh, ALEx,*L,0);
   dtu.init(mesh, dtux, *L, 0);
@@ -183,7 +182,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&d2);
   func.push_back(&U_eval);
   func.push_back(&U_eval_mean);
-  func.push_back(&volume);
   func.push_back(&alpha);
   func.push_back(&Fake);
   func.push_back(&dtu);
@@ -196,6 +194,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&rho);
   func.push_back(&S);
   func.push_back(&Sdot);
+  func.push_back(&vol_inv);
 
   if(!chkp.restart()){
     alesurface.vector() = testsurface.vector();
@@ -480,7 +479,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 //-----------------------------------------------------------------------------
 ALESolver::~ALESolver()
 {
-  FormIncinerationPlant(_a, _Lf, aC, LC, MeanP);
+  FormIncinerationPlant(_a, _Lf, aC, LC, aS, LS, MeanP);
   delete[] c_indices;
   delete[] indices;
 
@@ -536,7 +535,6 @@ void ALESolver::save(Function& U, real t)
 
 
     //calculate mean Work/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    ComputeVolInv(mesh(), volume);//Check: volume function not necessary
     volume_pressure=0.0;
     volume_pressure=assembler->assemble(*MeanP);
 
@@ -645,7 +643,7 @@ void ALESolver::computeP()
 }
 //-----------------------------------------------------------------------------
 // Copied from heart-valves
-void NSESolver::computeS()
+void ALESolver::computeS()
 {
   //tic();
   int d = mesh().topology().dim();
@@ -693,14 +691,14 @@ void NSESolver::computeS()
         Point normal;
         Point SigmaN;
         wall_stress = 1.0e12;
-        meshf_WallStress.set(*cell, wall_stress);
-        meshf_TWallStress.set(*cell, wall_stress);
+//        meshf_WallStress.set(*cell, wall_stress);
+//        meshf_TWallStress.set(*cell, wall_stress);
         Stress = 0.0;
 
         for(int l = 0; l< 3; l++)
           normal[l]=0.0;
 
-        if(mark_stress.get(cell->index())>0)
+/*        if(mark_stress.get(cell->index())>0)
         {
           for (FacetIterator fc(*cell); !fc.end(); ++fc){
             Stress = stress_facets.get(fc->index());
@@ -733,7 +731,7 @@ void NSESolver::computeS()
               meshf_TWallStress.set(*cell, wall_stress);
             }
           }
-        }
+        }*/
 
 
         for(int ii = 0; ii < d * d; ii++)
@@ -760,7 +758,7 @@ void NSESolver::computeS()
           S.vector().set(S_block, jj, id);
           vonMises = 1.0e12;
         }
-        meshf_vonMises.set(*cell, vonMises);
+//        meshf_vonMises.set(*cell, vonMises);
       }
 
       S.vector().apply();
@@ -781,7 +779,7 @@ void NSESolver::computeS()
 }
 //-----------------------------------------------------------------------------
 // Copied from heart-valves
-void NSESolver::ComputeVolInv()
+void ALESolver::ComputeVolInv()
 {
   vol_invx.init(mesh().numCells());
 
@@ -1280,7 +1278,6 @@ void ALESolver::u0()
 
   d1.vector().zero();
   d2.vector().zero();
-  volume.vector().zero();
   alpha.vector().zero();
   Fake.vector().zero();
   dtu.vector().zero();

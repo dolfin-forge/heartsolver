@@ -24,18 +24,19 @@ void FormFactory(Mesh& mesh,
                  Function& phi_b,
 		 Function& kf,
 		 Function& f,
-		 Function& volume,
 		 Form*& MeanP,
 		 Function& normal,
 		 Function& alpha,
      Function& S,
      Function& vol_inv);
  
- void FormIncinerationPlant(Form* a, 
-			    Form* L, 
-			    Form* aC, 
-			    Form* LC, 
-			    Form* MeanP);
+ void FormIncinerationPlant(Form* a,
+                            Form* L,
+                            Form* aC,
+                            Form* LC,
+                            Form* aS,
+                            Form* LS,
+                            Form* MeanP);
 }}
 
 #endif

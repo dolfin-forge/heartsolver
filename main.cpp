@@ -54,8 +54,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   else
     dolfin_set("output destination", "silent");
 
-  real viscosity = dolfin_get("nu");
-  real shear_modulus = dolfin_get("mu");
+  real viscosity = dolfin_get("mu_f");
+  real shear_modulus = dolfin_get("mu_s");
   real density_f = dolfin_get("rho_f");
   real density_s = dolfin_get("rho_s");
 

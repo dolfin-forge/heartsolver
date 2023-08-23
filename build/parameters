@@ -1,8 +1,8 @@
-1 adapt_iter - number of adaptive iterations
-binary output_format - otherwise: pvd output format, binary
-0.1 adapt_tol - in HeartSolver used to define cfl number
-0.0 beta - in HeartSolver used to define if simulation starts with systole (1.0) or diastole (0.0)
-2.7e-5   nu - dynamic viscosity [Ns/dm^2]
-3.3e2   mu - solid stiffness [N/dm^2]
-1.0e0   rho_s - solid density [kg/dm^3]
-1.06e0   rho_f - solid density [kg/dm^3]
+1        adapt_iter - number of adaptive iterations
+binary   output_format - otherwise: pvd output format, binary
+0.1      adapt_tol - in HeartSolver used to define cfl number
+0.0      beta - in HeartSolver used to define if simulation starts with systole (1.0) or diastole (0.0)
+0.000027 mu_f - dynamic viscosity [Ns/dm^2]
+330      mu_s - solid stiffness [N/dm^2]
+1.0      rho_s - solid density [kg/dm^3]
+1.06     rho_f - solid density [kg/dm^3]
