@@ -73,17 +73,17 @@ Ss = mult(P, Identity(d)) - mult(1.0, sigmaM)
 S = mult(phi, Sf) + mult(1.0 - phi, Ss)
 
 def f(u, v):
-    return -dot(mult(rho, ugradu(UPale, u)), v) - dot(mult(mu, grad(u)), grad(v)) + mult(P, div(v)) + \
-        -mult((1.0 - phi_b), mult(mu, brink(u, v))) + \
+    return -dot(mult(rho, ugradu(UPale, u)), v) + \
+        dot(S, grad(v)) + \
+        -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v)))) + \
         -dot(mult(d2, div(u)), div(v)) + \
-        -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v)))) +  dot(mult(1.0 - phi, ff), v)
+        dot(mult(1.0 - phi, ff), v)
 
 
 def dfdu(u, k, v):
     return -dot(mult(rho, ugradu(UPalem, u)), v) + \
         -mult(1 - phi, mult(k, dot(E(epsilon(u), mu, lmbda), grad(v)))) + \
         -mult(phi, mult(mu, dot(grad(u), grad(v)))) + \
-        -mult((1.0 - phi_b), mult(mu, brink(u, v))) + \
         -mult(d2, dot(div(u), div(v))) + \
         -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v))))
         
@@ -98,7 +98,7 @@ def dFdu(u, u0, k, v):
     uc = mult(0.5, u)
     return (-dot(mult(rho, u), v) + mult(k, dfdu(uc, k, v)))
 
-def S(u, u0, k, v):
+def SB(u, u0, k, v):
     uc = mult(0.5, u+u0)
     return [dot(n, grad(uc[i])) for i in range(d)]
 
@@ -125,5 +125,5 @@ a = (dFdu(U1, U0, k, v))*dx + mult(alpha,mult(k,mult(mu,dot(dSdu(U1, U0, k, v),v
 #L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
 
 #with pressure on wall
-L = dFdu(UP, U0, k, v)*dx + mult(alpha, mult(k,mult(mu,dot(dSdu(UP, U0, k, v),v))))*ds - F(UP, U0, k, v)*dx + mult(alpha,mult(k,dot(Sn,v)))*ds - mult(alpha,mult(k,mult(mu,dot(S(UP, U0, k, v),v))))*ds
+L = dFdu(UP, U0, k, v)*dx + mult(alpha, mult(k,mult(mu,dot(dSdu(UP, U0, k, v),v))))*ds - F(UP, U0, k, v)*dx + mult(alpha,mult(k,dot(Sn,v)))*ds - mult(alpha,mult(k,mult(mu,dot(SB(UP, U0, k, v),v))))*ds
 

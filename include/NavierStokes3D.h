@@ -2084,80 +2084,6 @@ public:
 
 };
 
-/// This class defines the interface for a finite element.
-
-class UFC_NavierStokes3DBilinearForm_finite_element_13: public ufc::finite_element
-{
-public:
-
-  /// Constructor
-  UFC_NavierStokes3DBilinearForm_finite_element_13();
-
-  /// Destructor
-  virtual ~UFC_NavierStokes3DBilinearForm_finite_element_13();
-
-  /// Return a string identifying the finite element
-  virtual const char* signature() const;
-
-  /// Return the cell shape
-  virtual ufc::shape cell_shape() const;
-
-  /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
-
-  /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
-
-  /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
-
-  /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
-                              double* values,
-                              const double* coordinates,
-                              const ufc::cell& c) const;
-
-  /// Evaluate all basis functions at given point in cell
-  virtual void evaluate_basis_all(double* values,
-                                  const double* coordinates,
-                                  const ufc::cell& c) const;
-
-  /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
-                                          double* values,
-                                          const double* coordinates,
-                                          const ufc::cell& c) const;
-  
-  /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
-                                              double* values,
-                                              const double* coordinates,
-                                              const ufc::cell& c) const;
-
-  /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
-                              const ufc::function& f,
-                              const ufc::cell& c) const;
-
-  /// Evaluate linear functionals for all dofs on the function f
-  virtual void evaluate_dofs(double* values,
-                             const ufc::function& f,
-                             const ufc::cell& c) const;
-
-  /// Interpolate vertex values from dof values
-  virtual void interpolate_vertex_values(double* vertex_values,
-                                         const double* dof_values,
-                                         const ufc::cell& c) const;
-
-  /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
-
-  /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
-
-};
-
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
@@ -4145,79 +4071,6 @@ public:
 
   /// Destructor
   virtual ~UFC_NavierStokes3DBilinearForm_dof_map_12();
-
-  /// Return a string identifying the dof map
-  virtual const char* signature() const;
-
-  /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
-
-  /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
-
-  /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
-
-  /// Finish initialization of dof map for cells
-  virtual void init_cell_finalize();
-
-  /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
-
-  /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
-
-  /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
-
-  /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
-
-  /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
-                             const ufc::mesh& m,
-                             const ufc::cell& c) const;
-
-  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
-
-  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
-
-  /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double** coordinates,
-                                    const ufc::cell& c) const;
-
-  /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
-
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
-
-};
-
-/// This class defines the interface for a local-to-global mapping of
-/// degrees of freedom (dofs).
-
-class UFC_NavierStokes3DBilinearForm_dof_map_13: public ufc::dof_map
-{
-private:
-
-  unsigned int __global_dimension;
-
-public:
-
-  /// Constructor
-  UFC_NavierStokes3DBilinearForm_dof_map_13();
-
-  /// Destructor
-  virtual ~UFC_NavierStokes3DBilinearForm_dof_map_13();
 
   /// Return a string identifying the dof map
   virtual const char* signature() const;
@@ -6748,6 +6601,450 @@ public:
 
 /// This class defines the interface for a finite element.
 
+class UFC_NavierStokes3DLinearForm_finite_element_11_3: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_11_3();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_11_3();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_11_4: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_11_4();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_11_4();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_11_5: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_11_5();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_11_5();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_11_6: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_11_6();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_11_6();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_11_7: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_11_7();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_11_7();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_11_8: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_11_8();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_11_8();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
 class UFC_NavierStokes3DLinearForm_finite_element_11: public ufc::finite_element
 {
 public:
@@ -6757,6 +7054,228 @@ public:
 
   /// Destructor
   virtual ~UFC_NavierStokes3DLinearForm_finite_element_11();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_12_0: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_12_0();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_12_0();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_12_1: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_12_1();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_12_1();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_12_2: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_12_2();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_12_2();
 
   /// Return a string identifying the finite element
   virtual const char* signature() const;
@@ -7044,228 +7563,6 @@ public:
 
 /// This class defines the interface for a finite element.
 
-class UFC_NavierStokes3DLinearForm_finite_element_15_0: public ufc::finite_element
-{
-public:
-
-  /// Constructor
-  UFC_NavierStokes3DLinearForm_finite_element_15_0();
-
-  /// Destructor
-  virtual ~UFC_NavierStokes3DLinearForm_finite_element_15_0();
-
-  /// Return a string identifying the finite element
-  virtual const char* signature() const;
-
-  /// Return the cell shape
-  virtual ufc::shape cell_shape() const;
-
-  /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
-
-  /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
-
-  /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
-
-  /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
-                              double* values,
-                              const double* coordinates,
-                              const ufc::cell& c) const;
-
-  /// Evaluate all basis functions at given point in cell
-  virtual void evaluate_basis_all(double* values,
-                                  const double* coordinates,
-                                  const ufc::cell& c) const;
-
-  /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
-                                          double* values,
-                                          const double* coordinates,
-                                          const ufc::cell& c) const;
-  
-  /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
-                                              double* values,
-                                              const double* coordinates,
-                                              const ufc::cell& c) const;
-
-  /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
-                              const ufc::function& f,
-                              const ufc::cell& c) const;
-
-  /// Evaluate linear functionals for all dofs on the function f
-  virtual void evaluate_dofs(double* values,
-                             const ufc::function& f,
-                             const ufc::cell& c) const;
-
-  /// Interpolate vertex values from dof values
-  virtual void interpolate_vertex_values(double* vertex_values,
-                                         const double* dof_values,
-                                         const ufc::cell& c) const;
-
-  /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
-
-  /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
-
-};
-
-/// This class defines the interface for a finite element.
-
-class UFC_NavierStokes3DLinearForm_finite_element_15_1: public ufc::finite_element
-{
-public:
-
-  /// Constructor
-  UFC_NavierStokes3DLinearForm_finite_element_15_1();
-
-  /// Destructor
-  virtual ~UFC_NavierStokes3DLinearForm_finite_element_15_1();
-
-  /// Return a string identifying the finite element
-  virtual const char* signature() const;
-
-  /// Return the cell shape
-  virtual ufc::shape cell_shape() const;
-
-  /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
-
-  /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
-
-  /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
-
-  /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
-                              double* values,
-                              const double* coordinates,
-                              const ufc::cell& c) const;
-
-  /// Evaluate all basis functions at given point in cell
-  virtual void evaluate_basis_all(double* values,
-                                  const double* coordinates,
-                                  const ufc::cell& c) const;
-
-  /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
-                                          double* values,
-                                          const double* coordinates,
-                                          const ufc::cell& c) const;
-  
-  /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
-                                              double* values,
-                                              const double* coordinates,
-                                              const ufc::cell& c) const;
-
-  /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
-                              const ufc::function& f,
-                              const ufc::cell& c) const;
-
-  /// Evaluate linear functionals for all dofs on the function f
-  virtual void evaluate_dofs(double* values,
-                             const ufc::function& f,
-                             const ufc::cell& c) const;
-
-  /// Interpolate vertex values from dof values
-  virtual void interpolate_vertex_values(double* vertex_values,
-                                         const double* dof_values,
-                                         const ufc::cell& c) const;
-
-  /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
-
-  /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
-
-};
-
-/// This class defines the interface for a finite element.
-
-class UFC_NavierStokes3DLinearForm_finite_element_15_2: public ufc::finite_element
-{
-public:
-
-  /// Constructor
-  UFC_NavierStokes3DLinearForm_finite_element_15_2();
-
-  /// Destructor
-  virtual ~UFC_NavierStokes3DLinearForm_finite_element_15_2();
-
-  /// Return a string identifying the finite element
-  virtual const char* signature() const;
-
-  /// Return the cell shape
-  virtual ufc::shape cell_shape() const;
-
-  /// Return the dimension of the finite element function space
-  virtual unsigned int space_dimension() const;
-
-  /// Return the rank of the value space
-  virtual unsigned int value_rank() const;
-
-  /// Return the dimension of the value space for axis i
-  virtual unsigned int value_dimension(unsigned int i) const;
-
-  /// Evaluate basis function i at given point in cell
-  virtual void evaluate_basis(unsigned int i,
-                              double* values,
-                              const double* coordinates,
-                              const ufc::cell& c) const;
-
-  /// Evaluate all basis functions at given point in cell
-  virtual void evaluate_basis_all(double* values,
-                                  const double* coordinates,
-                                  const ufc::cell& c) const;
-
-  /// Evaluate order n derivatives of basis function i at given point in cell
-  virtual void evaluate_basis_derivatives(unsigned int i,
-                                          unsigned int n,
-                                          double* values,
-                                          const double* coordinates,
-                                          const ufc::cell& c) const;
-  
-  /// Evaluate order n derivatives of all basis functions at given point in cell
-  virtual void evaluate_basis_derivatives_all(unsigned int n,
-                                              double* values,
-                                              const double* coordinates,
-                                              const ufc::cell& c) const;
-
-  /// Evaluate linear functional for dof i on the function f
-  virtual double evaluate_dof(unsigned int i,
-                              const ufc::function& f,
-                              const ufc::cell& c) const;
-
-  /// Evaluate linear functionals for all dofs on the function f
-  virtual void evaluate_dofs(double* values,
-                             const ufc::function& f,
-                             const ufc::cell& c) const;
-
-  /// Interpolate vertex values from dof values
-  virtual void interpolate_vertex_values(double* vertex_values,
-                                         const double* dof_values,
-                                         const ufc::cell& c) const;
-
-  /// Return the number of sub elements (for a mixed element)
-  virtual unsigned int num_sub_elements() const;
-
-  /// Create a new finite element for sub element i (for a mixed element)
-  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
-
-};
-
-/// This class defines the interface for a finite element.
-
 class UFC_NavierStokes3DLinearForm_finite_element_15: public ufc::finite_element
 {
 public:
@@ -7275,6 +7572,228 @@ public:
 
   /// Destructor
   virtual ~UFC_NavierStokes3DLinearForm_finite_element_15();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_16_0: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_16_0();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_16_0();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_16_1: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_16_1();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_16_1();
+
+  /// Return a string identifying the finite element
+  virtual const char* signature() const;
+
+  /// Return the cell shape
+  virtual ufc::shape cell_shape() const;
+
+  /// Return the dimension of the finite element function space
+  virtual unsigned int space_dimension() const;
+
+  /// Return the rank of the value space
+  virtual unsigned int value_rank() const;
+
+  /// Return the dimension of the value space for axis i
+  virtual unsigned int value_dimension(unsigned int i) const;
+
+  /// Evaluate basis function i at given point in cell
+  virtual void evaluate_basis(unsigned int i,
+                              double* values,
+                              const double* coordinates,
+                              const ufc::cell& c) const;
+
+  /// Evaluate all basis functions at given point in cell
+  virtual void evaluate_basis_all(double* values,
+                                  const double* coordinates,
+                                  const ufc::cell& c) const;
+
+  /// Evaluate order n derivatives of basis function i at given point in cell
+  virtual void evaluate_basis_derivatives(unsigned int i,
+                                          unsigned int n,
+                                          double* values,
+                                          const double* coordinates,
+                                          const ufc::cell& c) const;
+  
+  /// Evaluate order n derivatives of all basis functions at given point in cell
+  virtual void evaluate_basis_derivatives_all(unsigned int n,
+                                              double* values,
+                                              const double* coordinates,
+                                              const ufc::cell& c) const;
+
+  /// Evaluate linear functional for dof i on the function f
+  virtual double evaluate_dof(unsigned int i,
+                              const ufc::function& f,
+                              const ufc::cell& c) const;
+
+  /// Evaluate linear functionals for all dofs on the function f
+  virtual void evaluate_dofs(double* values,
+                             const ufc::function& f,
+                             const ufc::cell& c) const;
+
+  /// Interpolate vertex values from dof values
+  virtual void interpolate_vertex_values(double* vertex_values,
+                                         const double* dof_values,
+                                         const ufc::cell& c) const;
+
+  /// Return the number of sub elements (for a mixed element)
+  virtual unsigned int num_sub_elements() const;
+
+  /// Create a new finite element for sub element i (for a mixed element)
+  virtual ufc::finite_element* create_sub_element(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a finite element.
+
+class UFC_NavierStokes3DLinearForm_finite_element_16_2: public ufc::finite_element
+{
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_finite_element_16_2();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_finite_element_16_2();
 
   /// Return a string identifying the finite element
   virtual const char* signature() const;
@@ -9825,6 +10344,444 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
+class UFC_NavierStokes3DLinearForm_dof_map_11_3: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_11_3();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_11_3();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_11_4: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_11_4();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_11_4();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_11_5: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_11_5();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_11_5();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_11_6: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_11_6();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_11_6();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_11_7: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_11_7();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_11_7();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_11_8: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_11_8();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_11_8();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
 class UFC_NavierStokes3DLinearForm_dof_map_11: public ufc::dof_map
 {
 private:
@@ -9838,6 +10795,225 @@ public:
 
   /// Destructor
   virtual ~UFC_NavierStokes3DLinearForm_dof_map_11();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_12_0: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_12_0();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_12_0();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_12_1: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_12_1();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_12_1();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_12_2: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_12_2();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_12_2();
 
   /// Return a string identifying the dof map
   virtual const char* signature() const;
@@ -10117,225 +11293,6 @@ public:
 /// This class defines the interface for a local-to-global mapping of
 /// degrees of freedom (dofs).
 
-class UFC_NavierStokes3DLinearForm_dof_map_15_0: public ufc::dof_map
-{
-private:
-
-  unsigned int __global_dimension;
-
-public:
-
-  /// Constructor
-  UFC_NavierStokes3DLinearForm_dof_map_15_0();
-
-  /// Destructor
-  virtual ~UFC_NavierStokes3DLinearForm_dof_map_15_0();
-
-  /// Return a string identifying the dof map
-  virtual const char* signature() const;
-
-  /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
-
-  /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
-
-  /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
-
-  /// Finish initialization of dof map for cells
-  virtual void init_cell_finalize();
-
-  /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
-
-  /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
-
-  /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
-
-  /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
-
-  /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
-                             const ufc::mesh& m,
-                             const ufc::cell& c) const;
-
-  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
-
-  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
-
-  /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double** coordinates,
-                                    const ufc::cell& c) const;
-
-  /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
-
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
-
-};
-
-/// This class defines the interface for a local-to-global mapping of
-/// degrees of freedom (dofs).
-
-class UFC_NavierStokes3DLinearForm_dof_map_15_1: public ufc::dof_map
-{
-private:
-
-  unsigned int __global_dimension;
-
-public:
-
-  /// Constructor
-  UFC_NavierStokes3DLinearForm_dof_map_15_1();
-
-  /// Destructor
-  virtual ~UFC_NavierStokes3DLinearForm_dof_map_15_1();
-
-  /// Return a string identifying the dof map
-  virtual const char* signature() const;
-
-  /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
-
-  /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
-
-  /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
-
-  /// Finish initialization of dof map for cells
-  virtual void init_cell_finalize();
-
-  /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
-
-  /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
-
-  /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
-
-  /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
-
-  /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
-                             const ufc::mesh& m,
-                             const ufc::cell& c) const;
-
-  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
-
-  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
-
-  /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double** coordinates,
-                                    const ufc::cell& c) const;
-
-  /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
-
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
-
-};
-
-/// This class defines the interface for a local-to-global mapping of
-/// degrees of freedom (dofs).
-
-class UFC_NavierStokes3DLinearForm_dof_map_15_2: public ufc::dof_map
-{
-private:
-
-  unsigned int __global_dimension;
-
-public:
-
-  /// Constructor
-  UFC_NavierStokes3DLinearForm_dof_map_15_2();
-
-  /// Destructor
-  virtual ~UFC_NavierStokes3DLinearForm_dof_map_15_2();
-
-  /// Return a string identifying the dof map
-  virtual const char* signature() const;
-
-  /// Return true iff mesh entities of topological dimension d are needed
-  virtual bool needs_mesh_entities(unsigned int d) const;
-
-  /// Initialize dof map for mesh (return true iff init_cell() is needed)
-  virtual bool init_mesh(const ufc::mesh& m);
-
-  /// Initialize dof map for given cell
-  virtual void init_cell(const ufc::mesh& m,
-                         const ufc::cell& c);
-
-  /// Finish initialization of dof map for cells
-  virtual void init_cell_finalize();
-
-  /// Return the dimension of the global finite element function space
-  virtual unsigned int global_dimension() const;
-
-  /// Return the dimension of the local finite element function space
-  virtual unsigned int local_dimension() const;
-
-  // Return the geometric dimension of the coordinates this dof map provides
-  virtual unsigned int geometric_dimension() const;
-
-  /// Return the number of dofs on each cell facet
-  virtual unsigned int num_facet_dofs() const;
-
-  /// Return the number of dofs associated with each cell entity of dimension d
-  virtual unsigned int num_entity_dofs(unsigned int d) const;
-
-  /// Tabulate the local-to-global mapping of dofs on a cell
-  virtual void tabulate_dofs(unsigned int* dofs,
-                             const ufc::mesh& m,
-                             const ufc::cell& c) const;
-
-  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
-  virtual void tabulate_facet_dofs(unsigned int* dofs,
-                                   unsigned int facet) const;
-
-  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
-  virtual void tabulate_entity_dofs(unsigned int* dofs,
-                                    unsigned int d, unsigned int i) const;
-
-  /// Tabulate the coordinates of all dofs on a cell
-  virtual void tabulate_coordinates(double** coordinates,
-                                    const ufc::cell& c) const;
-
-  /// Return the number of sub dof maps (for a mixed element)
-  virtual unsigned int num_sub_dof_maps() const;
-
-  /// Create a new dof_map for sub dof map i (for a mixed element)
-  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
-
-};
-
-/// This class defines the interface for a local-to-global mapping of
-/// degrees of freedom (dofs).
-
 class UFC_NavierStokes3DLinearForm_dof_map_15: public ufc::dof_map
 {
 private:
@@ -10349,6 +11306,225 @@ public:
 
   /// Destructor
   virtual ~UFC_NavierStokes3DLinearForm_dof_map_15();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_16_0: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_16_0();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_16_0();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_16_1: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_16_1();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_16_1();
+
+  /// Return a string identifying the dof map
+  virtual const char* signature() const;
+
+  /// Return true iff mesh entities of topological dimension d are needed
+  virtual bool needs_mesh_entities(unsigned int d) const;
+
+  /// Initialize dof map for mesh (return true iff init_cell() is needed)
+  virtual bool init_mesh(const ufc::mesh& m);
+
+  /// Initialize dof map for given cell
+  virtual void init_cell(const ufc::mesh& m,
+                         const ufc::cell& c);
+
+  /// Finish initialization of dof map for cells
+  virtual void init_cell_finalize();
+
+  /// Return the dimension of the global finite element function space
+  virtual unsigned int global_dimension() const;
+
+  /// Return the dimension of the local finite element function space
+  virtual unsigned int local_dimension() const;
+
+  // Return the geometric dimension of the coordinates this dof map provides
+  virtual unsigned int geometric_dimension() const;
+
+  /// Return the number of dofs on each cell facet
+  virtual unsigned int num_facet_dofs() const;
+
+  /// Return the number of dofs associated with each cell entity of dimension d
+  virtual unsigned int num_entity_dofs(unsigned int d) const;
+
+  /// Tabulate the local-to-global mapping of dofs on a cell
+  virtual void tabulate_dofs(unsigned int* dofs,
+                             const ufc::mesh& m,
+                             const ufc::cell& c) const;
+
+  /// Tabulate the local-to-local mapping from facet dofs to cell dofs
+  virtual void tabulate_facet_dofs(unsigned int* dofs,
+                                   unsigned int facet) const;
+
+  /// Tabulate the local-to-local mapping of dofs on entity (d, i)
+  virtual void tabulate_entity_dofs(unsigned int* dofs,
+                                    unsigned int d, unsigned int i) const;
+
+  /// Tabulate the coordinates of all dofs on a cell
+  virtual void tabulate_coordinates(double** coordinates,
+                                    const ufc::cell& c) const;
+
+  /// Return the number of sub dof maps (for a mixed element)
+  virtual unsigned int num_sub_dof_maps() const;
+
+  /// Create a new dof_map for sub dof map i (for a mixed element)
+  virtual ufc::dof_map* create_sub_dof_map(unsigned int i) const;
+
+};
+
+/// This class defines the interface for a local-to-global mapping of
+/// degrees of freedom (dofs).
+
+class UFC_NavierStokes3DLinearForm_dof_map_16_2: public ufc::dof_map
+{
+private:
+
+  unsigned int __global_dimension;
+
+public:
+
+  /// Constructor
+  UFC_NavierStokes3DLinearForm_dof_map_16_2();
+
+  /// Destructor
+  virtual ~UFC_NavierStokes3DLinearForm_dof_map_16_2();
 
   /// Return a string identifying the dof map
   virtual const char* signature() const;
@@ -10663,7 +11839,7 @@ class NavierStokes3DBilinearForm : public dolfin::Form
 {
 public:
 
-  NavierStokes3DBilinearForm(dolfin::Function& w0, dolfin::Function& w1, dolfin::Function& w2, dolfin::Function& w3, dolfin::Function& w4, dolfin::Function& w5, dolfin::Function& w6, dolfin::Function& w7, dolfin::Function& w8, dolfin::Function& w9, dolfin::Function& w10, dolfin::Function& w11) : dolfin::Form()
+  NavierStokes3DBilinearForm(dolfin::Function& w0, dolfin::Function& w1, dolfin::Function& w2, dolfin::Function& w3, dolfin::Function& w4, dolfin::Function& w5, dolfin::Function& w6, dolfin::Function& w7, dolfin::Function& w8, dolfin::Function& w9, dolfin::Function& w10) : dolfin::Form()
   {
     __coefficients.push_back(&w0);
     __coefficients.push_back(&w1);
@@ -10676,7 +11852,6 @@ public:
     __coefficients.push_back(&w8);
     __coefficients.push_back(&w9);
     __coefficients.push_back(&w10);
-    __coefficients.push_back(&w11);
   }
 
   /// Return UFC form
