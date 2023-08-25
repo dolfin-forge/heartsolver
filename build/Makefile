@@ -38,7 +38,7 @@ install:
 	mv heartsolver ${PATIENT_DIRECTORY}
 	cp submit.sh ${PATIENT_DIRECTORY}
 	cp parameters ${PATIENT_DIRECTORY}
-        cp post.sh ${PATIENT_DIRECTORY}
+	cp post.sh ${PATIENT_DIRECTORY}
 
 # Run the heartsolver
 run:
