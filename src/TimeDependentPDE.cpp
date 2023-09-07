@@ -121,12 +121,8 @@ dolfin::uint TimeDependentPDE::solve(Function& U, Function& U0)
     if(assembler)
     {
       delete assembler;
-      assembler = new Assembler(mesh());
     }
-    else
-    {
-      assembler = new Assembler(mesh());
-    }
+    assembler = new Assembler(mesh());
 
     preparestep();
 
