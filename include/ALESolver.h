@@ -72,6 +72,8 @@ namespace dolfin {
         void smoothMesh(bool adaptive);
         //Deforming the mesh according LaplacianSmoother
         void deform(Function& X);
+        //Deforming the solid part of the mesh with the changes in X
+        void deform_solid(Function& X);
         // Copy mesh coordinates into X array/function
         void computeX(Function& X);
 
@@ -107,8 +109,10 @@ namespace dolfin {
         real total_area;
 
       private:
+        //Computing the incremental change of X used to deform the solid
+        void computeXinc();
         //Computing the mesh velocity
-        void computeW(bool solid);
+        void computeW();
         //Computing the pressure
         void computeP();
         //Computing the stress tensor
@@ -152,6 +156,7 @@ namespace dolfin {
         Function U_eval_mean;
         Function Xtmp;
         Function Xtmp2;
+        Function Xinc;
         Function X0;
         Function X;
         Function dtu;         // Time derivative of velocity
@@ -167,7 +172,7 @@ namespace dolfin {
 
         Vector boolvec;
         Vector surfacevec;
-        Vector X0x, Xx;
+        Vector X0x, Xx, Xincx;
         Vector U0x, W0x, dtux;
         Vector Px;
         Vector Wx;

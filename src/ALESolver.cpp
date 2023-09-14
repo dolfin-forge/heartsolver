@@ -128,6 +128,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   Xtmp.init(mesh, Xtmpx, *L, 0);
   Xtmp2.init(mesh, Xtmp2x, *L, 0);
   X.init(mesh, Xx, *L, 0);
+  Xinc.init(mesh, Xincx, *L, 0);
   Wm.init(mesh, Wmx, *L, 3);
   P.init(mesh, Px, *aC, 0);
   d1.init(mesh, d1x, *L, 8);
@@ -491,7 +492,21 @@ ALESolver::~ALESolver()
     delete lsmoother;
 }
 //-----------------------------------------------------------------------------
-void ALESolver::computeW(bool solid)
+void NSESolver::computeXinc()
+{
+  Xinc.vector() = U.vector();
+  Xinc.vector().apply();
+  Xinc.sync_ghosts();
+
+  Xinc.vector() += W0.vector();
+
+  Xinc.vector() *= 0.5*k;
+  Xinc.vector() += X0.vector();
+  Xinc.vector().apply();
+  Xinc.sync_ghosts();
+}
+//-----------------------------------------------------------------------------
+void ALESolver::computeW()
 {
   W.vector() = X.vector();
   W.vector().apply();
@@ -908,6 +923,56 @@ void ALESolver::deform(Function& XX)
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
 }
 //-----------------------------------------------------------------------------
+void NSESolver::deform_solid(Function& XX)
+{
+  MeshGeometry& geometry = mesh().geometry();
+
+  uint d = mesh().topology().dim();
+  uint N = mesh().numVertices();
+  if(MPI::numProcesses() > 1)
+    N = mesh().distdata().global_numVertices();
+
+  UFC ufc(L->form(), mesh(), L->dofMaps());
+  Cell c(mesh(), 0);
+  uint local_dim = c.numEntities(0);
+  uint *idx  = new uint[d * local_dim];
+  uint *id  = new uint[d * local_dim];
+  real *XX_block = new real[d * local_dim];
+  real value = 0.0;
+  uint number = 1;
+  uint gi=0;
+  // Update the mesh
+  for (CellIterator cell(mesh()); !cell.end(); ++cell)
+  {
+    ufc.update(*cell, mesh().distdata());
+    (L->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+
+    XX.vector().get(XX_block, d * local_dim, idx);
+
+    uint j = 0;
+    for(VertexIterator v(*cell); !v.end(); ++v)
+    {
+      Vertex& vertex = *v;
+      gi=mesh().distdata().get_global(vertex.index(),0);
+      alebool.vector().get(&value, number,&gi);
+      if(solid_vertices.get(vertex) && value<1.0)
+      {
+        for(unsigned int i = 0; i < d; i++)
+        {
+          geometry.x(vertex.index(), i) = XX_block[i * local_dim + j];
+        }
+      }
+      j++;
+    }
+  }
+
+  delete[] XX_block;
+  delete[] idx;
+  delete[] id;
+
+  MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
+}
+//-----------------------------------------------------------------------------
 void ALESolver::smoothMesh(bool adaptive)
 {
   computeX(Xtmp2);
@@ -939,7 +1004,7 @@ void ALESolver::smoothMesh(bool adaptive)
       check_restart = false;
     }
     reset_lsmoother = true;
-    lsmoother->smooth(smoothed, masked_vertices, h0, &Wx, motionx, reset_lsmoother, d3);
+    lsmoother->smooth(smoothed, solid_vertices, h0, &Wx, motionx, reset_lsmoother, d3);
 
     Xtmp.vector() = motionx;
     Xtmp.vector().apply();
@@ -966,21 +1031,21 @@ void ALESolver::smoothMesh(bool adaptive)
     {
       dolfin_set("Smoother max time steps", 10);
       message("worst quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
+      smoother->smooth(smoothed, solid_vertices, h0, Ela, smoothed_cells);
       did_smoothing = true;
     }
     else if(qual.mu_min < 0.75 * mu_bar)
     {
       dolfin_set("Smoother max time steps", 5);
       message("improve quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
+      smoother->smooth(smoothed, solid_vertices, h0, Ela, smoothed_cells);
       did_smoothing = true;
     }
     else
     {
       dolfin_set("Smoother max time steps", 2);
       message("keep quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
+      smoother->smooth(smoothed, solid_vertices, h0, Ela, smoothed_cells);
       did_smoothing = true;
     }
 
@@ -991,6 +1056,9 @@ void ALESolver::smoothMesh(bool adaptive)
   }
 
   smooth_counter++;
+
+  Xtmp2.sync_ghosts();
+  deform_solid(Xtmp2);
 }
 //-----------------------------------------------------------------------------
 void ALESolver::preparestep()
@@ -1051,7 +1119,7 @@ void ALESolver::preparestep()
   message("--------------------------------------------------");
   qual.disp();
   computeX(X);
-  computeW(true);
+  computeW();
   message("W0 norm: %f" ,W.vector().norm(linf));
 
   //calculate normal to outflow or inflow area
@@ -1255,7 +1323,10 @@ void ALESolver::preparestep()
 //-----------------------------------------------------------------------------
 void ALESolver::prepareiteration()
 {
-
+  computeXinc();
+  deform_solid(Xinc);
+  computeX(X);
+  computeW();
 
   computeMean(mesh(), Um, U);
   computeMean(mesh(), Wm, W);
