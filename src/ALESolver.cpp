@@ -492,7 +492,7 @@ ALESolver::~ALESolver()
     delete lsmoother;
 }
 //-----------------------------------------------------------------------------
-void NSESolver::computeXinc()
+void ALESolver::computeXinc()
 {
   Xinc.vector() = U.vector();
   Xinc.vector().apply();
@@ -923,7 +923,7 @@ void ALESolver::deform(Function& XX)
   MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
 }
 //-----------------------------------------------------------------------------
-void NSESolver::deform_solid(Function& XX)
+void ALESolver::deform_solid(Function& XX)
 {
   MeshGeometry& geometry = mesh().geometry();
 
