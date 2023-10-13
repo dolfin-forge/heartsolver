@@ -54,7 +54,8 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
 			     //Function& f_bc,
 			     //Function& mu,
 			     //SubDomain& dboundary,
-			     bool solid)
+			     bool solid,
+           Quality qual)
 {
   real timer1 = time(); //.restart();
   message("-------------------------------------------------");
@@ -92,7 +93,7 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
 
   //MySource f(sub);
   Density rho(sub);
-  Quality qual(sub, subh0);
+//  Quality qual(sub, subh0);
   MyBC bcf(sub);
   InitialValue u0(sub, subh0);
 
