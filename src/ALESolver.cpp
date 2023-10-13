@@ -398,17 +398,18 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   BoundaryMesh ib;
   ib.init_local(mesh);
   MeshFunction<dolfin::uint>* vertex_map_ib = ib.data().meshFunction("vertex map");
-  real value = 0.0;
+  real boundary = 0.0;
+  real solid = 0.0;
   uint number = 1;
   uint gi=0;
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
     Vertex vb(mesh,  vertex_map_ib->get(vertex->index()));
     gi=(mesh.distdata().get_global(vb.index(),0));
-    alebool.vector().get(&value, number,&gi);
-    if(value > 0.0){
-      {
-        masked_vertices.set(vb.index(), true);
-      }
+    alebool.vector().get(&boundary, number,&gi);
+    solidvertices.vector().get(&solid, number, &gi);
+    if(boundary > 0.0 || solid > 0.0)
+    {
+      masked_vertices.set(vb.index(), true);
     }
   }
 
@@ -1004,7 +1005,7 @@ void ALESolver::smoothMesh(bool adaptive)
       check_restart = false;
     }
     reset_lsmoother = true;
-    lsmoother->smooth(smoothed, solid_vertices, h0, &Wx, motionx, reset_lsmoother, d3);
+    lsmoother->smooth(smoothed, masked_vertices, h0, &Wx, motionx, reset_lsmoother, d3);
 
     Xtmp.vector() = motionx;
     Xtmp.vector().apply();
@@ -1031,21 +1032,21 @@ void ALESolver::smoothMesh(bool adaptive)
     {
       dolfin_set("Smoother max time steps", 10);
       message("worst quality");
-      smoother->smooth(smoothed, solid_vertices, h0, Ela, smoothed_cells);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
       did_smoothing = true;
     }
     else if(qual.mu_min < 0.75 * mu_bar)
     {
       dolfin_set("Smoother max time steps", 5);
       message("improve quality");
-      smoother->smooth(smoothed, solid_vertices, h0, Ela, smoothed_cells);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
       did_smoothing = true;
     }
     else
     {
       dolfin_set("Smoother max time steps", 2);
       message("keep quality");
-      smoother->smooth(smoothed, solid_vertices, h0, Ela, smoothed_cells);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
       did_smoothing = true;
     }
 
@@ -1879,6 +1880,9 @@ void ALESolver::init_brinkman()
   phi_b.vector().apply();
   mu.vector().apply();
   rho.vector().apply();
+  phi_b.sync_ghosts();
+  mu.sync_ghosts();
+  rho.sync_ghosts();
   delete[] phi_b_block;
   delete[] mu_block;
   delete[] rho_block;
