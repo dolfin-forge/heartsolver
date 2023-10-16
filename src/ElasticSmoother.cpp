@@ -54,8 +54,8 @@ void ElasticSmoother::smooth(MeshFunction<bool>& smoothed_cells,
 			     //Function& f_bc,
 			     //Function& mu,
 			     //SubDomain& dboundary,
-			     bool solid,
-           Quality qual)
+                             Quality qual,
+			     bool solid)
 {
   real timer1 = time(); //.restart();
   message("-------------------------------------------------");

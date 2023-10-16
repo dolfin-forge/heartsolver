@@ -50,7 +50,9 @@ namespace dolfin { namespace unicorn
   class ElasticSmoother
   {
   public:
-    
+    // Forward declaration of Quality
+    class Quality;
+ 
     /// Constructor
     ElasticSmoother(Mesh& mesh);
     ~ElasticSmoother()
@@ -65,8 +67,8 @@ namespace dolfin { namespace unicorn
 		//Function& f_bc,
 		//Function&,
 		//SubDomain& diriboundary,
-		bool solid = false,
-    Quality qual); 
+                Quality qual,
+		bool solid = false); 
 
     void maph0(Mesh& mesh, Mesh& sub, MeshFunction<int>& cell_map,
 	       MeshFunction<real>& h0, MeshFunction<real>& subh0);

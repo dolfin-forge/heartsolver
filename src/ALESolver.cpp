@@ -71,7 +71,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       solid_cells(solid_cells), solid_vertices(solid_vertices),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
-      fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta), cell_qual(mesh, h0)
+      fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta)
 {
   real beta = dolfin_get("beta");
   //which phase
@@ -254,11 +254,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
   std::pair<Function*, std::string> p_output(&P, "Pressure");
   std::pair<Function*, std::string> s_output(&phi_b, "Solid");
-  std::pair<Function*, std::string> q_output(&cell_qual, "Quality");
   output.push_back(u_output);
   output.push_back(p_output);
   output.push_back(s_output);
-  output.push_back(q_output);
 
   real *ale_block = new real[nsd * local_dim * mesh.numCells()];
   uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
@@ -379,6 +377,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   h0.init(mesh.topology().dim());
   alpha_marker.init(mesh.topology().dim());
 
+  cell_qual = new ElasticSmoother::Quality(mesh, h0);
+  cell_qual->init(mesh, *L, 0);
+  std::pair<Function*, std::string> q_output(cell_qual, "Quality");
+  output.push_back(q_output);
+
   smoothed_cells.init(mesh.topology().dim());
   masked_vertices.init(0);
   for (CellIterator c(mesh); !c.end(); ++c)
@@ -487,12 +490,14 @@ ALESolver::~ALESolver()
   delete[] c_indices;
   delete[] indices;
 
-  if(!mqual)
+  if(mqual)
     delete mqual;
-  if(!smoother)
+  if(smoother)
     delete smoother;
-  if(!lsmoother)
+  if(lsmoother)
     delete lsmoother;
+  if(cell_qual)
+    delete(cell_qual);
 }
 //-----------------------------------------------------------------------------
 void ALESolver::computeXinc()
@@ -1034,21 +1039,21 @@ void ALESolver::smoothMesh(bool adaptive)
     {
       dolfin_set("Smoother max time steps", 10);
       message("worst quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells, cell_qual);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells, *cell_qual);
       did_smoothing = true;
     }
     else if(qual.mu_min < 0.75 * mu_bar)
     {
       dolfin_set("Smoother max time steps", 5);
       message("improve quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells, cell_qual);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells, *cell_qual);
       did_smoothing = true;
     }
     else
     {
       dolfin_set("Smoother max time steps", 2);
       message("keep quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells, cell_qual);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells, *cell_qual);
       did_smoothing = true;
     }
 
