@@ -441,6 +441,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       if(value>0.0)
       {
         solid_vertices.set(v->index(), true);
+        value = 1.0;
+        solidvertices.vector().set(&value, number, &gi);
       }
     }
     // Solid regions finished

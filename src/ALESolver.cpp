@@ -253,7 +253,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   //write files
   std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
   std::pair<Function*, std::string> p_output(&P, "Pressure");
-  std::pair<Function*, std::string> s_output(&phi_b, "Solid");
+  std::pair<Function*, std::string> s_output(&solidvertices, "Solid");
   output.push_back(u_output);
   output.push_back(p_output);
   output.push_back(s_output);
@@ -377,10 +377,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   h0.init(mesh.topology().dim());
   alpha_marker.init(mesh.topology().dim());
 
-  cell_qual = new ElasticSmoother::Quality(mesh, h0);
-  cell_qual->init(mesh, *L, 0);
-  std::pair<Function*, std::string> q_output(cell_qual, "Quality");
-  output.push_back(q_output);
+//  cell_qual = new ElasticSmoother::Quality(mesh, h0);
+//  cell_qual->init(mesh, *L, 0);
+//  std::pair<Function*, std::string> q_output(cell_qual, "Quality");
+//  output.push_back(q_output);
 
   smoothed_cells.init(mesh.topology().dim());
   masked_vertices.init(0);
@@ -412,7 +412,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     gi=(mesh.distdata().get_global(vb.index(),0));
     alebool.vector().get(&boundary, number,&gi);
     solidvertices.vector().get(&solid, number, &gi);
-    if(boundary > 0.0 || solid > 0.0)
+    if(boundary > 0.0); // || solid > 0.0)
     {
       masked_vertices.set(vb.index(), true);
     }
@@ -496,8 +496,8 @@ ALESolver::~ALESolver()
     delete smoother;
   if(lsmoother)
     delete lsmoother;
-  if(cell_qual)
-    delete(cell_qual);
+//  if(cell_qual)
+//    delete(cell_qual);
 }
 //-----------------------------------------------------------------------------
 void ALESolver::computeXinc()
@@ -1039,21 +1039,21 @@ void ALESolver::smoothMesh(bool adaptive)
     {
       dolfin_set("Smoother max time steps", 10);
       message("worst quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells, *cell_qual);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);//, *cell_qual);
       did_smoothing = true;
     }
     else if(qual.mu_min < 0.75 * mu_bar)
     {
       dolfin_set("Smoother max time steps", 5);
       message("improve quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells, *cell_qual);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);//, *cell_qual);
       did_smoothing = true;
     }
     else
     {
       dolfin_set("Smoother max time steps", 2);
       message("keep quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells, *cell_qual);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);//, *cell_qual);
       did_smoothing = true;
     }
 
