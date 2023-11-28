@@ -119,6 +119,8 @@ namespace dolfin {
         void computeS();
         //Computing the inverse of the volume, used for computing stress tensor
         void ComputeVolInv();
+        //Computing the quality of each cell and printing to separate vtu files for debugging
+        void ComputeCellQuality();
         //Shifting the function for time stepping
         void shift();
         void u0();
@@ -168,8 +170,7 @@ namespace dolfin {
         Function S0;          // Stress tensor from the last time step
         Function Sdot;        // Time derivative of stress tensor. Fluid equation is solved for velocity, so solid must also be for velocity rather than displacement.
         Function Sdot0;       // Time derivative of stress tensor from last time step
-        Function vol_inv;
-//        ElasticSmoother::Quality* cell_qual;        // Cell quality
+        Function vol_inv; 
 
         Vector boolvec;
         Vector surfacevec;
@@ -203,7 +204,6 @@ namespace dolfin {
         Vector Stmp;
         Vector Sresidual;
         Vector vol_invx;
-//        Vector cell_qualx;
 
         Matrix PM;
         Matrix M;

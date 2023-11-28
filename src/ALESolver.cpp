@@ -377,11 +377,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   h0.init(mesh.topology().dim());
   alpha_marker.init(mesh.topology().dim());
 
-//  cell_qual = new ElasticSmoother::Quality(mesh, h0);
-//  cell_qual->init(mesh, *L, 0);
-//  std::pair<Function*, std::string> q_output(cell_qual, "Quality");
-//  output.push_back(q_output);
-
   smoothed_cells.init(mesh.topology().dim());
   masked_vertices.init(0);
   for (CellIterator c(mesh); !c.end(); ++c)
@@ -493,8 +488,6 @@ ALESolver::~ALESolver()
     delete smoother;
   if(lsmoother)
     delete lsmoother;
-//  if(cell_qual)
-//    delete(cell_qual);
 }
 //-----------------------------------------------------------------------------
 void ALESolver::computeXinc()
@@ -536,6 +529,8 @@ void ALESolver::save(Function& U, real t)
 
   message("cfl %f at time %f", cfl, t); 
   if ( (sample == 0) || (t +1.0e-5) >= (T)*(real(sample)/real(no_samples))){
+    if(false)
+      ComputeCellQuality();
     Fake.vector() = U.vector();
     Fake.sync_ghosts();
     //create mesh filename
@@ -815,6 +810,21 @@ void ALESolver::ComputeVolInv()
   delete[] icvarr;
 }
 //-----------------------------------------------------------------------------
+void ALESolver::ComputeCellQuality()
+{
+  MeshFunction<real> cell_qual_mshfnc(mesh(), mesh().topology().dim());
+  real qq, qual;
+  for(CellIterator c(mesh()); !c.end(); ++c)
+  {
+    qq = mqual->cellQuality(*c);
+    qual = 1.0 / pow(qq, 2.0);
+    cell_qual_mshfnc.set(*c, qual);
+  }
+  File qual_file("cell_qual.pvd");
+  qual_file.set_counter(sample);
+  qual_file<<cell_qual_mshfnc;
+}
+//-----------------------------------------------------------------------------
 void ALESolver::shift()
 {
   U0.vector()=U.vector();
@@ -994,7 +1004,7 @@ void ALESolver::smoothMesh(bool adaptive)
     lsmoother = new LaplacianSmoother(mesh());
 
   message("mu_bar :%f, %f, %f", mu_bar, 0.7*mu_bar,0.4*mu_bar);
-  message("Mesh quality before laplace: %g, time %f", qual.mu_min, t);
+  message("Mesh quality before Laplace: %g, time %f", qual.mu_min, t);
 
   bool did_smoothing = true;
 
@@ -1036,21 +1046,21 @@ void ALESolver::smoothMesh(bool adaptive)
     {
       dolfin_set("Smoother max time steps", 10);
       message("worst quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);//, *cell_qual);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
       did_smoothing = true;
     }
     else if(qual.mu_min < 0.75 * mu_bar)
     {
       dolfin_set("Smoother max time steps", 5);
       message("improve quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);//, *cell_qual);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
       did_smoothing = true;
     }
     else
     {
       dolfin_set("Smoother max time steps", 2);
       message("keep quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);//, *cell_qual);
+      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
       did_smoothing = true;
     }
 
