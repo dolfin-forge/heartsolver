@@ -399,22 +399,19 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   if(!chkp.restart())
     shift();
 
-  //check
-  BoundaryMesh ib;
-  ib.init_local(mesh);
-  MeshFunction<dolfin::uint>* vertex_map_ib = ib.data().meshFunction("vertex map");
+  // Mark vertices that should not be affected by the mesh smoothing, i.e. boundary and solid vertices
   real boundary = 0.0;
   real solid = 0.0;
   uint number = 1;
   uint gi=0;
-  for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
-    Vertex vb(mesh,  vertex_map_ib->get(vertex->index()));
-    gi=(mesh.distdata().get_global(vb.index(),0));
-    alebool.vector().get(&boundary, number,&gi);
+  for (VertexIterator vertex(mesh); !vertex.end(); ++vertex)
+  {
+    gi=(mesh.distdata().get_global(vertex->index(),0));
+    alebool.vector().get(&boundary, number, &gi);
     solidvertices.vector().get(&solid, number, &gi);
-    if(boundary > 0.0); // || solid > 0.0)
+    if(boundary > 0.0 || solid > 0.0)
     {
-      masked_vertices.set(vb.index(), true);
+      masked_vertices.set(vertex->index(), true);
     }
   }
 
