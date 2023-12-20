@@ -68,7 +68,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       mesh_deformer(mesh_deformer),sample(0),cell_marker(mesh), indices(0),
       c_indices(0), node_normal(mesh), cell_b_marker(mesh),
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
-      solid_cells(solid_cells), solid_vertices(solid_vertices),
+      solid_cells(solid_cells), original_solid_cells(solid_cells), solid_vertices(solid_vertices),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta)
@@ -530,7 +530,7 @@ void ALESolver::save(Function& U, real t)
   message("cfl %f at time %f", cfl, t); 
   if ( (sample == 0) || (t +1.0e-5) >= (T)*(real(sample)/real(no_samples))){
     if(false)
-      ComputeCellQuality();
+      ComputeCellQuality(true);
     Fake.vector() = U.vector();
     Fake.sync_ghosts();
     //create mesh filename
@@ -810,19 +810,28 @@ void ALESolver::ComputeVolInv()
   delete[] icvarr;
 }
 //-----------------------------------------------------------------------------
-void ALESolver::ComputeCellQuality()
+void ALESolver::ComputeCellQuality(bool print_to_file)
 {
-  MeshFunction<real> cell_qual_mshfnc(mesh(), mesh().topology().dim());
+  MeshFunction<real> cell_qual(mesh(), mesh().topology().dim());
   real qq, qual;
   for(CellIterator c(mesh()); !c.end(); ++c)
   {
     qq = mqual->cellQuality(*c);
     qual = 1.0 / pow(qq, 2.0);
-    cell_qual_mshfnc.set(*c, qual);
+    cell_qual.set(*c, qual);
+    if(phase == CONTRACTION_PHASE && sample > 10 && qual > 20 && !solid_cells.get(*c))
+    {
+      solid_cells.set(*c, true);
+      // Should ideally also mark vertices as solid to allow neighbors to this cell to be marked as solids as well
+    }
   }
-  File qual_file("cell_qual.pvd");
-  qual_file.set_counter(sample);
-  qual_file<<cell_qual_mshfnc;
+
+  if(print_to_file)
+  {
+    File qual_file("cell_qual.pvd");
+    qual_file.set_counter(sample);
+    qual_file<<cell_qual;
+  }
 }
 //-----------------------------------------------------------------------------
 void ALESolver::shift()
@@ -1044,24 +1053,27 @@ void ALESolver::smoothMesh(bool adaptive)
 
     if(qual.mu_min < 0.5 * mu_bar)
     {
-      dolfin_set("Smoother max time steps", 10);
+      dolfin_set("Smoother max time steps", 30);
       message("worst quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
-      did_smoothing = true;
     }
     else if(qual.mu_min < 0.75 * mu_bar)
     {
-      dolfin_set("Smoother max time steps", 5);
+      dolfin_set("Smoother max time steps", 20);
       message("improve quality");
-      smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
-      did_smoothing = true;
     }
     else
     {
       dolfin_set("Smoother max time steps", 2);
       message("keep quality");
+    }
+
+    try
+    {
       smoother->smooth(smoothed, masked_vertices, h0, Ela, smoothed_cells);
       did_smoothing = true;
+    } catch (const std::runtime_error &e) {
+      std::cerr << "Warning: Runtime error occurred during smoothing: " << e.what() << std::endl;
+      did_smoothing = false;
     }
 
     if(!smoother->reset_tensor)
@@ -1101,7 +1113,25 @@ void ALESolver::preparestep()
       old_coords[i]->set(vertex->index(),vertex->x()[i]);
       }*/
 
-  // Initialize phi_b
+/*  // If sufficiently far into diastole, reset extra papillary muscle solid cells
+  // The solver diverges if the extra solids are released directly at the start of
+  // diastole, so it's better to do it later
+  uint appropriate_frame_to_release = (uint)(iso_sys_dia[1] * 1.25);
+  if((uint)time_phase == appropriate_frame_to_release)
+  {
+    message("Releasing newly marked solids at time %f in heart beat cycle.", time_phase);
+    // Reset newly marked solids (contact cells)
+    uint* id = new uint[4];
+    UFC ufc(L->form(), mesh(), L->dofMaps());
+    for(CellIterator cell(mesh()); !cell.end(); ++cell)
+    {
+      ufc.update(*cell, mesh().distdata());
+      (this->L->dofMaps())[9].tabulate_dofs(id, ufc.cell, cell->index());
+      solid_cells.set(*cell, original_solid_cells.get(*cell));
+    }
+  }
+*/
+  // Update marking of solid cells
   init_brinkman();
 
   // copied from heart-valves
@@ -1849,6 +1879,8 @@ void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], u
 // This code was copied from heart-valves.
 void ALESolver::init_brinkman()
 {
+  ComputeCellQuality();
+
   Cell c(mesh(), 0);
   uint local_dim = c.numEntities(0);
   UFC ufc(L->form(), mesh(), L->dofMaps());

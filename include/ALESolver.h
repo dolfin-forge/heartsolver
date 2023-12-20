@@ -120,7 +120,7 @@ namespace dolfin {
         //Computing the inverse of the volume, used for computing stress tensor
         void ComputeVolInv();
         //Computing the quality of each cell and printing to separate vtu files for debugging
-        void ComputeCellQuality();
+        void ComputeCellQuality(bool print_to_file = false);
         //Shifting the function for time stepping
         void shift();
         void u0();
@@ -253,6 +253,7 @@ namespace dolfin {
         std::vector<Vector*> testvec;
 
         MeshFunction<bool>& solid_cells;
+        MeshFunction<bool> original_solid_cells;
         MeshFunction<bool>& solid_vertices;
 
         double volume_pressure;
