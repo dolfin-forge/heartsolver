@@ -819,10 +819,16 @@ void ALESolver::ComputeCellQuality(bool print_to_file)
     qq = mqual->cellQuality(*c);
     qual = 1.0 / pow(qq, 2.0);
     cell_qual.set(*c, qual);
-    if(phase == CONTRACTION_PHASE && sample > 10 && qual > 20 && !solid_cells.get(*c))
+    if(phase == CONTRACTION_PHASE && sample > 10 && qual > 5 && !solid_cells.get(*c))
     {
-      solid_cells.set(*c, true);
-      // Should ideally also mark vertices as solid to allow neighbors to this cell to be marked as solids as well
+      for(VertexIterator v(*c); !v.end(); ++v)
+      {
+        if(solid_vertices(*v))
+        {
+          solid_cells.set(*c, true);
+          break;
+        }
+      }
     }
   }
 
