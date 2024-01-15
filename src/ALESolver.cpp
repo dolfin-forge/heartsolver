@@ -813,20 +813,37 @@ void ALESolver::ComputeVolInv()
 void ALESolver::ComputeCellQuality(bool print_to_file)
 {
   MeshFunction<real> cell_qual(mesh(), mesh().topology().dim());
+  bool marked;
   real qq, qual;
+  uint global_index = 0;
+  real value = 1.0;
+  uint num_rows = 1;
   for(CellIterator c(mesh()); !c.end(); ++c)
   {
+    marked = false;
     qq = mqual->cellQuality(*c);
     qual = 1.0 / pow(qq, 2.0);
     cell_qual.set(*c, qual);
+    // If cell quality is bad, check whether to make the cell solid
     if(phase == CONTRACTION_PHASE && sample > 10 && qual > 5 && !solid_cells.get(*c))
     {
+      // Only fluid cells that are adjacent to the original solid may be switched to solid
       for(VertexIterator v(*c); !v.end(); ++v)
       {
         if(solid_vertices(*v))
         {
           solid_cells.set(*c, true);
+          marked = true;
           break;
+        }
+      }
+      if(marked)
+      {
+        // Add new solids to solidvertices to make them visible in output
+        for(VertexIterator v(*c); !v.end(); ++v)
+        {
+          global_index = mesh().distdata().get_global(v->index(), 0);
+          output[2].first->vector().add(&value, num_rows, &global_index);
         }
       }
     }
