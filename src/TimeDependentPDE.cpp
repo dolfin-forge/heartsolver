@@ -136,7 +136,7 @@ dolfin::uint TimeDependentPDE::solve(Function& U, Function& U0)
     message("--------------------------------------------------");
     if(!cont)
       break;
-
+    cout << "Hello World!";
     t += k;
     save(U, t);//"""""""" achtung
 
