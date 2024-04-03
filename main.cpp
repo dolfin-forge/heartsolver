@@ -39,7 +39,7 @@
 
 #include "leaflet_motion_v0.h"  
 
-char DATA_DIR[256] = "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/v0/";
+char DATA_DIR[256] = "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-pm-collars/";
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;
@@ -549,10 +549,12 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Momentum equation (systole)
   DirichletBC bc_mom_sys_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
-  DirichletBC bc_mom_sys_inflow(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
+//  DirichletBC bc_mom_sys_inflow(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
 
   // Continuity equation (systole)
   DirichletBC bc_con_sys_outflow(bcf_con, sub_domains_facets, OUTFLOW_BOUNDARY);
+  // MV open in systole
+  DirichletBC bc_con_sys_inflow(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
 
   // Momentum equation (diastole)
   DirichletBC bc_mom_dia_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
@@ -574,7 +576,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // BC for Systole
   bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_wall);
-  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_inflow);
+//  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_inflow);
+  bc_con[CONTRACTION_PHASE].push_back(&bc_con_sys_inflow);
   bc_con[CONTRACTION_PHASE].push_back(&bc_con_sys_outflow);
 
   // BC for Diastole
@@ -833,7 +836,7 @@ int prepare_data()
 {
     // Mark surface mesh elements (inflow, outflow, etc)
     // Write result to the file label.xml
-    std::string surface_mesh_name = UMU_DATA_DIR + "../porous/PM_RefinedSurfaceMesh.xml"; 
+    std::string surface_mesh_name = UMU_DATA_DIR + "LV_RSurf_manual_annulus.xml"; 
  
     dolfin_set("Mesh read in serial", true);
 
@@ -842,7 +845,7 @@ int prepare_data()
     MeshFunction<int> cellfunction(surface_mesh, 2);
     cellfunction = 100;
 
-    std::string file_lbl = UMU_DATA_DIR + "label-ellipse.lbl"; 
+    std::string file_lbl = UMU_DATA_DIR + "MV_label-ellipse.lbl"; 
 
     const char *cstr = file_lbl.c_str();
     std::ifstream off(cstr);
@@ -885,7 +888,7 @@ int main(int argc, char* argv[])
   // Mark mesh surface elements (wall = 1, outflow = 2, inflow = 3)
   if(dolfin::MPI::processNumber() == 0)
   {
-    //prepare_data();
+    prepare_data();
   }
 
   // Wait for surface data file to be written by master process

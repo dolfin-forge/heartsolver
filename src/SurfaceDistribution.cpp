@@ -55,7 +55,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Reading the original surface samples, in serial
   dolfin_set("Mesh read in serial", true);
-  Mesh mesh_org(UMU_DATA_DIR+"../porous/PM_InitialSurfaceMesh.xml");//Surface mesh
+  Mesh mesh_org(UMU_DATA_DIR+"PM_InitialSurfaceMesh.xml");//Surface mesh
 
   BoundaryMesh bmesh(mesh_org);
   double intervals[NO_SAMPLES];
@@ -152,8 +152,8 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //For the new vertices, find the area (inflow, outflow) they belong to  
   dolfin_set("Mesh read in serial", true);
-  Mesh mesh_surf(UMU_DATA_DIR+"../porous/PM_RefinedSurfaceMesh.xml"); 
-  MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "../porous/PM_label.xml"); 
+  Mesh mesh_surf(UMU_DATA_DIR+"LV_RSurf_manual_annulus.xml"); 
+  MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); 
   MeshFunction<dolfin::uint> sub_domains_nodes_Org(mesh_surf);
   sub_domains_nodes_Org.init(mesh_surf, 0);
 
@@ -223,7 +223,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
       buf_osstr << i << "." << static_cast<char>('x'+j); // 0=x 1=y 2=z
 
-      std::string surf_file_name = UMU_DATA_DIR + "../porous/new_frames/PM_frame."+buf_osstr.str() + ".xml";
+      std::string surf_file_name = UMU_DATA_DIR + "new_frames/PM_frame."+buf_osstr.str() + ".xml";
       double *recv_buff = new double[mesh.numVertices()];
 
       if(dolfin::MPI::processNumber() == 0)

@@ -529,7 +529,7 @@ void ALESolver::save(Function& U, real t)
 
   message("cfl %f at time %f", cfl, t); 
   if ( (sample == 0) || (t +1.0e-5) >= (T)*(real(sample)/real(no_samples))){
-    if(false)
+    if(true)
       ComputeCellQuality(true);
     Fake.vector() = U.vector();
     Fake.sync_ghosts();
@@ -825,7 +825,7 @@ void ALESolver::ComputeCellQuality(bool print_to_file)
     qual = 1.0 / pow(qq, 2.0);
     cell_qual.set(*c, qual);
     // If cell quality is bad, check whether to make the cell solid
-    if(phase == CONTRACTION_PHASE && sample > 10 && qual > 5 && !solid_cells.get(*c))
+    if(phase == CONTRACTION_PHASE && sample > 10 && qual > 5 && !solid_cells.get(*c) && !print_to_file)
     {
       // Only fluid cells that are adjacent to the original solid may be switched to solid
       for(VertexIterator v(*c); !v.end(); ++v)
@@ -1902,7 +1902,7 @@ void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], u
 // This code was copied from heart-valves.
 void ALESolver::init_brinkman()
 {
-  ComputeCellQuality();
+//  ComputeCellQuality();
 
   Cell c(mesh(), 0);
   uint local_dim = c.numEntities(0);

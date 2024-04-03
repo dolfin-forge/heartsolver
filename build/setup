@@ -1,8 +1,9 @@
 ml PDC/22.06
 ml petsc/3.16.2-cpeGNU-22.06
 ml parmetis/4.0.3-cpeGNU-22.06
-ml libxml2/2.9.9
+ml libxml2
 ml buildtools/22.06
+ml libtool
 
 export CC="cc -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/"
 export CXX="CC -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/"
