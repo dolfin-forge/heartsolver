@@ -114,7 +114,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
 
   FormFactory(mesh,
-      a, L, aC, LC, aS, LS,
+      a, L, aC, LC, aS, LS, aGrad, LGrad,
       U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, phi_b, *kf, f, MeanP, normal_ale, alpha, S, vol_inv);
 
   init(*a, *L, 0,0,0);
@@ -147,6 +147,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   S0.init(mesh, S0x, *aS, 0);
   Sdot.init(mesh, Sdotx, *aS, 0);
   Sdot0.init(mesh, Sdot0x, *aS, 0);
+  gradU.init(mesh, gradUx, *aGrad, 0);
   Stmp.init(S.vector().size());
   Sresidual.init(S.vector().size());
   vol_inv.init(mesh, vol_invx, *LS, 4); // Index? Might not matter here.
@@ -254,9 +255,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
   std::pair<Function*, std::string> p_output(&P, "Pressure");
   std::pair<Function*, std::string> s_output(&solidvertices, "Solid");
+  std::pair<Function*, std::string> grad_output(&gradU, "Gradient");
   output.push_back(u_output);
   output.push_back(p_output);
   output.push_back(s_output);
+  output.push_back(grad_output);
 
   real *ale_block = new real[nsd * local_dim * mesh.numCells()];
   uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
@@ -478,7 +481,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 //-----------------------------------------------------------------------------
 ALESolver::~ALESolver()
 {
-  FormIncinerationPlant(_a, _Lf, aC, LC, aS, LS, MeanP);
+  FormIncinerationPlant(_a, _Lf, aC, LC, aS, LS, aGrad, LGrad, MeanP);
   delete[] c_indices;
   delete[] indices;
 
@@ -791,6 +794,13 @@ void ALESolver::computeS()
     relincr = Sresidual.norm(l2) / S.vector().norm(l2);
 
   incr += relincr;
+}
+//-----------------------------------------------------------------------------
+void ALESolver::computeTripleDecomposition()
+{
+  assembler->assemble(gradU.vector(), *LGrad, reset_tensor);
+
+  gradU.vector().apply();
 }
 //-----------------------------------------------------------------------------
 // Copied from heart-valves
