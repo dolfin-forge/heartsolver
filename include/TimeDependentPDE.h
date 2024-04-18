@@ -105,6 +105,10 @@ namespace dolfin { namespace unicorn
     real incr;
     real res;
 
+  private:
+
+    virtual void computeTripleDecomposition();
+
   public:
     Vector* x;
     Vector* xp;

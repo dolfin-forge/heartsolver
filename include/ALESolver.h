@@ -121,6 +121,8 @@ namespace dolfin {
         void ComputeVolInv();
         //Computing the quality of each cell and printing to separate vtu files for debugging
         void ComputeCellQuality(bool print_to_file = false);
+	//Computing the triple decomposition
+	void computeTripleDecomposition();
         //Shifting the function for time stepping
         void shift();
         void u0();
@@ -170,7 +172,8 @@ namespace dolfin {
         Function S0;          // Stress tensor from the last time step
         Function Sdot;        // Time derivative of stress tensor. Fluid equation is solved for velocity, so solid must also be for velocity rather than displacement.
         Function Sdot0;       // Time derivative of stress tensor from last time step
-        Function vol_inv; 
+        Function vol_inv;
+        Function gradU;	
 
         Vector boolvec;
         Vector surfacevec;
@@ -203,10 +206,13 @@ namespace dolfin {
         Vector Sdot0x;
         Vector Stmp;
         Vector Sresidual;
+	Vector gradUx;
+	Vector gradUb;
         Vector vol_invx;
 
         Matrix PM;
         Matrix M;
+	Matrix gradUM;
 
         Form* a;
         Form* aC;
@@ -215,6 +221,8 @@ namespace dolfin {
         Form* L;
         Form* aS;
         Form* LS;
+	Form* aGrad;
+	Form* LGrad;
 
         File pfile;
         File afile;

@@ -5,10 +5,11 @@ INCL_DIR = $(PREFIX)/include
 SRC_DIR = $(PREFIX)/src
 OBJ_DIR = $(PREFIX)/obj
 DATA_DIR = $(PREFIX)/data
+EIGEN_DIR = /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/
 
 # Compiler flags
 #CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1` -I$(INCL_DIR)/ -I$(DATA_DIR)/ -g  
-CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1` -I$(INCL_DIR)/ -I$(DATA_DIR)/ 
+CFLAGS  = `pkg-config --cflags dolfin` `pkg-config --cflags ufc-1` -I$(INCL_DIR)/ -I$(DATA_DIR)/ -I$(EIGEN_DIR)/ 
 LIBS    = `pkg-config --libs dolfin` `pkg-config --libs petsc`
 CXX     = `pkg-config --variable=compiler dolfin`
 

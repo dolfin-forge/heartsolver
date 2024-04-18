@@ -1,0 +1,4 @@
+This is DOLFINPost, Version 0.0.3
+iter_0/solution.pvd: No such file or directory
+srun: error: nid002586: task 0: Exited with exit code 255
+srun: launch/slurm: _step_signal: Terminating StepId=3422832.0
