@@ -799,6 +799,8 @@ void ALESolver::computeS()
 void ALESolver::computeTripleDecomposition()
 {
   assembler->assemble(gradU.vector(), *LGrad, reset_tensor);
+  message("Hello World");
+  message("%d", size(gradU.vector()));
 
   gradU.vector().apply();
 }

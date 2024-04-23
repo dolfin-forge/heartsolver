@@ -14,7 +14,7 @@ LIBS    = `pkg-config --libs dolfin` `pkg-config --libs petsc`
 CXX     = `pkg-config --variable=compiler dolfin`
 
 # Patient specific parameters for local installation
-PATIENT_NAME=test
+PATIENT_NAME=test2
 PATIENT_DIRECTORY=/cfs/klemming/projects/snic/heartsolver/kex/emma_isac/${PATIENT_NAME}
 
 TARGET  = heartsolver
