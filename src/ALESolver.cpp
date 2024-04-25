@@ -149,7 +149,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   Sdot0.init(mesh, Sdot0x, *aS, 0);
   Stmp.init(S.vector().size());
   Sresidual.init(S.vector().size());
-  vol_inv.init(mesh, vol_invx, *LS, 4); // Index? Might not matter here.
+  vol_inv.init(mesh, vol_invx, *LS, 4); // Index? 4 should correspond to mu, i.e. piecewise constant on cell level, which is ok
+  cell_qual_global.init(mesh, cell_qual_globalx, *LS, 4); 
 
   for (int l = 0; l<DIM; l++){
     testmesh.push_back(new Function); 
@@ -254,9 +255,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
   std::pair<Function*, std::string> p_output(&P, "Pressure");
   std::pair<Function*, std::string> s_output(&solidvertices, "Solid");
+  std::pair<Function*, std::string> q_output(&cell_qual_global, "Cell Quality");
   output.push_back(u_output);
   output.push_back(p_output);
   output.push_back(s_output);
+  output.push_back(q_output);
 
   real *ale_block = new real[nsd * local_dim * mesh.numCells()];
   uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
@@ -824,8 +827,11 @@ void ALESolver::ComputeCellQuality(bool print_to_file)
     qq = mqual->cellQuality(*c);
     qual = 1.0 / pow(qq, 2.0);
     cell_qual.set(*c, qual);
+    global_index = mesh().distdata().get_global(c->index(),3);
+    cell_qual_global.vector().set(&qual, 1, &global_index);
     // If cell quality is bad, check whether to make the cell solid
-    if(phase == CONTRACTION_PHASE && sample > 10 && qual > 5 && !solid_cells.get(*c) && !print_to_file)
+//    if(phase == CONTRACTION_PHASE && sample > 10 && qual > 5 && !solid_cells.get(*c) && !print_to_file)
+    if(false)
     {
       // Only fluid cells that are adjacent to the original solid may be switched to solid
       for(VertexIterator v(*c); !v.end(); ++v)
@@ -849,7 +855,8 @@ void ALESolver::ComputeCellQuality(bool print_to_file)
     }
   }
 
-  if(print_to_file)
+  if(false)
+//  if(print_to_file)
   {
     File qual_file("cell_qual.pvd");
     qual_file.set_counter(sample);

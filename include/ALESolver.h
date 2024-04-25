@@ -170,7 +170,8 @@ namespace dolfin {
         Function S0;          // Stress tensor from the last time step
         Function Sdot;        // Time derivative of stress tensor. Fluid equation is solved for velocity, so solid must also be for velocity rather than displacement.
         Function Sdot0;       // Time derivative of stress tensor from last time step
-        Function vol_inv; 
+        Function vol_inv;
+        Function cell_qual_global; // Stores the cell quality to print it to file
 
         Vector boolvec;
         Vector surfacevec;
@@ -204,6 +205,7 @@ namespace dolfin {
         Vector Stmp;
         Vector Sresidual;
         Vector vol_invx;
+        Vector cell_qual_globalx;
 
         Matrix PM;
         Matrix M;
