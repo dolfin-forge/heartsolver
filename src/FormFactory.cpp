@@ -57,7 +57,7 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
   LS = new NavierStokesStress3DLinearForm(S, U, mu, vol_inv);
   MeanP=new MeanPressureFunctional(P);
   aGrad = new GradientBilinearForm;
-  LGrad = new GradientLinearForm(U);
+  LGrad = new GradientLinearForm(U, vol_inv);
 }
 
 void dolfin::unicorn::FormIncinerationPlant(Form* a,

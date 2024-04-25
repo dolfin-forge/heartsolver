@@ -1,9 +1,19 @@
+d = 3
+
 K1 = VectorElement("Lagrange", "tetrahedron", 1)
-K2 = TensorElement("Lagrange", "tetrahedron", 1)
+K2 = VectorElement("Discontinuous Lagrange", "tetrahedron", 0, d*d)
+K4 = FiniteElement("Discontinuous Lagrange", "tetrahedron", 0)
 
-v = TestFunction(K1)
+v = TestFunction(K2)
 gradu = TrialFunction(K2)
-u = Coefficient(K1)
+u = Function(K1)
 
-a = v*gradu*dx
-L = v*grad(u)*dx
+icv = Function(K4)
+
+def tomatrix(q):
+    return [ [q[d * i + j] for i in range(d)] for j in range(d) ]
+
+vm = tomatrix(v)
+
+a = (dot(gradu,v))*dx
+L = mult(icv, dot(grad(u),vm))*dx

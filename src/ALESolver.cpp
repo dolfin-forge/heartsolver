@@ -798,9 +798,57 @@ void ALESolver::computeS()
 //-----------------------------------------------------------------------------
 void ALESolver::computeTripleDecomposition()
 {
+  ComputeVolInv();
   assembler->assemble(gradU.vector(), *LGrad, reset_tensor);
-
+  gradientToMeshFunction();
+}
+//-----------------------------------------------------------------------------
+void ALESolver::gradientToMeshFunction()
+{
+  int d = mesh().topology().dim();
+  UFC ufc(aGrad->form(), mesh(), aGrad->dofMaps());
+  Cell c(mesh(), 0);
+  uint local_dim = c.numEntities(0);
+  uint *idx  = new uint[d * local_dim];
+  real *gradU_block = new real[d * local_dim];
+/*  for (CellIterator cell(mesh()); !cell.end(); ++cell)
+  {
+    ufc.update(*cell, mesh().distdata());
+    (aGrad->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+    gradU.vector().get(gradU_block, d*d, idx);
+    // Here would be a good place to call the triple decomposition
+    // What else do I do here? Need to store based on global index?
+    gradU.vector().set(gradU_block, d*d, idx);
+  }
   gradU.vector().apply();
+  delete[] idx;
+  delete[] gradU_block;*/
+  MeshFunction<real> grad_magnitude(mesh(), mesh().topology().dim());
+
+  real mag = 0.0;
+  uint global_index = 0;
+  uint num_rows = 1;
+  for(CellIterator cell(mesh()); !cell.end(); ++cell)
+  {
+    ufc.update(*cell, mesh().distdata());
+    (aGrad->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+    gradU.vector().get(gradU_block, d*d, idx);
+
+    mag = sqrt(gradU_block[0]*gradU_block[0] +
+      gradU_block[1]*gradU_block[1] +
+      gradU_block[2]*gradU_block[2] +
+      gradU_block[3]*gradU_block[3] +
+      gradU_block[4]*gradU_block[4] +
+      gradU_block[5]*gradU_block[5] +
+      gradU_block[6]*gradU_block[6] +
+      gradU_block[7]*gradU_block[7] +
+      gradU_block[8]*gradU_block[8]);
+    grad_magnitude.set(*cell, mag);
+  }
+
+  File grad_file("gradient_magnitude.pvd");
+  grad_file.set_counter(sample);
+  grad_file<<grad_magnitude;
 }
 //-----------------------------------------------------------------------------
 // Copied from heart-valves
@@ -1423,6 +1471,7 @@ void ALESolver::u0()
     W.vector().zero();
     S.vector().zero();
     Sdot.vector().zero();
+    gradU.vector().zero();
   }
 
   d1.vector().zero();

@@ -14,7 +14,7 @@ UFC_GradientBilinearForm_finite_element_0_0::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_0_0::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -26,7 +26,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_0_0::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_0_0::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -116,46 +116,29 @@ void UFC_GradientBilinearForm_finite_element_0_0::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -302,57 +285,34 @@ void UFC_GradientBilinearForm_finite_element_0_0::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -360,59 +320,38 @@ void UFC_GradientBilinearForm_finite_element_0_0::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -452,9 +391,9 @@ double UFC_GradientBilinearForm_finite_element_0_0::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -504,9 +443,9 @@ void UFC_GradientBilinearForm_finite_element_0_0::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -537,7 +476,7 @@ UFC_GradientBilinearForm_finite_element_0_1::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_0_1::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -549,7 +488,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_0_1::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_0_1::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -639,46 +578,29 @@ void UFC_GradientBilinearForm_finite_element_0_1::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -825,57 +747,34 @@ void UFC_GradientBilinearForm_finite_element_0_1::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -883,59 +782,38 @@ void UFC_GradientBilinearForm_finite_element_0_1::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -975,9 +853,9 @@ double UFC_GradientBilinearForm_finite_element_0_1::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -1027,9 +905,9 @@ void UFC_GradientBilinearForm_finite_element_0_1::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -1060,7 +938,7 @@ UFC_GradientBilinearForm_finite_element_0_2::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_0_2::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -1072,7 +950,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_0_2::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_0_2::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -1162,46 +1040,29 @@ void UFC_GradientBilinearForm_finite_element_0_2::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -1348,57 +1209,34 @@ void UFC_GradientBilinearForm_finite_element_0_2::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -1406,59 +1244,38 @@ void UFC_GradientBilinearForm_finite_element_0_2::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -1498,9 +1315,9 @@ double UFC_GradientBilinearForm_finite_element_0_2::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -1550,9 +1367,9 @@ void UFC_GradientBilinearForm_finite_element_0_2::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -1583,7 +1400,7 @@ UFC_GradientBilinearForm_finite_element_0_3::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_0_3::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -1595,7 +1412,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_0_3::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_0_3::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -1685,46 +1502,29 @@ void UFC_GradientBilinearForm_finite_element_0_3::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -1871,57 +1671,34 @@ void UFC_GradientBilinearForm_finite_element_0_3::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -1929,59 +1706,38 @@ void UFC_GradientBilinearForm_finite_element_0_3::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -2021,9 +1777,9 @@ double UFC_GradientBilinearForm_finite_element_0_3::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -2073,9 +1829,9 @@ void UFC_GradientBilinearForm_finite_element_0_3::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -2106,7 +1862,7 @@ UFC_GradientBilinearForm_finite_element_0_4::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_0_4::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -2118,7 +1874,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_0_4::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_0_4::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -2208,46 +1964,29 @@ void UFC_GradientBilinearForm_finite_element_0_4::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -2394,57 +2133,34 @@ void UFC_GradientBilinearForm_finite_element_0_4::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -2452,59 +2168,38 @@ void UFC_GradientBilinearForm_finite_element_0_4::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -2544,9 +2239,9 @@ double UFC_GradientBilinearForm_finite_element_0_4::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -2596,9 +2291,9 @@ void UFC_GradientBilinearForm_finite_element_0_4::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -2629,7 +2324,7 @@ UFC_GradientBilinearForm_finite_element_0_5::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_0_5::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -2641,7 +2336,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_0_5::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_0_5::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -2731,46 +2426,29 @@ void UFC_GradientBilinearForm_finite_element_0_5::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -2917,57 +2595,34 @@ void UFC_GradientBilinearForm_finite_element_0_5::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -2975,59 +2630,38 @@ void UFC_GradientBilinearForm_finite_element_0_5::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -3067,9 +2701,9 @@ double UFC_GradientBilinearForm_finite_element_0_5::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -3119,9 +2753,9 @@ void UFC_GradientBilinearForm_finite_element_0_5::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -3152,7 +2786,7 @@ UFC_GradientBilinearForm_finite_element_0_6::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_0_6::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -3164,7 +2798,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_0_6::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_0_6::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -3254,46 +2888,29 @@ void UFC_GradientBilinearForm_finite_element_0_6::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -3440,57 +3057,34 @@ void UFC_GradientBilinearForm_finite_element_0_6::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -3498,59 +3092,38 @@ void UFC_GradientBilinearForm_finite_element_0_6::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -3590,9 +3163,9 @@ double UFC_GradientBilinearForm_finite_element_0_6::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -3642,9 +3215,9 @@ void UFC_GradientBilinearForm_finite_element_0_6::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -3675,7 +3248,7 @@ UFC_GradientBilinearForm_finite_element_0_7::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_0_7::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -3687,7 +3260,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_0_7::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_0_7::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -3777,46 +3350,29 @@ void UFC_GradientBilinearForm_finite_element_0_7::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -3963,57 +3519,34 @@ void UFC_GradientBilinearForm_finite_element_0_7::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -4021,59 +3554,38 @@ void UFC_GradientBilinearForm_finite_element_0_7::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -4113,9 +3625,9 @@ double UFC_GradientBilinearForm_finite_element_0_7::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -4165,9 +3677,9 @@ void UFC_GradientBilinearForm_finite_element_0_7::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -4198,7 +3710,7 @@ UFC_GradientBilinearForm_finite_element_0_8::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_0_8::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -4210,7 +3722,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_0_8::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_0_8::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -4300,46 +3812,29 @@ void UFC_GradientBilinearForm_finite_element_0_8::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -4486,57 +3981,34 @@ void UFC_GradientBilinearForm_finite_element_0_8::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -4544,59 +4016,38 @@ void UFC_GradientBilinearForm_finite_element_0_8::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -4636,9 +4087,9 @@ double UFC_GradientBilinearForm_finite_element_0_8::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -4688,9 +4139,9 @@ void UFC_GradientBilinearForm_finite_element_0_8::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -4721,7 +4172,7 @@ UFC_GradientBilinearForm_finite_element_0::~UFC_GradientBilinearForm_finite_elem
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_0::signature() const
 {
-    return "Mixed finite element: [Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron]";
+    return "Mixed finite element: [Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron]";
 }
 
 /// Return the cell shape
@@ -4733,7 +4184,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_0::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_0::space_dimension() const
 {
-    return 36;
+    return 9;
 }
 
 /// Return the rank of the value space
@@ -4826,445 +4277,292 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis(unsigned int i,
     values[7] = 0;
     values[8] = 0;
     
-    if (0 <= i && i <= 3)
+    if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
     
       // Compute value(s)
-      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+      values[0] = coeff0_0*basisvalue0;
     }
     
-    if (4 <= i && i <= 7)
+    if (1 <= i && i <= 1)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 1;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[1] = coeff0_0*basisvalue0;
+    }
+    
+    if (2 <= i && i <= 2)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 2;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[2] = coeff0_0*basisvalue0;
+    }
+    
+    if (3 <= i && i <= 3)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 3;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[3] = coeff0_0*basisvalue0;
+    }
+    
+    if (4 <= i && i <= 4)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 4;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
     
       // Compute value(s)
-      values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+      values[4] = coeff0_0*basisvalue0;
     }
     
-    if (8 <= i && i <= 11)
+    if (5 <= i && i <= 5)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 5;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[5] = coeff0_0*basisvalue0;
+    }
+    
+    if (6 <= i && i <= 6)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 6;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[6] = coeff0_0*basisvalue0;
+    }
+    
+    if (7 <= i && i <= 7)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 7;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[7] = coeff0_0*basisvalue0;
+    }
+    
+    if (8 <= i && i <= 8)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 8;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
     
       // Compute value(s)
-      values[2] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (12 <= i && i <= 15)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 12;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[3] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (16 <= i && i <= 19)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 16;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[4] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (20 <= i && i <= 23)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 20;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[5] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (24 <= i && i <= 27)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 24;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[6] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (28 <= i && i <= 31)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 28;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[7] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (32 <= i && i <= 35)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 32;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[8] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+      values[8] = coeff0_0*basisvalue0;
     }
     
 }
@@ -5408,64 +4706,41 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
     for (unsigned int j = 0; j < 9*num_derivatives; j++)
       values[j] = 0;
     
-    if (0 <= i && i <= 3)
+    if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -5473,59 +4748,38 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -5550,64 +4804,41 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (4 <= i && i <= 7)
+    if (1 <= i && i <= 1)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 4;
+      const unsigned int dof = i - 1;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -5615,59 +4846,38 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -5692,64 +4902,41 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (8 <= i && i <= 11)
+    if (2 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 8;
+      const unsigned int dof = i - 2;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -5757,59 +4944,38 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -5834,64 +5000,41 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (12 <= i && i <= 15)
+    if (3 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 12;
+      const unsigned int dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -5899,59 +5042,38 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -5976,64 +5098,41 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (16 <= i && i <= 19)
+    if (4 <= i && i <= 4)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 16;
+      const unsigned int dof = i - 4;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -6041,59 +5140,38 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -6118,64 +5196,41 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (20 <= i && i <= 23)
+    if (5 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 20;
+      const unsigned int dof = i - 5;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -6183,59 +5238,38 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -6260,64 +5294,41 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (24 <= i && i <= 27)
+    if (6 <= i && i <= 6)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 24;
+      const unsigned int dof = i - 6;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -6325,59 +5336,38 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -6402,64 +5392,41 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (28 <= i && i <= 31)
+    if (7 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 28;
+      const unsigned int dof = i - 7;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -6467,59 +5434,38 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -6544,64 +5490,41 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (32 <= i && i <= 35)
+    if (8 <= i && i <= 8)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 32;
+      const unsigned int dof = i - 8;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -6609,59 +5532,38 @@ void UFC_GradientBilinearForm_finite_element_0::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -6703,9 +5605,9 @@ double UFC_GradientBilinearForm_finite_element_0::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[36][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[36][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
-    const static double D[36][1][9] = {{{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}};
+    const static double X[9][1][3] = {{{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}};
+    const static double W[9][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
+    const static double D[9][1][9] = {{{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -6755,49 +5657,49 @@ void UFC_GradientBilinearForm_finite_element_0::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[9] = dof_values[1];
-    vertex_values[18] = dof_values[2];
-    vertex_values[27] = dof_values[3];
+    vertex_values[9] = dof_values[0];
+    vertex_values[18] = dof_values[0];
+    vertex_values[27] = dof_values[0];
     // Evaluate at vertices and use affine mapping
-    vertex_values[1] = dof_values[4];
-    vertex_values[10] = dof_values[5];
-    vertex_values[19] = dof_values[6];
-    vertex_values[28] = dof_values[7];
+    vertex_values[1] = dof_values[1];
+    vertex_values[10] = dof_values[1];
+    vertex_values[19] = dof_values[1];
+    vertex_values[28] = dof_values[1];
     // Evaluate at vertices and use affine mapping
-    vertex_values[2] = dof_values[8];
-    vertex_values[11] = dof_values[9];
-    vertex_values[20] = dof_values[10];
-    vertex_values[29] = dof_values[11];
+    vertex_values[2] = dof_values[2];
+    vertex_values[11] = dof_values[2];
+    vertex_values[20] = dof_values[2];
+    vertex_values[29] = dof_values[2];
     // Evaluate at vertices and use affine mapping
-    vertex_values[3] = dof_values[12];
-    vertex_values[12] = dof_values[13];
-    vertex_values[21] = dof_values[14];
-    vertex_values[30] = dof_values[15];
+    vertex_values[3] = dof_values[3];
+    vertex_values[12] = dof_values[3];
+    vertex_values[21] = dof_values[3];
+    vertex_values[30] = dof_values[3];
     // Evaluate at vertices and use affine mapping
-    vertex_values[4] = dof_values[16];
-    vertex_values[13] = dof_values[17];
-    vertex_values[22] = dof_values[18];
-    vertex_values[31] = dof_values[19];
+    vertex_values[4] = dof_values[4];
+    vertex_values[13] = dof_values[4];
+    vertex_values[22] = dof_values[4];
+    vertex_values[31] = dof_values[4];
     // Evaluate at vertices and use affine mapping
-    vertex_values[5] = dof_values[20];
-    vertex_values[14] = dof_values[21];
-    vertex_values[23] = dof_values[22];
-    vertex_values[32] = dof_values[23];
+    vertex_values[5] = dof_values[5];
+    vertex_values[14] = dof_values[5];
+    vertex_values[23] = dof_values[5];
+    vertex_values[32] = dof_values[5];
     // Evaluate at vertices and use affine mapping
-    vertex_values[6] = dof_values[24];
-    vertex_values[15] = dof_values[25];
-    vertex_values[24] = dof_values[26];
-    vertex_values[33] = dof_values[27];
+    vertex_values[6] = dof_values[6];
+    vertex_values[15] = dof_values[6];
+    vertex_values[24] = dof_values[6];
+    vertex_values[33] = dof_values[6];
     // Evaluate at vertices and use affine mapping
-    vertex_values[7] = dof_values[28];
-    vertex_values[16] = dof_values[29];
-    vertex_values[25] = dof_values[30];
-    vertex_values[34] = dof_values[31];
+    vertex_values[7] = dof_values[7];
+    vertex_values[16] = dof_values[7];
+    vertex_values[25] = dof_values[7];
+    vertex_values[34] = dof_values[7];
     // Evaluate at vertices and use affine mapping
-    vertex_values[8] = dof_values[32];
-    vertex_values[17] = dof_values[33];
-    vertex_values[26] = dof_values[34];
-    vertex_values[35] = dof_values[35];
+    vertex_values[8] = dof_values[8];
+    vertex_values[17] = dof_values[8];
+    vertex_values[26] = dof_values[8];
+    vertex_values[35] = dof_values[8];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -6858,7 +5760,7 @@ UFC_GradientBilinearForm_finite_element_1_0::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_1_0::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -6870,7 +5772,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_1_0::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_1_0::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -6960,46 +5862,29 @@ void UFC_GradientBilinearForm_finite_element_1_0::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -7146,57 +6031,34 @@ void UFC_GradientBilinearForm_finite_element_1_0::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -7204,59 +6066,38 @@ void UFC_GradientBilinearForm_finite_element_1_0::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -7296,9 +6137,9 @@ double UFC_GradientBilinearForm_finite_element_1_0::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -7348,9 +6189,9 @@ void UFC_GradientBilinearForm_finite_element_1_0::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -7381,7 +6222,7 @@ UFC_GradientBilinearForm_finite_element_1_1::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_1_1::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -7393,7 +6234,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_1_1::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_1_1::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -7483,46 +6324,29 @@ void UFC_GradientBilinearForm_finite_element_1_1::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -7669,57 +6493,34 @@ void UFC_GradientBilinearForm_finite_element_1_1::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -7727,59 +6528,38 @@ void UFC_GradientBilinearForm_finite_element_1_1::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -7819,9 +6599,9 @@ double UFC_GradientBilinearForm_finite_element_1_1::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -7871,9 +6651,9 @@ void UFC_GradientBilinearForm_finite_element_1_1::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -7904,7 +6684,7 @@ UFC_GradientBilinearForm_finite_element_1_2::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_1_2::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -7916,7 +6696,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_1_2::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_1_2::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -8006,46 +6786,29 @@ void UFC_GradientBilinearForm_finite_element_1_2::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -8192,57 +6955,34 @@ void UFC_GradientBilinearForm_finite_element_1_2::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -8250,59 +6990,38 @@ void UFC_GradientBilinearForm_finite_element_1_2::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -8342,9 +7061,9 @@ double UFC_GradientBilinearForm_finite_element_1_2::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -8394,9 +7113,9 @@ void UFC_GradientBilinearForm_finite_element_1_2::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -8427,7 +7146,7 @@ UFC_GradientBilinearForm_finite_element_1_3::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_1_3::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -8439,7 +7158,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_1_3::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_1_3::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -8529,46 +7248,29 @@ void UFC_GradientBilinearForm_finite_element_1_3::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -8715,57 +7417,34 @@ void UFC_GradientBilinearForm_finite_element_1_3::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -8773,59 +7452,38 @@ void UFC_GradientBilinearForm_finite_element_1_3::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -8865,9 +7523,9 @@ double UFC_GradientBilinearForm_finite_element_1_3::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -8917,9 +7575,9 @@ void UFC_GradientBilinearForm_finite_element_1_3::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -8950,7 +7608,7 @@ UFC_GradientBilinearForm_finite_element_1_4::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_1_4::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -8962,7 +7620,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_1_4::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_1_4::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -9052,46 +7710,29 @@ void UFC_GradientBilinearForm_finite_element_1_4::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -9238,57 +7879,34 @@ void UFC_GradientBilinearForm_finite_element_1_4::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -9296,59 +7914,38 @@ void UFC_GradientBilinearForm_finite_element_1_4::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -9388,9 +7985,9 @@ double UFC_GradientBilinearForm_finite_element_1_4::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -9440,9 +8037,9 @@ void UFC_GradientBilinearForm_finite_element_1_4::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -9473,7 +8070,7 @@ UFC_GradientBilinearForm_finite_element_1_5::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_1_5::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -9485,7 +8082,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_1_5::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_1_5::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -9575,46 +8172,29 @@ void UFC_GradientBilinearForm_finite_element_1_5::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -9761,57 +8341,34 @@ void UFC_GradientBilinearForm_finite_element_1_5::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -9819,59 +8376,38 @@ void UFC_GradientBilinearForm_finite_element_1_5::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -9911,9 +8447,9 @@ double UFC_GradientBilinearForm_finite_element_1_5::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -9963,9 +8499,9 @@ void UFC_GradientBilinearForm_finite_element_1_5::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -9996,7 +8532,7 @@ UFC_GradientBilinearForm_finite_element_1_6::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_1_6::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -10008,7 +8544,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_1_6::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_1_6::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -10098,46 +8634,29 @@ void UFC_GradientBilinearForm_finite_element_1_6::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -10284,57 +8803,34 @@ void UFC_GradientBilinearForm_finite_element_1_6::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -10342,59 +8838,38 @@ void UFC_GradientBilinearForm_finite_element_1_6::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -10434,9 +8909,9 @@ double UFC_GradientBilinearForm_finite_element_1_6::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -10486,9 +8961,9 @@ void UFC_GradientBilinearForm_finite_element_1_6::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -10519,7 +8994,7 @@ UFC_GradientBilinearForm_finite_element_1_7::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_1_7::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -10531,7 +9006,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_1_7::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_1_7::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -10621,46 +9096,29 @@ void UFC_GradientBilinearForm_finite_element_1_7::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -10807,57 +9265,34 @@ void UFC_GradientBilinearForm_finite_element_1_7::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -10865,59 +9300,38 @@ void UFC_GradientBilinearForm_finite_element_1_7::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -10957,9 +9371,9 @@ double UFC_GradientBilinearForm_finite_element_1_7::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -11009,9 +9423,9 @@ void UFC_GradientBilinearForm_finite_element_1_7::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -11042,7 +9456,7 @@ UFC_GradientBilinearForm_finite_element_1_8::~UFC_GradientBilinearForm_finite_el
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_1_8::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -11054,7 +9468,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_1_8::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_1_8::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -11144,46 +9558,29 @@ void UFC_GradientBilinearForm_finite_element_1_8::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -11330,57 +9727,34 @@ void UFC_GradientBilinearForm_finite_element_1_8::evaluate_basis_derivatives(uns
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -11388,59 +9762,38 @@ void UFC_GradientBilinearForm_finite_element_1_8::evaluate_basis_derivatives(uns
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -11480,9 +9833,9 @@ double UFC_GradientBilinearForm_finite_element_1_8::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -11532,9 +9885,9 @@ void UFC_GradientBilinearForm_finite_element_1_8::interpolate_vertex_values(doub
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -11565,7 +9918,7 @@ UFC_GradientBilinearForm_finite_element_1::~UFC_GradientBilinearForm_finite_elem
 /// Return a string identifying the finite element
 const char* UFC_GradientBilinearForm_finite_element_1::signature() const
 {
-    return "Mixed finite element: [Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron]";
+    return "Mixed finite element: [Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron]";
 }
 
 /// Return the cell shape
@@ -11577,7 +9930,7 @@ ufc::shape UFC_GradientBilinearForm_finite_element_1::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientBilinearForm_finite_element_1::space_dimension() const
 {
-    return 36;
+    return 9;
 }
 
 /// Return the rank of the value space
@@ -11670,445 +10023,292 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis(unsigned int i,
     values[7] = 0;
     values[8] = 0;
     
-    if (0 <= i && i <= 3)
+    if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
     
       // Compute value(s)
-      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+      values[0] = coeff0_0*basisvalue0;
     }
     
-    if (4 <= i && i <= 7)
+    if (1 <= i && i <= 1)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 1;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[1] = coeff0_0*basisvalue0;
+    }
+    
+    if (2 <= i && i <= 2)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 2;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[2] = coeff0_0*basisvalue0;
+    }
+    
+    if (3 <= i && i <= 3)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 3;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[3] = coeff0_0*basisvalue0;
+    }
+    
+    if (4 <= i && i <= 4)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 4;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
     
       // Compute value(s)
-      values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+      values[4] = coeff0_0*basisvalue0;
     }
     
-    if (8 <= i && i <= 11)
+    if (5 <= i && i <= 5)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 5;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[5] = coeff0_0*basisvalue0;
+    }
+    
+    if (6 <= i && i <= 6)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 6;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[6] = coeff0_0*basisvalue0;
+    }
+    
+    if (7 <= i && i <= 7)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 7;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[7] = coeff0_0*basisvalue0;
+    }
+    
+    if (8 <= i && i <= 8)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 8;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
     
       // Compute value(s)
-      values[2] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (12 <= i && i <= 15)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 12;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[3] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (16 <= i && i <= 19)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 16;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[4] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (20 <= i && i <= 23)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 20;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[5] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (24 <= i && i <= 27)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 24;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[6] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (28 <= i && i <= 31)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 28;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[7] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (32 <= i && i <= 35)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 32;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[8] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+      values[8] = coeff0_0*basisvalue0;
     }
     
 }
@@ -12252,64 +10452,41 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
     for (unsigned int j = 0; j < 9*num_derivatives; j++)
       values[j] = 0;
     
-    if (0 <= i && i <= 3)
+    if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -12317,59 +10494,38 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -12394,64 +10550,41 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (4 <= i && i <= 7)
+    if (1 <= i && i <= 1)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 4;
+      const unsigned int dof = i - 1;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -12459,59 +10592,38 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -12536,64 +10648,41 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (8 <= i && i <= 11)
+    if (2 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 8;
+      const unsigned int dof = i - 2;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -12601,59 +10690,38 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -12678,64 +10746,41 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (12 <= i && i <= 15)
+    if (3 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 12;
+      const unsigned int dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -12743,59 +10788,38 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -12820,64 +10844,41 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (16 <= i && i <= 19)
+    if (4 <= i && i <= 4)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 16;
+      const unsigned int dof = i - 4;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -12885,59 +10886,38 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -12962,64 +10942,41 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (20 <= i && i <= 23)
+    if (5 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 20;
+      const unsigned int dof = i - 5;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -13027,59 +10984,38 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -13104,64 +11040,41 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (24 <= i && i <= 27)
+    if (6 <= i && i <= 6)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 24;
+      const unsigned int dof = i - 6;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -13169,59 +11082,38 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -13246,64 +11138,41 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (28 <= i && i <= 31)
+    if (7 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 28;
+      const unsigned int dof = i - 7;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -13311,59 +11180,38 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -13388,64 +11236,41 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
       delete [] transform;
     }
     
-    if (32 <= i && i <= 35)
+    if (8 <= i && i <= 8)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 32;
+      const unsigned int dof = i - 8;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -13453,59 +11278,38 @@ void UFC_GradientBilinearForm_finite_element_1::evaluate_basis_derivatives(unsig
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -13547,9 +11351,9 @@ double UFC_GradientBilinearForm_finite_element_1::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[36][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[36][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
-    const static double D[36][1][9] = {{{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}};
+    const static double X[9][1][3] = {{{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}};
+    const static double W[9][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
+    const static double D[9][1][9] = {{{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -13599,49 +11403,49 @@ void UFC_GradientBilinearForm_finite_element_1::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[9] = dof_values[1];
-    vertex_values[18] = dof_values[2];
-    vertex_values[27] = dof_values[3];
+    vertex_values[9] = dof_values[0];
+    vertex_values[18] = dof_values[0];
+    vertex_values[27] = dof_values[0];
     // Evaluate at vertices and use affine mapping
-    vertex_values[1] = dof_values[4];
-    vertex_values[10] = dof_values[5];
-    vertex_values[19] = dof_values[6];
-    vertex_values[28] = dof_values[7];
+    vertex_values[1] = dof_values[1];
+    vertex_values[10] = dof_values[1];
+    vertex_values[19] = dof_values[1];
+    vertex_values[28] = dof_values[1];
     // Evaluate at vertices and use affine mapping
-    vertex_values[2] = dof_values[8];
-    vertex_values[11] = dof_values[9];
-    vertex_values[20] = dof_values[10];
-    vertex_values[29] = dof_values[11];
+    vertex_values[2] = dof_values[2];
+    vertex_values[11] = dof_values[2];
+    vertex_values[20] = dof_values[2];
+    vertex_values[29] = dof_values[2];
     // Evaluate at vertices and use affine mapping
-    vertex_values[3] = dof_values[12];
-    vertex_values[12] = dof_values[13];
-    vertex_values[21] = dof_values[14];
-    vertex_values[30] = dof_values[15];
+    vertex_values[3] = dof_values[3];
+    vertex_values[12] = dof_values[3];
+    vertex_values[21] = dof_values[3];
+    vertex_values[30] = dof_values[3];
     // Evaluate at vertices and use affine mapping
-    vertex_values[4] = dof_values[16];
-    vertex_values[13] = dof_values[17];
-    vertex_values[22] = dof_values[18];
-    vertex_values[31] = dof_values[19];
+    vertex_values[4] = dof_values[4];
+    vertex_values[13] = dof_values[4];
+    vertex_values[22] = dof_values[4];
+    vertex_values[31] = dof_values[4];
     // Evaluate at vertices and use affine mapping
-    vertex_values[5] = dof_values[20];
-    vertex_values[14] = dof_values[21];
-    vertex_values[23] = dof_values[22];
-    vertex_values[32] = dof_values[23];
+    vertex_values[5] = dof_values[5];
+    vertex_values[14] = dof_values[5];
+    vertex_values[23] = dof_values[5];
+    vertex_values[32] = dof_values[5];
     // Evaluate at vertices and use affine mapping
-    vertex_values[6] = dof_values[24];
-    vertex_values[15] = dof_values[25];
-    vertex_values[24] = dof_values[26];
-    vertex_values[33] = dof_values[27];
+    vertex_values[6] = dof_values[6];
+    vertex_values[15] = dof_values[6];
+    vertex_values[24] = dof_values[6];
+    vertex_values[33] = dof_values[6];
     // Evaluate at vertices and use affine mapping
-    vertex_values[7] = dof_values[28];
-    vertex_values[16] = dof_values[29];
-    vertex_values[25] = dof_values[30];
-    vertex_values[34] = dof_values[31];
+    vertex_values[7] = dof_values[7];
+    vertex_values[16] = dof_values[7];
+    vertex_values[25] = dof_values[7];
+    vertex_values[34] = dof_values[7];
     // Evaluate at vertices and use affine mapping
-    vertex_values[8] = dof_values[32];
-    vertex_values[17] = dof_values[33];
-    vertex_values[26] = dof_values[34];
-    vertex_values[35] = dof_values[35];
+    vertex_values[8] = dof_values[8];
+    vertex_values[17] = dof_values[8];
+    vertex_values[26] = dof_values[8];
+    vertex_values[35] = dof_values[8];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -13701,7 +11505,7 @@ UFC_GradientBilinearForm_dof_map_0_0::~UFC_GradientBilinearForm_dof_map_0_0()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_0_0::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -13728,7 +11532,7 @@ bool UFC_GradientBilinearForm_dof_map_0_0::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_0_0::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -13754,7 +11558,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_0_0::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_0_0::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -13780,10 +11584,7 @@ void UFC_GradientBilinearForm_dof_map_0_0::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -13819,18 +11620,9 @@ void UFC_GradientBilinearForm_dof_map_0_0::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -13861,7 +11653,7 @@ UFC_GradientBilinearForm_dof_map_0_1::~UFC_GradientBilinearForm_dof_map_0_1()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_0_1::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -13888,7 +11680,7 @@ bool UFC_GradientBilinearForm_dof_map_0_1::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_0_1::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -13914,7 +11706,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_0_1::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_0_1::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -13940,10 +11732,7 @@ void UFC_GradientBilinearForm_dof_map_0_1::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -13979,18 +11768,9 @@ void UFC_GradientBilinearForm_dof_map_0_1::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -14021,7 +11801,7 @@ UFC_GradientBilinearForm_dof_map_0_2::~UFC_GradientBilinearForm_dof_map_0_2()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_0_2::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -14048,7 +11828,7 @@ bool UFC_GradientBilinearForm_dof_map_0_2::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_0_2::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -14074,7 +11854,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_0_2::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_0_2::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -14100,10 +11880,7 @@ void UFC_GradientBilinearForm_dof_map_0_2::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -14139,18 +11916,9 @@ void UFC_GradientBilinearForm_dof_map_0_2::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -14181,7 +11949,7 @@ UFC_GradientBilinearForm_dof_map_0_3::~UFC_GradientBilinearForm_dof_map_0_3()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_0_3::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -14208,7 +11976,7 @@ bool UFC_GradientBilinearForm_dof_map_0_3::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_0_3::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -14234,7 +12002,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_0_3::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_0_3::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -14260,10 +12028,7 @@ void UFC_GradientBilinearForm_dof_map_0_3::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -14299,18 +12064,9 @@ void UFC_GradientBilinearForm_dof_map_0_3::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -14341,7 +12097,7 @@ UFC_GradientBilinearForm_dof_map_0_4::~UFC_GradientBilinearForm_dof_map_0_4()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_0_4::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -14368,7 +12124,7 @@ bool UFC_GradientBilinearForm_dof_map_0_4::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_0_4::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -14394,7 +12150,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_0_4::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_0_4::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -14420,10 +12176,7 @@ void UFC_GradientBilinearForm_dof_map_0_4::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -14459,18 +12212,9 @@ void UFC_GradientBilinearForm_dof_map_0_4::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -14501,7 +12245,7 @@ UFC_GradientBilinearForm_dof_map_0_5::~UFC_GradientBilinearForm_dof_map_0_5()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_0_5::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -14528,7 +12272,7 @@ bool UFC_GradientBilinearForm_dof_map_0_5::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_0_5::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -14554,7 +12298,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_0_5::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_0_5::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -14580,10 +12324,7 @@ void UFC_GradientBilinearForm_dof_map_0_5::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -14619,18 +12360,9 @@ void UFC_GradientBilinearForm_dof_map_0_5::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -14661,7 +12393,7 @@ UFC_GradientBilinearForm_dof_map_0_6::~UFC_GradientBilinearForm_dof_map_0_6()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_0_6::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -14688,7 +12420,7 @@ bool UFC_GradientBilinearForm_dof_map_0_6::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_0_6::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -14714,7 +12446,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_0_6::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_0_6::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -14740,10 +12472,7 @@ void UFC_GradientBilinearForm_dof_map_0_6::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -14779,18 +12508,9 @@ void UFC_GradientBilinearForm_dof_map_0_6::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -14821,7 +12541,7 @@ UFC_GradientBilinearForm_dof_map_0_7::~UFC_GradientBilinearForm_dof_map_0_7()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_0_7::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -14848,7 +12568,7 @@ bool UFC_GradientBilinearForm_dof_map_0_7::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_0_7::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -14874,7 +12594,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_0_7::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_0_7::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -14900,10 +12620,7 @@ void UFC_GradientBilinearForm_dof_map_0_7::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -14939,18 +12656,9 @@ void UFC_GradientBilinearForm_dof_map_0_7::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -14981,7 +12689,7 @@ UFC_GradientBilinearForm_dof_map_0_8::~UFC_GradientBilinearForm_dof_map_0_8()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_0_8::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -15008,7 +12716,7 @@ bool UFC_GradientBilinearForm_dof_map_0_8::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_0_8::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -15034,7 +12742,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_0_8::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_0_8::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -15060,10 +12768,7 @@ void UFC_GradientBilinearForm_dof_map_0_8::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -15099,18 +12804,9 @@ void UFC_GradientBilinearForm_dof_map_0_8::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -15141,7 +12837,7 @@ UFC_GradientBilinearForm_dof_map_0::~UFC_GradientBilinearForm_dof_map_0()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_0::signature() const
 {
-    return "FFC dof map for Mixed finite element: [Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron]";
+    return "FFC dof map for Mixed finite element: [Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron]";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -15168,7 +12864,7 @@ bool UFC_GradientBilinearForm_dof_map_0::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_0::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 36*m.num_entities[3];
+    __global_dimension = 9*m.num_entities[3];
     return false;
 }
 
@@ -15194,7 +12890,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_0::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_0::local_dimension() const
 {
-    return 36;
+    return 9;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -15220,50 +12916,23 @@ void UFC_GradientBilinearForm_dof_map_0::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
-    unsigned int offset = 4*m.num_entities[3];
-    dofs[4] = offset + 4*c.entity_indices[3][0];
-    dofs[5] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[6] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[7] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[8] = offset + 4*c.entity_indices[3][0];
-    dofs[9] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[10] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[11] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[12] = offset + 4*c.entity_indices[3][0];
-    dofs[13] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[14] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[15] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[16] = offset + 4*c.entity_indices[3][0];
-    dofs[17] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[18] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[19] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[20] = offset + 4*c.entity_indices[3][0];
-    dofs[21] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[22] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[23] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[24] = offset + 4*c.entity_indices[3][0];
-    dofs[25] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[26] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[27] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[28] = offset + 4*c.entity_indices[3][0];
-    dofs[29] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[30] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[31] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[32] = offset + 4*c.entity_indices[3][0];
-    dofs[33] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[34] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[35] = offset + 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
+    unsigned int offset = m.num_entities[3];
+    dofs[1] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[2] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[3] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[4] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[5] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[6] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[7] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[8] = offset + c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -15299,114 +12968,33 @@ void UFC_GradientBilinearForm_dof_map_0::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
-    coordinates[4][0] = x[0][0];
-    coordinates[4][1] = x[0][1];
-    coordinates[4][2] = x[0][2];
-    coordinates[5][0] = x[1][0];
-    coordinates[5][1] = x[1][1];
-    coordinates[5][2] = x[1][2];
-    coordinates[6][0] = x[2][0];
-    coordinates[6][1] = x[2][1];
-    coordinates[6][2] = x[2][2];
-    coordinates[7][0] = x[3][0];
-    coordinates[7][1] = x[3][1];
-    coordinates[7][2] = x[3][2];
-    coordinates[8][0] = x[0][0];
-    coordinates[8][1] = x[0][1];
-    coordinates[8][2] = x[0][2];
-    coordinates[9][0] = x[1][0];
-    coordinates[9][1] = x[1][1];
-    coordinates[9][2] = x[1][2];
-    coordinates[10][0] = x[2][0];
-    coordinates[10][1] = x[2][1];
-    coordinates[10][2] = x[2][2];
-    coordinates[11][0] = x[3][0];
-    coordinates[11][1] = x[3][1];
-    coordinates[11][2] = x[3][2];
-    coordinates[12][0] = x[0][0];
-    coordinates[12][1] = x[0][1];
-    coordinates[12][2] = x[0][2];
-    coordinates[13][0] = x[1][0];
-    coordinates[13][1] = x[1][1];
-    coordinates[13][2] = x[1][2];
-    coordinates[14][0] = x[2][0];
-    coordinates[14][1] = x[2][1];
-    coordinates[14][2] = x[2][2];
-    coordinates[15][0] = x[3][0];
-    coordinates[15][1] = x[3][1];
-    coordinates[15][2] = x[3][2];
-    coordinates[16][0] = x[0][0];
-    coordinates[16][1] = x[0][1];
-    coordinates[16][2] = x[0][2];
-    coordinates[17][0] = x[1][0];
-    coordinates[17][1] = x[1][1];
-    coordinates[17][2] = x[1][2];
-    coordinates[18][0] = x[2][0];
-    coordinates[18][1] = x[2][1];
-    coordinates[18][2] = x[2][2];
-    coordinates[19][0] = x[3][0];
-    coordinates[19][1] = x[3][1];
-    coordinates[19][2] = x[3][2];
-    coordinates[20][0] = x[0][0];
-    coordinates[20][1] = x[0][1];
-    coordinates[20][2] = x[0][2];
-    coordinates[21][0] = x[1][0];
-    coordinates[21][1] = x[1][1];
-    coordinates[21][2] = x[1][2];
-    coordinates[22][0] = x[2][0];
-    coordinates[22][1] = x[2][1];
-    coordinates[22][2] = x[2][2];
-    coordinates[23][0] = x[3][0];
-    coordinates[23][1] = x[3][1];
-    coordinates[23][2] = x[3][2];
-    coordinates[24][0] = x[0][0];
-    coordinates[24][1] = x[0][1];
-    coordinates[24][2] = x[0][2];
-    coordinates[25][0] = x[1][0];
-    coordinates[25][1] = x[1][1];
-    coordinates[25][2] = x[1][2];
-    coordinates[26][0] = x[2][0];
-    coordinates[26][1] = x[2][1];
-    coordinates[26][2] = x[2][2];
-    coordinates[27][0] = x[3][0];
-    coordinates[27][1] = x[3][1];
-    coordinates[27][2] = x[3][2];
-    coordinates[28][0] = x[0][0];
-    coordinates[28][1] = x[0][1];
-    coordinates[28][2] = x[0][2];
-    coordinates[29][0] = x[1][0];
-    coordinates[29][1] = x[1][1];
-    coordinates[29][2] = x[1][2];
-    coordinates[30][0] = x[2][0];
-    coordinates[30][1] = x[2][1];
-    coordinates[30][2] = x[2][2];
-    coordinates[31][0] = x[3][0];
-    coordinates[31][1] = x[3][1];
-    coordinates[31][2] = x[3][2];
-    coordinates[32][0] = x[0][0];
-    coordinates[32][1] = x[0][1];
-    coordinates[32][2] = x[0][2];
-    coordinates[33][0] = x[1][0];
-    coordinates[33][1] = x[1][1];
-    coordinates[33][2] = x[1][2];
-    coordinates[34][0] = x[2][0];
-    coordinates[34][1] = x[2][1];
-    coordinates[34][2] = x[2][2];
-    coordinates[35][0] = x[3][0];
-    coordinates[35][1] = x[3][1];
-    coordinates[35][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[1][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[1][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[1][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[2][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[2][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[2][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[3][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[3][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[3][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[4][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[4][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[4][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[5][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[5][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[5][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[6][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[6][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[6][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[7][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[7][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[7][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[8][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[8][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[8][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -15467,7 +13055,7 @@ UFC_GradientBilinearForm_dof_map_1_0::~UFC_GradientBilinearForm_dof_map_1_0()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_1_0::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -15494,7 +13082,7 @@ bool UFC_GradientBilinearForm_dof_map_1_0::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_1_0::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -15520,7 +13108,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_1_0::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_1_0::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -15546,10 +13134,7 @@ void UFC_GradientBilinearForm_dof_map_1_0::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -15585,18 +13170,9 @@ void UFC_GradientBilinearForm_dof_map_1_0::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -15627,7 +13203,7 @@ UFC_GradientBilinearForm_dof_map_1_1::~UFC_GradientBilinearForm_dof_map_1_1()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_1_1::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -15654,7 +13230,7 @@ bool UFC_GradientBilinearForm_dof_map_1_1::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_1_1::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -15680,7 +13256,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_1_1::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_1_1::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -15706,10 +13282,7 @@ void UFC_GradientBilinearForm_dof_map_1_1::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -15745,18 +13318,9 @@ void UFC_GradientBilinearForm_dof_map_1_1::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -15787,7 +13351,7 @@ UFC_GradientBilinearForm_dof_map_1_2::~UFC_GradientBilinearForm_dof_map_1_2()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_1_2::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -15814,7 +13378,7 @@ bool UFC_GradientBilinearForm_dof_map_1_2::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_1_2::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -15840,7 +13404,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_1_2::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_1_2::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -15866,10 +13430,7 @@ void UFC_GradientBilinearForm_dof_map_1_2::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -15905,18 +13466,9 @@ void UFC_GradientBilinearForm_dof_map_1_2::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -15947,7 +13499,7 @@ UFC_GradientBilinearForm_dof_map_1_3::~UFC_GradientBilinearForm_dof_map_1_3()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_1_3::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -15974,7 +13526,7 @@ bool UFC_GradientBilinearForm_dof_map_1_3::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_1_3::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -16000,7 +13552,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_1_3::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_1_3::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -16026,10 +13578,7 @@ void UFC_GradientBilinearForm_dof_map_1_3::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -16065,18 +13614,9 @@ void UFC_GradientBilinearForm_dof_map_1_3::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -16107,7 +13647,7 @@ UFC_GradientBilinearForm_dof_map_1_4::~UFC_GradientBilinearForm_dof_map_1_4()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_1_4::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -16134,7 +13674,7 @@ bool UFC_GradientBilinearForm_dof_map_1_4::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_1_4::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -16160,7 +13700,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_1_4::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_1_4::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -16186,10 +13726,7 @@ void UFC_GradientBilinearForm_dof_map_1_4::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -16225,18 +13762,9 @@ void UFC_GradientBilinearForm_dof_map_1_4::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -16267,7 +13795,7 @@ UFC_GradientBilinearForm_dof_map_1_5::~UFC_GradientBilinearForm_dof_map_1_5()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_1_5::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -16294,7 +13822,7 @@ bool UFC_GradientBilinearForm_dof_map_1_5::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_1_5::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -16320,7 +13848,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_1_5::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_1_5::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -16346,10 +13874,7 @@ void UFC_GradientBilinearForm_dof_map_1_5::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -16385,18 +13910,9 @@ void UFC_GradientBilinearForm_dof_map_1_5::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -16427,7 +13943,7 @@ UFC_GradientBilinearForm_dof_map_1_6::~UFC_GradientBilinearForm_dof_map_1_6()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_1_6::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -16454,7 +13970,7 @@ bool UFC_GradientBilinearForm_dof_map_1_6::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_1_6::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -16480,7 +13996,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_1_6::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_1_6::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -16506,10 +14022,7 @@ void UFC_GradientBilinearForm_dof_map_1_6::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -16545,18 +14058,9 @@ void UFC_GradientBilinearForm_dof_map_1_6::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -16587,7 +14091,7 @@ UFC_GradientBilinearForm_dof_map_1_7::~UFC_GradientBilinearForm_dof_map_1_7()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_1_7::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -16614,7 +14118,7 @@ bool UFC_GradientBilinearForm_dof_map_1_7::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_1_7::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -16640,7 +14144,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_1_7::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_1_7::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -16666,10 +14170,7 @@ void UFC_GradientBilinearForm_dof_map_1_7::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -16705,18 +14206,9 @@ void UFC_GradientBilinearForm_dof_map_1_7::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -16747,7 +14239,7 @@ UFC_GradientBilinearForm_dof_map_1_8::~UFC_GradientBilinearForm_dof_map_1_8()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_1_8::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -16774,7 +14266,7 @@ bool UFC_GradientBilinearForm_dof_map_1_8::needs_mesh_entities(unsigned int d) c
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_1_8::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -16800,7 +14292,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_1_8::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_1_8::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -16826,10 +14318,7 @@ void UFC_GradientBilinearForm_dof_map_1_8::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -16865,18 +14354,9 @@ void UFC_GradientBilinearForm_dof_map_1_8::tabulate_coordinates(double** coordin
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -16907,7 +14387,7 @@ UFC_GradientBilinearForm_dof_map_1::~UFC_GradientBilinearForm_dof_map_1()
 /// Return a string identifying the dof map
 const char* UFC_GradientBilinearForm_dof_map_1::signature() const
 {
-    return "FFC dof map for Mixed finite element: [Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron]";
+    return "FFC dof map for Mixed finite element: [Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron]";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -16934,7 +14414,7 @@ bool UFC_GradientBilinearForm_dof_map_1::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientBilinearForm_dof_map_1::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 36*m.num_entities[3];
+    __global_dimension = 9*m.num_entities[3];
     return false;
 }
 
@@ -16960,7 +14440,7 @@ unsigned int UFC_GradientBilinearForm_dof_map_1::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientBilinearForm_dof_map_1::local_dimension() const
 {
-    return 36;
+    return 9;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -16986,50 +14466,23 @@ void UFC_GradientBilinearForm_dof_map_1::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
-    unsigned int offset = 4*m.num_entities[3];
-    dofs[4] = offset + 4*c.entity_indices[3][0];
-    dofs[5] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[6] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[7] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[8] = offset + 4*c.entity_indices[3][0];
-    dofs[9] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[10] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[11] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[12] = offset + 4*c.entity_indices[3][0];
-    dofs[13] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[14] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[15] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[16] = offset + 4*c.entity_indices[3][0];
-    dofs[17] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[18] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[19] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[20] = offset + 4*c.entity_indices[3][0];
-    dofs[21] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[22] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[23] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[24] = offset + 4*c.entity_indices[3][0];
-    dofs[25] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[26] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[27] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[28] = offset + 4*c.entity_indices[3][0];
-    dofs[29] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[30] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[31] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[32] = offset + 4*c.entity_indices[3][0];
-    dofs[33] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[34] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[35] = offset + 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
+    unsigned int offset = m.num_entities[3];
+    dofs[1] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[2] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[3] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[4] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[5] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[6] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[7] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[8] = offset + c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -17065,114 +14518,33 @@ void UFC_GradientBilinearForm_dof_map_1::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
-    coordinates[4][0] = x[0][0];
-    coordinates[4][1] = x[0][1];
-    coordinates[4][2] = x[0][2];
-    coordinates[5][0] = x[1][0];
-    coordinates[5][1] = x[1][1];
-    coordinates[5][2] = x[1][2];
-    coordinates[6][0] = x[2][0];
-    coordinates[6][1] = x[2][1];
-    coordinates[6][2] = x[2][2];
-    coordinates[7][0] = x[3][0];
-    coordinates[7][1] = x[3][1];
-    coordinates[7][2] = x[3][2];
-    coordinates[8][0] = x[0][0];
-    coordinates[8][1] = x[0][1];
-    coordinates[8][2] = x[0][2];
-    coordinates[9][0] = x[1][0];
-    coordinates[9][1] = x[1][1];
-    coordinates[9][2] = x[1][2];
-    coordinates[10][0] = x[2][0];
-    coordinates[10][1] = x[2][1];
-    coordinates[10][2] = x[2][2];
-    coordinates[11][0] = x[3][0];
-    coordinates[11][1] = x[3][1];
-    coordinates[11][2] = x[3][2];
-    coordinates[12][0] = x[0][0];
-    coordinates[12][1] = x[0][1];
-    coordinates[12][2] = x[0][2];
-    coordinates[13][0] = x[1][0];
-    coordinates[13][1] = x[1][1];
-    coordinates[13][2] = x[1][2];
-    coordinates[14][0] = x[2][0];
-    coordinates[14][1] = x[2][1];
-    coordinates[14][2] = x[2][2];
-    coordinates[15][0] = x[3][0];
-    coordinates[15][1] = x[3][1];
-    coordinates[15][2] = x[3][2];
-    coordinates[16][0] = x[0][0];
-    coordinates[16][1] = x[0][1];
-    coordinates[16][2] = x[0][2];
-    coordinates[17][0] = x[1][0];
-    coordinates[17][1] = x[1][1];
-    coordinates[17][2] = x[1][2];
-    coordinates[18][0] = x[2][0];
-    coordinates[18][1] = x[2][1];
-    coordinates[18][2] = x[2][2];
-    coordinates[19][0] = x[3][0];
-    coordinates[19][1] = x[3][1];
-    coordinates[19][2] = x[3][2];
-    coordinates[20][0] = x[0][0];
-    coordinates[20][1] = x[0][1];
-    coordinates[20][2] = x[0][2];
-    coordinates[21][0] = x[1][0];
-    coordinates[21][1] = x[1][1];
-    coordinates[21][2] = x[1][2];
-    coordinates[22][0] = x[2][0];
-    coordinates[22][1] = x[2][1];
-    coordinates[22][2] = x[2][2];
-    coordinates[23][0] = x[3][0];
-    coordinates[23][1] = x[3][1];
-    coordinates[23][2] = x[3][2];
-    coordinates[24][0] = x[0][0];
-    coordinates[24][1] = x[0][1];
-    coordinates[24][2] = x[0][2];
-    coordinates[25][0] = x[1][0];
-    coordinates[25][1] = x[1][1];
-    coordinates[25][2] = x[1][2];
-    coordinates[26][0] = x[2][0];
-    coordinates[26][1] = x[2][1];
-    coordinates[26][2] = x[2][2];
-    coordinates[27][0] = x[3][0];
-    coordinates[27][1] = x[3][1];
-    coordinates[27][2] = x[3][2];
-    coordinates[28][0] = x[0][0];
-    coordinates[28][1] = x[0][1];
-    coordinates[28][2] = x[0][2];
-    coordinates[29][0] = x[1][0];
-    coordinates[29][1] = x[1][1];
-    coordinates[29][2] = x[1][2];
-    coordinates[30][0] = x[2][0];
-    coordinates[30][1] = x[2][1];
-    coordinates[30][2] = x[2][2];
-    coordinates[31][0] = x[3][0];
-    coordinates[31][1] = x[3][1];
-    coordinates[31][2] = x[3][2];
-    coordinates[32][0] = x[0][0];
-    coordinates[32][1] = x[0][1];
-    coordinates[32][2] = x[0][2];
-    coordinates[33][0] = x[1][0];
-    coordinates[33][1] = x[1][1];
-    coordinates[33][2] = x[1][2];
-    coordinates[34][0] = x[2][0];
-    coordinates[34][1] = x[2][1];
-    coordinates[34][2] = x[2][2];
-    coordinates[35][0] = x[3][0];
-    coordinates[35][1] = x[3][1];
-    coordinates[35][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[1][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[1][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[1][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[2][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[2][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[2][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[3][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[3][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[3][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[4][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[4][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[4][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[5][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[5][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[5][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[6][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[6][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[6][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[7][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[7][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[7][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[8][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[8][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[8][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -17264,24 +14636,24 @@ void UFC_GradientBilinearForm_cell_integral_0::tabulate_tensor(double* A,
     // Set scale factor
     const double det = std::abs(detJ);
     
-    // Number of operations to compute element tensor = 145
+    // Number of operations to compute element tensor = 10
     // Compute geometry tensors
     // Number of operations to compute decalrations = 1
     const double G0_ = det;
     
     // Compute element tensor
-    // Number of operations to compute tensor = 144
-    A[0] = 0.0166666666666666*G0_;
-    A[1] = 0.00833333333333331*G0_;
-    A[2] = 0.00833333333333331*G0_;
-    A[3] = 0.00833333333333331*G0_;
+    // Number of operations to compute tensor = 9
+    A[0] = 0.166666666666666*G0_;
+    A[1] = 0;
+    A[2] = 0;
+    A[3] = 0;
     A[4] = 0;
     A[5] = 0;
     A[6] = 0;
     A[7] = 0;
     A[8] = 0;
     A[9] = 0;
-    A[10] = 0;
+    A[10] = 0.166666666666666*G0_;
     A[11] = 0;
     A[12] = 0;
     A[13] = 0;
@@ -17291,7 +14663,7 @@ void UFC_GradientBilinearForm_cell_integral_0::tabulate_tensor(double* A,
     A[17] = 0;
     A[18] = 0;
     A[19] = 0;
-    A[20] = 0;
+    A[20] = 0.166666666666666*G0_;
     A[21] = 0;
     A[22] = 0;
     A[23] = 0;
@@ -17301,17 +14673,17 @@ void UFC_GradientBilinearForm_cell_integral_0::tabulate_tensor(double* A,
     A[27] = 0;
     A[28] = 0;
     A[29] = 0;
-    A[30] = 0;
+    A[30] = 0.166666666666666*G0_;
     A[31] = 0;
     A[32] = 0;
     A[33] = 0;
     A[34] = 0;
     A[35] = 0;
-    A[36] = 0.00833333333333331*G0_;
-    A[37] = 0.0166666666666666*G0_;
-    A[38] = 0.00833333333333331*G0_;
-    A[39] = 0.00833333333333331*G0_;
-    A[40] = 0;
+    A[36] = 0;
+    A[37] = 0;
+    A[38] = 0;
+    A[39] = 0;
+    A[40] = 0.166666666666666*G0_;
     A[41] = 0;
     A[42] = 0;
     A[43] = 0;
@@ -17321,7 +14693,7 @@ void UFC_GradientBilinearForm_cell_integral_0::tabulate_tensor(double* A,
     A[47] = 0;
     A[48] = 0;
     A[49] = 0;
-    A[50] = 0;
+    A[50] = 0.166666666666666*G0_;
     A[51] = 0;
     A[52] = 0;
     A[53] = 0;
@@ -17331,7 +14703,7 @@ void UFC_GradientBilinearForm_cell_integral_0::tabulate_tensor(double* A,
     A[57] = 0;
     A[58] = 0;
     A[59] = 0;
-    A[60] = 0;
+    A[60] = 0.166666666666666*G0_;
     A[61] = 0;
     A[62] = 0;
     A[63] = 0;
@@ -17341,1232 +14713,17 @@ void UFC_GradientBilinearForm_cell_integral_0::tabulate_tensor(double* A,
     A[67] = 0;
     A[68] = 0;
     A[69] = 0;
-    A[70] = 0;
+    A[70] = 0.166666666666666*G0_;
     A[71] = 0;
-    A[72] = 0.00833333333333331*G0_;
-    A[73] = 0.00833333333333331*G0_;
-    A[74] = 0.0166666666666666*G0_;
-    A[75] = 0.00833333333333331*G0_;
+    A[72] = 0;
+    A[73] = 0;
+    A[74] = 0;
+    A[75] = 0;
     A[76] = 0;
     A[77] = 0;
     A[78] = 0;
     A[79] = 0;
-    A[80] = 0;
-    A[81] = 0;
-    A[82] = 0;
-    A[83] = 0;
-    A[84] = 0;
-    A[85] = 0;
-    A[86] = 0;
-    A[87] = 0;
-    A[88] = 0;
-    A[89] = 0;
-    A[90] = 0;
-    A[91] = 0;
-    A[92] = 0;
-    A[93] = 0;
-    A[94] = 0;
-    A[95] = 0;
-    A[96] = 0;
-    A[97] = 0;
-    A[98] = 0;
-    A[99] = 0;
-    A[100] = 0;
-    A[101] = 0;
-    A[102] = 0;
-    A[103] = 0;
-    A[104] = 0;
-    A[105] = 0;
-    A[106] = 0;
-    A[107] = 0;
-    A[108] = 0.00833333333333331*G0_;
-    A[109] = 0.00833333333333331*G0_;
-    A[110] = 0.00833333333333331*G0_;
-    A[111] = 0.0166666666666666*G0_;
-    A[112] = 0;
-    A[113] = 0;
-    A[114] = 0;
-    A[115] = 0;
-    A[116] = 0;
-    A[117] = 0;
-    A[118] = 0;
-    A[119] = 0;
-    A[120] = 0;
-    A[121] = 0;
-    A[122] = 0;
-    A[123] = 0;
-    A[124] = 0;
-    A[125] = 0;
-    A[126] = 0;
-    A[127] = 0;
-    A[128] = 0;
-    A[129] = 0;
-    A[130] = 0;
-    A[131] = 0;
-    A[132] = 0;
-    A[133] = 0;
-    A[134] = 0;
-    A[135] = 0;
-    A[136] = 0;
-    A[137] = 0;
-    A[138] = 0;
-    A[139] = 0;
-    A[140] = 0;
-    A[141] = 0;
-    A[142] = 0;
-    A[143] = 0;
-    A[144] = 0;
-    A[145] = 0;
-    A[146] = 0;
-    A[147] = 0;
-    A[148] = 0.0166666666666666*G0_;
-    A[149] = 0.00833333333333331*G0_;
-    A[150] = 0.00833333333333331*G0_;
-    A[151] = 0.00833333333333331*G0_;
-    A[152] = 0;
-    A[153] = 0;
-    A[154] = 0;
-    A[155] = 0;
-    A[156] = 0;
-    A[157] = 0;
-    A[158] = 0;
-    A[159] = 0;
-    A[160] = 0;
-    A[161] = 0;
-    A[162] = 0;
-    A[163] = 0;
-    A[164] = 0;
-    A[165] = 0;
-    A[166] = 0;
-    A[167] = 0;
-    A[168] = 0;
-    A[169] = 0;
-    A[170] = 0;
-    A[171] = 0;
-    A[172] = 0;
-    A[173] = 0;
-    A[174] = 0;
-    A[175] = 0;
-    A[176] = 0;
-    A[177] = 0;
-    A[178] = 0;
-    A[179] = 0;
-    A[180] = 0;
-    A[181] = 0;
-    A[182] = 0;
-    A[183] = 0;
-    A[184] = 0.00833333333333331*G0_;
-    A[185] = 0.0166666666666666*G0_;
-    A[186] = 0.00833333333333331*G0_;
-    A[187] = 0.00833333333333331*G0_;
-    A[188] = 0;
-    A[189] = 0;
-    A[190] = 0;
-    A[191] = 0;
-    A[192] = 0;
-    A[193] = 0;
-    A[194] = 0;
-    A[195] = 0;
-    A[196] = 0;
-    A[197] = 0;
-    A[198] = 0;
-    A[199] = 0;
-    A[200] = 0;
-    A[201] = 0;
-    A[202] = 0;
-    A[203] = 0;
-    A[204] = 0;
-    A[205] = 0;
-    A[206] = 0;
-    A[207] = 0;
-    A[208] = 0;
-    A[209] = 0;
-    A[210] = 0;
-    A[211] = 0;
-    A[212] = 0;
-    A[213] = 0;
-    A[214] = 0;
-    A[215] = 0;
-    A[216] = 0;
-    A[217] = 0;
-    A[218] = 0;
-    A[219] = 0;
-    A[220] = 0.00833333333333331*G0_;
-    A[221] = 0.00833333333333331*G0_;
-    A[222] = 0.0166666666666666*G0_;
-    A[223] = 0.00833333333333331*G0_;
-    A[224] = 0;
-    A[225] = 0;
-    A[226] = 0;
-    A[227] = 0;
-    A[228] = 0;
-    A[229] = 0;
-    A[230] = 0;
-    A[231] = 0;
-    A[232] = 0;
-    A[233] = 0;
-    A[234] = 0;
-    A[235] = 0;
-    A[236] = 0;
-    A[237] = 0;
-    A[238] = 0;
-    A[239] = 0;
-    A[240] = 0;
-    A[241] = 0;
-    A[242] = 0;
-    A[243] = 0;
-    A[244] = 0;
-    A[245] = 0;
-    A[246] = 0;
-    A[247] = 0;
-    A[248] = 0;
-    A[249] = 0;
-    A[250] = 0;
-    A[251] = 0;
-    A[252] = 0;
-    A[253] = 0;
-    A[254] = 0;
-    A[255] = 0;
-    A[256] = 0.00833333333333331*G0_;
-    A[257] = 0.00833333333333331*G0_;
-    A[258] = 0.00833333333333331*G0_;
-    A[259] = 0.0166666666666666*G0_;
-    A[260] = 0;
-    A[261] = 0;
-    A[262] = 0;
-    A[263] = 0;
-    A[264] = 0;
-    A[265] = 0;
-    A[266] = 0;
-    A[267] = 0;
-    A[268] = 0;
-    A[269] = 0;
-    A[270] = 0;
-    A[271] = 0;
-    A[272] = 0;
-    A[273] = 0;
-    A[274] = 0;
-    A[275] = 0;
-    A[276] = 0;
-    A[277] = 0;
-    A[278] = 0;
-    A[279] = 0;
-    A[280] = 0;
-    A[281] = 0;
-    A[282] = 0;
-    A[283] = 0;
-    A[284] = 0;
-    A[285] = 0;
-    A[286] = 0;
-    A[287] = 0;
-    A[288] = 0;
-    A[289] = 0;
-    A[290] = 0;
-    A[291] = 0;
-    A[292] = 0;
-    A[293] = 0;
-    A[294] = 0;
-    A[295] = 0;
-    A[296] = 0.0166666666666666*G0_;
-    A[297] = 0.00833333333333331*G0_;
-    A[298] = 0.00833333333333331*G0_;
-    A[299] = 0.00833333333333331*G0_;
-    A[300] = 0;
-    A[301] = 0;
-    A[302] = 0;
-    A[303] = 0;
-    A[304] = 0;
-    A[305] = 0;
-    A[306] = 0;
-    A[307] = 0;
-    A[308] = 0;
-    A[309] = 0;
-    A[310] = 0;
-    A[311] = 0;
-    A[312] = 0;
-    A[313] = 0;
-    A[314] = 0;
-    A[315] = 0;
-    A[316] = 0;
-    A[317] = 0;
-    A[318] = 0;
-    A[319] = 0;
-    A[320] = 0;
-    A[321] = 0;
-    A[322] = 0;
-    A[323] = 0;
-    A[324] = 0;
-    A[325] = 0;
-    A[326] = 0;
-    A[327] = 0;
-    A[328] = 0;
-    A[329] = 0;
-    A[330] = 0;
-    A[331] = 0;
-    A[332] = 0.00833333333333331*G0_;
-    A[333] = 0.0166666666666666*G0_;
-    A[334] = 0.00833333333333331*G0_;
-    A[335] = 0.00833333333333331*G0_;
-    A[336] = 0;
-    A[337] = 0;
-    A[338] = 0;
-    A[339] = 0;
-    A[340] = 0;
-    A[341] = 0;
-    A[342] = 0;
-    A[343] = 0;
-    A[344] = 0;
-    A[345] = 0;
-    A[346] = 0;
-    A[347] = 0;
-    A[348] = 0;
-    A[349] = 0;
-    A[350] = 0;
-    A[351] = 0;
-    A[352] = 0;
-    A[353] = 0;
-    A[354] = 0;
-    A[355] = 0;
-    A[356] = 0;
-    A[357] = 0;
-    A[358] = 0;
-    A[359] = 0;
-    A[360] = 0;
-    A[361] = 0;
-    A[362] = 0;
-    A[363] = 0;
-    A[364] = 0;
-    A[365] = 0;
-    A[366] = 0;
-    A[367] = 0;
-    A[368] = 0.00833333333333331*G0_;
-    A[369] = 0.00833333333333331*G0_;
-    A[370] = 0.0166666666666666*G0_;
-    A[371] = 0.00833333333333331*G0_;
-    A[372] = 0;
-    A[373] = 0;
-    A[374] = 0;
-    A[375] = 0;
-    A[376] = 0;
-    A[377] = 0;
-    A[378] = 0;
-    A[379] = 0;
-    A[380] = 0;
-    A[381] = 0;
-    A[382] = 0;
-    A[383] = 0;
-    A[384] = 0;
-    A[385] = 0;
-    A[386] = 0;
-    A[387] = 0;
-    A[388] = 0;
-    A[389] = 0;
-    A[390] = 0;
-    A[391] = 0;
-    A[392] = 0;
-    A[393] = 0;
-    A[394] = 0;
-    A[395] = 0;
-    A[396] = 0;
-    A[397] = 0;
-    A[398] = 0;
-    A[399] = 0;
-    A[400] = 0;
-    A[401] = 0;
-    A[402] = 0;
-    A[403] = 0;
-    A[404] = 0.00833333333333331*G0_;
-    A[405] = 0.00833333333333331*G0_;
-    A[406] = 0.00833333333333331*G0_;
-    A[407] = 0.0166666666666666*G0_;
-    A[408] = 0;
-    A[409] = 0;
-    A[410] = 0;
-    A[411] = 0;
-    A[412] = 0;
-    A[413] = 0;
-    A[414] = 0;
-    A[415] = 0;
-    A[416] = 0;
-    A[417] = 0;
-    A[418] = 0;
-    A[419] = 0;
-    A[420] = 0;
-    A[421] = 0;
-    A[422] = 0;
-    A[423] = 0;
-    A[424] = 0;
-    A[425] = 0;
-    A[426] = 0;
-    A[427] = 0;
-    A[428] = 0;
-    A[429] = 0;
-    A[430] = 0;
-    A[431] = 0;
-    A[432] = 0;
-    A[433] = 0;
-    A[434] = 0;
-    A[435] = 0;
-    A[436] = 0;
-    A[437] = 0;
-    A[438] = 0;
-    A[439] = 0;
-    A[440] = 0;
-    A[441] = 0;
-    A[442] = 0;
-    A[443] = 0;
-    A[444] = 0.0166666666666666*G0_;
-    A[445] = 0.00833333333333331*G0_;
-    A[446] = 0.00833333333333331*G0_;
-    A[447] = 0.00833333333333331*G0_;
-    A[448] = 0;
-    A[449] = 0;
-    A[450] = 0;
-    A[451] = 0;
-    A[452] = 0;
-    A[453] = 0;
-    A[454] = 0;
-    A[455] = 0;
-    A[456] = 0;
-    A[457] = 0;
-    A[458] = 0;
-    A[459] = 0;
-    A[460] = 0;
-    A[461] = 0;
-    A[462] = 0;
-    A[463] = 0;
-    A[464] = 0;
-    A[465] = 0;
-    A[466] = 0;
-    A[467] = 0;
-    A[468] = 0;
-    A[469] = 0;
-    A[470] = 0;
-    A[471] = 0;
-    A[472] = 0;
-    A[473] = 0;
-    A[474] = 0;
-    A[475] = 0;
-    A[476] = 0;
-    A[477] = 0;
-    A[478] = 0;
-    A[479] = 0;
-    A[480] = 0.00833333333333331*G0_;
-    A[481] = 0.0166666666666666*G0_;
-    A[482] = 0.00833333333333331*G0_;
-    A[483] = 0.00833333333333331*G0_;
-    A[484] = 0;
-    A[485] = 0;
-    A[486] = 0;
-    A[487] = 0;
-    A[488] = 0;
-    A[489] = 0;
-    A[490] = 0;
-    A[491] = 0;
-    A[492] = 0;
-    A[493] = 0;
-    A[494] = 0;
-    A[495] = 0;
-    A[496] = 0;
-    A[497] = 0;
-    A[498] = 0;
-    A[499] = 0;
-    A[500] = 0;
-    A[501] = 0;
-    A[502] = 0;
-    A[503] = 0;
-    A[504] = 0;
-    A[505] = 0;
-    A[506] = 0;
-    A[507] = 0;
-    A[508] = 0;
-    A[509] = 0;
-    A[510] = 0;
-    A[511] = 0;
-    A[512] = 0;
-    A[513] = 0;
-    A[514] = 0;
-    A[515] = 0;
-    A[516] = 0.00833333333333331*G0_;
-    A[517] = 0.00833333333333331*G0_;
-    A[518] = 0.0166666666666666*G0_;
-    A[519] = 0.00833333333333331*G0_;
-    A[520] = 0;
-    A[521] = 0;
-    A[522] = 0;
-    A[523] = 0;
-    A[524] = 0;
-    A[525] = 0;
-    A[526] = 0;
-    A[527] = 0;
-    A[528] = 0;
-    A[529] = 0;
-    A[530] = 0;
-    A[531] = 0;
-    A[532] = 0;
-    A[533] = 0;
-    A[534] = 0;
-    A[535] = 0;
-    A[536] = 0;
-    A[537] = 0;
-    A[538] = 0;
-    A[539] = 0;
-    A[540] = 0;
-    A[541] = 0;
-    A[542] = 0;
-    A[543] = 0;
-    A[544] = 0;
-    A[545] = 0;
-    A[546] = 0;
-    A[547] = 0;
-    A[548] = 0;
-    A[549] = 0;
-    A[550] = 0;
-    A[551] = 0;
-    A[552] = 0.00833333333333331*G0_;
-    A[553] = 0.00833333333333331*G0_;
-    A[554] = 0.00833333333333331*G0_;
-    A[555] = 0.0166666666666666*G0_;
-    A[556] = 0;
-    A[557] = 0;
-    A[558] = 0;
-    A[559] = 0;
-    A[560] = 0;
-    A[561] = 0;
-    A[562] = 0;
-    A[563] = 0;
-    A[564] = 0;
-    A[565] = 0;
-    A[566] = 0;
-    A[567] = 0;
-    A[568] = 0;
-    A[569] = 0;
-    A[570] = 0;
-    A[571] = 0;
-    A[572] = 0;
-    A[573] = 0;
-    A[574] = 0;
-    A[575] = 0;
-    A[576] = 0;
-    A[577] = 0;
-    A[578] = 0;
-    A[579] = 0;
-    A[580] = 0;
-    A[581] = 0;
-    A[582] = 0;
-    A[583] = 0;
-    A[584] = 0;
-    A[585] = 0;
-    A[586] = 0;
-    A[587] = 0;
-    A[588] = 0;
-    A[589] = 0;
-    A[590] = 0;
-    A[591] = 0;
-    A[592] = 0.0166666666666666*G0_;
-    A[593] = 0.00833333333333331*G0_;
-    A[594] = 0.00833333333333331*G0_;
-    A[595] = 0.00833333333333331*G0_;
-    A[596] = 0;
-    A[597] = 0;
-    A[598] = 0;
-    A[599] = 0;
-    A[600] = 0;
-    A[601] = 0;
-    A[602] = 0;
-    A[603] = 0;
-    A[604] = 0;
-    A[605] = 0;
-    A[606] = 0;
-    A[607] = 0;
-    A[608] = 0;
-    A[609] = 0;
-    A[610] = 0;
-    A[611] = 0;
-    A[612] = 0;
-    A[613] = 0;
-    A[614] = 0;
-    A[615] = 0;
-    A[616] = 0;
-    A[617] = 0;
-    A[618] = 0;
-    A[619] = 0;
-    A[620] = 0;
-    A[621] = 0;
-    A[622] = 0;
-    A[623] = 0;
-    A[624] = 0;
-    A[625] = 0;
-    A[626] = 0;
-    A[627] = 0;
-    A[628] = 0.00833333333333331*G0_;
-    A[629] = 0.0166666666666666*G0_;
-    A[630] = 0.00833333333333331*G0_;
-    A[631] = 0.00833333333333331*G0_;
-    A[632] = 0;
-    A[633] = 0;
-    A[634] = 0;
-    A[635] = 0;
-    A[636] = 0;
-    A[637] = 0;
-    A[638] = 0;
-    A[639] = 0;
-    A[640] = 0;
-    A[641] = 0;
-    A[642] = 0;
-    A[643] = 0;
-    A[644] = 0;
-    A[645] = 0;
-    A[646] = 0;
-    A[647] = 0;
-    A[648] = 0;
-    A[649] = 0;
-    A[650] = 0;
-    A[651] = 0;
-    A[652] = 0;
-    A[653] = 0;
-    A[654] = 0;
-    A[655] = 0;
-    A[656] = 0;
-    A[657] = 0;
-    A[658] = 0;
-    A[659] = 0;
-    A[660] = 0;
-    A[661] = 0;
-    A[662] = 0;
-    A[663] = 0;
-    A[664] = 0.00833333333333331*G0_;
-    A[665] = 0.00833333333333331*G0_;
-    A[666] = 0.0166666666666666*G0_;
-    A[667] = 0.00833333333333331*G0_;
-    A[668] = 0;
-    A[669] = 0;
-    A[670] = 0;
-    A[671] = 0;
-    A[672] = 0;
-    A[673] = 0;
-    A[674] = 0;
-    A[675] = 0;
-    A[676] = 0;
-    A[677] = 0;
-    A[678] = 0;
-    A[679] = 0;
-    A[680] = 0;
-    A[681] = 0;
-    A[682] = 0;
-    A[683] = 0;
-    A[684] = 0;
-    A[685] = 0;
-    A[686] = 0;
-    A[687] = 0;
-    A[688] = 0;
-    A[689] = 0;
-    A[690] = 0;
-    A[691] = 0;
-    A[692] = 0;
-    A[693] = 0;
-    A[694] = 0;
-    A[695] = 0;
-    A[696] = 0;
-    A[697] = 0;
-    A[698] = 0;
-    A[699] = 0;
-    A[700] = 0.00833333333333331*G0_;
-    A[701] = 0.00833333333333331*G0_;
-    A[702] = 0.00833333333333331*G0_;
-    A[703] = 0.0166666666666666*G0_;
-    A[704] = 0;
-    A[705] = 0;
-    A[706] = 0;
-    A[707] = 0;
-    A[708] = 0;
-    A[709] = 0;
-    A[710] = 0;
-    A[711] = 0;
-    A[712] = 0;
-    A[713] = 0;
-    A[714] = 0;
-    A[715] = 0;
-    A[716] = 0;
-    A[717] = 0;
-    A[718] = 0;
-    A[719] = 0;
-    A[720] = 0;
-    A[721] = 0;
-    A[722] = 0;
-    A[723] = 0;
-    A[724] = 0;
-    A[725] = 0;
-    A[726] = 0;
-    A[727] = 0;
-    A[728] = 0;
-    A[729] = 0;
-    A[730] = 0;
-    A[731] = 0;
-    A[732] = 0;
-    A[733] = 0;
-    A[734] = 0;
-    A[735] = 0;
-    A[736] = 0;
-    A[737] = 0;
-    A[738] = 0;
-    A[739] = 0;
-    A[740] = 0.0166666666666666*G0_;
-    A[741] = 0.00833333333333331*G0_;
-    A[742] = 0.00833333333333331*G0_;
-    A[743] = 0.00833333333333331*G0_;
-    A[744] = 0;
-    A[745] = 0;
-    A[746] = 0;
-    A[747] = 0;
-    A[748] = 0;
-    A[749] = 0;
-    A[750] = 0;
-    A[751] = 0;
-    A[752] = 0;
-    A[753] = 0;
-    A[754] = 0;
-    A[755] = 0;
-    A[756] = 0;
-    A[757] = 0;
-    A[758] = 0;
-    A[759] = 0;
-    A[760] = 0;
-    A[761] = 0;
-    A[762] = 0;
-    A[763] = 0;
-    A[764] = 0;
-    A[765] = 0;
-    A[766] = 0;
-    A[767] = 0;
-    A[768] = 0;
-    A[769] = 0;
-    A[770] = 0;
-    A[771] = 0;
-    A[772] = 0;
-    A[773] = 0;
-    A[774] = 0;
-    A[775] = 0;
-    A[776] = 0.00833333333333331*G0_;
-    A[777] = 0.0166666666666666*G0_;
-    A[778] = 0.00833333333333331*G0_;
-    A[779] = 0.00833333333333331*G0_;
-    A[780] = 0;
-    A[781] = 0;
-    A[782] = 0;
-    A[783] = 0;
-    A[784] = 0;
-    A[785] = 0;
-    A[786] = 0;
-    A[787] = 0;
-    A[788] = 0;
-    A[789] = 0;
-    A[790] = 0;
-    A[791] = 0;
-    A[792] = 0;
-    A[793] = 0;
-    A[794] = 0;
-    A[795] = 0;
-    A[796] = 0;
-    A[797] = 0;
-    A[798] = 0;
-    A[799] = 0;
-    A[800] = 0;
-    A[801] = 0;
-    A[802] = 0;
-    A[803] = 0;
-    A[804] = 0;
-    A[805] = 0;
-    A[806] = 0;
-    A[807] = 0;
-    A[808] = 0;
-    A[809] = 0;
-    A[810] = 0;
-    A[811] = 0;
-    A[812] = 0.00833333333333331*G0_;
-    A[813] = 0.00833333333333331*G0_;
-    A[814] = 0.0166666666666666*G0_;
-    A[815] = 0.00833333333333331*G0_;
-    A[816] = 0;
-    A[817] = 0;
-    A[818] = 0;
-    A[819] = 0;
-    A[820] = 0;
-    A[821] = 0;
-    A[822] = 0;
-    A[823] = 0;
-    A[824] = 0;
-    A[825] = 0;
-    A[826] = 0;
-    A[827] = 0;
-    A[828] = 0;
-    A[829] = 0;
-    A[830] = 0;
-    A[831] = 0;
-    A[832] = 0;
-    A[833] = 0;
-    A[834] = 0;
-    A[835] = 0;
-    A[836] = 0;
-    A[837] = 0;
-    A[838] = 0;
-    A[839] = 0;
-    A[840] = 0;
-    A[841] = 0;
-    A[842] = 0;
-    A[843] = 0;
-    A[844] = 0;
-    A[845] = 0;
-    A[846] = 0;
-    A[847] = 0;
-    A[848] = 0.00833333333333331*G0_;
-    A[849] = 0.00833333333333331*G0_;
-    A[850] = 0.00833333333333331*G0_;
-    A[851] = 0.0166666666666666*G0_;
-    A[852] = 0;
-    A[853] = 0;
-    A[854] = 0;
-    A[855] = 0;
-    A[856] = 0;
-    A[857] = 0;
-    A[858] = 0;
-    A[859] = 0;
-    A[860] = 0;
-    A[861] = 0;
-    A[862] = 0;
-    A[863] = 0;
-    A[864] = 0;
-    A[865] = 0;
-    A[866] = 0;
-    A[867] = 0;
-    A[868] = 0;
-    A[869] = 0;
-    A[870] = 0;
-    A[871] = 0;
-    A[872] = 0;
-    A[873] = 0;
-    A[874] = 0;
-    A[875] = 0;
-    A[876] = 0;
-    A[877] = 0;
-    A[878] = 0;
-    A[879] = 0;
-    A[880] = 0;
-    A[881] = 0;
-    A[882] = 0;
-    A[883] = 0;
-    A[884] = 0;
-    A[885] = 0;
-    A[886] = 0;
-    A[887] = 0;
-    A[888] = 0.0166666666666666*G0_;
-    A[889] = 0.00833333333333331*G0_;
-    A[890] = 0.00833333333333331*G0_;
-    A[891] = 0.00833333333333331*G0_;
-    A[892] = 0;
-    A[893] = 0;
-    A[894] = 0;
-    A[895] = 0;
-    A[896] = 0;
-    A[897] = 0;
-    A[898] = 0;
-    A[899] = 0;
-    A[900] = 0;
-    A[901] = 0;
-    A[902] = 0;
-    A[903] = 0;
-    A[904] = 0;
-    A[905] = 0;
-    A[906] = 0;
-    A[907] = 0;
-    A[908] = 0;
-    A[909] = 0;
-    A[910] = 0;
-    A[911] = 0;
-    A[912] = 0;
-    A[913] = 0;
-    A[914] = 0;
-    A[915] = 0;
-    A[916] = 0;
-    A[917] = 0;
-    A[918] = 0;
-    A[919] = 0;
-    A[920] = 0;
-    A[921] = 0;
-    A[922] = 0;
-    A[923] = 0;
-    A[924] = 0.00833333333333331*G0_;
-    A[925] = 0.0166666666666666*G0_;
-    A[926] = 0.00833333333333331*G0_;
-    A[927] = 0.00833333333333331*G0_;
-    A[928] = 0;
-    A[929] = 0;
-    A[930] = 0;
-    A[931] = 0;
-    A[932] = 0;
-    A[933] = 0;
-    A[934] = 0;
-    A[935] = 0;
-    A[936] = 0;
-    A[937] = 0;
-    A[938] = 0;
-    A[939] = 0;
-    A[940] = 0;
-    A[941] = 0;
-    A[942] = 0;
-    A[943] = 0;
-    A[944] = 0;
-    A[945] = 0;
-    A[946] = 0;
-    A[947] = 0;
-    A[948] = 0;
-    A[949] = 0;
-    A[950] = 0;
-    A[951] = 0;
-    A[952] = 0;
-    A[953] = 0;
-    A[954] = 0;
-    A[955] = 0;
-    A[956] = 0;
-    A[957] = 0;
-    A[958] = 0;
-    A[959] = 0;
-    A[960] = 0.00833333333333331*G0_;
-    A[961] = 0.00833333333333331*G0_;
-    A[962] = 0.0166666666666666*G0_;
-    A[963] = 0.00833333333333331*G0_;
-    A[964] = 0;
-    A[965] = 0;
-    A[966] = 0;
-    A[967] = 0;
-    A[968] = 0;
-    A[969] = 0;
-    A[970] = 0;
-    A[971] = 0;
-    A[972] = 0;
-    A[973] = 0;
-    A[974] = 0;
-    A[975] = 0;
-    A[976] = 0;
-    A[977] = 0;
-    A[978] = 0;
-    A[979] = 0;
-    A[980] = 0;
-    A[981] = 0;
-    A[982] = 0;
-    A[983] = 0;
-    A[984] = 0;
-    A[985] = 0;
-    A[986] = 0;
-    A[987] = 0;
-    A[988] = 0;
-    A[989] = 0;
-    A[990] = 0;
-    A[991] = 0;
-    A[992] = 0;
-    A[993] = 0;
-    A[994] = 0;
-    A[995] = 0;
-    A[996] = 0.00833333333333331*G0_;
-    A[997] = 0.00833333333333331*G0_;
-    A[998] = 0.00833333333333331*G0_;
-    A[999] = 0.0166666666666666*G0_;
-    A[1000] = 0;
-    A[1001] = 0;
-    A[1002] = 0;
-    A[1003] = 0;
-    A[1004] = 0;
-    A[1005] = 0;
-    A[1006] = 0;
-    A[1007] = 0;
-    A[1008] = 0;
-    A[1009] = 0;
-    A[1010] = 0;
-    A[1011] = 0;
-    A[1012] = 0;
-    A[1013] = 0;
-    A[1014] = 0;
-    A[1015] = 0;
-    A[1016] = 0;
-    A[1017] = 0;
-    A[1018] = 0;
-    A[1019] = 0;
-    A[1020] = 0;
-    A[1021] = 0;
-    A[1022] = 0;
-    A[1023] = 0;
-    A[1024] = 0;
-    A[1025] = 0;
-    A[1026] = 0;
-    A[1027] = 0;
-    A[1028] = 0;
-    A[1029] = 0;
-    A[1030] = 0;
-    A[1031] = 0;
-    A[1032] = 0;
-    A[1033] = 0;
-    A[1034] = 0;
-    A[1035] = 0;
-    A[1036] = 0.0166666666666666*G0_;
-    A[1037] = 0.00833333333333331*G0_;
-    A[1038] = 0.00833333333333331*G0_;
-    A[1039] = 0.00833333333333331*G0_;
-    A[1040] = 0;
-    A[1041] = 0;
-    A[1042] = 0;
-    A[1043] = 0;
-    A[1044] = 0;
-    A[1045] = 0;
-    A[1046] = 0;
-    A[1047] = 0;
-    A[1048] = 0;
-    A[1049] = 0;
-    A[1050] = 0;
-    A[1051] = 0;
-    A[1052] = 0;
-    A[1053] = 0;
-    A[1054] = 0;
-    A[1055] = 0;
-    A[1056] = 0;
-    A[1057] = 0;
-    A[1058] = 0;
-    A[1059] = 0;
-    A[1060] = 0;
-    A[1061] = 0;
-    A[1062] = 0;
-    A[1063] = 0;
-    A[1064] = 0;
-    A[1065] = 0;
-    A[1066] = 0;
-    A[1067] = 0;
-    A[1068] = 0;
-    A[1069] = 0;
-    A[1070] = 0;
-    A[1071] = 0;
-    A[1072] = 0.00833333333333331*G0_;
-    A[1073] = 0.0166666666666666*G0_;
-    A[1074] = 0.00833333333333331*G0_;
-    A[1075] = 0.00833333333333331*G0_;
-    A[1076] = 0;
-    A[1077] = 0;
-    A[1078] = 0;
-    A[1079] = 0;
-    A[1080] = 0;
-    A[1081] = 0;
-    A[1082] = 0;
-    A[1083] = 0;
-    A[1084] = 0;
-    A[1085] = 0;
-    A[1086] = 0;
-    A[1087] = 0;
-    A[1088] = 0;
-    A[1089] = 0;
-    A[1090] = 0;
-    A[1091] = 0;
-    A[1092] = 0;
-    A[1093] = 0;
-    A[1094] = 0;
-    A[1095] = 0;
-    A[1096] = 0;
-    A[1097] = 0;
-    A[1098] = 0;
-    A[1099] = 0;
-    A[1100] = 0;
-    A[1101] = 0;
-    A[1102] = 0;
-    A[1103] = 0;
-    A[1104] = 0;
-    A[1105] = 0;
-    A[1106] = 0;
-    A[1107] = 0;
-    A[1108] = 0.00833333333333331*G0_;
-    A[1109] = 0.00833333333333331*G0_;
-    A[1110] = 0.0166666666666666*G0_;
-    A[1111] = 0.00833333333333331*G0_;
-    A[1112] = 0;
-    A[1113] = 0;
-    A[1114] = 0;
-    A[1115] = 0;
-    A[1116] = 0;
-    A[1117] = 0;
-    A[1118] = 0;
-    A[1119] = 0;
-    A[1120] = 0;
-    A[1121] = 0;
-    A[1122] = 0;
-    A[1123] = 0;
-    A[1124] = 0;
-    A[1125] = 0;
-    A[1126] = 0;
-    A[1127] = 0;
-    A[1128] = 0;
-    A[1129] = 0;
-    A[1130] = 0;
-    A[1131] = 0;
-    A[1132] = 0;
-    A[1133] = 0;
-    A[1134] = 0;
-    A[1135] = 0;
-    A[1136] = 0;
-    A[1137] = 0;
-    A[1138] = 0;
-    A[1139] = 0;
-    A[1140] = 0;
-    A[1141] = 0;
-    A[1142] = 0;
-    A[1143] = 0;
-    A[1144] = 0.00833333333333331*G0_;
-    A[1145] = 0.00833333333333331*G0_;
-    A[1146] = 0.00833333333333331*G0_;
-    A[1147] = 0.0166666666666666*G0_;
-    A[1148] = 0;
-    A[1149] = 0;
-    A[1150] = 0;
-    A[1151] = 0;
-    A[1152] = 0;
-    A[1153] = 0;
-    A[1154] = 0;
-    A[1155] = 0;
-    A[1156] = 0;
-    A[1157] = 0;
-    A[1158] = 0;
-    A[1159] = 0;
-    A[1160] = 0;
-    A[1161] = 0;
-    A[1162] = 0;
-    A[1163] = 0;
-    A[1164] = 0;
-    A[1165] = 0;
-    A[1166] = 0;
-    A[1167] = 0;
-    A[1168] = 0;
-    A[1169] = 0;
-    A[1170] = 0;
-    A[1171] = 0;
-    A[1172] = 0;
-    A[1173] = 0;
-    A[1174] = 0;
-    A[1175] = 0;
-    A[1176] = 0;
-    A[1177] = 0;
-    A[1178] = 0;
-    A[1179] = 0;
-    A[1180] = 0;
-    A[1181] = 0;
-    A[1182] = 0;
-    A[1183] = 0;
-    A[1184] = 0.0166666666666666*G0_;
-    A[1185] = 0.00833333333333331*G0_;
-    A[1186] = 0.00833333333333331*G0_;
-    A[1187] = 0.00833333333333331*G0_;
-    A[1188] = 0;
-    A[1189] = 0;
-    A[1190] = 0;
-    A[1191] = 0;
-    A[1192] = 0;
-    A[1193] = 0;
-    A[1194] = 0;
-    A[1195] = 0;
-    A[1196] = 0;
-    A[1197] = 0;
-    A[1198] = 0;
-    A[1199] = 0;
-    A[1200] = 0;
-    A[1201] = 0;
-    A[1202] = 0;
-    A[1203] = 0;
-    A[1204] = 0;
-    A[1205] = 0;
-    A[1206] = 0;
-    A[1207] = 0;
-    A[1208] = 0;
-    A[1209] = 0;
-    A[1210] = 0;
-    A[1211] = 0;
-    A[1212] = 0;
-    A[1213] = 0;
-    A[1214] = 0;
-    A[1215] = 0;
-    A[1216] = 0;
-    A[1217] = 0;
-    A[1218] = 0;
-    A[1219] = 0;
-    A[1220] = 0.00833333333333331*G0_;
-    A[1221] = 0.0166666666666666*G0_;
-    A[1222] = 0.00833333333333331*G0_;
-    A[1223] = 0.00833333333333331*G0_;
-    A[1224] = 0;
-    A[1225] = 0;
-    A[1226] = 0;
-    A[1227] = 0;
-    A[1228] = 0;
-    A[1229] = 0;
-    A[1230] = 0;
-    A[1231] = 0;
-    A[1232] = 0;
-    A[1233] = 0;
-    A[1234] = 0;
-    A[1235] = 0;
-    A[1236] = 0;
-    A[1237] = 0;
-    A[1238] = 0;
-    A[1239] = 0;
-    A[1240] = 0;
-    A[1241] = 0;
-    A[1242] = 0;
-    A[1243] = 0;
-    A[1244] = 0;
-    A[1245] = 0;
-    A[1246] = 0;
-    A[1247] = 0;
-    A[1248] = 0;
-    A[1249] = 0;
-    A[1250] = 0;
-    A[1251] = 0;
-    A[1252] = 0;
-    A[1253] = 0;
-    A[1254] = 0;
-    A[1255] = 0;
-    A[1256] = 0.00833333333333331*G0_;
-    A[1257] = 0.00833333333333331*G0_;
-    A[1258] = 0.0166666666666666*G0_;
-    A[1259] = 0.00833333333333331*G0_;
-    A[1260] = 0;
-    A[1261] = 0;
-    A[1262] = 0;
-    A[1263] = 0;
-    A[1264] = 0;
-    A[1265] = 0;
-    A[1266] = 0;
-    A[1267] = 0;
-    A[1268] = 0;
-    A[1269] = 0;
-    A[1270] = 0;
-    A[1271] = 0;
-    A[1272] = 0;
-    A[1273] = 0;
-    A[1274] = 0;
-    A[1275] = 0;
-    A[1276] = 0;
-    A[1277] = 0;
-    A[1278] = 0;
-    A[1279] = 0;
-    A[1280] = 0;
-    A[1281] = 0;
-    A[1282] = 0;
-    A[1283] = 0;
-    A[1284] = 0;
-    A[1285] = 0;
-    A[1286] = 0;
-    A[1287] = 0;
-    A[1288] = 0;
-    A[1289] = 0;
-    A[1290] = 0;
-    A[1291] = 0;
-    A[1292] = 0.00833333333333331*G0_;
-    A[1293] = 0.00833333333333331*G0_;
-    A[1294] = 0.00833333333333331*G0_;
-    A[1295] = 0.0166666666666666*G0_;
+    A[80] = 0.166666666666666*G0_;
 }
 
 /// Constructor
@@ -18584,7 +14741,7 @@ UFC_GradientBilinearForm::~UFC_GradientBilinearForm()
 /// Return a string identifying the form
 const char* UFC_GradientBilinearForm::signature() const
 {
-    return " | vi1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35][b0[0, 1, 2, 3, 4, 5, 6, 7, 8]]*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35][b0[0, 1, 2, 3, 4, 5, 6, 7, 8]]*dX(0)";
+    return " | vi1[0, 1, 2, 3, 4, 5, 6, 7, 8][b0[0, 1, 2, 3, 4, 5, 6, 7, 8]]*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8][b0[0, 1, 2, 3, 4, 5, 6, 7, 8]]*dX(0)";
 }
 
 /// Return the rank of the global tensor (r)
@@ -18681,7 +14838,7 @@ UFC_GradientLinearForm_finite_element_0_0::~UFC_GradientLinearForm_finite_elemen
 /// Return a string identifying the finite element
 const char* UFC_GradientLinearForm_finite_element_0_0::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -18693,7 +14850,7 @@ ufc::shape UFC_GradientLinearForm_finite_element_0_0::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientLinearForm_finite_element_0_0::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -18783,46 +14940,29 @@ void UFC_GradientLinearForm_finite_element_0_0::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -18969,57 +15109,34 @@ void UFC_GradientLinearForm_finite_element_0_0::evaluate_basis_derivatives(unsig
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -19027,59 +15144,38 @@ void UFC_GradientLinearForm_finite_element_0_0::evaluate_basis_derivatives(unsig
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -19119,9 +15215,9 @@ double UFC_GradientLinearForm_finite_element_0_0::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -19171,9 +15267,9 @@ void UFC_GradientLinearForm_finite_element_0_0::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -19204,7 +15300,7 @@ UFC_GradientLinearForm_finite_element_0_1::~UFC_GradientLinearForm_finite_elemen
 /// Return a string identifying the finite element
 const char* UFC_GradientLinearForm_finite_element_0_1::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -19216,7 +15312,7 @@ ufc::shape UFC_GradientLinearForm_finite_element_0_1::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientLinearForm_finite_element_0_1::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -19306,46 +15402,29 @@ void UFC_GradientLinearForm_finite_element_0_1::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -19492,57 +15571,34 @@ void UFC_GradientLinearForm_finite_element_0_1::evaluate_basis_derivatives(unsig
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -19550,59 +15606,38 @@ void UFC_GradientLinearForm_finite_element_0_1::evaluate_basis_derivatives(unsig
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -19642,9 +15677,9 @@ double UFC_GradientLinearForm_finite_element_0_1::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -19694,9 +15729,9 @@ void UFC_GradientLinearForm_finite_element_0_1::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -19727,7 +15762,7 @@ UFC_GradientLinearForm_finite_element_0_2::~UFC_GradientLinearForm_finite_elemen
 /// Return a string identifying the finite element
 const char* UFC_GradientLinearForm_finite_element_0_2::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -19739,7 +15774,7 @@ ufc::shape UFC_GradientLinearForm_finite_element_0_2::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientLinearForm_finite_element_0_2::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -19829,46 +15864,29 @@ void UFC_GradientLinearForm_finite_element_0_2::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -20015,57 +16033,34 @@ void UFC_GradientLinearForm_finite_element_0_2::evaluate_basis_derivatives(unsig
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -20073,59 +16068,38 @@ void UFC_GradientLinearForm_finite_element_0_2::evaluate_basis_derivatives(unsig
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -20165,9 +16139,9 @@ double UFC_GradientLinearForm_finite_element_0_2::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -20217,9 +16191,9 @@ void UFC_GradientLinearForm_finite_element_0_2::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -20250,7 +16224,7 @@ UFC_GradientLinearForm_finite_element_0_3::~UFC_GradientLinearForm_finite_elemen
 /// Return a string identifying the finite element
 const char* UFC_GradientLinearForm_finite_element_0_3::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -20262,7 +16236,7 @@ ufc::shape UFC_GradientLinearForm_finite_element_0_3::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientLinearForm_finite_element_0_3::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -20352,46 +16326,29 @@ void UFC_GradientLinearForm_finite_element_0_3::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -20538,57 +16495,34 @@ void UFC_GradientLinearForm_finite_element_0_3::evaluate_basis_derivatives(unsig
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -20596,59 +16530,38 @@ void UFC_GradientLinearForm_finite_element_0_3::evaluate_basis_derivatives(unsig
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -20688,9 +16601,9 @@ double UFC_GradientLinearForm_finite_element_0_3::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -20740,9 +16653,9 @@ void UFC_GradientLinearForm_finite_element_0_3::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -20773,7 +16686,7 @@ UFC_GradientLinearForm_finite_element_0_4::~UFC_GradientLinearForm_finite_elemen
 /// Return a string identifying the finite element
 const char* UFC_GradientLinearForm_finite_element_0_4::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -20785,7 +16698,7 @@ ufc::shape UFC_GradientLinearForm_finite_element_0_4::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientLinearForm_finite_element_0_4::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -20875,46 +16788,29 @@ void UFC_GradientLinearForm_finite_element_0_4::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -21061,57 +16957,34 @@ void UFC_GradientLinearForm_finite_element_0_4::evaluate_basis_derivatives(unsig
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -21119,59 +16992,38 @@ void UFC_GradientLinearForm_finite_element_0_4::evaluate_basis_derivatives(unsig
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -21211,9 +17063,9 @@ double UFC_GradientLinearForm_finite_element_0_4::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -21263,9 +17115,9 @@ void UFC_GradientLinearForm_finite_element_0_4::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -21296,7 +17148,7 @@ UFC_GradientLinearForm_finite_element_0_5::~UFC_GradientLinearForm_finite_elemen
 /// Return a string identifying the finite element
 const char* UFC_GradientLinearForm_finite_element_0_5::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -21308,7 +17160,7 @@ ufc::shape UFC_GradientLinearForm_finite_element_0_5::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientLinearForm_finite_element_0_5::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -21398,46 +17250,29 @@ void UFC_GradientLinearForm_finite_element_0_5::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -21584,57 +17419,34 @@ void UFC_GradientLinearForm_finite_element_0_5::evaluate_basis_derivatives(unsig
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -21642,59 +17454,38 @@ void UFC_GradientLinearForm_finite_element_0_5::evaluate_basis_derivatives(unsig
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -21734,9 +17525,9 @@ double UFC_GradientLinearForm_finite_element_0_5::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -21786,9 +17577,9 @@ void UFC_GradientLinearForm_finite_element_0_5::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -21819,7 +17610,7 @@ UFC_GradientLinearForm_finite_element_0_6::~UFC_GradientLinearForm_finite_elemen
 /// Return a string identifying the finite element
 const char* UFC_GradientLinearForm_finite_element_0_6::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -21831,7 +17622,7 @@ ufc::shape UFC_GradientLinearForm_finite_element_0_6::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientLinearForm_finite_element_0_6::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -21921,46 +17712,29 @@ void UFC_GradientLinearForm_finite_element_0_6::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -22107,57 +17881,34 @@ void UFC_GradientLinearForm_finite_element_0_6::evaluate_basis_derivatives(unsig
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -22165,59 +17916,38 @@ void UFC_GradientLinearForm_finite_element_0_6::evaluate_basis_derivatives(unsig
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -22257,9 +17987,9 @@ double UFC_GradientLinearForm_finite_element_0_6::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -22309,9 +18039,9 @@ void UFC_GradientLinearForm_finite_element_0_6::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -22342,7 +18072,7 @@ UFC_GradientLinearForm_finite_element_0_7::~UFC_GradientLinearForm_finite_elemen
 /// Return a string identifying the finite element
 const char* UFC_GradientLinearForm_finite_element_0_7::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -22354,7 +18084,7 @@ ufc::shape UFC_GradientLinearForm_finite_element_0_7::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientLinearForm_finite_element_0_7::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -22444,46 +18174,29 @@ void UFC_GradientLinearForm_finite_element_0_7::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -22630,57 +18343,34 @@ void UFC_GradientLinearForm_finite_element_0_7::evaluate_basis_derivatives(unsig
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -22688,59 +18378,38 @@ void UFC_GradientLinearForm_finite_element_0_7::evaluate_basis_derivatives(unsig
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -22780,9 +18449,9 @@ double UFC_GradientLinearForm_finite_element_0_7::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -22832,9 +18501,9 @@ void UFC_GradientLinearForm_finite_element_0_7::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -22865,7 +18534,7 @@ UFC_GradientLinearForm_finite_element_0_8::~UFC_GradientLinearForm_finite_elemen
 /// Return a string identifying the finite element
 const char* UFC_GradientLinearForm_finite_element_0_8::signature() const
 {
-    return "Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return the cell shape
@@ -22877,7 +18546,7 @@ ufc::shape UFC_GradientLinearForm_finite_element_0_8::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientLinearForm_finite_element_0_8::space_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 /// Return the rank of the value space
@@ -22967,46 +18636,29 @@ void UFC_GradientLinearForm_finite_element_0_8::evaluate_basis(unsigned int i,
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Extract relevant coefficients
     const double coeff0_0 = coefficients0[dof][0];
-    const double coeff0_1 = coefficients0[dof][1];
-    const double coeff0_2 = coefficients0[dof][2];
-    const double coeff0_3 = coefficients0[dof][3];
     
     // Compute value(s)
-    *values = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+    *values = coeff0_0*basisvalue0;
 }
 
 /// Evaluate all basis functions at given point in cell
@@ -23153,57 +18805,34 @@ void UFC_GradientLinearForm_finite_element_0_8::evaluate_basis_derivatives(unsig
     
     // Generate scalings
     const double scalings_y_0 = 1;
-    const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
     const double scalings_z_0 = 1;
-    const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
     // Compute psitilde_a
     const double psitilde_a_0 = 1;
-    const double psitilde_a_1 = x;
     
     // Compute psitilde_bs
     const double psitilde_bs_0_0 = 1;
-    const double psitilde_bs_0_1 = 1.5*y + 0.5;
-    const double psitilde_bs_1_0 = 1;
     
     // Compute psitilde_cs
     const double psitilde_cs_00_0 = 1;
-    const double psitilde_cs_00_1 = 2*z + 1;
-    const double psitilde_cs_01_0 = 1;
-    const double psitilde_cs_10_0 = 1;
     
     // Compute basisvalues
     const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-    const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-    const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-    const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
     // Table(s) of coefficients
-    const static double coefficients0[4][4] = \
-    {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-    {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-    {0.288675134594813, 0, 0, 0.223606797749979}};
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
     
     // Interesting (new) part
     // Tables of derivatives of the polynomial base (transpose)
-    const static double dmats0[4][4] = \
-    {{0, 0, 0, 0},
-    {6.32455532033676, 0, 0, 0},
-    {0, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats0[1][1] = \
+    {{0}};
     
-    const static double dmats1[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {5.47722557505166, 0, 0, 0},
-    {0, 0, 0, 0}};
+    const static double dmats1[1][1] = \
+    {{0}};
     
-    const static double dmats2[4][4] = \
-    {{0, 0, 0, 0},
-    {3.16227766016838, 0, 0, 0},
-    {1.82574185835055, 0, 0, 0},
-    {5.16397779494322, 0, 0, 0}};
+    const static double dmats2[1][1] = \
+    {{0}};
     
     // Compute reference derivatives
     // Declare pointer to array of derivatives on FIAT element
@@ -23211,59 +18840,38 @@ void UFC_GradientLinearForm_finite_element_0_8::evaluate_basis_derivatives(unsig
     
     // Declare coefficients
     double coeff0_0 = 0;
-    double coeff0_1 = 0;
-    double coeff0_2 = 0;
-    double coeff0_3 = 0;
     
     // Declare new coefficients
     double new_coeff0_0 = 0;
-    double new_coeff0_1 = 0;
-    double new_coeff0_2 = 0;
-    double new_coeff0_3 = 0;
     
     // Loop possible derivatives
     for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
     {
       // Get values from coefficients array
       new_coeff0_0 = coefficients0[dof][0];
-      new_coeff0_1 = coefficients0[dof][1];
-      new_coeff0_2 = coefficients0[dof][2];
-      new_coeff0_3 = coefficients0[dof][3];
     
       // Loop derivative order
       for (unsigned int j = 0; j < n; j++)
       {
         // Update old coefficients
         coeff0_0 = new_coeff0_0;
-        coeff0_1 = new_coeff0_1;
-        coeff0_2 = new_coeff0_2;
-        coeff0_3 = new_coeff0_3;
     
         if(combinations[deriv_num][j] == 0)
         {
-          new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-          new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-          new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-          new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
         }
         if(combinations[deriv_num][j] == 1)
         {
-          new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-          new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-          new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-          new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
         }
         if(combinations[deriv_num][j] == 2)
         {
-          new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-          new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-          new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-          new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
         }
     
       }
       // Compute derivatives on reference element as dot product of coefficients and basisvalues
-      derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
     }
     
     // Transform derivatives back to physical element
@@ -23303,9 +18911,9 @@ double UFC_GradientLinearForm_finite_element_0_8::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[4][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[4][1] = {{1}, {1}, {1}, {1}};
-    const static double D[4][1][1] = {{{1}}, {{1}}, {{1}}, {{1}}};
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -23355,9 +18963,9 @@ void UFC_GradientLinearForm_finite_element_0_8::interpolate_vertex_values(double
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[1] = dof_values[1];
-    vertex_values[2] = dof_values[2];
-    vertex_values[3] = dof_values[3];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -23388,7 +18996,7 @@ UFC_GradientLinearForm_finite_element_0::~UFC_GradientLinearForm_finite_element_
 /// Return a string identifying the finite element
 const char* UFC_GradientLinearForm_finite_element_0::signature() const
 {
-    return "Mixed finite element: [Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron]";
+    return "Mixed finite element: [Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron]";
 }
 
 /// Return the cell shape
@@ -23400,7 +19008,7 @@ ufc::shape UFC_GradientLinearForm_finite_element_0::cell_shape() const
 /// Return the dimension of the finite element function space
 unsigned int UFC_GradientLinearForm_finite_element_0::space_dimension() const
 {
-    return 36;
+    return 9;
 }
 
 /// Return the rank of the value space
@@ -23493,445 +19101,292 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis(unsigned int i,
     values[7] = 0;
     values[8] = 0;
     
-    if (0 <= i && i <= 3)
+    if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
     
       // Compute value(s)
-      values[0] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+      values[0] = coeff0_0*basisvalue0;
     }
     
-    if (4 <= i && i <= 7)
+    if (1 <= i && i <= 1)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 1;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[1] = coeff0_0*basisvalue0;
+    }
+    
+    if (2 <= i && i <= 2)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 2;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[2] = coeff0_0*basisvalue0;
+    }
+    
+    if (3 <= i && i <= 3)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 3;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[3] = coeff0_0*basisvalue0;
+    }
+    
+    if (4 <= i && i <= 4)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 4;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
     
       // Compute value(s)
-      values[1] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+      values[4] = coeff0_0*basisvalue0;
     }
     
-    if (8 <= i && i <= 11)
+    if (5 <= i && i <= 5)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 5;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[5] = coeff0_0*basisvalue0;
+    }
+    
+    if (6 <= i && i <= 6)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 6;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[6] = coeff0_0*basisvalue0;
+    }
+    
+    if (7 <= i && i <= 7)
+    {
+      // Map degree of freedom to element degree of freedom
+      const unsigned int dof = i - 7;
+    
+      // Generate scalings
+      const double scalings_y_0 = 1;
+      const double scalings_z_0 = 1;
+    
+      // Compute psitilde_a
+      const double psitilde_a_0 = 1;
+    
+      // Compute psitilde_bs
+      const double psitilde_bs_0_0 = 1;
+    
+      // Compute psitilde_cs
+      const double psitilde_cs_00_0 = 1;
+    
+      // Compute basisvalues
+      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+      // Table(s) of coefficients
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
+    
+      // Extract relevant coefficients
+      const double coeff0_0 =   coefficients0[dof][0];
+    
+      // Compute value(s)
+      values[7] = coeff0_0*basisvalue0;
+    }
+    
+    if (8 <= i && i <= 8)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i - 8;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Extract relevant coefficients
       const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
     
       // Compute value(s)
-      values[2] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (12 <= i && i <= 15)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 12;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[3] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (16 <= i && i <= 19)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 16;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[4] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (20 <= i && i <= 23)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 20;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[5] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (24 <= i && i <= 27)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 24;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[6] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (28 <= i && i <= 31)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 28;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[7] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
-    }
-    
-    if (32 <= i && i <= 35)
-    {
-      // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 32;
-    
-      // Generate scalings
-      const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
-      const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
-    
-      // Compute psitilde_a
-      const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
-    
-      // Compute psitilde_bs
-      const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
-    
-      // Compute psitilde_cs
-      const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
-    
-      // Compute basisvalues
-      const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
-    
-      // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
-    
-      // Extract relevant coefficients
-      const double coeff0_0 =   coefficients0[dof][0];
-      const double coeff0_1 =   coefficients0[dof][1];
-      const double coeff0_2 =   coefficients0[dof][2];
-      const double coeff0_3 =   coefficients0[dof][3];
-    
-      // Compute value(s)
-      values[8] = coeff0_0*basisvalue0 + coeff0_1*basisvalue1 + coeff0_2*basisvalue2 + coeff0_3*basisvalue3;
+      values[8] = coeff0_0*basisvalue0;
     }
     
 }
@@ -24075,64 +19530,41 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
     for (unsigned int j = 0; j < 9*num_derivatives; j++)
       values[j] = 0;
     
-    if (0 <= i && i <= 3)
+    if (0 <= i && i <= 0)
     {
       // Map degree of freedom to element degree of freedom
       const unsigned int dof = i;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -24140,59 +19572,38 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -24217,64 +19628,41 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
       delete [] transform;
     }
     
-    if (4 <= i && i <= 7)
+    if (1 <= i && i <= 1)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 4;
+      const unsigned int dof = i - 1;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -24282,59 +19670,38 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -24359,64 +19726,41 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
       delete [] transform;
     }
     
-    if (8 <= i && i <= 11)
+    if (2 <= i && i <= 2)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 8;
+      const unsigned int dof = i - 2;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -24424,59 +19768,38 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -24501,64 +19824,41 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
       delete [] transform;
     }
     
-    if (12 <= i && i <= 15)
+    if (3 <= i && i <= 3)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 12;
+      const unsigned int dof = i - 3;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -24566,59 +19866,38 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -24643,64 +19922,41 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
       delete [] transform;
     }
     
-    if (16 <= i && i <= 19)
+    if (4 <= i && i <= 4)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 16;
+      const unsigned int dof = i - 4;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -24708,59 +19964,38 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -24785,64 +20020,41 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
       delete [] transform;
     }
     
-    if (20 <= i && i <= 23)
+    if (5 <= i && i <= 5)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 20;
+      const unsigned int dof = i - 5;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -24850,59 +20062,38 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -24927,64 +20118,41 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
       delete [] transform;
     }
     
-    if (24 <= i && i <= 27)
+    if (6 <= i && i <= 6)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 24;
+      const unsigned int dof = i - 6;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -24992,59 +20160,38 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -25069,64 +20216,41 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
       delete [] transform;
     }
     
-    if (28 <= i && i <= 31)
+    if (7 <= i && i <= 7)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 28;
+      const unsigned int dof = i - 7;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -25134,59 +20258,38 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -25211,64 +20314,41 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
       delete [] transform;
     }
     
-    if (32 <= i && i <= 35)
+    if (8 <= i && i <= 8)
     {
       // Map degree of freedom to element degree of freedom
-      const unsigned int dof = i - 32;
+      const unsigned int dof = i - 8;
     
       // Generate scalings
       const double scalings_y_0 = 1;
-      const double scalings_y_1 = scalings_y_0*(0.5 - 0.5*y);
       const double scalings_z_0 = 1;
-      const double scalings_z_1 = scalings_z_0*(0.5 - 0.5*z);
     
       // Compute psitilde_a
       const double psitilde_a_0 = 1;
-      const double psitilde_a_1 = x;
     
       // Compute psitilde_bs
       const double psitilde_bs_0_0 = 1;
-      const double psitilde_bs_0_1 = 1.5*y + 0.5;
-      const double psitilde_bs_1_0 = 1;
     
       // Compute psitilde_cs
       const double psitilde_cs_00_0 = 1;
-      const double psitilde_cs_00_1 = 2*z + 1;
-      const double psitilde_cs_01_0 = 1;
-      const double psitilde_cs_10_0 = 1;
     
       // Compute basisvalues
       const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
-      const double basisvalue1 = 2.73861278752583*psitilde_a_1*scalings_y_1*psitilde_bs_1_0*scalings_z_1*psitilde_cs_10_0;
-      const double basisvalue2 = 1.58113883008419*psitilde_a_0*scalings_y_0*psitilde_bs_0_1*scalings_z_1*psitilde_cs_01_0;
-      const double basisvalue3 = 1.11803398874989*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_1;
     
       // Table(s) of coefficients
-      const static double coefficients0[4][4] =   \
-      {{0.288675134594813, -0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0.182574185835055, -0.105409255338946, -0.074535599249993},
-      {0.288675134594813, 0, 0.210818510677892, -0.074535599249993},
-      {0.288675134594813, 0, 0, 0.223606797749979}};
+      const static double coefficients0[1][1] =   \
+      {{1.15470053837925}};
     
       // Interesting (new) part
       // Tables of derivatives of the polynomial base (transpose)
-      const static double dmats0[4][4] =   \
-      {{0, 0, 0, 0},
-      {6.32455532033676, 0, 0, 0},
-      {0, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats0[1][1] =   \
+      {{0}};
     
-      const static double dmats1[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {5.47722557505166, 0, 0, 0},
-      {0, 0, 0, 0}};
+      const static double dmats1[1][1] =   \
+      {{0}};
     
-      const static double dmats2[4][4] =   \
-      {{0, 0, 0, 0},
-      {3.16227766016838, 0, 0, 0},
-      {1.82574185835055, 0, 0, 0},
-      {5.16397779494322, 0, 0, 0}};
+      const static double dmats2[1][1] =   \
+      {{0}};
     
       // Compute reference derivatives
       // Declare pointer to array of derivatives on FIAT element
@@ -25276,59 +20356,38 @@ void UFC_GradientLinearForm_finite_element_0::evaluate_basis_derivatives(unsigne
     
       // Declare coefficients
       double coeff0_0 = 0;
-      double coeff0_1 = 0;
-      double coeff0_2 = 0;
-      double coeff0_3 = 0;
     
       // Declare new coefficients
       double new_coeff0_0 = 0;
-      double new_coeff0_1 = 0;
-      double new_coeff0_2 = 0;
-      double new_coeff0_3 = 0;
     
       // Loop possible derivatives
       for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
       {
         // Get values from coefficients array
         new_coeff0_0 = coefficients0[dof][0];
-        new_coeff0_1 = coefficients0[dof][1];
-        new_coeff0_2 = coefficients0[dof][2];
-        new_coeff0_3 = coefficients0[dof][3];
     
         // Loop derivative order
         for (unsigned int j = 0; j < n; j++)
         {
           // Update old coefficients
           coeff0_0 = new_coeff0_0;
-          coeff0_1 = new_coeff0_1;
-          coeff0_2 = new_coeff0_2;
-          coeff0_3 = new_coeff0_3;
     
           if(combinations[deriv_num][j] == 0)
           {
-            new_coeff0_0 = coeff0_0*dmats0[0][0] + coeff0_1*dmats0[1][0] + coeff0_2*dmats0[2][0] + coeff0_3*dmats0[3][0];
-            new_coeff0_1 = coeff0_0*dmats0[0][1] + coeff0_1*dmats0[1][1] + coeff0_2*dmats0[2][1] + coeff0_3*dmats0[3][1];
-            new_coeff0_2 = coeff0_0*dmats0[0][2] + coeff0_1*dmats0[1][2] + coeff0_2*dmats0[2][2] + coeff0_3*dmats0[3][2];
-            new_coeff0_3 = coeff0_0*dmats0[0][3] + coeff0_1*dmats0[1][3] + coeff0_2*dmats0[2][3] + coeff0_3*dmats0[3][3];
+            new_coeff0_0 = coeff0_0*dmats0[0][0];
           }
           if(combinations[deriv_num][j] == 1)
           {
-            new_coeff0_0 = coeff0_0*dmats1[0][0] + coeff0_1*dmats1[1][0] + coeff0_2*dmats1[2][0] + coeff0_3*dmats1[3][0];
-            new_coeff0_1 = coeff0_0*dmats1[0][1] + coeff0_1*dmats1[1][1] + coeff0_2*dmats1[2][1] + coeff0_3*dmats1[3][1];
-            new_coeff0_2 = coeff0_0*dmats1[0][2] + coeff0_1*dmats1[1][2] + coeff0_2*dmats1[2][2] + coeff0_3*dmats1[3][2];
-            new_coeff0_3 = coeff0_0*dmats1[0][3] + coeff0_1*dmats1[1][3] + coeff0_2*dmats1[2][3] + coeff0_3*dmats1[3][3];
+            new_coeff0_0 = coeff0_0*dmats1[0][0];
           }
           if(combinations[deriv_num][j] == 2)
           {
-            new_coeff0_0 = coeff0_0*dmats2[0][0] + coeff0_1*dmats2[1][0] + coeff0_2*dmats2[2][0] + coeff0_3*dmats2[3][0];
-            new_coeff0_1 = coeff0_0*dmats2[0][1] + coeff0_1*dmats2[1][1] + coeff0_2*dmats2[2][1] + coeff0_3*dmats2[3][1];
-            new_coeff0_2 = coeff0_0*dmats2[0][2] + coeff0_1*dmats2[1][2] + coeff0_2*dmats2[2][2] + coeff0_3*dmats2[3][2];
-            new_coeff0_3 = coeff0_0*dmats2[0][3] + coeff0_1*dmats2[1][3] + coeff0_2*dmats2[2][3] + coeff0_3*dmats2[3][3];
+            new_coeff0_0 = coeff0_0*dmats2[0][0];
           }
     
         }
         // Compute derivatives on reference element as dot product of coefficients and basisvalues
-        derivatives[deriv_num] = new_coeff0_0*basisvalue0 + new_coeff0_1*basisvalue1 + new_coeff0_2*basisvalue2 + new_coeff0_3*basisvalue3;
+        derivatives[deriv_num] = new_coeff0_0*basisvalue0;
       }
     
       // Transform derivatives back to physical element
@@ -25370,9 +20429,9 @@ double UFC_GradientLinearForm_finite_element_0::evaluate_dof(unsigned int i,
                                    const ufc::cell& c) const
 {
     // The reference points, direction and weights:
-    const static double X[36][1][3] = {{{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}, {{0, 0, 0}}, {{1, 0, 0}}, {{0, 1, 0}}, {{0, 0, 1}}};
-    const static double W[36][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
-    const static double D[36][1][9] = {{{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}};
+    const static double X[9][1][3] = {{{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}, {{0.25, 0.25, 0.25}}};
+    const static double W[9][1] = {{1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}};
+    const static double D[9][1][9] = {{{1, 0, 0, 0, 0, 0, 0, 0, 0}}, {{0, 1, 0, 0, 0, 0, 0, 0, 0}}, {{0, 0, 1, 0, 0, 0, 0, 0, 0}}, {{0, 0, 0, 1, 0, 0, 0, 0, 0}}, {{0, 0, 0, 0, 1, 0, 0, 0, 0}}, {{0, 0, 0, 0, 0, 1, 0, 0, 0}}, {{0, 0, 0, 0, 0, 0, 1, 0, 0}}, {{0, 0, 0, 0, 0, 0, 0, 1, 0}}, {{0, 0, 0, 0, 0, 0, 0, 0, 1}}};
     
     const double * const * x = c.coordinates;
     double result = 0.0;
@@ -25422,49 +20481,49 @@ void UFC_GradientLinearForm_finite_element_0::interpolate_vertex_values(double* 
 {
     // Evaluate at vertices and use affine mapping
     vertex_values[0] = dof_values[0];
-    vertex_values[9] = dof_values[1];
-    vertex_values[18] = dof_values[2];
-    vertex_values[27] = dof_values[3];
+    vertex_values[9] = dof_values[0];
+    vertex_values[18] = dof_values[0];
+    vertex_values[27] = dof_values[0];
     // Evaluate at vertices and use affine mapping
-    vertex_values[1] = dof_values[4];
-    vertex_values[10] = dof_values[5];
-    vertex_values[19] = dof_values[6];
-    vertex_values[28] = dof_values[7];
+    vertex_values[1] = dof_values[1];
+    vertex_values[10] = dof_values[1];
+    vertex_values[19] = dof_values[1];
+    vertex_values[28] = dof_values[1];
     // Evaluate at vertices and use affine mapping
-    vertex_values[2] = dof_values[8];
-    vertex_values[11] = dof_values[9];
-    vertex_values[20] = dof_values[10];
-    vertex_values[29] = dof_values[11];
+    vertex_values[2] = dof_values[2];
+    vertex_values[11] = dof_values[2];
+    vertex_values[20] = dof_values[2];
+    vertex_values[29] = dof_values[2];
     // Evaluate at vertices and use affine mapping
-    vertex_values[3] = dof_values[12];
-    vertex_values[12] = dof_values[13];
-    vertex_values[21] = dof_values[14];
-    vertex_values[30] = dof_values[15];
+    vertex_values[3] = dof_values[3];
+    vertex_values[12] = dof_values[3];
+    vertex_values[21] = dof_values[3];
+    vertex_values[30] = dof_values[3];
     // Evaluate at vertices and use affine mapping
-    vertex_values[4] = dof_values[16];
-    vertex_values[13] = dof_values[17];
-    vertex_values[22] = dof_values[18];
-    vertex_values[31] = dof_values[19];
+    vertex_values[4] = dof_values[4];
+    vertex_values[13] = dof_values[4];
+    vertex_values[22] = dof_values[4];
+    vertex_values[31] = dof_values[4];
     // Evaluate at vertices and use affine mapping
-    vertex_values[5] = dof_values[20];
-    vertex_values[14] = dof_values[21];
-    vertex_values[23] = dof_values[22];
-    vertex_values[32] = dof_values[23];
+    vertex_values[5] = dof_values[5];
+    vertex_values[14] = dof_values[5];
+    vertex_values[23] = dof_values[5];
+    vertex_values[32] = dof_values[5];
     // Evaluate at vertices and use affine mapping
-    vertex_values[6] = dof_values[24];
-    vertex_values[15] = dof_values[25];
-    vertex_values[24] = dof_values[26];
-    vertex_values[33] = dof_values[27];
+    vertex_values[6] = dof_values[6];
+    vertex_values[15] = dof_values[6];
+    vertex_values[24] = dof_values[6];
+    vertex_values[33] = dof_values[6];
     // Evaluate at vertices and use affine mapping
-    vertex_values[7] = dof_values[28];
-    vertex_values[16] = dof_values[29];
-    vertex_values[25] = dof_values[30];
-    vertex_values[34] = dof_values[31];
+    vertex_values[7] = dof_values[7];
+    vertex_values[16] = dof_values[7];
+    vertex_values[25] = dof_values[7];
+    vertex_values[34] = dof_values[7];
     // Evaluate at vertices and use affine mapping
-    vertex_values[8] = dof_values[32];
-    vertex_values[17] = dof_values[33];
-    vertex_values[26] = dof_values[34];
-    vertex_values[35] = dof_values[35];
+    vertex_values[8] = dof_values[8];
+    vertex_values[17] = dof_values[8];
+    vertex_values[26] = dof_values[8];
+    vertex_values[35] = dof_values[8];
 }
 
 /// Return the number of sub elements (for a mixed element)
@@ -28015,6 +23074,468 @@ ufc::finite_element* UFC_GradientLinearForm_finite_element_1::create_sub_element
     return 0;
 }
 
+
+/// Constructor
+UFC_GradientLinearForm_finite_element_2::UFC_GradientLinearForm_finite_element_2() : ufc::finite_element()
+{
+    // Do nothing
+}
+
+/// Destructor
+UFC_GradientLinearForm_finite_element_2::~UFC_GradientLinearForm_finite_element_2()
+{
+    // Do nothing
+}
+
+/// Return a string identifying the finite element
+const char* UFC_GradientLinearForm_finite_element_2::signature() const
+{
+    return "Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
+}
+
+/// Return the cell shape
+ufc::shape UFC_GradientLinearForm_finite_element_2::cell_shape() const
+{
+    return ufc::tetrahedron;
+}
+
+/// Return the dimension of the finite element function space
+unsigned int UFC_GradientLinearForm_finite_element_2::space_dimension() const
+{
+    return 1;
+}
+
+/// Return the rank of the value space
+unsigned int UFC_GradientLinearForm_finite_element_2::value_rank() const
+{
+    return 0;
+}
+
+/// Return the dimension of the value space for axis i
+unsigned int UFC_GradientLinearForm_finite_element_2::value_dimension(unsigned int i) const
+{
+    return 1;
+}
+
+/// Evaluate basis function i at given point in cell
+void UFC_GradientLinearForm_finite_element_2::evaluate_basis(unsigned int i,
+                                   double* values,
+                                   const double* coordinates,
+                                   const ufc::cell& c) const
+{
+    // Extract vertex coordinates
+    const double * const * element_coordinates = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
+    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
+    const double J_02 = element_coordinates[3][0] - element_coordinates[0][0];
+    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
+    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
+    const double J_12 = element_coordinates[3][1] - element_coordinates[0][1];
+    const double J_20 = element_coordinates[1][2] - element_coordinates[0][2];
+    const double J_21 = element_coordinates[2][2] - element_coordinates[0][2];
+    const double J_22 = element_coordinates[3][2] - element_coordinates[0][2];
+      
+    // Compute sub determinants
+    const double d00 = J_11*J_22 - J_12*J_21;
+    const double d01 = J_12*J_20 - J_10*J_22;
+    const double d02 = J_10*J_21 - J_11*J_20;
+    
+    const double d10 = J_02*J_21 - J_01*J_22;
+    const double d11 = J_00*J_22 - J_02*J_20;
+    const double d12 = J_01*J_20 - J_00*J_21;
+    
+    const double d20 = J_01*J_12 - J_02*J_11;
+    const double d21 = J_02*J_10 - J_00*J_12;
+    const double d22 = J_00*J_11 - J_01*J_10;
+      
+    // Compute determinant of Jacobian
+    double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    
+    // Compute constants
+    const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
+                    + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
+                    + d20*(element_coordinates[0][2] - element_coordinates[2][2] - element_coordinates[3][2]);
+    
+    const double C1 = d01*(element_coordinates[0][0] - element_coordinates[1][0] - element_coordinates[3][0]) \
+                    + d11*(element_coordinates[0][1] - element_coordinates[1][1] - element_coordinates[3][1]) \
+                    + d21*(element_coordinates[0][2] - element_coordinates[1][2] - element_coordinates[3][2]);
+    
+    const double C2 = d02*(element_coordinates[0][0] - element_coordinates[1][0] - element_coordinates[2][0]) \
+                    + d12*(element_coordinates[0][1] - element_coordinates[1][1] - element_coordinates[2][1]) \
+                    + d22*(element_coordinates[0][2] - element_coordinates[1][2] - element_coordinates[2][2]);
+    
+    // Get coordinates and map to the UFC reference element
+    double x = (C0 + d00*coordinates[0] + d10*coordinates[1] + d20*coordinates[2]) / detJ;
+    double y = (C1 + d01*coordinates[0] + d11*coordinates[1] + d21*coordinates[2]) / detJ;
+    double z = (C2 + d02*coordinates[0] + d12*coordinates[1] + d22*coordinates[2]) / detJ;
+    
+    // Map coordinates to the reference cube
+    if (std::abs(y + z - 1.0) < 1e-14)
+      x = 1.0;
+    else
+      x = -2.0 * x/(y + z - 1.0) - 1.0;
+    if (std::abs(z - 1.0) < 1e-14)
+      y = -1.0;
+    else
+      y = 2.0 * y/(1.0 - z) - 1.0;
+    z = 2.0 * z - 1.0;
+    
+    // Reset values
+    *values = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_z_0 = 1;
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    
+    // Compute psitilde_cs
+    const double psitilde_cs_00_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+    // Table(s) of coefficients
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
+    
+    // Extract relevant coefficients
+    const double coeff0_0 = coefficients0[dof][0];
+    
+    // Compute value(s)
+    *values = coeff0_0*basisvalue0;
+}
+
+/// Evaluate all basis functions at given point in cell
+void UFC_GradientLinearForm_finite_element_2::evaluate_basis_all(double* values,
+                                       const double* coordinates,
+                                       const ufc::cell& c) const
+{
+    throw std::runtime_error("The vectorised version of evaluate_basis() is not yet implemented.");
+}
+
+/// Evaluate order n derivatives of basis function i at given point in cell
+void UFC_GradientLinearForm_finite_element_2::evaluate_basis_derivatives(unsigned int i,
+                                               unsigned int n,
+                                               double* values,
+                                               const double* coordinates,
+                                               const ufc::cell& c) const
+{
+    // Extract vertex coordinates
+    const double * const * element_coordinates = c.coordinates;
+    
+    // Compute Jacobian of affine map from reference cell
+    const double J_00 = element_coordinates[1][0] - element_coordinates[0][0];
+    const double J_01 = element_coordinates[2][0] - element_coordinates[0][0];
+    const double J_02 = element_coordinates[3][0] - element_coordinates[0][0];
+    const double J_10 = element_coordinates[1][1] - element_coordinates[0][1];
+    const double J_11 = element_coordinates[2][1] - element_coordinates[0][1];
+    const double J_12 = element_coordinates[3][1] - element_coordinates[0][1];
+    const double J_20 = element_coordinates[1][2] - element_coordinates[0][2];
+    const double J_21 = element_coordinates[2][2] - element_coordinates[0][2];
+    const double J_22 = element_coordinates[3][2] - element_coordinates[0][2];
+      
+    // Compute sub determinants
+    const double d00 = J_11*J_22 - J_12*J_21;
+    const double d01 = J_12*J_20 - J_10*J_22;
+    const double d02 = J_10*J_21 - J_11*J_20;
+    
+    const double d10 = J_02*J_21 - J_01*J_22;
+    const double d11 = J_00*J_22 - J_02*J_20;
+    const double d12 = J_01*J_20 - J_00*J_21;
+    
+    const double d20 = J_01*J_12 - J_02*J_11;
+    const double d21 = J_02*J_10 - J_00*J_12;
+    const double d22 = J_00*J_11 - J_01*J_10;
+      
+    // Compute determinant of Jacobian
+    double detJ = J_00*d00 + J_10*d10 + J_20*d20;
+    
+    // Compute inverse of Jacobian
+    
+    // Compute constants
+    const double C0 = d00*(element_coordinates[0][0] - element_coordinates[2][0] - element_coordinates[3][0]) \
+                    + d10*(element_coordinates[0][1] - element_coordinates[2][1] - element_coordinates[3][1]) \
+                    + d20*(element_coordinates[0][2] - element_coordinates[2][2] - element_coordinates[3][2]);
+    
+    const double C1 = d01*(element_coordinates[0][0] - element_coordinates[1][0] - element_coordinates[3][0]) \
+                    + d11*(element_coordinates[0][1] - element_coordinates[1][1] - element_coordinates[3][1]) \
+                    + d21*(element_coordinates[0][2] - element_coordinates[1][2] - element_coordinates[3][2]);
+    
+    const double C2 = d02*(element_coordinates[0][0] - element_coordinates[1][0] - element_coordinates[2][0]) \
+                    + d12*(element_coordinates[0][1] - element_coordinates[1][1] - element_coordinates[2][1]) \
+                    + d22*(element_coordinates[0][2] - element_coordinates[1][2] - element_coordinates[2][2]);
+    
+    // Get coordinates and map to the UFC reference element
+    double x = (C0 + d00*coordinates[0] + d10*coordinates[1] + d20*coordinates[2]) / detJ;
+    double y = (C1 + d01*coordinates[0] + d11*coordinates[1] + d21*coordinates[2]) / detJ;
+    double z = (C2 + d02*coordinates[0] + d12*coordinates[1] + d22*coordinates[2]) / detJ;
+    
+    // Map coordinates to the reference cube
+    if (std::abs(y + z - 1.0) < 1e-14)
+      x = 1.0;
+    else
+      x = -2.0 * x/(y + z - 1.0) - 1.0;
+    if (std::abs(z - 1.0) < 1e-14)
+      y = -1.0;
+    else
+      y = 2.0 * y/(1.0 - z) - 1.0;
+    z = 2.0 * z - 1.0;
+    
+    // Compute number of derivatives
+    unsigned int num_derivatives = 1;
+    
+    for (unsigned int j = 0; j < n; j++)
+      num_derivatives *= 3;
+    
+    
+    // Declare pointer to two dimensional array that holds combinations of derivatives and initialise
+    unsigned int **combinations = new unsigned int *[num_derivatives];
+        
+    for (unsigned int j = 0; j < num_derivatives; j++)
+    {
+      combinations[j] = new unsigned int [n];
+      for (unsigned int k = 0; k < n; k++)
+        combinations[j][k] = 0;
+    }
+        
+    // Generate combinations of derivatives
+    for (unsigned int row = 1; row < num_derivatives; row++)
+    {
+      for (unsigned int num = 0; num < row; num++)
+      {
+        for (unsigned int col = n-1; col+1 > 0; col--)
+        {
+          if (combinations[row][col] + 1 > 2)
+            combinations[row][col] = 0;
+          else
+          {
+            combinations[row][col] += 1;
+            break;
+          }
+        }
+      }
+    }
+    
+    // Compute inverse of Jacobian
+    const double Jinv[3][3] ={{d00 / detJ, d10 / detJ, d20 / detJ}, {d01 / detJ, d11 / detJ, d21 / detJ}, {d02 / detJ, d12 / detJ, d22 / detJ}};
+    
+    // Declare transformation matrix
+    // Declare pointer to two dimensional array and initialise
+    double **transform = new double *[num_derivatives];
+        
+    for (unsigned int j = 0; j < num_derivatives; j++)
+    {
+      transform[j] = new double [num_derivatives];
+      for (unsigned int k = 0; k < num_derivatives; k++)
+        transform[j][k] = 1;
+    }
+    
+    // Construct transformation matrix
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      for (unsigned int col = 0; col < num_derivatives; col++)
+      {
+        for (unsigned int k = 0; k < n; k++)
+          transform[row][col] *= Jinv[combinations[col][k]][combinations[row][k]];
+      }
+    }
+    
+    // Reset values
+    for (unsigned int j = 0; j < 1*num_derivatives; j++)
+      values[j] = 0;
+    
+    // Map degree of freedom to element degree of freedom
+    const unsigned int dof = i;
+    
+    // Generate scalings
+    const double scalings_y_0 = 1;
+    const double scalings_z_0 = 1;
+    
+    // Compute psitilde_a
+    const double psitilde_a_0 = 1;
+    
+    // Compute psitilde_bs
+    const double psitilde_bs_0_0 = 1;
+    
+    // Compute psitilde_cs
+    const double psitilde_cs_00_0 = 1;
+    
+    // Compute basisvalues
+    const double basisvalue0 = 0.866025403784439*psitilde_a_0*scalings_y_0*psitilde_bs_0_0*scalings_z_0*psitilde_cs_00_0;
+    
+    // Table(s) of coefficients
+    const static double coefficients0[1][1] = \
+    {{1.15470053837925}};
+    
+    // Interesting (new) part
+    // Tables of derivatives of the polynomial base (transpose)
+    const static double dmats0[1][1] = \
+    {{0}};
+    
+    const static double dmats1[1][1] = \
+    {{0}};
+    
+    const static double dmats2[1][1] = \
+    {{0}};
+    
+    // Compute reference derivatives
+    // Declare pointer to array of derivatives on FIAT element
+    double *derivatives = new double [num_derivatives];
+    
+    // Declare coefficients
+    double coeff0_0 = 0;
+    
+    // Declare new coefficients
+    double new_coeff0_0 = 0;
+    
+    // Loop possible derivatives
+    for (unsigned int deriv_num = 0; deriv_num < num_derivatives; deriv_num++)
+    {
+      // Get values from coefficients array
+      new_coeff0_0 = coefficients0[dof][0];
+    
+      // Loop derivative order
+      for (unsigned int j = 0; j < n; j++)
+      {
+        // Update old coefficients
+        coeff0_0 = new_coeff0_0;
+    
+        if(combinations[deriv_num][j] == 0)
+        {
+          new_coeff0_0 = coeff0_0*dmats0[0][0];
+        }
+        if(combinations[deriv_num][j] == 1)
+        {
+          new_coeff0_0 = coeff0_0*dmats1[0][0];
+        }
+        if(combinations[deriv_num][j] == 2)
+        {
+          new_coeff0_0 = coeff0_0*dmats2[0][0];
+        }
+    
+      }
+      // Compute derivatives on reference element as dot product of coefficients and basisvalues
+      derivatives[deriv_num] = new_coeff0_0*basisvalue0;
+    }
+    
+    // Transform derivatives back to physical element
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      for (unsigned int col = 0; col < num_derivatives; col++)
+      {
+        values[row] += transform[row][col]*derivatives[col];
+      }
+    }
+    // Delete pointer to array of derivatives on FIAT element
+    delete [] derivatives;
+    
+    // Delete pointer to array of combinations of derivatives and transform
+    for (unsigned int row = 0; row < num_derivatives; row++)
+    {
+      delete [] combinations[row];
+      delete [] transform[row];
+    }
+    
+    delete [] combinations;
+    delete [] transform;
+}
+
+/// Evaluate order n derivatives of all basis functions at given point in cell
+void UFC_GradientLinearForm_finite_element_2::evaluate_basis_derivatives_all(unsigned int n,
+                                                   double* values,
+                                                   const double* coordinates,
+                                                   const ufc::cell& c) const
+{
+    throw std::runtime_error("The vectorised version of evaluate_basis_derivatives() is not yet implemented.");
+}
+
+/// Evaluate linear functional for dof i on the function f
+double UFC_GradientLinearForm_finite_element_2::evaluate_dof(unsigned int i,
+                                   const ufc::function& f,
+                                   const ufc::cell& c) const
+{
+    // The reference points, direction and weights:
+    const static double X[1][1][3] = {{{0.25, 0.25, 0.25}}};
+    const static double W[1][1] = {{1}};
+    const static double D[1][1][1] = {{{1}}};
+    
+    const double * const * x = c.coordinates;
+    double result = 0.0;
+    // Iterate over the points:
+    // Evaluate basis functions for affine mapping
+    const double w0 = 1.0 - X[i][0][0] - X[i][0][1] - X[i][0][2];
+    const double w1 = X[i][0][0];
+    const double w2 = X[i][0][1];
+    const double w3 = X[i][0][2];
+    
+    // Compute affine mapping y = F(X)
+    double y[3];
+    y[0] = w0*x[0][0] + w1*x[1][0] + w2*x[2][0] + w3*x[3][0];
+    y[1] = w0*x[0][1] + w1*x[1][1] + w2*x[2][1] + w3*x[3][1];
+    y[2] = w0*x[0][2] + w1*x[1][2] + w2*x[2][2] + w3*x[3][2];
+    
+    // Evaluate function at physical points
+    double values[1];
+    f.evaluate(values, y, c);
+    
+    // Map function values using appropriate mapping
+    // Affine map: Do nothing
+    
+    // Note that we do not map the weights (yet).
+    
+    // Take directional components
+    for(int k = 0; k < 1; k++)
+      result += values[k]*D[i][0][k];
+    // Multiply by weights 
+    result *= W[i][0];
+    
+    return result;
+}
+
+/// Evaluate linear functionals for all dofs on the function f
+void UFC_GradientLinearForm_finite_element_2::evaluate_dofs(double* values,
+                                  const ufc::function& f,
+                                  const ufc::cell& c) const
+{
+    throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
+}
+
+/// Interpolate vertex values from dof values
+void UFC_GradientLinearForm_finite_element_2::interpolate_vertex_values(double* vertex_values,
+                                              const double* dof_values,
+                                              const ufc::cell& c) const
+{
+    // Evaluate at vertices and use affine mapping
+    vertex_values[0] = dof_values[0];
+    vertex_values[1] = dof_values[0];
+    vertex_values[2] = dof_values[0];
+    vertex_values[3] = dof_values[0];
+}
+
+/// Return the number of sub elements (for a mixed element)
+unsigned int UFC_GradientLinearForm_finite_element_2::num_sub_elements() const
+{
+    return 1;
+}
+
+/// Create a new finite element for sub element i (for a mixed element)
+ufc::finite_element* UFC_GradientLinearForm_finite_element_2::create_sub_element(unsigned int i) const
+{
+    return new UFC_GradientLinearForm_finite_element_2();
+}
+
 /// Constructor
 UFC_GradientLinearForm_dof_map_0_0::UFC_GradientLinearForm_dof_map_0_0() : ufc::dof_map()
 {
@@ -28030,7 +23551,7 @@ UFC_GradientLinearForm_dof_map_0_0::~UFC_GradientLinearForm_dof_map_0_0()
 /// Return a string identifying the dof map
 const char* UFC_GradientLinearForm_dof_map_0_0::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -28057,7 +23578,7 @@ bool UFC_GradientLinearForm_dof_map_0_0::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientLinearForm_dof_map_0_0::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -28083,7 +23604,7 @@ unsigned int UFC_GradientLinearForm_dof_map_0_0::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientLinearForm_dof_map_0_0::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -28109,10 +23630,7 @@ void UFC_GradientLinearForm_dof_map_0_0::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -28148,18 +23666,9 @@ void UFC_GradientLinearForm_dof_map_0_0::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -28190,7 +23699,7 @@ UFC_GradientLinearForm_dof_map_0_1::~UFC_GradientLinearForm_dof_map_0_1()
 /// Return a string identifying the dof map
 const char* UFC_GradientLinearForm_dof_map_0_1::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -28217,7 +23726,7 @@ bool UFC_GradientLinearForm_dof_map_0_1::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientLinearForm_dof_map_0_1::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -28243,7 +23752,7 @@ unsigned int UFC_GradientLinearForm_dof_map_0_1::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientLinearForm_dof_map_0_1::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -28269,10 +23778,7 @@ void UFC_GradientLinearForm_dof_map_0_1::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -28308,18 +23814,9 @@ void UFC_GradientLinearForm_dof_map_0_1::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -28350,7 +23847,7 @@ UFC_GradientLinearForm_dof_map_0_2::~UFC_GradientLinearForm_dof_map_0_2()
 /// Return a string identifying the dof map
 const char* UFC_GradientLinearForm_dof_map_0_2::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -28377,7 +23874,7 @@ bool UFC_GradientLinearForm_dof_map_0_2::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientLinearForm_dof_map_0_2::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -28403,7 +23900,7 @@ unsigned int UFC_GradientLinearForm_dof_map_0_2::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientLinearForm_dof_map_0_2::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -28429,10 +23926,7 @@ void UFC_GradientLinearForm_dof_map_0_2::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -28468,18 +23962,9 @@ void UFC_GradientLinearForm_dof_map_0_2::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -28510,7 +23995,7 @@ UFC_GradientLinearForm_dof_map_0_3::~UFC_GradientLinearForm_dof_map_0_3()
 /// Return a string identifying the dof map
 const char* UFC_GradientLinearForm_dof_map_0_3::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -28537,7 +24022,7 @@ bool UFC_GradientLinearForm_dof_map_0_3::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientLinearForm_dof_map_0_3::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -28563,7 +24048,7 @@ unsigned int UFC_GradientLinearForm_dof_map_0_3::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientLinearForm_dof_map_0_3::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -28589,10 +24074,7 @@ void UFC_GradientLinearForm_dof_map_0_3::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -28628,18 +24110,9 @@ void UFC_GradientLinearForm_dof_map_0_3::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -28670,7 +24143,7 @@ UFC_GradientLinearForm_dof_map_0_4::~UFC_GradientLinearForm_dof_map_0_4()
 /// Return a string identifying the dof map
 const char* UFC_GradientLinearForm_dof_map_0_4::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -28697,7 +24170,7 @@ bool UFC_GradientLinearForm_dof_map_0_4::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientLinearForm_dof_map_0_4::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -28723,7 +24196,7 @@ unsigned int UFC_GradientLinearForm_dof_map_0_4::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientLinearForm_dof_map_0_4::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -28749,10 +24222,7 @@ void UFC_GradientLinearForm_dof_map_0_4::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -28788,18 +24258,9 @@ void UFC_GradientLinearForm_dof_map_0_4::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -28830,7 +24291,7 @@ UFC_GradientLinearForm_dof_map_0_5::~UFC_GradientLinearForm_dof_map_0_5()
 /// Return a string identifying the dof map
 const char* UFC_GradientLinearForm_dof_map_0_5::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -28857,7 +24318,7 @@ bool UFC_GradientLinearForm_dof_map_0_5::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientLinearForm_dof_map_0_5::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -28883,7 +24344,7 @@ unsigned int UFC_GradientLinearForm_dof_map_0_5::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientLinearForm_dof_map_0_5::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -28909,10 +24370,7 @@ void UFC_GradientLinearForm_dof_map_0_5::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -28948,18 +24406,9 @@ void UFC_GradientLinearForm_dof_map_0_5::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -28990,7 +24439,7 @@ UFC_GradientLinearForm_dof_map_0_6::~UFC_GradientLinearForm_dof_map_0_6()
 /// Return a string identifying the dof map
 const char* UFC_GradientLinearForm_dof_map_0_6::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -29017,7 +24466,7 @@ bool UFC_GradientLinearForm_dof_map_0_6::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientLinearForm_dof_map_0_6::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -29043,7 +24492,7 @@ unsigned int UFC_GradientLinearForm_dof_map_0_6::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientLinearForm_dof_map_0_6::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -29069,10 +24518,7 @@ void UFC_GradientLinearForm_dof_map_0_6::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -29108,18 +24554,9 @@ void UFC_GradientLinearForm_dof_map_0_6::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -29150,7 +24587,7 @@ UFC_GradientLinearForm_dof_map_0_7::~UFC_GradientLinearForm_dof_map_0_7()
 /// Return a string identifying the dof map
 const char* UFC_GradientLinearForm_dof_map_0_7::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -29177,7 +24614,7 @@ bool UFC_GradientLinearForm_dof_map_0_7::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientLinearForm_dof_map_0_7::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -29203,7 +24640,7 @@ unsigned int UFC_GradientLinearForm_dof_map_0_7::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientLinearForm_dof_map_0_7::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -29229,10 +24666,7 @@ void UFC_GradientLinearForm_dof_map_0_7::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -29268,18 +24702,9 @@ void UFC_GradientLinearForm_dof_map_0_7::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -29310,7 +24735,7 @@ UFC_GradientLinearForm_dof_map_0_8::~UFC_GradientLinearForm_dof_map_0_8()
 /// Return a string identifying the dof map
 const char* UFC_GradientLinearForm_dof_map_0_8::signature() const
 {
-    return "FFC dof map for Discontinuous Lagrange finite element of degree 1 on a tetrahedron";
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -29337,7 +24762,7 @@ bool UFC_GradientLinearForm_dof_map_0_8::needs_mesh_entities(unsigned int d) con
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientLinearForm_dof_map_0_8::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 4*m.num_entities[3];
+    __global_dimension = m.num_entities[3];
     return false;
 }
 
@@ -29363,7 +24788,7 @@ unsigned int UFC_GradientLinearForm_dof_map_0_8::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientLinearForm_dof_map_0_8::local_dimension() const
 {
-    return 4;
+    return 1;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -29389,10 +24814,7 @@ void UFC_GradientLinearForm_dof_map_0_8::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -29428,18 +24850,9 @@ void UFC_GradientLinearForm_dof_map_0_8::tabulate_coordinates(double** coordinat
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -29470,7 +24883,7 @@ UFC_GradientLinearForm_dof_map_0::~UFC_GradientLinearForm_dof_map_0()
 /// Return a string identifying the dof map
 const char* UFC_GradientLinearForm_dof_map_0::signature() const
 {
-    return "FFC dof map for Mixed finite element: [Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron, Discontinuous Lagrange finite element of degree 1 on a tetrahedron]";
+    return "FFC dof map for Mixed finite element: [Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron, Discontinuous Lagrange finite element of degree 0 on a tetrahedron]";
 }
 
 /// Return true iff mesh entities of topological dimension d are needed
@@ -29497,7 +24910,7 @@ bool UFC_GradientLinearForm_dof_map_0::needs_mesh_entities(unsigned int d) const
 /// Initialize dof map for mesh (return true iff init_cell() is needed)
 bool UFC_GradientLinearForm_dof_map_0::init_mesh(const ufc::mesh& m)
 {
-    __global_dimension = 36*m.num_entities[3];
+    __global_dimension = 9*m.num_entities[3];
     return false;
 }
 
@@ -29523,7 +24936,7 @@ unsigned int UFC_GradientLinearForm_dof_map_0::global_dimension() const
 /// Return the dimension of the local finite element function space
 unsigned int UFC_GradientLinearForm_dof_map_0::local_dimension() const
 {
-    return 36;
+    return 9;
 }
 
 // Return the geometric dimension of the coordinates this dof map provides
@@ -29549,50 +24962,23 @@ void UFC_GradientLinearForm_dof_map_0::tabulate_dofs(unsigned int* dofs,
                                   const ufc::mesh& m,
                                   const ufc::cell& c) const
 {
-    dofs[0] = 4*c.entity_indices[3][0];
-    dofs[1] = 4*c.entity_indices[3][0] + 1;
-    dofs[2] = 4*c.entity_indices[3][0] + 2;
-    dofs[3] = 4*c.entity_indices[3][0] + 3;
-    unsigned int offset = 4*m.num_entities[3];
-    dofs[4] = offset + 4*c.entity_indices[3][0];
-    dofs[5] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[6] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[7] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[8] = offset + 4*c.entity_indices[3][0];
-    dofs[9] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[10] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[11] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[12] = offset + 4*c.entity_indices[3][0];
-    dofs[13] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[14] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[15] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[16] = offset + 4*c.entity_indices[3][0];
-    dofs[17] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[18] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[19] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[20] = offset + 4*c.entity_indices[3][0];
-    dofs[21] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[22] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[23] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[24] = offset + 4*c.entity_indices[3][0];
-    dofs[25] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[26] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[27] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[28] = offset + 4*c.entity_indices[3][0];
-    dofs[29] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[30] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[31] = offset + 4*c.entity_indices[3][0] + 3;
-    offset = offset + 4*m.num_entities[3];
-    dofs[32] = offset + 4*c.entity_indices[3][0];
-    dofs[33] = offset + 4*c.entity_indices[3][0] + 1;
-    dofs[34] = offset + 4*c.entity_indices[3][0] + 2;
-    dofs[35] = offset + 4*c.entity_indices[3][0] + 3;
+    dofs[0] = c.entity_indices[3][0];
+    unsigned int offset = m.num_entities[3];
+    dofs[1] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[2] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[3] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[4] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[5] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[6] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[7] = offset + c.entity_indices[3][0];
+    offset = offset + m.num_entities[3];
+    dofs[8] = offset + c.entity_indices[3][0];
 }
 
 /// Tabulate the local-to-local mapping from facet dofs to cell dofs
@@ -29628,114 +25014,33 @@ void UFC_GradientLinearForm_dof_map_0::tabulate_coordinates(double** coordinates
                                          const ufc::cell& c) const
 {
     const double * const * x = c.coordinates;
-    coordinates[0][0] = x[0][0];
-    coordinates[0][1] = x[0][1];
-    coordinates[0][2] = x[0][2];
-    coordinates[1][0] = x[1][0];
-    coordinates[1][1] = x[1][1];
-    coordinates[1][2] = x[1][2];
-    coordinates[2][0] = x[2][0];
-    coordinates[2][1] = x[2][1];
-    coordinates[2][2] = x[2][2];
-    coordinates[3][0] = x[3][0];
-    coordinates[3][1] = x[3][1];
-    coordinates[3][2] = x[3][2];
-    coordinates[4][0] = x[0][0];
-    coordinates[4][1] = x[0][1];
-    coordinates[4][2] = x[0][2];
-    coordinates[5][0] = x[1][0];
-    coordinates[5][1] = x[1][1];
-    coordinates[5][2] = x[1][2];
-    coordinates[6][0] = x[2][0];
-    coordinates[6][1] = x[2][1];
-    coordinates[6][2] = x[2][2];
-    coordinates[7][0] = x[3][0];
-    coordinates[7][1] = x[3][1];
-    coordinates[7][2] = x[3][2];
-    coordinates[8][0] = x[0][0];
-    coordinates[8][1] = x[0][1];
-    coordinates[8][2] = x[0][2];
-    coordinates[9][0] = x[1][0];
-    coordinates[9][1] = x[1][1];
-    coordinates[9][2] = x[1][2];
-    coordinates[10][0] = x[2][0];
-    coordinates[10][1] = x[2][1];
-    coordinates[10][2] = x[2][2];
-    coordinates[11][0] = x[3][0];
-    coordinates[11][1] = x[3][1];
-    coordinates[11][2] = x[3][2];
-    coordinates[12][0] = x[0][0];
-    coordinates[12][1] = x[0][1];
-    coordinates[12][2] = x[0][2];
-    coordinates[13][0] = x[1][0];
-    coordinates[13][1] = x[1][1];
-    coordinates[13][2] = x[1][2];
-    coordinates[14][0] = x[2][0];
-    coordinates[14][1] = x[2][1];
-    coordinates[14][2] = x[2][2];
-    coordinates[15][0] = x[3][0];
-    coordinates[15][1] = x[3][1];
-    coordinates[15][2] = x[3][2];
-    coordinates[16][0] = x[0][0];
-    coordinates[16][1] = x[0][1];
-    coordinates[16][2] = x[0][2];
-    coordinates[17][0] = x[1][0];
-    coordinates[17][1] = x[1][1];
-    coordinates[17][2] = x[1][2];
-    coordinates[18][0] = x[2][0];
-    coordinates[18][1] = x[2][1];
-    coordinates[18][2] = x[2][2];
-    coordinates[19][0] = x[3][0];
-    coordinates[19][1] = x[3][1];
-    coordinates[19][2] = x[3][2];
-    coordinates[20][0] = x[0][0];
-    coordinates[20][1] = x[0][1];
-    coordinates[20][2] = x[0][2];
-    coordinates[21][0] = x[1][0];
-    coordinates[21][1] = x[1][1];
-    coordinates[21][2] = x[1][2];
-    coordinates[22][0] = x[2][0];
-    coordinates[22][1] = x[2][1];
-    coordinates[22][2] = x[2][2];
-    coordinates[23][0] = x[3][0];
-    coordinates[23][1] = x[3][1];
-    coordinates[23][2] = x[3][2];
-    coordinates[24][0] = x[0][0];
-    coordinates[24][1] = x[0][1];
-    coordinates[24][2] = x[0][2];
-    coordinates[25][0] = x[1][0];
-    coordinates[25][1] = x[1][1];
-    coordinates[25][2] = x[1][2];
-    coordinates[26][0] = x[2][0];
-    coordinates[26][1] = x[2][1];
-    coordinates[26][2] = x[2][2];
-    coordinates[27][0] = x[3][0];
-    coordinates[27][1] = x[3][1];
-    coordinates[27][2] = x[3][2];
-    coordinates[28][0] = x[0][0];
-    coordinates[28][1] = x[0][1];
-    coordinates[28][2] = x[0][2];
-    coordinates[29][0] = x[1][0];
-    coordinates[29][1] = x[1][1];
-    coordinates[29][2] = x[1][2];
-    coordinates[30][0] = x[2][0];
-    coordinates[30][1] = x[2][1];
-    coordinates[30][2] = x[2][2];
-    coordinates[31][0] = x[3][0];
-    coordinates[31][1] = x[3][1];
-    coordinates[31][2] = x[3][2];
-    coordinates[32][0] = x[0][0];
-    coordinates[32][1] = x[0][1];
-    coordinates[32][2] = x[0][2];
-    coordinates[33][0] = x[1][0];
-    coordinates[33][1] = x[1][1];
-    coordinates[33][2] = x[1][2];
-    coordinates[34][0] = x[2][0];
-    coordinates[34][1] = x[2][1];
-    coordinates[34][2] = x[2][2];
-    coordinates[35][0] = x[3][0];
-    coordinates[35][1] = x[3][1];
-    coordinates[35][2] = x[3][2];
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[1][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[1][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[1][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[2][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[2][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[2][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[3][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[3][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[3][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[4][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[4][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[4][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[5][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[5][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[5][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[6][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[6][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[6][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[7][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[7][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[7][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+    coordinates[8][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[8][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[8][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
 }
 
 /// Return the number of sub dof maps (for a mixed element)
@@ -30524,6 +25829,154 @@ ufc::dof_map* UFC_GradientLinearForm_dof_map_1::create_sub_dof_map(unsigned int 
 
 
 /// Constructor
+UFC_GradientLinearForm_dof_map_2::UFC_GradientLinearForm_dof_map_2() : ufc::dof_map()
+{
+    __global_dimension = 0;
+}
+
+/// Destructor
+UFC_GradientLinearForm_dof_map_2::~UFC_GradientLinearForm_dof_map_2()
+{
+    // Do nothing
+}
+
+/// Return a string identifying the dof map
+const char* UFC_GradientLinearForm_dof_map_2::signature() const
+{
+    return "FFC dof map for Discontinuous Lagrange finite element of degree 0 on a tetrahedron";
+}
+
+/// Return true iff mesh entities of topological dimension d are needed
+bool UFC_GradientLinearForm_dof_map_2::needs_mesh_entities(unsigned int d) const
+{
+    switch ( d )
+    {
+    case 0:
+      return false;
+      break;
+    case 1:
+      return false;
+      break;
+    case 2:
+      return false;
+      break;
+    case 3:
+      return true;
+      break;
+    }
+    return false;
+}
+
+/// Initialize dof map for mesh (return true iff init_cell() is needed)
+bool UFC_GradientLinearForm_dof_map_2::init_mesh(const ufc::mesh& m)
+{
+    __global_dimension = m.num_entities[3];
+    return false;
+}
+
+/// Initialize dof map for given cell
+void UFC_GradientLinearForm_dof_map_2::init_cell(const ufc::mesh& m,
+                              const ufc::cell& c)
+{
+    // Do nothing
+}
+
+/// Finish initialization of dof map for cells
+void UFC_GradientLinearForm_dof_map_2::init_cell_finalize()
+{
+    // Do nothing
+}
+
+/// Return the dimension of the global finite element function space
+unsigned int UFC_GradientLinearForm_dof_map_2::global_dimension() const
+{
+    return __global_dimension;
+}
+
+/// Return the dimension of the local finite element function space
+unsigned int UFC_GradientLinearForm_dof_map_2::local_dimension() const
+{
+    return 1;
+}
+
+// Return the geometric dimension of the coordinates this dof map provides
+unsigned int UFC_GradientLinearForm_dof_map_2::geometric_dimension() const
+{
+    return 3;
+}
+
+/// Return the number of dofs on each cell facet
+unsigned int UFC_GradientLinearForm_dof_map_2::num_facet_dofs() const
+{
+    return 0;
+}
+
+/// Return the number of dofs associated with each cell entity of dimension d
+unsigned int UFC_GradientLinearForm_dof_map_2::num_entity_dofs(unsigned int d) const
+{
+    throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
+}
+
+/// Tabulate the local-to-global mapping of dofs on a cell
+void UFC_GradientLinearForm_dof_map_2::tabulate_dofs(unsigned int* dofs,
+                                  const ufc::mesh& m,
+                                  const ufc::cell& c) const
+{
+    dofs[0] = c.entity_indices[3][0];
+}
+
+/// Tabulate the local-to-local mapping from facet dofs to cell dofs
+void UFC_GradientLinearForm_dof_map_2::tabulate_facet_dofs(unsigned int* dofs,
+                                        unsigned int facet) const
+{
+    switch ( facet )
+    {
+    case 0:
+      
+      break;
+    case 1:
+      
+      break;
+    case 2:
+      
+      break;
+    case 3:
+      
+      break;
+    }
+}
+
+/// Tabulate the local-to-local mapping of dofs on entity (d, i)
+void UFC_GradientLinearForm_dof_map_2::tabulate_entity_dofs(unsigned int* dofs,
+                                  unsigned int d, unsigned int i) const
+{
+    throw std::runtime_error("Not implemented (introduced in UFC v1.1).");
+}
+
+/// Tabulate the coordinates of all dofs on a cell
+void UFC_GradientLinearForm_dof_map_2::tabulate_coordinates(double** coordinates,
+                                         const ufc::cell& c) const
+{
+    const double * const * x = c.coordinates;
+    coordinates[0][0] = 0.25*x[0][0] + 0.25*x[1][0] + 0.25*x[2][0] + 0.25*x[3][0];
+    coordinates[0][1] = 0.25*x[0][1] + 0.25*x[1][1] + 0.25*x[2][1] + 0.25*x[3][1];
+    coordinates[0][2] = 0.25*x[0][2] + 0.25*x[1][2] + 0.25*x[2][2] + 0.25*x[3][2];
+}
+
+/// Return the number of sub dof maps (for a mixed element)
+unsigned int UFC_GradientLinearForm_dof_map_2::num_sub_dof_maps() const
+{
+    return 1;
+}
+
+/// Create a new dof_map for sub dof map i (for a mixed element)
+ufc::dof_map* UFC_GradientLinearForm_dof_map_2::create_sub_dof_map(unsigned int i) const
+{
+    return new UFC_GradientLinearForm_dof_map_2();
+}
+
+
+/// Constructor
 UFC_GradientLinearForm_cell_integral_0::UFC_GradientLinearForm_cell_integral_0() : ufc::cell_integral()
 {
     // Do nothing
@@ -30584,140 +26037,120 @@ void UFC_GradientLinearForm_cell_integral_0::tabulate_tensor(double* A,
     // Set scale factor
     const double det = std::abs(detJ);
     
-    // Number of operations to compute element tensor = 504
+    // Number of operations to compute element tensor = 261
     // Compute coefficients
-    const double c0_0_0_0 = w[0][0];
-    const double c0_0_0_1 = w[0][1];
-    const double c0_0_0_2 = w[0][2];
-    const double c0_0_0_3 = w[0][3];
-    const double c0_0_0_4 = w[0][4];
-    const double c0_0_0_5 = w[0][5];
-    const double c0_0_0_6 = w[0][6];
-    const double c0_0_0_7 = w[0][7];
-    const double c0_0_0_8 = w[0][8];
-    const double c0_0_0_9 = w[0][9];
-    const double c0_0_0_10 = w[0][10];
-    const double c0_0_0_11 = w[0][11];
-    const double c0_1_0_0 = w[0][0];
-    const double c0_1_0_1 = w[0][1];
-    const double c0_1_0_2 = w[0][2];
-    const double c0_1_0_3 = w[0][3];
-    const double c0_2_0_0 = w[0][0];
-    const double c0_2_0_1 = w[0][1];
-    const double c0_2_0_2 = w[0][2];
-    const double c0_2_0_3 = w[0][3];
-    const double c0_3_0_4 = w[0][4];
-    const double c0_3_0_5 = w[0][5];
-    const double c0_3_0_6 = w[0][6];
-    const double c0_3_0_7 = w[0][7];
-    const double c0_4_0_4 = w[0][4];
-    const double c0_4_0_5 = w[0][5];
-    const double c0_4_0_6 = w[0][6];
-    const double c0_4_0_7 = w[0][7];
-    const double c0_5_0_8 = w[0][8];
-    const double c0_5_0_9 = w[0][9];
-    const double c0_5_0_10 = w[0][10];
-    const double c0_5_0_11 = w[0][11];
-    const double c0_6_0_8 = w[0][8];
-    const double c0_6_0_9 = w[0][9];
-    const double c0_6_0_10 = w[0][10];
-    const double c0_6_0_11 = w[0][11];
+    const double c1_0_0_0 = w[1][0];
+    const double c0_0_1_0 = w[0][0];
+    const double c0_0_1_1 = w[0][1];
+    const double c0_0_1_2 = w[0][2];
+    const double c0_0_1_3 = w[0][3];
+    const double c0_0_1_4 = w[0][4];
+    const double c0_0_1_5 = w[0][5];
+    const double c0_0_1_6 = w[0][6];
+    const double c0_0_1_7 = w[0][7];
+    const double c0_0_1_8 = w[0][8];
+    const double c0_0_1_9 = w[0][9];
+    const double c0_0_1_10 = w[0][10];
+    const double c0_0_1_11 = w[0][11];
+    const double c1_1_0_0 = w[1][0];
+    const double c0_1_1_0 = w[0][0];
+    const double c0_1_1_1 = w[0][1];
+    const double c0_1_1_2 = w[0][2];
+    const double c0_1_1_3 = w[0][3];
+    const double c1_2_0_0 = w[1][0];
+    const double c0_2_1_0 = w[0][0];
+    const double c0_2_1_1 = w[0][1];
+    const double c0_2_1_2 = w[0][2];
+    const double c0_2_1_3 = w[0][3];
+    const double c1_3_0_0 = w[1][0];
+    const double c0_3_1_4 = w[0][4];
+    const double c0_3_1_5 = w[0][5];
+    const double c0_3_1_6 = w[0][6];
+    const double c0_3_1_7 = w[0][7];
+    const double c1_4_0_0 = w[1][0];
+    const double c0_4_1_4 = w[0][4];
+    const double c0_4_1_5 = w[0][5];
+    const double c0_4_1_6 = w[0][6];
+    const double c0_4_1_7 = w[0][7];
+    const double c1_5_0_0 = w[1][0];
+    const double c0_5_1_8 = w[0][8];
+    const double c0_5_1_9 = w[0][9];
+    const double c0_5_1_10 = w[0][10];
+    const double c0_5_1_11 = w[0][11];
+    const double c1_6_0_0 = w[1][0];
+    const double c0_6_1_8 = w[0][8];
+    const double c0_6_1_9 = w[0][9];
+    const double c0_6_1_10 = w[0][10];
+    const double c0_6_1_11 = w[0][11];
     
     // Compute geometry tensors
-    // Number of operations to compute decalrations = 108
-    const double G0_0_0 = det*c0_0_0_0*Jinv_00;
-    const double G0_0_1 = det*c0_0_0_0*Jinv_10;
-    const double G0_0_2 = det*c0_0_0_0*Jinv_20;
-    const double G0_1_0 = det*c0_0_0_1*Jinv_00;
-    const double G0_2_1 = det*c0_0_0_2*Jinv_10;
-    const double G0_3_2 = det*c0_0_0_3*Jinv_20;
-    const double G0_4_0 = det*c0_0_0_4*Jinv_00;
-    const double G0_4_1 = det*c0_0_0_4*Jinv_10;
-    const double G0_4_2 = det*c0_0_0_4*Jinv_20;
-    const double G0_5_0 = det*c0_0_0_5*Jinv_00;
-    const double G0_6_1 = det*c0_0_0_6*Jinv_10;
-    const double G0_7_2 = det*c0_0_0_7*Jinv_20;
-    const double G0_8_0 = det*c0_0_0_8*Jinv_00;
-    const double G0_8_1 = det*c0_0_0_8*Jinv_10;
-    const double G0_8_2 = det*c0_0_0_8*Jinv_20;
-    const double G0_9_0 = det*c0_0_0_9*Jinv_00;
-    const double G0_10_1 = det*c0_0_0_10*Jinv_10;
-    const double G0_11_2 = det*c0_0_0_11*Jinv_20;
-    const double G1_0_0 = det*c0_1_0_0*Jinv_01;
-    const double G1_0_1 = det*c0_1_0_0*Jinv_11;
-    const double G1_0_2 = det*c0_1_0_0*Jinv_21;
-    const double G1_1_0 = det*c0_1_0_1*Jinv_01;
-    const double G1_2_1 = det*c0_1_0_2*Jinv_11;
-    const double G1_3_2 = det*c0_1_0_3*Jinv_21;
-    const double G2_0_0 = det*c0_2_0_0*Jinv_02;
-    const double G2_0_1 = det*c0_2_0_0*Jinv_12;
-    const double G2_0_2 = det*c0_2_0_0*Jinv_22;
-    const double G2_1_0 = det*c0_2_0_1*Jinv_02;
-    const double G2_2_1 = det*c0_2_0_2*Jinv_12;
-    const double G2_3_2 = det*c0_2_0_3*Jinv_22;
-    const double G3_4_0 = det*c0_3_0_4*Jinv_01;
-    const double G3_4_1 = det*c0_3_0_4*Jinv_11;
-    const double G3_4_2 = det*c0_3_0_4*Jinv_21;
-    const double G3_5_0 = det*c0_3_0_5*Jinv_01;
-    const double G3_6_1 = det*c0_3_0_6*Jinv_11;
-    const double G3_7_2 = det*c0_3_0_7*Jinv_21;
-    const double G4_4_0 = det*c0_4_0_4*Jinv_02;
-    const double G4_4_1 = det*c0_4_0_4*Jinv_12;
-    const double G4_4_2 = det*c0_4_0_4*Jinv_22;
-    const double G4_5_0 = det*c0_4_0_5*Jinv_02;
-    const double G4_6_1 = det*c0_4_0_6*Jinv_12;
-    const double G4_7_2 = det*c0_4_0_7*Jinv_22;
-    const double G5_8_0 = det*c0_5_0_8*Jinv_01;
-    const double G5_8_1 = det*c0_5_0_8*Jinv_11;
-    const double G5_8_2 = det*c0_5_0_8*Jinv_21;
-    const double G5_9_0 = det*c0_5_0_9*Jinv_01;
-    const double G5_10_1 = det*c0_5_0_10*Jinv_11;
-    const double G5_11_2 = det*c0_5_0_11*Jinv_21;
-    const double G6_8_0 = det*c0_6_0_8*Jinv_02;
-    const double G6_8_1 = det*c0_6_0_8*Jinv_12;
-    const double G6_8_2 = det*c0_6_0_8*Jinv_22;
-    const double G6_9_0 = det*c0_6_0_9*Jinv_02;
-    const double G6_10_1 = det*c0_6_0_10*Jinv_12;
-    const double G6_11_2 = det*c0_6_0_11*Jinv_22;
+    // Number of operations to compute decalrations = 162
+    const double G0_0_0_0 = det*c1_0_0_0*c0_0_1_0*Jinv_00;
+    const double G0_0_0_1 = det*c1_0_0_0*c0_0_1_0*Jinv_10;
+    const double G0_0_0_2 = det*c1_0_0_0*c0_0_1_0*Jinv_20;
+    const double G0_0_1_0 = det*c1_0_0_0*c0_0_1_1*Jinv_00;
+    const double G0_0_2_1 = det*c1_0_0_0*c0_0_1_2*Jinv_10;
+    const double G0_0_3_2 = det*c1_0_0_0*c0_0_1_3*Jinv_20;
+    const double G0_0_4_0 = det*c1_0_0_0*c0_0_1_4*Jinv_00;
+    const double G0_0_4_1 = det*c1_0_0_0*c0_0_1_4*Jinv_10;
+    const double G0_0_4_2 = det*c1_0_0_0*c0_0_1_4*Jinv_20;
+    const double G0_0_5_0 = det*c1_0_0_0*c0_0_1_5*Jinv_00;
+    const double G0_0_6_1 = det*c1_0_0_0*c0_0_1_6*Jinv_10;
+    const double G0_0_7_2 = det*c1_0_0_0*c0_0_1_7*Jinv_20;
+    const double G0_0_8_0 = det*c1_0_0_0*c0_0_1_8*Jinv_00;
+    const double G0_0_8_1 = det*c1_0_0_0*c0_0_1_8*Jinv_10;
+    const double G0_0_8_2 = det*c1_0_0_0*c0_0_1_8*Jinv_20;
+    const double G0_0_9_0 = det*c1_0_0_0*c0_0_1_9*Jinv_00;
+    const double G0_0_10_1 = det*c1_0_0_0*c0_0_1_10*Jinv_10;
+    const double G0_0_11_2 = det*c1_0_0_0*c0_0_1_11*Jinv_20;
+    const double G1_0_0_0 = det*c1_1_0_0*c0_1_1_0*Jinv_01;
+    const double G1_0_0_1 = det*c1_1_0_0*c0_1_1_0*Jinv_11;
+    const double G1_0_0_2 = det*c1_1_0_0*c0_1_1_0*Jinv_21;
+    const double G1_0_1_0 = det*c1_1_0_0*c0_1_1_1*Jinv_01;
+    const double G1_0_2_1 = det*c1_1_0_0*c0_1_1_2*Jinv_11;
+    const double G1_0_3_2 = det*c1_1_0_0*c0_1_1_3*Jinv_21;
+    const double G2_0_0_0 = det*c1_2_0_0*c0_2_1_0*Jinv_02;
+    const double G2_0_0_1 = det*c1_2_0_0*c0_2_1_0*Jinv_12;
+    const double G2_0_0_2 = det*c1_2_0_0*c0_2_1_0*Jinv_22;
+    const double G2_0_1_0 = det*c1_2_0_0*c0_2_1_1*Jinv_02;
+    const double G2_0_2_1 = det*c1_2_0_0*c0_2_1_2*Jinv_12;
+    const double G2_0_3_2 = det*c1_2_0_0*c0_2_1_3*Jinv_22;
+    const double G3_0_4_0 = det*c1_3_0_0*c0_3_1_4*Jinv_01;
+    const double G3_0_4_1 = det*c1_3_0_0*c0_3_1_4*Jinv_11;
+    const double G3_0_4_2 = det*c1_3_0_0*c0_3_1_4*Jinv_21;
+    const double G3_0_5_0 = det*c1_3_0_0*c0_3_1_5*Jinv_01;
+    const double G3_0_6_1 = det*c1_3_0_0*c0_3_1_6*Jinv_11;
+    const double G3_0_7_2 = det*c1_3_0_0*c0_3_1_7*Jinv_21;
+    const double G4_0_4_0 = det*c1_4_0_0*c0_4_1_4*Jinv_02;
+    const double G4_0_4_1 = det*c1_4_0_0*c0_4_1_4*Jinv_12;
+    const double G4_0_4_2 = det*c1_4_0_0*c0_4_1_4*Jinv_22;
+    const double G4_0_5_0 = det*c1_4_0_0*c0_4_1_5*Jinv_02;
+    const double G4_0_6_1 = det*c1_4_0_0*c0_4_1_6*Jinv_12;
+    const double G4_0_7_2 = det*c1_4_0_0*c0_4_1_7*Jinv_22;
+    const double G5_0_8_0 = det*c1_5_0_0*c0_5_1_8*Jinv_01;
+    const double G5_0_8_1 = det*c1_5_0_0*c0_5_1_8*Jinv_11;
+    const double G5_0_8_2 = det*c1_5_0_0*c0_5_1_8*Jinv_21;
+    const double G5_0_9_0 = det*c1_5_0_0*c0_5_1_9*Jinv_01;
+    const double G5_0_10_1 = det*c1_5_0_0*c0_5_1_10*Jinv_11;
+    const double G5_0_11_2 = det*c1_5_0_0*c0_5_1_11*Jinv_21;
+    const double G6_0_8_0 = det*c1_6_0_0*c0_6_1_8*Jinv_02;
+    const double G6_0_8_1 = det*c1_6_0_0*c0_6_1_8*Jinv_12;
+    const double G6_0_8_2 = det*c1_6_0_0*c0_6_1_8*Jinv_22;
+    const double G6_0_9_0 = det*c1_6_0_0*c0_6_1_9*Jinv_02;
+    const double G6_0_10_1 = det*c1_6_0_0*c0_6_1_10*Jinv_12;
+    const double G6_0_11_2 = det*c1_6_0_0*c0_6_1_11*Jinv_22;
     
     // Compute element tensor
-    // Number of operations to compute tensor = 396
-    A[0] = -0.0416666666666666*G0_0_0 - 0.0416666666666666*G0_0_1 - 0.0416666666666666*G0_0_2 + 0.0416666666666666*G0_1_0 + 0.0416666666666666*G0_2_1 + 0.0416666666666666*G0_3_2;
-    A[1] = -0.0416666666666666*G0_0_0 - 0.0416666666666666*G0_0_1 - 0.0416666666666666*G0_0_2 + 0.0416666666666666*G0_1_0 + 0.0416666666666666*G0_2_1 + 0.0416666666666666*G0_3_2;
-    A[2] = -0.0416666666666666*G0_0_0 - 0.0416666666666666*G0_0_1 - 0.0416666666666666*G0_0_2 + 0.0416666666666666*G0_1_0 + 0.0416666666666666*G0_2_1 + 0.0416666666666666*G0_3_2;
-    A[3] = -0.0416666666666666*G0_0_0 - 0.0416666666666666*G0_0_1 - 0.0416666666666666*G0_0_2 + 0.0416666666666666*G0_1_0 + 0.0416666666666666*G0_2_1 + 0.0416666666666666*G0_3_2;
-    A[4] = -0.0416666666666666*G0_4_0 - 0.0416666666666666*G0_4_1 - 0.0416666666666666*G0_4_2 + 0.0416666666666666*G0_5_0 + 0.0416666666666666*G0_6_1 + 0.0416666666666666*G0_7_2;
-    A[5] = -0.0416666666666666*G0_4_0 - 0.0416666666666666*G0_4_1 - 0.0416666666666666*G0_4_2 + 0.0416666666666666*G0_5_0 + 0.0416666666666666*G0_6_1 + 0.0416666666666666*G0_7_2;
-    A[6] = -0.0416666666666666*G0_4_0 - 0.0416666666666666*G0_4_1 - 0.0416666666666666*G0_4_2 + 0.0416666666666666*G0_5_0 + 0.0416666666666666*G0_6_1 + 0.0416666666666666*G0_7_2;
-    A[7] = -0.0416666666666666*G0_4_0 - 0.0416666666666666*G0_4_1 - 0.0416666666666666*G0_4_2 + 0.0416666666666666*G0_5_0 + 0.0416666666666666*G0_6_1 + 0.0416666666666666*G0_7_2;
-    A[8] = -0.0416666666666666*G0_8_0 - 0.0416666666666666*G0_8_1 - 0.0416666666666666*G0_8_2 + 0.0416666666666666*G0_9_0 + 0.0416666666666666*G0_10_1 + 0.0416666666666666*G0_11_2;
-    A[9] = -0.0416666666666666*G0_8_0 - 0.0416666666666666*G0_8_1 - 0.0416666666666666*G0_8_2 + 0.0416666666666666*G0_9_0 + 0.0416666666666666*G0_10_1 + 0.0416666666666666*G0_11_2;
-    A[10] = -0.0416666666666666*G0_8_0 - 0.0416666666666666*G0_8_1 - 0.0416666666666666*G0_8_2 + 0.0416666666666666*G0_9_0 + 0.0416666666666666*G0_10_1 + 0.0416666666666666*G0_11_2;
-    A[11] = -0.0416666666666666*G0_8_0 - 0.0416666666666666*G0_8_1 - 0.0416666666666666*G0_8_2 + 0.0416666666666666*G0_9_0 + 0.0416666666666666*G0_10_1 + 0.0416666666666666*G0_11_2;
-    A[12] = -0.0416666666666666*G1_0_0 - 0.0416666666666666*G1_0_1 - 0.0416666666666666*G1_0_2 + 0.0416666666666666*G1_1_0 + 0.0416666666666666*G1_2_1 + 0.0416666666666666*G1_3_2;
-    A[13] = -0.0416666666666666*G1_0_0 - 0.0416666666666666*G1_0_1 - 0.0416666666666666*G1_0_2 + 0.0416666666666666*G1_1_0 + 0.0416666666666666*G1_2_1 + 0.0416666666666666*G1_3_2;
-    A[14] = -0.0416666666666666*G1_0_0 - 0.0416666666666666*G1_0_1 - 0.0416666666666666*G1_0_2 + 0.0416666666666666*G1_1_0 + 0.0416666666666666*G1_2_1 + 0.0416666666666666*G1_3_2;
-    A[15] = -0.0416666666666666*G1_0_0 - 0.0416666666666666*G1_0_1 - 0.0416666666666666*G1_0_2 + 0.0416666666666666*G1_1_0 + 0.0416666666666666*G1_2_1 + 0.0416666666666666*G1_3_2;
-    A[16] = -0.0416666666666666*G3_4_0 - 0.0416666666666666*G3_4_1 - 0.0416666666666666*G3_4_2 + 0.0416666666666666*G3_5_0 + 0.0416666666666666*G3_6_1 + 0.0416666666666666*G3_7_2;
-    A[17] = -0.0416666666666666*G3_4_0 - 0.0416666666666666*G3_4_1 - 0.0416666666666666*G3_4_2 + 0.0416666666666666*G3_5_0 + 0.0416666666666666*G3_6_1 + 0.0416666666666666*G3_7_2;
-    A[18] = -0.0416666666666666*G3_4_0 - 0.0416666666666666*G3_4_1 - 0.0416666666666666*G3_4_2 + 0.0416666666666666*G3_5_0 + 0.0416666666666666*G3_6_1 + 0.0416666666666666*G3_7_2;
-    A[19] = -0.0416666666666666*G3_4_0 - 0.0416666666666666*G3_4_1 - 0.0416666666666666*G3_4_2 + 0.0416666666666666*G3_5_0 + 0.0416666666666666*G3_6_1 + 0.0416666666666666*G3_7_2;
-    A[20] = -0.0416666666666666*G5_8_0 - 0.0416666666666666*G5_8_1 - 0.0416666666666666*G5_8_2 + 0.0416666666666666*G5_9_0 + 0.0416666666666666*G5_10_1 + 0.0416666666666666*G5_11_2;
-    A[21] = -0.0416666666666666*G5_8_0 - 0.0416666666666666*G5_8_1 - 0.0416666666666666*G5_8_2 + 0.0416666666666666*G5_9_0 + 0.0416666666666666*G5_10_1 + 0.0416666666666666*G5_11_2;
-    A[22] = -0.0416666666666666*G5_8_0 - 0.0416666666666666*G5_8_1 - 0.0416666666666666*G5_8_2 + 0.0416666666666666*G5_9_0 + 0.0416666666666666*G5_10_1 + 0.0416666666666666*G5_11_2;
-    A[23] = -0.0416666666666666*G5_8_0 - 0.0416666666666666*G5_8_1 - 0.0416666666666666*G5_8_2 + 0.0416666666666666*G5_9_0 + 0.0416666666666666*G5_10_1 + 0.0416666666666666*G5_11_2;
-    A[24] = -0.0416666666666666*G2_0_0 - 0.0416666666666666*G2_0_1 - 0.0416666666666666*G2_0_2 + 0.0416666666666666*G2_1_0 + 0.0416666666666666*G2_2_1 + 0.0416666666666666*G2_3_2;
-    A[25] = -0.0416666666666666*G2_0_0 - 0.0416666666666666*G2_0_1 - 0.0416666666666666*G2_0_2 + 0.0416666666666666*G2_1_0 + 0.0416666666666666*G2_2_1 + 0.0416666666666666*G2_3_2;
-    A[26] = -0.0416666666666666*G2_0_0 - 0.0416666666666666*G2_0_1 - 0.0416666666666666*G2_0_2 + 0.0416666666666666*G2_1_0 + 0.0416666666666666*G2_2_1 + 0.0416666666666666*G2_3_2;
-    A[27] = -0.0416666666666666*G2_0_0 - 0.0416666666666666*G2_0_1 - 0.0416666666666666*G2_0_2 + 0.0416666666666666*G2_1_0 + 0.0416666666666666*G2_2_1 + 0.0416666666666666*G2_3_2;
-    A[28] = -0.0416666666666666*G4_4_0 - 0.0416666666666666*G4_4_1 - 0.0416666666666666*G4_4_2 + 0.0416666666666666*G4_5_0 + 0.0416666666666666*G4_6_1 + 0.0416666666666666*G4_7_2;
-    A[29] = -0.0416666666666666*G4_4_0 - 0.0416666666666666*G4_4_1 - 0.0416666666666666*G4_4_2 + 0.0416666666666666*G4_5_0 + 0.0416666666666666*G4_6_1 + 0.0416666666666666*G4_7_2;
-    A[30] = -0.0416666666666666*G4_4_0 - 0.0416666666666666*G4_4_1 - 0.0416666666666666*G4_4_2 + 0.0416666666666666*G4_5_0 + 0.0416666666666666*G4_6_1 + 0.0416666666666666*G4_7_2;
-    A[31] = -0.0416666666666666*G4_4_0 - 0.0416666666666666*G4_4_1 - 0.0416666666666666*G4_4_2 + 0.0416666666666666*G4_5_0 + 0.0416666666666666*G4_6_1 + 0.0416666666666666*G4_7_2;
-    A[32] = -0.0416666666666666*G6_8_0 - 0.0416666666666666*G6_8_1 - 0.0416666666666666*G6_8_2 + 0.0416666666666666*G6_9_0 + 0.0416666666666666*G6_10_1 + 0.0416666666666666*G6_11_2;
-    A[33] = -0.0416666666666666*G6_8_0 - 0.0416666666666666*G6_8_1 - 0.0416666666666666*G6_8_2 + 0.0416666666666666*G6_9_0 + 0.0416666666666666*G6_10_1 + 0.0416666666666666*G6_11_2;
-    A[34] = -0.0416666666666666*G6_8_0 - 0.0416666666666666*G6_8_1 - 0.0416666666666666*G6_8_2 + 0.0416666666666666*G6_9_0 + 0.0416666666666666*G6_10_1 + 0.0416666666666666*G6_11_2;
-    A[35] = -0.0416666666666666*G6_8_0 - 0.0416666666666666*G6_8_1 - 0.0416666666666666*G6_8_2 + 0.0416666666666666*G6_9_0 + 0.0416666666666666*G6_10_1 + 0.0416666666666666*G6_11_2;
+    // Number of operations to compute tensor = 99
+    A[0] = -0.166666666666666*G0_0_0_0 - 0.166666666666666*G0_0_0_1 - 0.166666666666666*G0_0_0_2 + 0.166666666666666*G0_0_1_0 + 0.166666666666666*G0_0_2_1 + 0.166666666666666*G0_0_3_2;
+    A[1] = -0.166666666666666*G0_0_4_0 - 0.166666666666666*G0_0_4_1 - 0.166666666666666*G0_0_4_2 + 0.166666666666666*G0_0_5_0 + 0.166666666666666*G0_0_6_1 + 0.166666666666666*G0_0_7_2;
+    A[2] = -0.166666666666666*G0_0_8_0 - 0.166666666666666*G0_0_8_1 - 0.166666666666666*G0_0_8_2 + 0.166666666666666*G0_0_9_0 + 0.166666666666666*G0_0_10_1 + 0.166666666666666*G0_0_11_2;
+    A[3] = -0.166666666666666*G1_0_0_0 - 0.166666666666666*G1_0_0_1 - 0.166666666666666*G1_0_0_2 + 0.166666666666666*G1_0_1_0 + 0.166666666666666*G1_0_2_1 + 0.166666666666666*G1_0_3_2;
+    A[4] = -0.166666666666666*G3_0_4_0 - 0.166666666666666*G3_0_4_1 - 0.166666666666666*G3_0_4_2 + 0.166666666666666*G3_0_5_0 + 0.166666666666666*G3_0_6_1 + 0.166666666666666*G3_0_7_2;
+    A[5] = -0.166666666666666*G5_0_8_0 - 0.166666666666666*G5_0_8_1 - 0.166666666666666*G5_0_8_2 + 0.166666666666666*G5_0_9_0 + 0.166666666666666*G5_0_10_1 + 0.166666666666666*G5_0_11_2;
+    A[6] = -0.166666666666666*G2_0_0_0 - 0.166666666666666*G2_0_0_1 - 0.166666666666666*G2_0_0_2 + 0.166666666666666*G2_0_1_0 + 0.166666666666666*G2_0_2_1 + 0.166666666666666*G2_0_3_2;
+    A[7] = -0.166666666666666*G4_0_4_0 - 0.166666666666666*G4_0_4_1 - 0.166666666666666*G4_0_4_2 + 0.166666666666666*G4_0_5_0 + 0.166666666666666*G4_0_6_1 + 0.166666666666666*G4_0_7_2;
+    A[8] = -0.166666666666666*G6_0_8_0 - 0.166666666666666*G6_0_8_1 - 0.166666666666666*G6_0_8_2 + 0.166666666666666*G6_0_9_0 + 0.166666666666666*G6_0_10_1 + 0.166666666666666*G6_0_11_2;
 }
 
 /// Constructor
@@ -30735,7 +26168,7 @@ UFC_GradientLinearForm::~UFC_GradientLinearForm()
 /// Return a string identifying the form
 const char* UFC_GradientLinearForm::signature() const
 {
-    return "w0_a0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa1[0, 1, 2]/dx0) | ((d/dXa1[0, 1, 2])va0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][b0[0, 1, 2]])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35][b0[0, 1, 2]]*dX(0) + w0_a0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa1[0, 1, 2]/dx1) | ((d/dXa1[0, 1, 2])va0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][0])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35][3]*dX(0) + w0_a0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa1[0, 1, 2]/dx2) | ((d/dXa1[0, 1, 2])va0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][0])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35][6]*dX(0) + w0_a0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa1[0, 1, 2]/dx1) | ((d/dXa1[0, 1, 2])va0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][1])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35][4]*dX(0) + w0_a0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa1[0, 1, 2]/dx2) | ((d/dXa1[0, 1, 2])va0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][1])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35][7]*dX(0) + w0_a0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa1[0, 1, 2]/dx1) | ((d/dXa1[0, 1, 2])va0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][2])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35][5]*dX(0) + w0_a0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa1[0, 1, 2]/dx2) | ((d/dXa1[0, 1, 2])va0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][2])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35][8]*dX(0)";
+    return "w1_a0[0]w0_a1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa2[0, 1, 2]/dx0) | va0[0]*((d/dXa2[0, 1, 2])va1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][b0[0, 1, 2]])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8][b0[0, 1, 2]]*dX(0) + w1_a0[0]w0_a1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa2[0, 1, 2]/dx1) | va0[0]*((d/dXa2[0, 1, 2])va1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][0])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8][3]*dX(0) + w1_a0[0]w0_a1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa2[0, 1, 2]/dx2) | va0[0]*((d/dXa2[0, 1, 2])va1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][0])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8][6]*dX(0) + w1_a0[0]w0_a1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa2[0, 1, 2]/dx1) | va0[0]*((d/dXa2[0, 1, 2])va1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][1])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8][4]*dX(0) + w1_a0[0]w0_a1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa2[0, 1, 2]/dx2) | va0[0]*((d/dXa2[0, 1, 2])va1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][1])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8][7]*dX(0) + w1_a0[0]w0_a1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa2[0, 1, 2]/dx1) | va0[0]*((d/dXa2[0, 1, 2])va1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][2])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8][5]*dX(0) + w1_a0[0]w0_a1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11](dXa2[0, 1, 2]/dx2) | va0[0]*((d/dXa2[0, 1, 2])va1[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][2])*vi0[0, 1, 2, 3, 4, 5, 6, 7, 8][8]*dX(0)";
 }
 
 /// Return the rank of the global tensor (r)
@@ -30747,7 +26180,7 @@ unsigned int UFC_GradientLinearForm::rank() const
 /// Return the number of coefficients (n)
 unsigned int UFC_GradientLinearForm::num_coefficients() const
 {
-    return 1;
+    return 2;
 }
 
 /// Return the number of cell integrals
@@ -30779,6 +26212,9 @@ ufc::finite_element* UFC_GradientLinearForm::create_finite_element(unsigned int 
     case 1:
       return new UFC_GradientLinearForm_finite_element_1();
       break;
+    case 2:
+      return new UFC_GradientLinearForm_finite_element_2();
+      break;
     }
     return 0;
 }
@@ -30793,6 +26229,9 @@ ufc::dof_map* UFC_GradientLinearForm::create_dof_map(unsigned int i) const
       break;
     case 1:
       return new UFC_GradientLinearForm_dof_map_1();
+      break;
+    case 2:
+      return new UFC_GradientLinearForm_dof_map_2();
       break;
     }
     return 0;

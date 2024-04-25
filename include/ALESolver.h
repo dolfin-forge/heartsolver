@@ -123,6 +123,7 @@ namespace dolfin {
         void ComputeCellQuality(bool print_to_file = false);
 	//Computing the triple decomposition
 	void computeTripleDecomposition();
+	void gradientToMeshFunction();
         //Shifting the function for time stepping
         void shift();
         void u0();
