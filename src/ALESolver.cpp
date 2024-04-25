@@ -120,7 +120,15 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   init(*a, *L, 0,0,0);
   init(U, U0);
 
-  // The index (4th arg) is for the dofmap. Has to match when setting values in the Function's vector later
+  // The index (4th arg) is for the dofmap. Has to match when setting values in
+  // the Function's vector later. It sets the size of the vector (2nd arg) by
+  // matching it to arguments to the form, and thereby to the correct finite
+  // element space. E.g. gradUx is linked to the 0th argument of LGrad, which is
+  // (implicitly) the trial function, which is on a d*d vector element on cell
+  // level (Discontinuous Lagrange, 0 degree => piecewise constant on cell
+  // level). Index 1 would have corresponded to the second argument, which is u,
+  // i.e. vector of length d on vertex level. Index 2 would have corresponded to
+  // vol_inv, i.e. a constant on cell level.
   Um.init(mesh, Umx, *L, 3);
   W.init(mesh, Wx, *L, 0);
   W0.init(mesh, W0x, *L, 0);
@@ -147,7 +155,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   S0.init(mesh, S0x, *aS, 0);
   Sdot.init(mesh, Sdotx, *aS, 0);
   Sdot0.init(mesh, Sdot0x, *aS, 0);
-  gradU.init(mesh, gradUx, *aGrad, 0);
+  gradU.init(mesh, gradUx, *LGrad, 0);
   gradU_global.init(mesh, gradU_globalx, *LGrad, 2);
   Stmp.init(S.vector().size());
   Sresidual.init(S.vector().size());
@@ -800,6 +808,7 @@ void ALESolver::computeS()
 void ALESolver::computeTripleDecomposition()
 {
   ComputeVolInv();
+  // Assembling L=inner(grad(u),v) outputs grad(u) directly, no need to solve anything
   assembler->assemble(gradU.vector(), *LGrad, reset_tensor);
   gradU.vector().apply();
   message("    Global gradient magnitude size: %d", gradU_global.vector().size());
