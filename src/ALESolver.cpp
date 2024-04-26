@@ -19,6 +19,7 @@
 #include <ufc.h>
 #include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
+#include <lapack.h>
 #include "heart.h"
 #include "ALESolver.h"
 #include "FormFactory.h"
@@ -147,7 +148,12 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   S0.init(mesh, S0x, *aS, 0);
   Sdot.init(mesh, Sdotx, *aS, 0);
   Sdot0.init(mesh, Sdot0x, *aS, 0);
-  gradU.init(mesh, gradUx, *aGrad, 0);
+  gradU.init(mesh, gradUx, *LGrad, 0);
+  //shear.init(mesh, shearx, *LGrad, 2);
+  //strain.init(mesh, strainx, *LGrad, 2);
+  //rotation.init(mesh, rotationx, *LGrad, 2);
+
+
   Stmp.init(S.vector().size());
   Sresidual.init(S.vector().size());
   vol_inv.init(mesh, vol_invx, *LS, 4); // Index? Might not matter here.
@@ -255,11 +261,15 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
   std::pair<Function*, std::string> p_output(&P, "Pressure");
   std::pair<Function*, std::string> s_output(&solidvertices, "Solid");
-  std::pair<Function*, std::string> grad_output(&gradU, "Gradient");
+  //std::pair<Function*, std::string> shear_output(&shear, "Shear");
+  //std::pair<Function*, std::string> strain_output(&strain, "Strain");
+  //std::pair<Function*, std::string> rotation_output(&rotation, "Rotation");
   output.push_back(u_output);
   output.push_back(p_output);
   output.push_back(s_output);
-  output.push_back(grad_output);
+  //output.push_back(shear_output);
+  //output.push_back(strain_output);
+  //output.push_back(rotation_output);
 
   real *ale_block = new real[nsd * local_dim * mesh.numCells()];
   uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
@@ -796,13 +806,91 @@ void ALESolver::computeS()
   incr += relincr;
 }
 //-----------------------------------------------------------------------------
+int select_function(const double* wr, const double* wi) {
+  return (std::abs(*wi) <= 1e-10);
+}
+//-----------------------------------------------------------------------------
+std::vector<double> tripleDecomposition(std::vector<double> grad_u)
+{
+  int n = 3;
+  message("I triple decomp");
+  char jobvs = 'N';
+  char sort = 'S';
+  std::vector<double> wr(n), wi(n);
+  int sdim;
+  std::vector<double> vs(n*n);
+  std::vector<double> work(8*n);
+  int lwork = 8*n;
+  std::vector<int> bwork(n);
+  int info;
+
+  dgees_(&jobvs, &sort, select_function, &n, grad_u.data(), &n, &sdim, wr.data(), wi.data(), vs.data(), &n, work.data(), &lwork, bwork.data(), &info);
+
+  double sh = std::sqrt(std::pow(grad_u[3], 2) + std::pow(grad_u[6], 2) + std::pow(grad_u[5] + grad_u[7], 2));
+  double el = std::sqrt(std::pow(grad_u[0], 2) + std::pow(grad_u[4], 2) + std::pow(grad_u[8], 2));
+  double rr = std::sqrt(2 * std::pow(std::min(std::abs(grad_u[5]), std::abs(grad_u[7])), 2));
+  std::vector<double> result = {sh, el, rr};
+  return result;
+}
+//-----------------------------------------------------------------------------
 void ALESolver::computeTripleDecomposition()
 {
+  ComputeVolInv();
   assembler->assemble(gradU.vector(), *LGrad, reset_tensor);
-  message("Hello World");
-  message("%d", size(gradU.vector()));
-
   gradU.vector().apply();
+  message("TESTAR");
+  //gradientToMeshFunction();
+  //shear.vector().apply();
+  //strain.vector().apply();
+  //rotation.vector().apply();
+}
+//-----------------------------------------------------------------------------
+void ALESolver::gradientToMeshFunction()
+{
+  int d = mesh().topology().dim();
+  UFC ufc(aGrad->form(), mesh(), aGrad->dofMaps());
+  Cell c(mesh(), 0);
+  uint local_dim = c.numEntities(0);
+  uint *idx  = new uint[d * local_dim];
+  real *gradU_block = new real[d * local_dim];
+  uint global_index;
+  real mag;
+  std::vector<double> gradU_vector(9);
+  message("Innan forloop");
+  for (CellIterator cell(mesh()); !cell.end(); ++cell)
+  {
+    ufc.update(*cell, mesh().distdata());
+    (aGrad->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
+    gradU.vector().get(gradU_block, d*d, idx);
+    global_index = mesh().distdata().get_global(cell->index(),3);
+    //gradU_vector = {gradU_block[0], gradU_block[1], gradU_block[2], gradU_block[3], gradU_block[4], gradU_block[5], gradU_block[6], gradU_block[7], gradU_block[8]};
+    //std::vector<double> grad_u = {70.3150, -106.0800, -6.8937, -21.6840, -72.8230, 40.7780, 83.6980, -174.2700, 3.9853};
+    /*
+    for (int i=0; i<9; ++i)
+    {
+      gradU_vector.push_back(gradU_block[i]);
+    }
+    */
+    //std::vector<double> shelrr = tripleDecomposition(gradU_vector);
+    //double sh = shelrr[0];
+    //double el = shelrr[1];
+    //double rr = shelrr[2];
+    //message(typeid(sh).name());
+
+    //shear.vector().set(&sh, 1, &global_index);
+    //strain.vector().set(&el, 1, &global_index);
+    //rotation.vector().set(&rr, 1, &global_index);
+  }
+  message("Efter forloop");
+  //shear.vector().apply();
+  //shear.sync_ghosts();
+  //strain.vector().apply();
+  //strain.sync_ghosts();
+  //rotation.vector().apply();
+  //rotation.sync_ghosts();
+
+  delete[] idx;
+  delete[] gradU_block;
 }
 //-----------------------------------------------------------------------------
 // Copied from heart-valves
@@ -1425,6 +1513,10 @@ void ALESolver::u0()
     W.vector().zero();
     S.vector().zero();
     Sdot.vector().zero();
+    gradU.vector().zero();
+    //shear.vector().zero();
+    //strain.vector().zero();
+    //rotation.vector().zero();
   }
 
   d1.vector().zero();

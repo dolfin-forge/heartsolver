@@ -94,7 +94,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
                                             // between the ic_axis and the local
                                             // x axis (describes the rotation of
                                             // the ellipse) 
-  bool mitraclip          = false;          // TODO: Make this a setting in a settings file
+  bool mitraclip          = true;          // TODO: Make this a setting in a settings file
   real clip_pos           = 1.0;            // Set on the far right edge of the mitral valve to simulate clipless
   real clip_width         = 0.0;            // Width 0 to simulate clipless
   real scale_anterior     = 1.0;            // Scale 1 to simulate clipless

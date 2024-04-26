@@ -1,7 +1,7 @@
 #!/bin/bash -l
 #SBATCH -A naiss2024-5-25
 #SBATCH -J heartsimulation
-#SBATCH -t 1:00:00
+#SBATCH -t 01:00:00
 #SBATCH -N 1
 #SBATCH --ntasks-per-node=128
 #SBATCH -n 128

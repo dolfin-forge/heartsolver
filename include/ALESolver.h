@@ -123,6 +123,8 @@ namespace dolfin {
         void ComputeCellQuality(bool print_to_file = false);
 	//Computing the triple decomposition
 	void computeTripleDecomposition();
+	//Converts gradient to a mesh function
+	void gradientToMeshFunction();
         //Shifting the function for time stepping
         void shift();
         void u0();
@@ -135,6 +137,10 @@ namespace dolfin {
         void positionshift(Function& , Function&, std::vector<real>&);
         // Initialize Brinkman function phi_b to enable porous regions
         void init_brinkman();
+	//
+	//int select_function(const double*, const double*);
+	//
+	//std::vector<double> tripleDecomposition(std::vector<double>);
 
         real mu_f;            // Dynamic viscosity
         real mu_s;            // Shear modulus
@@ -173,7 +179,11 @@ namespace dolfin {
         Function Sdot;        // Time derivative of stress tensor. Fluid equation is solved for velocity, so solid must also be for velocity rather than displacement.
         Function Sdot0;       // Time derivative of stress tensor from last time step
         Function vol_inv;
-        Function gradU;	
+        Function gradU;
+	Function gradU_global;
+	//Function shear;
+	//Function strain;
+	//Function rotation;	
 
         Vector boolvec;
         Vector surfacevec;
@@ -207,7 +217,9 @@ namespace dolfin {
         Vector Stmp;
         Vector Sresidual;
 	Vector gradUx;
-	Vector gradUb;
+	//Vector shearx;
+	//Vector strainx;
+	//Vector rotationx;
         Vector vol_invx;
 
         Matrix PM;
