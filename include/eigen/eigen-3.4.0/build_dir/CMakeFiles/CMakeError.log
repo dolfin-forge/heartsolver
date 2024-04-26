@@ -1,0 +1,90 @@
+Performing C++ SOURCE FILE Test COMPILER_SUPPORT_Wshorten64to32 failed with the following output:
+Change Dir: /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake -f Makefile cmTC_b27ab/fast && /pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake  -f CMakeFiles/cmTC_b27ab.dir/build.make CMakeFiles/cmTC_b27ab.dir/build
+gmake[1]: Entering directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_b27ab.dir/src.cxx.o
+/opt/cray/pe/craype/2.7.16/bin/CC  -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/ -DCOMPILER_SUPPORT_Wshorten64to32  -std=c++03 -pedantic -Wall -Wextra -Wundef -Wcast-align -Wchar-subscripts -Wnon-virtual-dtor -Wunused-local-typedefs -Wpointer-arith -Wwrite-strings -Wformat-security -Werror   -Wshorten-64-to-32 -o CMakeFiles/cmTC_b27ab.dir/src.cxx.o -c /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp/src.cxx
+g++: error: unrecognized command-line option '-Wshorten-64-to-32'
+gmake[1]: *** [CMakeFiles/cmTC_b27ab.dir/build.make:78: CMakeFiles/cmTC_b27ab.dir/src.cxx.o] Error 1
+gmake[1]: Leaving directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_b27ab/fast] Error 2
+
+
+Source file was:
+int main() { return 0; }
+Performing C++ SOURCE FILE Test COMPILER_SUPPORT_Wcpp11extensions failed with the following output:
+Change Dir: /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake -f Makefile cmTC_66273/fast && /pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake  -f CMakeFiles/cmTC_66273.dir/build.make CMakeFiles/cmTC_66273.dir/build
+gmake[1]: Entering directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_66273.dir/src.cxx.o
+/opt/cray/pe/craype/2.7.16/bin/CC  -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/ -DCOMPILER_SUPPORT_Wcpp11extensions  -std=c++03 -pedantic -Wall -Wextra -Wundef -Wcast-align -Wchar-subscripts -Wnon-virtual-dtor -Wunused-local-typedefs -Wpointer-arith -Wwrite-strings -Wformat-security -Wlogical-op -Wenum-conversion -Werror   -Wc++11-extensions -o CMakeFiles/cmTC_66273.dir/src.cxx.o -c /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp/src.cxx
+g++: error: unrecognized command-line option '-Wc++11-extensions'; did you mean '-fms-extensions'?
+gmake[1]: *** [CMakeFiles/cmTC_66273.dir/build.make:78: CMakeFiles/cmTC_66273.dir/src.cxx.o] Error 1
+gmake[1]: Leaving directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_66273/fast] Error 2
+
+
+Source file was:
+int main() { return 0; }
+Performing C++ SOURCE FILE Test COMPILER_SUPPORT_wd981 failed with the following output:
+Change Dir: /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake -f Makefile cmTC_ab746/fast && /pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake  -f CMakeFiles/cmTC_ab746.dir/build.make CMakeFiles/cmTC_ab746.dir/build
+gmake[1]: Entering directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_ab746.dir/src.cxx.o
+/opt/cray/pe/craype/2.7.16/bin/CC  -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/ -DCOMPILER_SUPPORT_wd981  -std=c++03 -pedantic -Wall -Wextra -Wundef -Wcast-align -Wchar-subscripts -Wnon-virtual-dtor -Wunused-local-typedefs -Wpointer-arith -Wwrite-strings -Wformat-security -Wlogical-op -Wenum-conversion -Wdouble-promotion -Wshadow -Wno-psabi -Wno-variadic-macros -Wno-long-long -fno-check-new -fno-common -fstrict-aliasing -Werror   -wd981 -o CMakeFiles/cmTC_ab746.dir/src.cxx.o -c /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp/src.cxx
+g++: error: unrecognized command-line option '-wd981'
+gmake[1]: *** [CMakeFiles/cmTC_ab746.dir/build.make:78: CMakeFiles/cmTC_ab746.dir/src.cxx.o] Error 1
+gmake[1]: Leaving directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_ab746/fast] Error 2
+
+
+Source file was:
+int main() { return 0; }
+Performing C++ SOURCE FILE Test COMPILER_SUPPORT_wd2304 failed with the following output:
+Change Dir: /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake -f Makefile cmTC_3d243/fast && /pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake  -f CMakeFiles/cmTC_3d243.dir/build.make CMakeFiles/cmTC_3d243.dir/build
+gmake[1]: Entering directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_3d243.dir/src.cxx.o
+/opt/cray/pe/craype/2.7.16/bin/CC  -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/ -DCOMPILER_SUPPORT_wd2304  -std=c++03 -pedantic -Wall -Wextra -Wundef -Wcast-align -Wchar-subscripts -Wnon-virtual-dtor -Wunused-local-typedefs -Wpointer-arith -Wwrite-strings -Wformat-security -Wlogical-op -Wenum-conversion -Wdouble-promotion -Wshadow -Wno-psabi -Wno-variadic-macros -Wno-long-long -fno-check-new -fno-common -fstrict-aliasing -Werror   -wd2304 -o CMakeFiles/cmTC_3d243.dir/src.cxx.o -c /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp/src.cxx
+g++: error: unrecognized command-line option '-wd2304'
+gmake[1]: *** [CMakeFiles/cmTC_3d243.dir/build.make:78: CMakeFiles/cmTC_3d243.dir/src.cxx.o] Error 1
+gmake[1]: Leaving directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_3d243/fast] Error 2
+
+
+Source file was:
+int main() { return 0; }
+Performing C++ SOURCE FILE Test COMPILER_SUPPORT_STRICTANSI failed with the following output:
+Change Dir: /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake -f Makefile cmTC_43410/fast && /pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake  -f CMakeFiles/cmTC_43410.dir/build.make CMakeFiles/cmTC_43410.dir/build
+gmake[1]: Entering directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_43410.dir/src.cxx.o
+/opt/cray/pe/craype/2.7.16/bin/CC  -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/ -DCOMPILER_SUPPORT_STRICTANSI  -std=c++03 -pedantic -Wall -Wextra -Wundef -Wcast-align -Wchar-subscripts -Wnon-virtual-dtor -Wunused-local-typedefs -Wpointer-arith -Wwrite-strings -Wformat-security -Wlogical-op -Wenum-conversion -Wdouble-promotion -Wshadow -Wno-psabi -Wno-variadic-macros -Wno-long-long -fno-check-new -fno-common -fstrict-aliasing -Werror   -strict-ansi -o CMakeFiles/cmTC_43410.dir/src.cxx.o -c /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp/src.cxx
+g++: error: unrecognized command-line option '-strict-ansi'; did you mean '-fstrict-enums'?
+gmake[1]: *** [CMakeFiles/cmTC_43410.dir/build.make:78: CMakeFiles/cmTC_43410.dir/src.cxx.o] Error 1
+gmake[1]: Leaving directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_43410/fast] Error 2
+
+
+Source file was:
+int main() { return 0; }
+Performing C++ SOURCE FILE Test COMPILER_SUPPORT_Qunusedarguments failed with the following output:
+Change Dir: /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake -f Makefile cmTC_d492b/fast && /pdc/software/22.06/eb/software/buildtools/22.06/bin/gmake  -f CMakeFiles/cmTC_d492b.dir/build.make CMakeFiles/cmTC_d492b.dir/build
+gmake[1]: Entering directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_d492b.dir/src.cxx.o
+/opt/cray/pe/craype/2.7.16/bin/CC  -I/pdc/software/22.06/eb/software/petsc/3.16.2-cpeGNU-22.06/include/ -DCOMPILER_SUPPORT_Qunusedarguments  -std=c++03 -pedantic -Wall -Wextra -Wundef -Wcast-align -Wchar-subscripts -Wnon-virtual-dtor -Wunused-local-typedefs -Wpointer-arith -Wwrite-strings -Wformat-security -Wlogical-op -Wenum-conversion -Wdouble-promotion -Wshadow -Wno-psabi -Wno-variadic-macros -Wno-long-long -fno-check-new -fno-common -fstrict-aliasing -Werror   -Qunused-arguments -o CMakeFiles/cmTC_d492b.dir/src.cxx.o -c /cfs/klemming/projects/snic/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp/src.cxx
+g++: error: unrecognized command-line option '-Qunused-arguments'
+gmake[1]: *** [CMakeFiles/cmTC_d492b.dir/build.make:78: CMakeFiles/cmTC_d492b.dir/src.cxx.o] Error 1
+gmake[1]: Leaving directory '/cfs/klemming/projects/supr/heartsolver/kex/emma_isac/eigen-3.4.0/build_dir/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_d492b/fast] Error 2
+
+
+Source file was:
+int main() { return 0; }
