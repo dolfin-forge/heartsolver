@@ -822,11 +822,6 @@ std::vector<double> tripleDecomposition(std::vector<double> grad_u)
   int lwork = 8*n;
   std::vector<int> bwork(n);
   int info;
-  message("Grad");
-  message(std::to_string(grad_u[3]));
-  message(std::to_string(grad_u[5]));
-  message(std::to_string(grad_u[6]));
-  message(std::to_string(grad_u[7]));
 
   dgees_(&jobvs, &sort, select_function, &n, grad_u.data(), &n, &sdim, wr.data(), wi.data(), vs.data(), &n, work.data(), &lwork, bwork.data(), &info);
   double sh = std::sqrt(std::pow(grad_u[3], 2) + std::pow(grad_u[6], 2) + std::pow(grad_u[5] + grad_u[7], 2));
@@ -835,6 +830,11 @@ std::vector<double> tripleDecomposition(std::vector<double> grad_u)
   std::vector<double> result = {sh, el, rr};
   message("Shear:");
   message(std::to_string(sh));
+  message("Strain:");
+  message(std::to_string(el));
+  message("Rotation:");
+  message(std::to_string(rr));
+
   return result;
 }
 //--a--------------------------------------------------------------------------
@@ -857,13 +857,13 @@ void ALESolver::gradientToMeshFunction()
   uint *idx  = new uint[d * local_dim];
   real *gradU_block = new real[d * local_dim];
   uint global_index;
-  real mag;
-  real sh;
-  real el;
-  real rr;
+  double sh;
+  double el;
+  double rr;
   std::vector<double> gradU_vector;
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
+    gradU_vector.clear();
     ufc.update(*cell, mesh().distdata());
     (aGrad->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
     gradU.vector().get(gradU_block, d*d, idx);
@@ -881,10 +881,7 @@ void ALESolver::gradientToMeshFunction()
     sh = shelrr[0];
     el = shelrr[1];
     rr = shelrr[2];
-    message("Shear");
-    message(std::to_string(sh));
-    gradU_global.vector().set(&sh, 2, &global_index);
-    gradU_vector.clear();
+    gradU_global.vector().set(&el, 1, &global_index);
   }
   gradU_global.vector().apply();
   gradU_global.sync_ghosts();
