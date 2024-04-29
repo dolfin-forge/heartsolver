@@ -1,6 +1,8 @@
 #include <fstream>
 #include <map>
 #include <ufc.h>
+#include <cmath>
+#include <lapack.h>
 
 #include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
@@ -121,9 +123,11 @@ namespace dolfin {
         void ComputeVolInv();
         //Computing the quality of each cell and printing to separate vtu files for debugging
         void ComputeCellQuality(bool print_to_file = false);
-	//Computing the triple decomposition
-	void computeTripleDecomposition();
-	void gradientToMeshFunction();
+        //Computing the triple decomposition
+        void computeTripleDecomposition();
+        void gradientToMeshFunction();
+//        static int tripleSelectFunction(const real* wr, const real* wi);
+        void tripleDecomposition(real*& grad_u, real* shear, real* strain, real* rotation);
         //Shifting the function for time stepping
         void shift();
         void u0();

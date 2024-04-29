@@ -155,7 +155,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   S0.init(mesh, S0x, *aS, 0);
   Sdot.init(mesh, Sdotx, *aS, 0);
   Sdot0.init(mesh, Sdot0x, *aS, 0);
-  gradU.init(mesh, gradUx, *LGrad, 0);
+  gradU.init(mesh, gradUx, *aGrad, 0);
   gradU_global.init(mesh, gradU_globalx, *LGrad, 2);
   Stmp.init(S.vector().size());
   Sresidual.init(S.vector().size());
@@ -825,13 +825,14 @@ void ALESolver::gradientToMeshFunction()
   real *gradU_block = new real[d * local_dim];
   uint global_index;
   real mag;
+  real shear, strain, rotation;
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
     ufc.update(*cell, mesh().distdata());
     (aGrad->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
     gradU.vector().get(gradU_block, d*d, idx);
     global_index = mesh().distdata().get_global(cell->index(),3);
-    // Here would be a good place to call the triple decomposition
+    tripleDecomposition(gradU_block, &shear, &strain, &rotation);
     mag = sqrt(gradU_block[0]*gradU_block[0] +
       gradU_block[1]*gradU_block[1] +
       gradU_block[2]*gradU_block[2] +
@@ -873,6 +874,59 @@ void ALESolver::gradientToMeshFunction()
   File grad_file("gradient_magnitude.pvd");
   grad_file.set_counter(sample);
   grad_file<<grad_magnitude;*/
+}
+//-----------------------------------------------------------------------------
+int tripleSelectFunction(const double* wr, const double* wi)
+{
+  // Select eigenvalues with imaginary part equal to 0. These will be placed top left in T
+  return (std::abs(*wi) <= 1e-10);
+}
+//-----------------------------------------------------------------------------
+void ALESolver::tripleDecomposition(real*& grad_u, real* shear, real* strain, real* rotation)
+{
+  int n = 3; // Order of the matrix A, here always 3
+
+  // LAPACK function parameters
+  char jobvs = 'N'; // Compute Schur vectors ('V') or not ('N')
+  char sort = 'S'; // Sort eigenvalues ('S') or not ('N')
+  std::vector<double> wr(n), wi(n); // Real and imaginary parts of eigenvalues
+  int sdim; // Number of selected eigenvalues (ignored in this example)
+  std::vector<double> vs(n * n); // Schur vectors (ignored in this example)
+  std::vector<double> work(8 * n); // Workspace
+  int lwork = 8 * n; // Size of workspace
+  std::vector<int> bwork(n); // Boolean workspace
+  int info; // Status indicator
+
+  // Call LAPACK's dgees function for eigenvalue decomposition. Arguments:
+  // JOBVS: compute Schur vectors ("V") or not ("N")
+  // SORT: sort eigenvalues ("S") or not ("N")
+  // SELECT: logical (?), how to sort the eigenvalues
+  // N: order of the matrix A, here always 3
+  // A: [in and out] the matrix A, replaced by T by dgees_
+  // LDA: the other dimension of a, here always 3
+  // SDIM: [out] number of eigenvalues for which SELECT is true
+  // WR: [out] real part of eigenvalues
+  // WI: [out] imaginary part of data
+  // VS: [out] the U matrix
+  // LDVS: leading dimension of Q, here always 3 (but typically unused)
+  // WORK: [out] not sure what this is
+  // LWORK: dimension of WORK, not sure what it is
+  // BWORK: [out] logical (?), not sure what it is
+  // INFO: [out] not sure what this is
+  dgees_(&jobvs, &sort, tripleSelectFunction, &n, grad_u, &n, &sdim,
+    wr.data(), wi.data(), vs.data(), &n, work.data(), &lwork, bwork.data(), &info);
+
+  // debug printing, delete this
+//  std::cout << grad_u[0] << ", " << grad_u[3] << ", " << grad_u[6] << std::endl;
+//  std::cout << grad_u[1] << ", " << grad_u[4] << ", " << grad_u[7] << std::endl;
+//  std::cout << grad_u[2] << ", " << grad_u[5] << ", " << grad_u[8] << std::endl;
+
+  // Compute sh, el, rr
+  *shear = std::sqrt(std::pow(grad_u[3], 2) + std::pow(grad_u[6], 2) + std::pow(grad_u[5] + grad_u[7], 2));
+  *strain = std::sqrt(std::pow(grad_u[0], 2) + std::pow(grad_u[4], 2) + std::pow(grad_u[8], 2));
+  *rotation = std::sqrt(2 * std::pow(std::min(std::abs(grad_u[5]), std::abs(grad_u[7])), 2));
+
+  message("Shear, strain and rotation: %g, %g, %g", *shear, *strain, *rotation);
 }
 //-----------------------------------------------------------------------------
 // Copied from heart-valves

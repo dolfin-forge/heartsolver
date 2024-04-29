@@ -21,9 +21,9 @@
 #define __SURFACE_DISTRIBUTION_H
 
 //To be able to use LAPACK function dgesv
-extern "C" {
-  void dgesv_(int *N, int *NRHS, double *A, int *LDA, int *IPIV, double *B, int *LDB, int* INFO );
-}
+//extern "C" {
+//  void dgesv_(int *N, int *NRHS, double *A, int *LDA, int *IPIV, double *B, int *LDB, int* INFO );
+//}
 
 namespace dolfin
 {
