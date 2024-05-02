@@ -157,6 +157,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   Sdot0.init(mesh, Sdot0x, *aS, 0);
   gradU.init(mesh, gradUx, *aGrad, 0);
   gradU_global.init(mesh, gradU_globalx, *LGrad, 2);
+  triple_shear.init(mesh, triple_shearx, *LGrad, 2);
+  triple_strain.init(mesh, triple_strainx, *LGrad, 2);
+  triple_rotation.init(mesh, triple_rotationx, *LGrad, 2);
   Stmp.init(S.vector().size());
   Sresidual.init(S.vector().size());
   vol_inv.init(mesh, vol_invx, *LS, 4); // Index? Might not matter here.
@@ -265,10 +268,16 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> p_output(&P, "Pressure");
   std::pair<Function*, std::string> s_output(&solidvertices, "Solid");
   std::pair<Function*, std::string> grad_output(&gradU_global, "Gradient");
+  std::pair<Function*, std::string> sh_output(&triple_shear, "Shear");
+  std::pair<Function*, std::string> el_output(&triple_strain, "Strain");
+  std::pair<Function*, std::string> rr_output(&triple_rotation, "Rotation");
   output.push_back(u_output);
   output.push_back(p_output);
   output.push_back(s_output);
   output.push_back(grad_output);
+  output.push_back(sh_output);
+  output.push_back(el_output);
+  output.push_back(rr_output);
 
   real *ale_block = new real[nsd * local_dim * mesh.numCells()];
   uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
@@ -811,12 +820,8 @@ void ALESolver::computeTripleDecomposition()
   // Assembling L=inner(grad(u),v) outputs grad(u) directly, no need to solve anything
   assembler->assemble(gradU.vector(), *LGrad, reset_tensor);
   gradU.vector().apply();
-  message("    Global gradient magnitude size: %d", gradU_global.vector().size());
-  gradientToMeshFunction();
-}
-//-----------------------------------------------------------------------------
-void ALESolver::gradientToMeshFunction()
-{
+//  message("    Global gradient magnitude size: %d", gradU_global.vector().size());
+
   int d = mesh().topology().dim();
   UFC ufc(aGrad->form(), mesh(), aGrad->dofMaps());
   Cell c(mesh(), 0);
@@ -843,37 +848,20 @@ void ALESolver::gradientToMeshFunction()
       gradU_block[7]*gradU_block[7] +
       gradU_block[8]*gradU_block[8]);
     gradU_global.vector().set(&mag, 1, &global_index);
+    triple_shear.vector().set(&shear, 1, &global_index);
+    triple_strain.vector().set(&strain, 1, &global_index);
+    triple_rotation.vector().set(&rotation, 1, &global_index);
   }
   gradU_global.vector().apply();
   gradU_global.sync_ghosts();
+  triple_shear.vector().apply();
+  triple_shear.sync_ghosts();
+  triple_strain.vector().apply();
+  triple_strain.sync_ghosts();
+  triple_rotation.vector().apply();
+  triple_rotation.sync_ghosts();
   delete[] idx;
   delete[] gradU_block;
-/*  MeshFunction<real> grad_magnitude(mesh(), mesh().topology().dim());
-
-  real mag = 0.0;
-  uint global_index = 0;
-  uint num_rows = 1;
-  for(CellIterator cell(mesh()); !cell.end(); ++cell)
-  {
-    ufc.update(*cell, mesh().distdata());
-    (aGrad->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
-    gradU.vector().get(gradU_block, d*d, idx);
-
-    mag = sqrt(gradU_block[0]*gradU_block[0] +
-      gradU_block[1]*gradU_block[1] +
-      gradU_block[2]*gradU_block[2] +
-      gradU_block[3]*gradU_block[3] +
-      gradU_block[4]*gradU_block[4] +
-      gradU_block[5]*gradU_block[5] +
-      gradU_block[6]*gradU_block[6] +
-      gradU_block[7]*gradU_block[7] +
-      gradU_block[8]*gradU_block[8]);
-    grad_magnitude.set(*cell, mag);
-  }
-
-  File grad_file("gradient_magnitude.pvd");
-  grad_file.set_counter(sample);
-  grad_file<<grad_magnitude;*/
 }
 //-----------------------------------------------------------------------------
 int tripleSelectFunction(const double* wr, const double* wi)
@@ -926,7 +914,7 @@ void ALESolver::tripleDecomposition(real*& grad_u, real* shear, real* strain, re
   *strain = std::sqrt(std::pow(grad_u[0], 2) + std::pow(grad_u[4], 2) + std::pow(grad_u[8], 2));
   *rotation = std::sqrt(2 * std::pow(std::min(std::abs(grad_u[5]), std::abs(grad_u[7])), 2));
 
-  message("Shear, strain and rotation: %g, %g, %g", *shear, *strain, *rotation);
+//  message("Shear, strain and rotation: %g, %g, %g", *shear, *strain, *rotation);
 }
 //-----------------------------------------------------------------------------
 // Copied from heart-valves

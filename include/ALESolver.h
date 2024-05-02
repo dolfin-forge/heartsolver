@@ -125,7 +125,7 @@ namespace dolfin {
         void ComputeCellQuality(bool print_to_file = false);
         //Computing the triple decomposition
         void computeTripleDecomposition();
-        void gradientToMeshFunction();
+//        void gradientToMeshFunction();
 //        static int tripleSelectFunction(const real* wr, const real* wi);
         void tripleDecomposition(real*& grad_u, real* shear, real* strain, real* rotation);
         //Shifting the function for time stepping
@@ -179,7 +179,10 @@ namespace dolfin {
         Function Sdot0;       // Time derivative of stress tensor from last time step
         Function vol_inv;
         Function gradU;
-        Function gradU_global;	
+        Function gradU_global;
+        Function triple_shear;
+        Function triple_strain;
+        Function triple_rotation;
 
         Vector boolvec;
         Vector surfacevec;
@@ -214,6 +217,9 @@ namespace dolfin {
         Vector Sresidual;
 	Vector gradUx;
 	Vector gradU_globalx;
+        Vector triple_shearx;
+        Vector triple_strainx;
+        Vector triple_rotationx;
         Vector vol_invx;
 
         Matrix PM;
