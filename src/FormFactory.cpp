@@ -11,6 +11,7 @@
 #include "NavierStokesPressure3D.h"
 #include "NavierStokesStress3D.h"
 #include "MeanPressure.h"
+#include "Gradient.h"
 #include <ufc.h>
 #include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
@@ -21,7 +22,8 @@ using namespace dolfin::unicorn;
 void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Form*& a, Form*& L,
 				  Form*& aC, Form*& LC,
-          Form*& aS, Form*& LS,
+                                  Form*& aS, Form*& LS,
+                                  Form*& aGrad, Form*& LGrad,
 				  Function& U,
 				  Function& U0,
 				  Function& Um,
@@ -39,8 +41,8 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Form*& MeanP,
 				  Function& normal,
 				  Function& alpha,
-          Function& S,
-          Function& vol_inv)
+                                  Function& S,
+                                  Function& vol_inv)
 {
   Function* lmbda = new Function(mesh, 1.0);
   Function* normal_dummy = new Function(mesh, 0.0);
@@ -54,6 +56,8 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
   aS = new NavierStokesStress3DBilinearForm;
   LS = new NavierStokesStress3DLinearForm(S, U, mu, vol_inv);
   MeanP=new MeanPressureFunctional(P);
+  aGrad = new GradientBilinearForm;
+  LGrad = new GradientLinearForm(U, vol_inv);
 }
 
 void dolfin::unicorn::FormIncinerationPlant(Form* a,
@@ -62,6 +66,8 @@ void dolfin::unicorn::FormIncinerationPlant(Form* a,
                                             Form* LC,
                                             Form* aS,
                                             Form* LS,
+                                            Form* aGrad,
+                                            Form* LGrad,
                                             Form* MeanP)
 {
   if (a) delete a;
@@ -70,5 +76,7 @@ void dolfin::unicorn::FormIncinerationPlant(Form* a,
   if (LC) delete LC;
   if (aS) delete aS;
   if (LS) delete LS;
+  if (aGrad) delete aGrad;
+  if (LGrad) delete LGrad;
   if (MeanP) delete MeanP;
 }

@@ -136,7 +136,7 @@ dolfin::uint TimeDependentPDE::solve(Function& U, Function& U0)
     message("--------------------------------------------------");
     if(!cont)
       break;
-
+    computeTripleDecomposition();
     t += k;
     save(U, t);//"""""""" achtung
 
@@ -422,5 +422,9 @@ void TimeDependentPDE::computeJ()
 }
 //-----------------------------------------------------------------------------
 void TimeDependentPDE::computeM()
+{
+}
+//-----------------------------------------------------------------------------
+void TimeDependentPDE::computeTripleDecomposition()
 {
 }

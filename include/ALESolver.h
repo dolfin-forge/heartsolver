@@ -1,6 +1,8 @@
 #include <fstream>
 #include <map>
 #include <ufc.h>
+#include <cmath>
+#include <lapack.h>
 
 #include <dolfin/fem/UFC.h>
 #include <dolfin/fem/Form.h>
@@ -121,6 +123,9 @@ namespace dolfin {
         void ComputeVolInv();
         //Computing the quality of each cell and printing to separate vtu files for debugging
         void ComputeCellQuality(bool print_to_file = false);
+        //Computing the triple decomposition
+        void computeTripleDecomposition();
+        void tripleDecomposition(real*& grad_u, real* shear, real* strain, real* rotation);
         //Shifting the function for time stepping
         void shift();
         void u0();
@@ -170,8 +175,12 @@ namespace dolfin {
         Function S0;          // Stress tensor from the last time step
         Function Sdot;        // Time derivative of stress tensor. Fluid equation is solved for velocity, so solid must also be for velocity rather than displacement.
         Function Sdot0;       // Time derivative of stress tensor from last time step
-        Function vol_inv;
+        Function vol_inv;     // Inverse of cell volume. When iterating over cells, multiply with this to cancel scaling by volume
         Function cell_qual_global; // Stores the cell quality to print it to file
+        Function gradU;       // The gradient of the velocity field. Used for triple decomposition
+        Function triple_shear;// Shear component from the triple decomposition
+        Function triple_strain; // Strain component from the triple decomposition
+        Function triple_rotation; // Rotation component from the triple decomposition
 
         Vector boolvec;
         Vector surfacevec;
@@ -204,6 +213,10 @@ namespace dolfin {
         Vector Sdot0x;
         Vector Stmp;
         Vector Sresidual;
+        Vector gradUx;
+        Vector triple_shearx;
+        Vector triple_strainx;
+        Vector triple_rotationx;
         Vector vol_invx;
         Vector cell_qual_globalx;
 
@@ -217,6 +230,8 @@ namespace dolfin {
         Form* L;
         Form* aS;
         Form* LS;
+        Form* aGrad;
+        Form* LGrad;
 
         File pfile;
         File afile;
