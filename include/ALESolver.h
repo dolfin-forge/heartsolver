@@ -125,8 +125,6 @@ namespace dolfin {
         void ComputeCellQuality(bool print_to_file = false);
         //Computing the triple decomposition
         void computeTripleDecomposition();
-//        void gradientToMeshFunction();
-//        static int tripleSelectFunction(const real* wr, const real* wi);
         void tripleDecomposition(real*& grad_u, real* shear, real* strain, real* rotation);
         //Shifting the function for time stepping
         void shift();
@@ -178,11 +176,10 @@ namespace dolfin {
         Function Sdot;        // Time derivative of stress tensor. Fluid equation is solved for velocity, so solid must also be for velocity rather than displacement.
         Function Sdot0;       // Time derivative of stress tensor from last time step
         Function vol_inv;
-        Function gradU;
-        Function gradU_global;
-        Function triple_shear;
-        Function triple_strain;
-        Function triple_rotation;
+        Function gradU;       // The gradient of the velocity field. Used for triple decomposition
+        Function triple_shear;// Shear component from the triple decomposition
+        Function triple_strain; // Strain component from the triple decomposition
+        Function triple_rotation; // Rotation component from the triple decomposition
 
         Vector boolvec;
         Vector surfacevec;
@@ -216,7 +213,6 @@ namespace dolfin {
         Vector Stmp;
         Vector Sresidual;
 	Vector gradUx;
-	Vector gradU_globalx;
         Vector triple_shearx;
         Vector triple_strainx;
         Vector triple_rotationx;

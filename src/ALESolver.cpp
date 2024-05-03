@@ -156,7 +156,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   Sdot.init(mesh, Sdotx, *aS, 0);
   Sdot0.init(mesh, Sdot0x, *aS, 0);
   gradU.init(mesh, gradUx, *aGrad, 0);
-  gradU_global.init(mesh, gradU_globalx, *LGrad, 2);
   triple_shear.init(mesh, triple_shearx, *LGrad, 2);
   triple_strain.init(mesh, triple_strainx, *LGrad, 2);
   triple_rotation.init(mesh, triple_rotationx, *LGrad, 2);
@@ -267,14 +266,12 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
   std::pair<Function*, std::string> p_output(&P, "Pressure");
   std::pair<Function*, std::string> s_output(&solidvertices, "Solid");
-  std::pair<Function*, std::string> grad_output(&gradU_global, "Gradient");
   std::pair<Function*, std::string> sh_output(&triple_shear, "Shear");
   std::pair<Function*, std::string> el_output(&triple_strain, "Strain");
   std::pair<Function*, std::string> rr_output(&triple_rotation, "Rotation");
   output.push_back(u_output);
   output.push_back(p_output);
   output.push_back(s_output);
-  output.push_back(grad_output);
   output.push_back(sh_output);
   output.push_back(el_output);
   output.push_back(rr_output);
@@ -820,7 +817,6 @@ void ALESolver::computeTripleDecomposition()
   // Assembling L=inner(grad(u),v) outputs grad(u) directly, no need to solve anything
   assembler->assemble(gradU.vector(), *LGrad, reset_tensor);
   gradU.vector().apply();
-//  message("    Global gradient magnitude size: %d", gradU_global.vector().size());
 
   int d = mesh().topology().dim();
   UFC ufc(aGrad->form(), mesh(), aGrad->dofMaps());
@@ -829,31 +825,20 @@ void ALESolver::computeTripleDecomposition()
   uint *idx  = new uint[d * local_dim];
   real *gradU_block = new real[d * local_dim];
   uint global_index;
-  real mag;
   real shear, strain, rotation;
+  // Triple decomposition is computed on cell level
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
     ufc.update(*cell, mesh().distdata());
     (aGrad->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
     gradU.vector().get(gradU_block, d*d, idx);
     global_index = mesh().distdata().get_global(cell->index(),3);
+    // Compute the triple decomposition
     tripleDecomposition(gradU_block, &shear, &strain, &rotation);
-    mag = sqrt(gradU_block[0]*gradU_block[0] +
-      gradU_block[1]*gradU_block[1] +
-      gradU_block[2]*gradU_block[2] +
-      gradU_block[3]*gradU_block[3] +
-      gradU_block[4]*gradU_block[4] +
-      gradU_block[5]*gradU_block[5] +
-      gradU_block[6]*gradU_block[6] +
-      gradU_block[7]*gradU_block[7] +
-      gradU_block[8]*gradU_block[8]);
-    gradU_global.vector().set(&mag, 1, &global_index);
     triple_shear.vector().set(&shear, 1, &global_index);
     triple_strain.vector().set(&strain, 1, &global_index);
     triple_rotation.vector().set(&rotation, 1, &global_index);
   }
-  gradU_global.vector().apply();
-  gradU_global.sync_ghosts();
   triple_shear.vector().apply();
   triple_shear.sync_ghosts();
   triple_strain.vector().apply();
@@ -875,15 +860,15 @@ void ALESolver::tripleDecomposition(real*& grad_u, real* shear, real* strain, re
   int n = 3; // Order of the matrix A, here always 3
 
   // LAPACK function parameters
-  char jobvs = 'N'; // Compute Schur vectors ('V') or not ('N')
-  char sort = 'S'; // Sort eigenvalues ('S') or not ('N')
+  char jobvs = 'N';                 // Compute Schur vectors ('V') or not ('N')
+  char sort = 'S';                  // Sort eigenvalues ('S') or not ('N')
   std::vector<double> wr(n), wi(n); // Real and imaginary parts of eigenvalues
-  int sdim; // Number of selected eigenvalues (ignored in this example)
-  std::vector<double> vs(n * n); // Schur vectors (ignored in this example)
-  std::vector<double> work(8 * n); // Workspace
-  int lwork = 8 * n; // Size of workspace
-  std::vector<int> bwork(n); // Boolean workspace
-  int info; // Status indicator
+  int sdim;                         // Number of selected eigenvalues (ignored in this example)
+  std::vector<double> vs(n * n);    // Schur vectors (ignored in this example)
+  std::vector<double> work(8 * n);  // Workspace
+  int lwork = 8 * n;                // Size of workspace
+  std::vector<int> bwork(n);        // Boolean workspace
+  int info;                         // Status indicator
 
   // Call LAPACK's dgees function for eigenvalue decomposition. Arguments:
   // JOBVS: compute Schur vectors ("V") or not ("N")
@@ -904,17 +889,10 @@ void ALESolver::tripleDecomposition(real*& grad_u, real* shear, real* strain, re
   dgees_(&jobvs, &sort, tripleSelectFunction, &n, grad_u, &n, &sdim,
     wr.data(), wi.data(), vs.data(), &n, work.data(), &lwork, bwork.data(), &info);
 
-  // debug printing, delete this
-//  std::cout << grad_u[0] << ", " << grad_u[3] << ", " << grad_u[6] << std::endl;
-//  std::cout << grad_u[1] << ", " << grad_u[4] << ", " << grad_u[7] << std::endl;
-//  std::cout << grad_u[2] << ", " << grad_u[5] << ", " << grad_u[8] << std::endl;
-
   // Compute sh, el, rr
   *shear = std::sqrt(std::pow(grad_u[3], 2) + std::pow(grad_u[6], 2) + std::pow(grad_u[5] + grad_u[7], 2));
   *strain = std::sqrt(std::pow(grad_u[0], 2) + std::pow(grad_u[4], 2) + std::pow(grad_u[8], 2));
   *rotation = std::sqrt(2 * std::pow(std::min(std::abs(grad_u[5]), std::abs(grad_u[7])), 2));
-
-//  message("Shear, strain and rotation: %g, %g, %g", *shear, *strain, *rotation);
 }
 //-----------------------------------------------------------------------------
 // Copied from heart-valves
