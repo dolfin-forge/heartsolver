@@ -31,14 +31,16 @@ using namespace dolfin;
 using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
-SurfaceDistribution::SurfaceDistribution(Mesh& mesh, 
+SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
+    Mesh& mesh_original,	
     std::vector<MeshFunction<double>*>& surf_mesh_funcs, 
     std::vector<MeshFunction<double>*>& velo_mesh_funcs, 
     MeshFunction<dolfin::uint>& sub_domains_facets,
     MeshFunction<dolfin::uint>& sub_domains_nodes,
     dolfin::uint& fix_point,
     dolfin::uint& fix_point_core,
-    Function& boolbc, 
+    Function& boolbc,
+    Function& boolbc_original, 
     Form& fform, 
     Function& testsurface, 
     real centrum[], 
@@ -112,11 +114,20 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   //Find facet on the original mesh for the new vertices and defined their position geometrially
   Cell c(mesh, 0);
   uint local_dim = c.numEntities(0);
-  uint*  indices = new uint[mesh.numVertices()];
-  SurfaceDistribution::BoundaryBC(fform, mesh, boolbc, &indices[0]);
+  SurfaceDistribution::BoundaryBC(fform, mesh, boolbc);
+  dolfin_set("Mesh read in serial", true);
+  Mesh mesh_original_surface("/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-extended-la/LV_RSurf_manual_annulus.xml");
+  dolfin_set("Mesh read in serial", false);
+  // When using extended left atrium, fill in boolbc_original separately
+//  dolfin_set("GTS Tolerance", 0.0);
+  dolfin_set("Geometrical Tolerance Triangle", 0.0);
+  markDeformingBoundary(mesh, mesh_original_surface, boolbc_original);
   MeshFunction<real> vertex_u(mesh);
   vertex_u.init(mesh, 0);
   vertex_u = 0.0;
+
+  File boolbc_file("boundary_original.bin");
+  boolbc_file<<boolbc_original;
 
   MeshFunction<real> vertex_s(mesh);
   vertex_s.init(mesh, 0);
@@ -140,7 +151,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   dolfin_set("output destination", "terminal");
   //intersection detector is applied on a volume and not surface. This way was more robust.
-  SurfaceDistribution::findbyDetectorRobust(mesh_org, mesh, gmarg, Iter, points, diff_vu, diff_wu, s, u, vertex_s, vertex_u, vertex_l, vertex_tree, boolbc, testsurface, backup);
+  SurfaceDistribution::findbyDetectorRobust(mesh_org, mesh, gmarg, Iter, points, diff_vu, diff_wu, s, u, vertex_s, vertex_u, vertex_l, vertex_tree, boolbc_original, testsurface, backup);
 
   if(dolfin::MPI::processNumber() == 0)
     dolfin_set("output destination", "terminal");
@@ -152,7 +163,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //For the new vertices, find the area (inflow, outflow) they belong to  
   dolfin_set("Mesh read in serial", true);
-  Mesh mesh_surf(UMU_DATA_DIR+"LV_RSurf_manual_annulus.xml"); 
+  Mesh mesh_surf(UMU_DATA_DIR+"LV_RefinedSurface_extended_la.xml"); 
   MeshFunction<int> sub(mesh_surf, UMU_DATA_DIR + "label.xml"); 
   MeshFunction<dolfin::uint> sub_domains_nodes_Org(mesh_surf);
   sub_domains_nodes_Org.init(mesh_surf, 0);
@@ -186,7 +197,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
 
   //Define the new surface functions
   dolfin_set("Geometrical Tolerance Triangle", 0.0);
-  SurfaceDistribution::defineSurfaceFunctions(mesh, mesh_org, surf_mesh_funcs, velo_mesh_funcs, surf_mesh_funcs_old, velo_mesh_funcs_old, MapIterator, surf_points, velopoints, diff_vu, diff_wu, diff_vu_velo, diff_wu_velo, s, u, vertex_s, vertex_u, vertex_l, boolbc);  
+  SurfaceDistribution::defineSurfaceFunctions(mesh, mesh_org, surf_mesh_funcs, velo_mesh_funcs, surf_mesh_funcs_old, velo_mesh_funcs_old, MapIterator, surf_points, velopoints, diff_vu, diff_wu, diff_vu_velo, diff_wu_velo, s, u, vertex_s, vertex_u, vertex_l, boolbc_original);  
 
   //define surface domains (2-dim)
   dolfin_set("Geometrical Tolerance Triangle", 0.0);
@@ -233,7 +244,7 @@ void SurfaceDistribution::readsurface(Mesh& mesh,
 
         for (VertexIterator vertex(mesh); !vertex.end(); ++vertex) 
         {
-          recv_buff[counter] = ((*(surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j])).get((*vertex)));
+          recv_buff[counter] = (*surf_mesh_funcs[DIM*(m%NO_SAMPLES)+j]).get(*vertex);
           counter +=1;
         }
       }
@@ -302,25 +313,26 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
   MeshFunction<dolfin::uint>* vertex_map = 0;
   real l; 
 
-  BoundaryMesh ib;
-  ib.init_local(mesh);
-  vertex_map = ib.data().meshFunction("vertex map");   
+//  BoundaryMesh ib;
+//  ib.init_local(mesh);
+//  vertex_map = ib.data().meshFunction("vertex map");   
   real value = 0.0;
   uint number = 1;
   uint gi=0;
   real backup_value = 0.0;
   IntersectionDetector detector(mesh_org);
-  for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
-    Vertex vb(mesh,  vertex_map->get(vertex->index()));
-    gi=(mesh.distdata().get_global(vb.index(),0));
+  for (VertexIterator vertex(mesh); !vertex.end(); ++vertex){ //  for (VertexIterator vertex(ib); !vertex.end(); ++vertex){
+//    Vertex vb(mesh,  vertex_map->get(vertex->index()));
+//    gi=(mesh.distdata().get_global(vb.index(),0));
+    gi=(mesh.distdata().get_global(vertex->index(),0));
     boolbc.vector().get(&value, number,&gi);
     if(value > 0.0){
       Point pref;
 
-      if((!mesh.distdata().is_ghost(vb.index(), 0)) ){
+      if((!mesh.distdata().is_ghost(vertex->index(), 0)) ){ //vb
         testsurface.vector().set(&wvalue, number,&gi);
         for (int m = 0; m < DIM; m++)
-          pref[m]=vb.x()[m];
+          pref[m]=vertex->x()[m]; //vb
 
         bool found = false;
         real ref = 0.0;
@@ -431,9 +443,9 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
                       A[6] = diff_wu[0];
                       A[7] = diff_wu[1];
                       A[8] = diff_wu[2];
-                      B[0]=vb.x()[0]-points[0];
-                      B[1]=vb.x()[1]-points[1];
-                      B[2]=vb.x()[2]-points[2];
+                      B[0]=vertex->x()[0]-points[0]; //vb
+                      B[1]=vertex->x()[1]-points[1]; //vb
+                      B[2]=vertex->x()[2]-points[2]; //vb
                       //solution saved in B as well
                       //   dgesv_(&N, &NRHS, &A[0],&N, &IPIV[0], &B[0], &N, &INFO); 
                       if(INFO)
@@ -456,10 +468,10 @@ void SurfaceDistribution::findbyDetectorRobust(Mesh& mesh_org,
                       u = (1.0/detA)*(I[2]*B[0]+I[5]*B[1]+I[8]*B[2]);//B[2];
                       //				      if(fabs(detA)>10)
 
-                      vertex_s.set(vb.index(),s);
-                      vertex_u.set(vb.index(),u);
-                      vertex_l.set(vb.index(),l);
-                      vertex_tree[vb.index()] = facetvertices;
+                      vertex_s.set(vertex->index(),s); //vb
+                      vertex_u.set(vertex->index(),u); //vb
+                      vertex_l.set(vertex->index(),l); //vb
+                      vertex_tree[vertex->index()] = facetvertices; //vb
                       backup_value = 1.0;
                       backup.vector().set(&backup_value, number, &gi); 
                     }
@@ -529,24 +541,24 @@ void SurfaceDistribution::preparesurface(MeshFunction<dolfin::uint>& sub_domains
 }
 
 //-----------------------------------------------------------------------------
-void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh, 
+void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
     Mesh& mesh_org,
-    std::vector<MeshFunction<double>* >& surf_mesh_funcs, 
+    std::vector<MeshFunction<double>* >& surf_mesh_funcs,
     std::vector<MeshFunction<double>* >& velo_mesh_funcs,
     std::vector<MeshFunction<double>* >& surf_mesh_funcs_old,
     std::vector<MeshFunction<double>* >& velo_mesh_funcs_old,
-    std::map<dolfin::uint,EdgeVertex>::iterator& MapIterator, 
+    std::map<dolfin::uint,EdgeVertex>::iterator& MapIterator,
     real surf_points[],
     real velopoints[],
-    real diff_vu[], 
-    real diff_wu[], 
-    real diff_vu_velo[], 
-    real diff_wu_velo[], 
-    real s, 
-    real u, 
+    real diff_vu[],
+    real diff_wu[],
+    real diff_vu_velo[],
+    real diff_wu_velo[],
+    real s,
+    real u,
     MeshFunction<real>& vertex_s, 
-    MeshFunction<real>& vertex_u,	 
-    MeshFunction<real>& vertex_l,	 
+    MeshFunction<real>& vertex_u, 
+    MeshFunction<real>& vertex_l, 
     Function& boolbc)
 {
   BoundaryMesh ib;
@@ -640,9 +652,10 @@ void SurfaceDistribution::defineSurfaceFunctions(Mesh& mesh,
 
 }
 //-----------------------------------------------------------------------------
-void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc, uint indices[]){
-
-
+// Takes a boundary mesh from argument mesh, loops through it and sets the
+// corresponding index in markbc to true.
+void SurfaceDistribution::BoundaryBC(Form& fform, Mesh& mesh, Function& markbc)
+{
   BoundaryMesh bm(mesh);
   Cell c(mesh, 0);
   uint local_dim = c.numEntities(0);
@@ -693,6 +706,7 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
   real ovalue = real(OUTFLOW_BOUNDARY);
   MeshFunction<dolfin::uint>* vertex_map = 0;
 
+  // Create a boundary mesh from the volume mesh
   BoundaryMesh ib;
   ib.init(mesh);
   vertex_map = ib.data().meshFunction("vertex map");   
@@ -702,7 +716,10 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
   dolfin::uint inflow_counter = 0;
   dolfin::uint outflow_counter = 0;
 
+  // IntersectionDetector checks overlaps of a given vertex with the Refined Surface Mesh
   IntersectionDetector detector(mesh_org);
+
+  // Loop through the vertices in the boundary mesh
   for (VertexIterator vertex(ib); !vertex.end(); ++vertex)
   {
     Vertex vb(mesh,  vertex_map->get(vertex->index()));
@@ -710,6 +727,7 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
     gi=(mesh.distdata().get_global(vb.index(),0));
     boolbc.vector().get(&value, number,&gi);
 
+    // Check if the vertex is indeed a boundary vertex as defined by boolbc
     if(value > 0.0)
     {
       Point pref;
@@ -719,8 +737,6 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
         for (int m = 0; m < DIM; m++)
           pref[m]=vb.x()[m];
 
-        bool found = false;
-
         for(int ii = -1; ii <= 1; ii++)
         {
           for(int jj = -1; jj <= 1; jj++)
@@ -728,36 +744,34 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
             for(int kk = -1; kk <= 1; kk++)
             {
               Point p(pref[0] + gmarg*ii, pref[1] + gmarg*jj, pref[2] + gmarg*kk);
-              Array<dolfin::uint> cells;  
+              Array<dolfin::uint> cells;
+              // Check if the vertex from the boundary of the volume mesh overlaps with a cell in the Refined Surface Mesh
               detector.overlap(p, cells);
-              if(!found)
+              if(cells.size()>0)
               {
-                if(cells.size()>0)
+
+                for ( Iter =cells.begin( ) ; Iter !=cells.end( ) ; Iter++ )
                 {
 
-                  for ( Iter =cells.begin( ) ; Iter !=cells.end( ) ; Iter++ )
                   {
+                    inflow_counter = 0;
+                    outflow_counter = 0;
+                    Cell c(mesh_org, *Iter);
 
-                    {
-                      inflow_counter = 0;
-                      outflow_counter = 0;
-                      Cell c(mesh_org, *Iter);
-
-                      for (VertexIterator vl(c); !vl.end();++vl){
-                        Vertex vx(mesh_org, vl->index());
-                        if(sub_domains_nodes_org.get(vx) == INFLOW_BOUNDARY){
-                          inflow_counter+=1;
-                        }
-                        else if(sub_domains_nodes_org.get(vx) == OUTFLOW_BOUNDARY){
-                          outflow_counter+=1;
-                        }
-
+                    for (VertexIterator vl(c); !vl.end();++vl){
+                      Vertex vx(mesh_org, vl->index());
+                      if(sub_domains_nodes_org.get(vx) == INFLOW_BOUNDARY){
+                        inflow_counter+=1;
                       }
-                      if(inflow_counter==3)
-                        testsurface.vector().set(&ivalue, number,&gi); 
-                      else if(outflow_counter>1)
-                        testsurface.vector().set(&ovalue, number,&gi);
+                      else if(sub_domains_nodes_org.get(vx) == OUTFLOW_BOUNDARY){
+                        outflow_counter+=1;
+                      }
+
                     }
+                    if(inflow_counter==3)
+                      testsurface.vector().set(&ivalue, number,&gi); 
+                    else if(outflow_counter>1)
+                      testsurface.vector().set(&ovalue, number,&gi);
                   }
                 }
               }
@@ -767,8 +781,31 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
       }
     }
   }
+}
 
-
-
-
+void SurfaceDistribution::markDeformingBoundary(Mesh& mesh,  // Full volume mesh
+                                                Mesh& mesh_org,  // Old RefinedSurfaceMesh
+                                                Function& boolbc_original)  // [out] True for original surface vertices
+{
+//  BoundaryMesh mesh_org(mesh_org1);
+//  dolfin_set("output destination","terminal");
+  IntersectionDetector detector(mesh_org);
+  for(VertexIterator vertex(mesh); !vertex.end(); ++vertex)
+  {
+    Array<dolfin::uint> vertices;
+    Point p = vertex->point();
+    detector.overlap(p, vertices);
+    if(vertices.size()>0 && !mesh.distdata().is_ghost(vertex->index(), 0))
+    {
+//      message("%g, %g, %g", p[0], p[1], p[2]);
+//      cout << p[0]  << " " << p[1] << " " << p[2] << "\n";
+      uint gi = mesh.distdata().get_global(vertex->index(),0);
+      real value = 1.0;
+      boolbc_original.vector().set(&value, 1, &gi);
+    }
+  }
+  MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
+  boolbc_original.vector().apply();
+  boolbc_original.sync_ghosts();
+//  exit(0);
 }

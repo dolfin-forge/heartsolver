@@ -22,7 +22,7 @@ using namespace dolfin;
 using namespace dolfin::unicorn;
 
 //-----------------------------------------------------------------------------
-void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
+void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh, Mesh& mesh_original,
 			   Checkpoint& chkp, long& w_limit, int& iter, 
 			   Mesh*& structure_mesh)
 {
@@ -51,6 +51,7 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
       break;
     case 'm':
       mesh = Mesh(optarg);
+      mesh_original =Mesh("/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-extended-la/LV_MV_chordae_pm-collars.xml");
       break;
     case 'c':
       chkp.restart(optarg);  
@@ -86,6 +87,10 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
 	  (dolfin::MPI::numProcesses() > 1 ? mesh.distdata().global_numVertices() : mesh.numVertices()));
   message("Global number of cells: %d", 
 	  (dolfin::MPI::numProcesses() > 1 ? mesh.distdata().global_numCells() : mesh.numCells()));
+  message("Global number of vertices without atrium: %d",
+          (dolfin::MPI::numProcesses() > 1 ? mesh_original.distdata().global_numVertices() : mesh_original.numVertices()));
+  message("Global number of cells without atrium: %d",
+          (dolfin::MPI::numProcesses() > 1 ? mesh_original.distdata().global_numCells() : mesh_original.numCells()));
   dolfin_set("output destination","silent"); 
   
 }

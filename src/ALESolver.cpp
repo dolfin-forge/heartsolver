@@ -42,6 +42,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     dolfin::uint& fix_point,
     dolfin::uint& fix_point_core,
     Function& boolbc,
+    Function& boolbc_original,
     MeshFunction<bool>& solid_cells,
     MeshFunction<bool>& solid_vertices,
     Function& solidvertices,
@@ -162,6 +163,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
   alesurface.init(mesh, surfacevec, *aC, 0);
   alebool.init(mesh, boolvec, *aC, 0);
+  alebool_original.init(mesh, boolvec_original, *aC, 0);
 
 
   // initialize special BC for moving boundaries
@@ -191,6 +193,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&normal_ale);
   func.push_back(&alesurface);
   func.push_back(&alebool);
+  func.push_back(&alebool_original);
   func.push_back(&phi_b); // Order probably matters here, but I don't know where to put this. Is func purely for checkpoint?
   func.push_back(&mu);
   func.push_back(&rho);
@@ -203,7 +206,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     alesurface.sync_ghosts();
 
     alebool.vector() = boolbc.vector();
+    alebool.vector() += boolbc_original.vector();
     alebool.sync_ghosts();
+    alebool_original.vector() = boolbc_original.vector();
+    alebool_original.sync_ghosts();
   }
 
   //init(*a, *L, 0,0,0);
@@ -1180,7 +1186,13 @@ void ALESolver::preparestep()
 
   if(t > 0.0)
   {
-    mesh_deformer.Mupdate(t,alebool, testmesh);
+    File debug_file1("debug_before.pvd");
+    debug_file1.set_counter(sample);
+    debug_file1<<h0;
+    mesh_deformer.Mupdate(t, alebool_original, testmesh);
+    File debug_file("debug.pvd");
+    debug_file.set_counter(sample);
+    debug_file<<h0;
     smoothMesh(true);
   }
 

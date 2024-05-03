@@ -14,7 +14,7 @@ namespace dolfin
   namespace unicorn
   {
     
-    void unicorn_init(int& argc, char* argv[], Mesh& mesh, 
+    void unicorn_init(int& argc, char* argv[], Mesh& mesh, Mesh& mesh_original, 
 		      Checkpoint& chkp, long& w_limit, 
 		      int& iter, Mesh*& structure_mesh);
   }

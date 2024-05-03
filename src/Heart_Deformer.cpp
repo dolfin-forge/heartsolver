@@ -76,7 +76,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
   uint number = 1;
   uint gi=0;
   real vertexvalue = 0.0;
-  int k =10;
+
   
   for (VertexIterator v(ib); !v.end(); ++v){
     Vertex vertex(mesh,  vertex_map_boundary->get(v->index()));
@@ -107,7 +107,7 @@ void Heart_Deformer::Mupdate(real t, Function& boolbc, std::vector<Function*>& t
     gi=(mesh.distdata().get_global(vertex.index(),0));
     boolbc.vector().get(&value, number,&gi);
     if(value){
-      if((mesh.distdata().is_ghost(vertex.index(), 0))){
+      if(mesh.distdata().is_ghost(vertex.index(), 0)){
    	for (int i = 0; i < DIM; ++i) {
 	  testmesh[i]->vector().get(&vertexvalue, number,&gi);
 	  vertex.x()[i] = vertexvalue;

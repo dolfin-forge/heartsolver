@@ -8,5 +8,5 @@
 #SBATCH -e error_file.e
 #SBATCH -o output_file.o
 #SBATCH -p main
-srun -n 128 --ntasks-per-node 128 ./heartsolver -m /cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-pm-collars/LV_MV_chordae_pm-collars.xml -s /cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-pm-collars/MV_PM_chordae_pm-collars.xml -p parameters> log_$SLURM_JOB_ID 2>&1
+srun -n 128 --ntasks-per-node 128 ./heartsolver -m /cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-extended-la/LV_extended_la.xml -s /cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-extended-la/MV_PM_chordae_pm-collars.xml -p parameters> log_$SLURM_JOB_ID 2>&1
 # srun -n 128 --ntasks-per-node 128 ./heartsolver -c iter_0/primal0 -p parameters> log_c_$SLURM_JOB_ID 2>&1

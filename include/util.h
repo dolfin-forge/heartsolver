@@ -15,10 +15,10 @@ namespace dolfin
   namespace unicorn
   {
     
-    void unicorn_solve(Mesh& mesh, Checkpoint& chkp, 
+    void unicorn_solve(Mesh& mesh, Mesh& mesh_original, Checkpoint& chkp, 
 		       long& w_limit, timeval& s_time, int& iter,
 		       void (*pre)(Mesh&), void (*post)(Mesh&),
-		       void (*solver)(Mesh&, Checkpoint&, long&, timeval&, Mesh*),
+		       void (*solver)(Mesh&, Mesh&, Checkpoint&, long&, timeval&, Mesh*),
 		       Mesh* structure_mesh = 0);
   }
 }

@@ -46,6 +46,7 @@ namespace dolfin {
             dolfin::uint& fix_point,
             dolfin::uint& fix_point_core,
             Function& boolbc,
+            Function& boolbc_original,
             MeshFunction<bool>& solid_cells,
             MeshFunction<bool>& solid_vertices,
             Function& solidvertices,
@@ -164,6 +165,7 @@ namespace dolfin {
         Function dtu;         // Time derivative of velocity
         Function alesurface;
         Function alebool;
+        Function alebool_original;
         Function Ela;
         Function phi_b;       // Phase function for porous subdomain
         Function S;           // Stress tensor
@@ -174,6 +176,7 @@ namespace dolfin {
         Function cell_qual_global; // Stores the cell quality to print it to file
 
         Vector boolvec;
+        Vector boolvec_original;
         Vector surfacevec;
         Vector X0x, Xx, Xincx;
         Vector U0x, W0x, dtux;

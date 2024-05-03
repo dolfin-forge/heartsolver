@@ -39,13 +39,13 @@
 
 #include "leaflet_motion_v0.h"  
 
-char DATA_DIR[256] = "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-pm-collars/";
+char DATA_DIR[256] = "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-extended-la/";
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;
 using namespace unicorn;
 
-void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit, 
+void alesolve(Mesh& mesh, Mesh& mesh_original, Checkpoint& chkp, long& w_limit, 
     timeval& s_time, Mesh* structure_mesh)
 
 {
@@ -169,14 +169,19 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   dolfin::uint mitral_point;
   dolfin::uint mitral_point_core;	
 
-  //boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
+  // boolbc has the same dimension as the pressure and set a vertex to 1.0 if it is on the boundary
   Function boolbc;
   Form* fform = new BFBilinearForm();//BF is a arbitrary form to define the right dimension for the pressure
   Vector mf;
   boolbc.init(mesh, mf, *fform, 0);
   boolbc.sync_ghosts();
+  // boolbc_original sets vertices on the original boundary to 1.0 and inside to 0.0. Used for marking cells that should be moved by the deformation.
+  Function boolbc_original;
+  Vector boolbc_original_vec;
+  boolbc_original.init(mesh, boolbc_original_vec, *fform, 0);
+  boolbc_original.sync_ghosts();
 
-  //testsurface sets a value to the vertex according to which domain the vertex belongs to
+  // testsurface sets a value to the vertex according to which domain the vertex belongs to
   Function testsurface;
   Vector testsurfacevec;
   testsurface.init(mesh, testsurfacevec, *fform, 0);
@@ -449,7 +454,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
     MeshFunction<dolfin::uint> cellfunction(mesh, 2);
 
-    SurfaceDistribution surfdis(mesh, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point, fix_point_core, boolbc, *fform, testsurface, centrum, mitral_point, mitral_point_core, backup, hmin);
+    SurfaceDistribution surfdis(mesh, mesh_original, surf_mesh_funcs_dist, velo_mesh_funcs_dist, sub_domains_facets, sub_domains_nodes, fix_point, fix_point_core, boolbc, boolbc_original, *fform, testsurface, centrum, mitral_point, mitral_point_core, backup, hmin);
 
     if (dolfin::MPI::processNumber() == 0)
     {
@@ -467,6 +472,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     surface_file<<testsurface;
     File boolbc_file("boundary.bin");
     boolbc_file<<boolbc;
+    File boolbc_original_file("boundary_original.bin");
+    boolbc_original_file<<boolbc_original;
 
     File Test("solid.pvd");
     Test<<solid_cells;
@@ -635,7 +642,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   for (int i = 0; i < NO_SAMPLES; ++i)
     intervals[i] = (sample_times[i+1] - sample_times[i])/1000.0;
   for(int k = 0; k<NO_SAMPLES; k++){
-    heart_def.Mupdate(sample_times[k]*0.001, boolbc, testmesh);
+    heart_def.Mupdate(sample_times[k]*0.001, boolbc_original, testmesh);
     for (int l = 0; l<DIM+1; l++){
       testmeshNEW[l]->vector().zero();
     }
@@ -647,7 +654,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
         {
           for (VertexIterator v(*vertex); !v.end(); ++v){
             gi_neighbor=(fake.distdata().get_global(v->index(),0));
-            boolbc.vector().get(&value, number,&gi_neighbor);
+            boolbc_original.vector().get(&value, number,&gi_neighbor);  // boolbc or boolbc_original? What is being done here and why?
             if(value){
               real num_value = 1.0; 
               testmeshNEW[DIM]->vector().add(&num_value, number,&gi);
@@ -688,7 +695,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     for (VertexIterator v(fake); !v.end(); ++v){
       Vertex vertex(fake,  v->index());
       gi=(fake.distdata().get_global(vertex.index(),0));
-      boolbc.vector().get(&value, number,&gi);
+      boolbc_original.vector().get(&value, number,&gi);
       if(value){
         if((fake.distdata().is_ghost(vertex.index(), 0))){
           for (int i = 0; i < DIM; ++i) {
@@ -705,7 +712,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       for (int j = 0; j < DIM; ++j){
         for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
           gi=(fake.distdata().get_global(vertex->index(),0));
-          boolbc.vector().get(&value, number,&gi);
+          boolbc_original.vector().get(&value, number,&gi);  // boolbc or boolbc_original? What is being done here and why?
           if(value){
             (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*surf_mesh_funcs_dist[DIM*((m)%NO_SAMPLES)+j]->get(vertex->index());
           }
@@ -718,7 +725,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     for (int j = 0; j < DIM; ++j){
       for (VertexIterator vertex(fake); !vertex.end(); ++vertex) {
         gi=(fake.distdata().get_global(vertex->index(),0));
-        boolbc.vector().get(&value, number,&gi);
+        boolbc_original.vector().get(&value, number,&gi);
         if(value){
           testmeshNEW[j]->vector().get(&vertexvalue, number,&gi);
           (*surf_mesh_funcs_dist_new[DIM*(m%NO_SAMPLES)+j])(*vertex) = scale*vertexvalue;
@@ -800,6 +807,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       fix_point,
       fix_point_core,
       boolbc,
+      boolbc_original,
       solid_cells,    // MeshFunction
       solid_vertices, // MeshFunction
       solidvertices,  // Function. Why both?
@@ -836,7 +844,7 @@ int prepare_data()
 {
     // Mark surface mesh elements (inflow, outflow, etc)
     // Write result to the file label.xml
-    std::string surface_mesh_name = UMU_DATA_DIR + "LV_RSurf_manual_annulus.xml"; 
+    std::string surface_mesh_name = UMU_DATA_DIR + "LV_RefinedSurface_extended_la.xml"; 
  
     dolfin_set("Mesh read in serial", true);
 
@@ -902,8 +910,9 @@ int main(int argc, char* argv[])
   dolfin_set("Mesh read in serial", false);
 
   Mesh mesh;
+  Mesh mesh_original;
   Mesh* structure_mesh = 0;
-  unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
+  unicorn_init(argc, argv, mesh, mesh_original, chkp, w_limit, iter, structure_mesh);
 
   const std::string output_format = dolfin_get("output_format");  
   
@@ -912,7 +921,7 @@ int main(int argc, char* argv[])
   else if(output_format == "binary")
     dolfin_set("solution file name","solution.bin"); 
 
-  unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve, structure_mesh);
+  unicorn_solve(mesh, mesh_original, chkp, w_limit, s_time, iter, 0, 0, &alesolve, structure_mesh);
 
   dolfin_finalize();
   return 0;
