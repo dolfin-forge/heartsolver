@@ -22,8 +22,8 @@ using namespace dolfin::unicorn;
 void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Form*& a, Form*& L,
 				  Form*& aC, Form*& LC,
-         			  Form*& aS, Form*& LS,
-				  Form*& aGrad, Form*& LGrad,
+                                  Form*& aS, Form*& LS,
+                                  Form*& aGrad, Form*& LGrad,
 				  Function& U,
 				  Function& U0,
 				  Function& Um,
@@ -41,8 +41,8 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Form*& MeanP,
 				  Function& normal,
 				  Function& alpha,
-          Function& S,
-          Function& vol_inv)
+                                  Function& S,
+                                  Function& vol_inv)
 {
   Function* lmbda = new Function(mesh, 1.0);
   Function* normal_dummy = new Function(mesh, 0.0);
@@ -66,8 +66,8 @@ void dolfin::unicorn::FormIncinerationPlant(Form* a,
                                             Form* LC,
                                             Form* aS,
                                             Form* LS,
-					    Form* aGrad,
-					    Form* LGrad,
+                                            Form* aGrad,
+                                            Form* LGrad,
                                             Form* MeanP)
 {
   if (a) delete a;

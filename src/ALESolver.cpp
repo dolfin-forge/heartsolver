@@ -849,9 +849,12 @@ void ALESolver::computeTripleDecomposition()
   delete[] gradU_block;
 }
 //-----------------------------------------------------------------------------
+// Didn't find a better way to define this function. Should be possible to make
+// it a static member function
 int tripleSelectFunction(const double* wr, const double* wi)
 {
-  // Select eigenvalues with imaginary part equal to 0. These will be placed top left in T
+  // Select eigenvalues with imaginary part equal to 0. These will be placed
+  // top left in the Schur matrix
   return (std::abs(*wi) <= 1e-10);
 }
 //-----------------------------------------------------------------------------

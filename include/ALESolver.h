@@ -175,7 +175,7 @@ namespace dolfin {
         Function S0;          // Stress tensor from the last time step
         Function Sdot;        // Time derivative of stress tensor. Fluid equation is solved for velocity, so solid must also be for velocity rather than displacement.
         Function Sdot0;       // Time derivative of stress tensor from last time step
-        Function vol_inv;
+        Function vol_inv;     // Inverse of cell volume. When iterating over cells, multiply with this to cancel scaling by volume
         Function gradU;       // The gradient of the velocity field. Used for triple decomposition
         Function triple_shear;// Shear component from the triple decomposition
         Function triple_strain; // Strain component from the triple decomposition
@@ -212,7 +212,7 @@ namespace dolfin {
         Vector Sdot0x;
         Vector Stmp;
         Vector Sresidual;
-	Vector gradUx;
+        Vector gradUx;
         Vector triple_shearx;
         Vector triple_strainx;
         Vector triple_rotationx;
@@ -220,7 +220,6 @@ namespace dolfin {
 
         Matrix PM;
         Matrix M;
-	Matrix gradUM;
 
         Form* a;
         Form* aC;
@@ -229,8 +228,8 @@ namespace dolfin {
         Form* L;
         Form* aS;
         Form* LS;
-	Form* aGrad;
-	Form* LGrad;
+        Form* aGrad;
+        Form* LGrad;
 
         File pfile;
         File afile;
