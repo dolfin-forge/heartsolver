@@ -93,15 +93,12 @@ namespace dolfin
 		       std::vector<dolfin::uint>::iterator& ,
 		       Function&,
 		       Function&,
-		       MeshFunction<dolfin::uint>&,
-		       real& z_outflow_apex);
+		       MeshFunction<dolfin::uint>&);
       
       //The information of surface meshes attached to vertices are converted to information attached to surface elements
       void preparesurface(MeshFunction<dolfin::uint>&,
-			  MeshFunction<dolfin::uint>& , 
 			  BoundaryMesh& , 
-			  Mesh&, 
-			  std::map<dolfin::uint, dolfin::uint >&,
+			  Mesh&,
 			  Function&);
 
       //Define new surface and velocity functions
