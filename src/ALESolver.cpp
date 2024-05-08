@@ -34,7 +34,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     real shear_modulus,
     real density_f,
     real density_s,
-    real T, real time_step_size,
+    real K_inv,
+    real T,
+    real time_step_size,
     Mesh_Deformer&  mesh_deformer,
     MBC_Function& bcf_mom_wall,
     MBC_Function& bcf_mom_in,
@@ -45,6 +47,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     MeshFunction<bool>& solid_cells,
     MeshFunction<bool>& solid_vertices,
     Function& solidvertices,
+    MeshFunction<bool>& porous_cells,
+    MeshFunction<bool>& porous_vertices,
+    Function& porousvertices,
     Function& testsurface,
     real centrum[],
     Checkpoint& chkp,
@@ -62,6 +67,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       mu_s(shear_modulus),
       rho_f(density_f),
       rho_s(density_s),
+      K_inv(K_inv),
       bc_mom(bc_mom),
       bc_con(bc_con),
       phase(CONTRACTION_PHASE),
@@ -69,6 +75,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       c_indices(0), node_normal(mesh), cell_b_marker(mesh),
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
       solid_cells(solid_cells), original_solid_cells(solid_cells), solid_vertices(solid_vertices),
+      porous_cells(porous_cells), porous_vertices(porous_vertices),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta)
@@ -109,13 +116,12 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   message("savecounter: %d", savecounter);
   setParameters();
 
-//  nuf = new Function(mesh, nu);
   kf = new Function(mesh, k);
   Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
 
   FormFactory(mesh,
       a, L, aC, LC, aS, LS, aGrad, LGrad,
-      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, phi_b, *kf, f, MeanP, normal_ale, alpha, S, vol_inv);
+      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, K_invf, phi_solid, phi_porous, *kf, f, MeanP, normal_ale, alpha, S, vol_inv);
 
   init(*a, *L, 0,0,0);
   init(U, U0);
@@ -148,9 +154,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   Fake.init(mesh, ALEx,*L,0);
   dtu.init(mesh, dtux, *L, 0);
   Ela.init(mesh, Elax, *L, 0);
-  phi_b.init(mesh, phi_bx, *L, 9);
+  phi_solid.init(mesh, phi_solidx, *L, 9);
+  phi_porous.init(mesh, phi_porousx, *L, 9);
   mu.init(mesh, mux, *L, 9);
   rho.init(mesh, rhox, *L, 9);
+  K_invf.init(mesh, K_invx, *L, 9);
   S.init(mesh, Sx, *aS, 0);
   S0.init(mesh, S0x, *aS, 0);
   Sdot.init(mesh, Sdotx, *aS, 0);
@@ -203,9 +211,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&normal_ale);
   func.push_back(&alesurface);
   func.push_back(&alebool);
-  func.push_back(&phi_b); // Order probably matters here, but I don't know where to put this. Is func purely for checkpoint?
+  func.push_back(&phi_solid); // Order probably matters here, but I don't know where to put this. Is func purely for checkpoint?
+  func.push_back(&phi_porous);
   func.push_back(&mu);
   func.push_back(&rho);
+  func.push_back(&K_invf);
   func.push_back(&S);
   func.push_back(&Sdot);
   func.push_back(&vol_inv);
@@ -267,6 +277,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
   std::pair<Function*, std::string> p_output(&P, "Pressure");
   std::pair<Function*, std::string> s_output(&solidvertices, "Solid");
+  std::pair<Function*, std::string> b_output(&porousvertices, "Porous");
   std::pair<Function*, std::string> q_output(&cell_qual_global, "Cell Quality");
   std::pair<Function*, std::string> sh_output(&triple_shear, "Shear");
   std::pair<Function*, std::string> el_output(&triple_strain, "Strain");
@@ -274,6 +285,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   output.push_back(u_output);
   output.push_back(p_output);
   output.push_back(s_output);
+  output.push_back(b_output);
   output.push_back(q_output);
   output.push_back(sh_output);
   output.push_back(el_output);
@@ -2009,10 +2021,10 @@ void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], u
   }
 }
 
-// Sets the vector of the Function phi_b to 0 for solid and 1 for fluid. This 
+// Sets the vector of the Function phi_solid to 0 for solid and 1 for fluid. This 
 // is done by looping through all cells and checking if they can be found in 
 // the MeshFunction solid_cells.
-// This code was copied from heart-valves.
+// This code was initially copied from heart-valves.
 void ALESolver::init_brinkman()
 {
 //  ComputeCellQuality();
@@ -2022,50 +2034,64 @@ void ALESolver::init_brinkman()
   UFC ufc(L->form(), mesh(), L->dofMaps());
   uint *idx  = new uint[local_dim];
   uint *id  = new uint[local_dim];
-  real *phi_b_block = new real[local_dim];
+  real *phi_solid_block = new real[local_dim];
+  real *phi_porous_block = new real[local_dim];
   real *mu_block = new real[local_dim];
   real *rho_block = new real[nsd * local_dim];
-  real phi_b_val, mu_val, rho_val;
+  real phi_solid_val, phi_porous_val, mu_val, rho_val;
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
     ufc.update(*cell, mesh().distdata());
 
-    // Index has to be same as index used in phi_b.init()
+    // Index has to be same as index used in phi_solid.init()
     (L->dofMaps())[9].tabulate_dofs(idx, ufc.cell, cell->index());
 
     // Only one dof
     uint ii = 0;
     uint jj = 0;
 
-    // solid_cells should be 1 for solid, phi_b 1 for fluid
+    // solid_cells should be 1 for solid, phi_solid 1 for fluid
     if(solid_cells.get(*cell))
     {
-      phi_b_val = 0.0;
+      phi_solid_val = 0.0;
       mu_val = mu_s;
       rho_val = rho_s;
     }
     else
     {
-      phi_b_val = 1.0;
+      phi_solid_val = 1.0;
       mu_val = mu_f;
       rho_val = rho_f;
     }
-    phi_b_block[jj] = phi_b_val;
+    if(porous_cells.get(*cell))
+    {
+      phi_porous_val = 0.0;
+    }
+    else
+    {
+      phi_porous_val = 1.0;
+    }
+    phi_solid_block[jj] = phi_solid_val;
+    phi_porous_block[jj] = phi_porous_val;
     mu_block[jj] = mu_val;
     rho_block[jj] = rho_val;
 
     id[jj++] = idx[ii];
-    phi_b.vector().set(phi_b_block, jj, id);
+    phi_solid.vector().set(phi_solid_block, jj, id);
+    phi_porous.vector().set(phi_porous_block, jj, id);
     mu.vector().set(mu_block, jj, id);
     rho.vector().set(rho_block, jj, id);
   }
-  phi_b.vector().apply();
+  phi_solid.vector().apply();
+  phi_porous.vector().apply();
   mu.vector().apply();
   rho.vector().apply();
-  phi_b.sync_ghosts();
+  phi_solid.sync_ghosts();
+  phi_porous.sync_ghosts();
   mu.sync_ghosts();
   rho.sync_ghosts();
-  delete[] phi_b_block;
+  delete[] phi_solid_block;
+  delete[] phi_porous_block;
   delete[] mu_block;
   delete[] rho_block;
   delete[] idx;

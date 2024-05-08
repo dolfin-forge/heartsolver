@@ -31,6 +31,7 @@ void UniParameters::parse_parameters(std::string fname)
   parameters["nu_s"] = _REAL_;
   parameters["rho_s"] = _REAL_;
   parameters["rho_f"] = _REAL_;
+  parameters["K_inv"] = _REAL_;
   parameters["n_samples"] = _INT_;
   parameters["adapt_iter"] = _INT_;
   parameters["adapt_tol"] = _REAL_;

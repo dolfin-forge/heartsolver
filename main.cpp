@@ -46,7 +46,7 @@ using namespace dolfin;
 using namespace unicorn;
 
 void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit, 
-    timeval& s_time, Mesh* structure_mesh)
+    timeval& s_time, Mesh* structure_mesh, Mesh* porous_mesh)
 
 {
   if(dolfin::MPI::processNumber() == 0)
@@ -58,6 +58,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   real shear_modulus = dolfin_get("mu_s");
   real density_f = dolfin_get("rho_f");
   real density_s = dolfin_get("rho_s");
+  real K_inv = dolfin_get("K_inv");
 
   /////////////////////////////////////////////////////////////////////////////
   // Define the heart (geometry)  
@@ -189,6 +190,13 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   solidvertices.sync_ghosts();
   solidvertices.vector().zero();
 
+  // to mark porous vertices, used in the Navier-Stokes-Brinkman equations
+  Function porousvertices;
+  Vector porousverticesvec;
+  porousvertices.init(mesh, porousverticesvec, *fform, 0);
+  porousvertices.sync_ghosts();
+  porousvertices.vector().zero();
+
   // TODO: Write a comment explaining this
   Function backup;
   Vector backupvec;
@@ -221,7 +229,6 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   uint gi = 0;
 
   MeshFunction<bool> solid_cells(mesh, mesh.topology().dim());
-  MeshFunction<bool> intersection_cells(mesh, mesh.topology().dim());
   MeshFunction<bool> solid_vertices(mesh, 0);
   solid_vertices = false;
   bool existRegionFile = structure_mesh;
@@ -232,12 +239,24 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   if (existRegionFile)
   {
-    message("Region file exists");
+    message("Solid file exists");
     idetector = new IntersectionDetector(*structure_mesh);
   }
   else
   {
-    message("Region file doesn't exist");
+    message("Solid file doesn't exist");
+  }
+
+  // Defining porous region, just like solid
+  MeshFunction<bool> porous_cells(mesh, mesh.topology().dim());
+  MeshFunction<bool> porous_vertices(mesh, 0);
+  porous_vertices = false;
+  bool existPorousFile = porous_mesh;
+  IntersectionDetector *idetector_porous;
+  if (existPorousFile)
+  {
+    message("Porous file exists");
+    idetector_porous = new IntersectionDetector(*porous_mesh);
   }
 
   /////////////////////////////////////////////////////////////////////////////
@@ -445,7 +464,65 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
         solidvertices.vector().set(&value, number, &gi);
       }
     }
-    // Solid regions finished
+    // Solid regions finished. Now doing the same for porous regions. Should really make functions for this instead of copying code...
+    if(existPorousFile)
+    {
+      for (CellIterator c(mesh); !c.end(); ++c)
+      {
+        Cell& cell = *c;
+        Point mp = cell.midpoint();
+
+        bool bfnd = false;
+        dolfin::uint bfnd_s=0;
+
+        Array<unsigned int> overlap_cells;
+        overlap_cells.clear();
+        idetector_porous->overlap(mp, overlap_cells);
+
+        for(int i=0; i < overlap_cells.size(); i++)
+        {
+          Cell testcell(*porous_mesh, overlap_cells[i]);
+          if (porous_mesh->type().intersects(testcell,mp))
+          {
+            bfnd = true;
+            bfnd_s=1;
+            dolfin::uint bfnd_s=1;
+
+            break;
+          }
+        }
+        porous_cells.set(cell, bfnd);
+      }
+    }
+
+    for (CellIterator c(mesh); !c.end(); ++c)
+    {
+      Cell& cell = *c;
+      if(porous_cells.get(c->index()))
+      {
+        for (VertexIterator v(cell); !v.end(); ++v)
+        {
+          gi=(mesh.distdata().get_global(v->index(),0));
+          value = 1.0;
+          porousvertices.vector().add(&value, number, &gi);
+        }
+      }
+    }
+    porousvertices.vector().apply();
+    porousvertices.sync_ghosts();
+
+    for (VertexIterator v(mesh); !v.end(); ++v)
+    {
+      gi=(mesh.distdata().get_global(v->index(),0));
+      porousvertices.vector().get(&value, number, &gi);
+      if(value>0.0)
+      {
+        porous_vertices.set(v->index(), true);
+        value = 1.0;
+        porousvertices.vector().set(&value, number, &gi);
+      }
+    }
+    // Porous regions finished
 
     MeshFunction<dolfin::uint> cellfunction(mesh, 2);
 
@@ -463,6 +540,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     }
     File solid_file("solid.bin");
     solid_file<<solidvertices;
+    File porous_file("porous.bin");
+    porous_file<<porousvertices;
     File surface_file("surface.bin");
     surface_file<<testsurface;
     File boolbc_file("boundary.bin");
@@ -790,6 +869,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       shear_modulus,
       density_f,
       density_s,
+      K_inv,
       time_step_size,
       T*double(NO_CYCLES),
       heart_def_new,
@@ -803,6 +883,9 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       solid_cells,    // MeshFunction
       solid_vertices, // MeshFunction
       solidvertices,  // Function. Why both?
+      porous_cells,
+      porous_vertices,
+      porousvertices,
       testsurface,
       centrum,
       chkp,
@@ -828,6 +911,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   if(existRegionFile){
     delete structure_mesh;
     delete idetector;
+  }
+  if(existPorousFile)
+  {
+    delete porous_mesh;
+    delete idetector_porous;
   }
 }
 
@@ -903,7 +991,8 @@ int main(int argc, char* argv[])
 
   Mesh mesh;
   Mesh* structure_mesh = 0;
-  unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh);
+  Mesh* porous_mesh = 0;
+  unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh, porous_mesh);
 
   const std::string output_format = dolfin_get("output_format");  
   
@@ -912,7 +1001,7 @@ int main(int argc, char* argv[])
   else if(output_format == "binary")
     dolfin_set("solution file name","solution.bin"); 
 
-  unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve, structure_mesh);
+  unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve, structure_mesh, porous_mesh);
 
   dolfin_finalize();
   return 0;

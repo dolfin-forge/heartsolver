@@ -40,7 +40,9 @@ namespace dolfin {
             real shear_modulus,
             real density_f,
             real density_s,
-            real total_time, real time_step_size,
+            real K_inv,
+            real total_time,
+	    real time_step_size,
             Mesh_Deformer& mesh_deformer,
             MBC_Function& bcf_mom_wall,
             MBC_Function& bcf_mom_in,
@@ -51,6 +53,9 @@ namespace dolfin {
             MeshFunction<bool>& solid_cells,
             MeshFunction<bool>& solid_vertices,
             Function& solidvertices,
+            MeshFunction<bool>& pororus_cells,
+            MeshFunction<bool>& porous_vertices,
+            Function& porousvertices,
             Function& testsurface,
             real* centrum,
             Checkpoint& chkp,
@@ -143,6 +148,7 @@ namespace dolfin {
         real mu_s;            // Shear modulus
         real rho_f;           // Fluid density
         real rho_s;           // Solid density
+        real K_inv;           // Inverse of permeability of porous part
         real Presnorm;
 
         Function P;           // pressure
@@ -157,8 +163,9 @@ namespace dolfin {
         Function d2;          // Stabilization parameter
         Function* kf;         // Time step (f is for function)
         Function normal_ale;  // Normal vector to heart boundary
-        Function mu;          // Dynamic viscosity (fluid)/shear modulus (solid), (f is for function)
+        Function mu;          // Dynamic viscosity (fluid)/shear modulus (solid)
         Function rho;         // Density
+        Function K_invf;      // Inverse of permeability of porous part
         Function U_eval;
         Function U_eval_mean;
         Function Xtmp;
@@ -168,9 +175,10 @@ namespace dolfin {
         Function X;
         Function dtu;         // Time derivative of velocity
         Function alesurface;
-        Function alebool;
+        Function alebool;     // True for surface, false for internal vertices
         Function Ela;
-        Function phi_b;       // Phase function for porous subdomain
+        Function phi_solid;   // Phase function for solid subdomain
+        Function phi_porous;  // Phase function for porous subdomain
         Function S;           // Stress tensor
         Function S0;          // Stress tensor from the last time step
         Function Sdot;        // Time derivative of stress tensor. Fluid equation is solved for velocity, so solid must also be for velocity rather than displacement.
@@ -197,6 +205,7 @@ namespace dolfin {
         Vector normalx;
         Vector mux;
         Vector rhox;
+        Vector K_invx;
         Vector indicatorx;
         Vector Xtmpx, Xtmp2x;
         Vector motionx;
@@ -206,7 +215,8 @@ namespace dolfin {
         Vector Alphax;
         Vector Pb;
         Vector Elax;
-        Vector phi_bx;
+        Vector phi_solidx;
+        Vector phi_porousx;
         Vector Sx;
         Vector S0x;
         Vector Sdotx;
@@ -272,6 +282,8 @@ namespace dolfin {
         MeshFunction<bool>& solid_cells;
         MeshFunction<bool> original_solid_cells;
         MeshFunction<bool>& solid_vertices;
+	MeshFunction<bool>& porous_cells;
+	MeshFunction<bool>& porous_vertices;
 
         double volume_pressure;
         double time_since_cycle_start;

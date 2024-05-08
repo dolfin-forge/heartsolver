@@ -44,8 +44,9 @@ k = Function(K3)        # Time step size
 n = Function(vector)    # Facet normal
 alpha =  Function(K3)   # Phase function to mark open/closed part of boundary
 #alpha =  Function(K4)
-indicator =  Function(K2)
-phi_b = Function(K3)    # Phase function to mark porous parts
+indicator = Function(K2)
+phi_porous = Function(K3) # Phase function to mark porous parts
+K_inv = Function(K3)    # Iverse of permeability
 
 def tomatrix(q):
     return [ [q[d * i + j] for i in range(d)] for j in range(d) ]
@@ -75,6 +76,7 @@ S = mult(phi, Sf) + mult(1.0 - phi, Ss)
 def f(u, v):
     return -dot(mult(rho, ugradu(UPale, u)), v) + \
         dot(S, grad(v)) + \
+        -mult((1.0 - phi_porous), mult(mu, brink(u, v))) + \
         -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v)))) + \
         -dot(mult(d2, div(u)), div(v)) + \
         dot(mult(1.0 - phi, ff), v)
@@ -84,6 +86,7 @@ def dfdu(u, k, v):
     return -dot(mult(rho, ugradu(UPalem, u)), v) + \
         -mult(1 - phi, mult(k, dot(E(epsilon(u), mu, lmbda), grad(v)))) + \
         -mult(phi, mult(mu, dot(grad(u), grad(v)))) + \
+        -mult((1.0 - phi_porous), mult(mu, brink(u, v))) + \
         -mult(d2, dot(div(u), div(v))) + \
         -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v))))
         
@@ -108,9 +111,9 @@ def dSdu(u, u0, k, v):
  
 
 # Brinkman term
-K_inv = mult(1000000.0, Identity(d))
 def brink(u, v):
-    return dot([dot(K_inv[i],u) for i in range(d)],v)
+    K_invm = mult(K_inv, Identity(d))
+    return dot([dot(K_invm[i],u) for i in range(d)],v)
 
 
 SP = mult(P, Identity(d))
