@@ -48,7 +48,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     MeshFunction<bool>& solid_vertices,
     Function& solidvertices,
     MeshFunction<bool>& porous_cells,
-    MeshFunction<bool>& porous_vertices,
     Function& porousvertices,
     Function& testsurface,
     real centrum[],
@@ -75,7 +74,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       c_indices(0), node_normal(mesh), cell_b_marker(mesh),
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
       solid_cells(solid_cells), original_solid_cells(solid_cells), solid_vertices(solid_vertices),
-      porous_cells(porous_cells), porous_vertices(porous_vertices),
+      porous_cells(porous_cells),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta)
@@ -158,7 +157,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   phi_porous.init(mesh, phi_porousx, *L, 9);
   mu.init(mesh, mux, *L, 9);
   rho.init(mesh, rhox, *L, 9);
-  K_invf.init(mesh, K_invx, *L, 9);
+  K_invf.init(mesh, K_inv);
   S.init(mesh, Sx, *aS, 0);
   S0.init(mesh, S0x, *aS, 0);
   Sdot.init(mesh, Sdotx, *aS, 0);
@@ -215,7 +214,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&phi_porous);
   func.push_back(&mu);
   func.push_back(&rho);
-  func.push_back(&K_invf);
   func.push_back(&S);
   func.push_back(&Sdot);
   func.push_back(&vol_inv);

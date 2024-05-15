@@ -54,7 +54,6 @@ namespace dolfin {
             MeshFunction<bool>& solid_vertices,
             Function& solidvertices,
             MeshFunction<bool>& pororus_cells,
-            MeshFunction<bool>& porous_vertices,
             Function& porousvertices,
             Function& testsurface,
             real* centrum,
@@ -205,7 +204,6 @@ namespace dolfin {
         Vector normalx;
         Vector mux;
         Vector rhox;
-        Vector K_invx;
         Vector indicatorx;
         Vector Xtmpx, Xtmp2x;
         Vector motionx;
@@ -283,7 +281,6 @@ namespace dolfin {
         MeshFunction<bool> original_solid_cells;
         MeshFunction<bool>& solid_vertices;
 	MeshFunction<bool>& porous_cells;
-	MeshFunction<bool>& porous_vertices;
 
         double volume_pressure;
         double time_since_cycle_start;

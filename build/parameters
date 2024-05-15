@@ -6,4 +6,4 @@ binary   output_format - otherwise: pvd output format, binary
 330      mu_s - solid stiffness [N/dm^2]
 1.0      rho_s - solid density [kg/dm^3]
 1.06     rho_f - solid density [kg/dm^3]
-100000000 K_inv - inverse of permeability [1/dm^2]
+10000000 K_inv - inverse of permeability [1/dm^2]

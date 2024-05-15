@@ -249,8 +249,6 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Defining porous region, just like solid
   MeshFunction<bool> porous_cells(mesh, mesh.topology().dim());
-  MeshFunction<bool> porous_vertices(mesh, 0);
-  porous_vertices = false;
   bool existPorousFile = porous_mesh;
   IntersectionDetector *idetector_porous;
   if (existPorousFile)
@@ -517,7 +515,6 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       porousvertices.vector().get(&value, number, &gi);
       if(value>0.0)
       {
-        porous_vertices.set(v->index(), true);
         value = 1.0;
         porousvertices.vector().set(&value, number, &gi);
       }
@@ -884,7 +881,6 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       solid_vertices, // MeshFunction
       solidvertices,  // Function. Why both?
       porous_cells,
-      porous_vertices,
       porousvertices,
       testsurface,
       centrum,
