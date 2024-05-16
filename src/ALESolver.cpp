@@ -1277,7 +1277,10 @@ void ALESolver::preparestep()
   }
 */
   // Update marking of solid cells
-  init_brinkman();
+  init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0);
+  init_subdomain_function(porous_cells, phi_porous, 0.0, 1.0);
+  init_subdomain_function(solid_cells, mu, mu_s, mu_f);
+  init_subdomain_function(solid_cells, rho, rho_s, rho_f);
 
   // copied from heart-valves
   S0.vector() = S.vector();
@@ -2019,11 +2022,9 @@ void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], u
   }
 }
 
-// Sets the vector of the Function phi_solid to 0 for solid and 1 for fluid. This 
-// is done by looping through all cells and checking if they can be found in 
-// the MeshFunction solid_cells.
-// This code was initially copied from heart-valves.
-void ALESolver::init_brinkman()
+// Sets the vector of property_function to true_value for cells found in cell_marker and false_valu for other cells.
+// This code was adapted from heart-valves.
+void ALESolver::init_subdomain_function(MeshFunction<bool>& cell_marker, Function& property_function, real true_value, real false_value)
 {
 //  ComputeCellQuality();
 
@@ -2031,12 +2032,9 @@ void ALESolver::init_brinkman()
   uint local_dim = c.numEntities(0);
   UFC ufc(L->form(), mesh(), L->dofMaps());
   uint *idx  = new uint[local_dim];
-  uint *id  = new uint[local_dim];
-  real *phi_solid_block = new real[local_dim];
-  real *phi_porous_block = new real[local_dim];
-  real *mu_block = new real[local_dim];
-  real *rho_block = new real[nsd * local_dim];
-  real phi_solid_val, phi_porous_val, mu_val, rho_val;
+  real *block = new real[local_dim];
+  uint jj = 0; // Only one degree of freedom
+  // Iterate through all cells in the mesh
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
   {
     ufc.update(*cell, mesh().distdata());
@@ -2044,67 +2042,19 @@ void ALESolver::init_brinkman()
     // Index has to be same as index used in phi_solid.init()
     (L->dofMaps())[9].tabulate_dofs(idx, ufc.cell, cell->index());
 
-    // Only one dof
-    uint ii = 0;
-    uint jj = 0;
-
-    // solid_cells should be 1 for solid, phi_solid 1 for fluid
-    if(solid_cells.get(*cell))
+    // If the cell is set to true in cell_marker, set block value to true_value
+    if(cell_marker.get(*cell))
     {
-      phi_solid_val = 0.0;
-      mu_val = mu_s;
-      rho_val = rho_s;
+      block[jj] = true_value;
     }
     else
     {
-      phi_solid_val = 1.0;
-      mu_val = mu_f;
-      rho_val = rho_f;
+      block[jj] = false_value;
     }
-    if(porous_cells.get(*cell))
-    {
-      phi_porous_val = 0.0;
-    }
-    else
-    {
-      phi_porous_val = 1.0;
-    }
-    phi_solid_block[jj] = phi_solid_val;
-    phi_porous_block[jj] = phi_porous_val;
-    mu_block[jj] = mu_val;
-    rho_block[jj] = rho_val;
-
-    id[jj++] = idx[ii];
-    phi_solid.vector().set(phi_solid_block, jj, id);
-    phi_porous.vector().set(phi_porous_block, jj, id);
-    mu.vector().set(mu_block, jj, id);
-    rho.vector().set(rho_block, jj, id);
+    property_function.vector().set(block, jj+1, idx);
   }
-  phi_solid.vector().apply();
-  phi_porous.vector().apply();
-  mu.vector().apply();
-  rho.vector().apply();
-  phi_solid.sync_ghosts();
-  phi_porous.sync_ghosts();
-  mu.sync_ghosts();
-  rho.sync_ghosts();
-  delete[] phi_solid_block;
-  delete[] phi_porous_block;
-  delete[] mu_block;
-  delete[] rho_block;
-  delete[] idx;
-  delete[] id;
-
-  // theta_cells and thetaVertices are only needed for contact
-/*  for (CellIterator cell(mesh); !cell.end(); ++cell){
-    if(theta_cells.get(*cell)){
-      for (VertexIterator v(*cell); !v.end(); ++v){
-        value = 1.0;
-        gi=(mesh.distdata().get_global(v->index(),0));
-        thetaVertices.vector().set(&value, number,&gi);
-      }
-    }
-  }
-  thetaVertices.vector().apply();*/
+  property_function.vector().apply();
+  property_function.sync_ghosts();
+  delete[] block;
 }
 
