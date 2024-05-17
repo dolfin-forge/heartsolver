@@ -49,6 +49,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     Function& solidvertices,
     MeshFunction<bool>& porous_cells,
     Function& porousvertices,
+    MeshFunction<bool>& papillary_cells,
+    Function& papillaryvertices,
     Function& testsurface,
     real centrum[],
     Checkpoint& chkp,
@@ -157,7 +159,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   phi_porous.init(mesh, phi_porousx, *L, 9);
   mu.init(mesh, mux, *L, 9);
   rho.init(mesh, rhox, *L, 9);
-  K_invf.init(mesh, K_inv);
+//  K_invf.init(mesh, K_inv);
+  K_invf.init(mesh, K_invx, *L, 9);
   S.init(mesh, Sx, *aS, 0);
   S0.init(mesh, S0x, *aS, 0);
   Sdot.init(mesh, Sdotx, *aS, 0);
@@ -276,6 +279,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> p_output(&P, "Pressure");
   std::pair<Function*, std::string> s_output(&solidvertices, "Solid");
   std::pair<Function*, std::string> b_output(&porousvertices, "Porous");
+  std::pair<Function*, std::string> a_output(&papillaryvertices, "Papillary Muscles");
   std::pair<Function*, std::string> q_output(&cell_qual_global, "Cell Quality");
   std::pair<Function*, std::string> sh_output(&triple_shear, "Shear");
   std::pair<Function*, std::string> el_output(&triple_strain, "Strain");
@@ -284,6 +288,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   output.push_back(p_output);
   output.push_back(s_output);
   output.push_back(b_output);
+  output.push_back(a_output);
   output.push_back(q_output);
   output.push_back(sh_output);
   output.push_back(el_output);
@@ -324,6 +329,13 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   normal_ale.sync_ghosts();
   Presidual.init(P.vector().local_size());
   cell_marker.init(mesh.topology().dim());
+
+  // Set function values for different subdomains
+  init_subdomain_function(porous_cells, phi_porous, 0.0, 1.0);
+  init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0);
+  init_subdomain_function(solid_cells, mu, mu_s, mu_f);
+  init_subdomain_function(solid_cells, rho, rho_s, rho_f);
+  init_subdomain_function(papillary_cells, K_invf, K_inv, 5.0*K_inv);
 
   has_outflow = false;
   normal_index = 0;
@@ -1276,12 +1288,13 @@ void ALESolver::preparestep()
     }
   }
 */
-  // Update marking of solid cells
-  init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0);
+/*  // Update marking of solid cells
   init_subdomain_function(porous_cells, phi_porous, 0.0, 1.0);
+  init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0);
   init_subdomain_function(solid_cells, mu, mu_s, mu_f);
   init_subdomain_function(solid_cells, rho, rho_s, rho_f);
-
+  init_subdomain_function(papillary_cells, K_invf, K_inv, 5.0*K_inv);
+*/
   // copied from heart-valves
   S0.vector() = S.vector();
   Sdot0.vector() = Sdot.vector();

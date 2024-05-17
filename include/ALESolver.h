@@ -55,6 +55,8 @@ namespace dolfin {
             Function& solidvertices,
             MeshFunction<bool>& pororus_cells,
             Function& porousvertices,
+	    MeshFunction<bool>& papillary_cells,
+	    Function& papillaryvertices,
             Function& testsurface,
             real* centrum,
             Checkpoint& chkp,
@@ -204,6 +206,7 @@ namespace dolfin {
         Vector normalx;
         Vector mux;
         Vector rhox;
+        Vector K_invx;
         Vector indicatorx;
         Vector Xtmpx, Xtmp2x;
         Vector motionx;

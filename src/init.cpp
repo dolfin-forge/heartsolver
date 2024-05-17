@@ -24,7 +24,7 @@ using namespace dolfin::unicorn;
 //-----------------------------------------------------------------------------
 void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
 			   Checkpoint& chkp, long& w_limit, int& iter, 
-			   Mesh*& structure_mesh, Mesh*& porous_mesh)
+			   Mesh*& structure_mesh, Mesh*& porous_mesh, Mesh*& papillary_mesh)
 {
   dolfin_set("output destination","silent");
   if(dolfin::MPI::processNumber() == 0)
@@ -34,7 +34,7 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
 
   if( argc < 5 ) 
   {
-    message("Usage: -p <parameters> [-m <mesh> -c <checkpoint>] [-i iteration] [-l <wall clock limit>] [-o <petsc arguments>] [-s <structure mesh>] [-b <porous mesh>]");
+    message("Usage: -p <parameters> [-m <mesh> -c <checkpoint>] [-i iteration] [-l <wall clock limit>] [-o <petsc arguments>] [-s <structure mesh>] [-b <porous mesh>] [-a <papillary muscle mesh>]");
     dolfin_finalize();
     exit(1);    
   }
@@ -42,7 +42,7 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
 	  (dolfin::MPI::numProcesses() > 1 ? "nodes" : "node"));
   int c;
   bool readInSerial = dolfin_get("Mesh read in serial");
-  while( -1 != (c = getopt(argc,argv,"p:m:c:i:l:s:o:b:")))
+  while( -1 != (c = getopt(argc,argv,"p:m:c:i:l:s:o:b:a:")))
   {
     switch(c)
     {
@@ -73,6 +73,11 @@ void unicorn::unicorn_init(int& argc, char* argv[], Mesh& mesh,
     case 'b':
       dolfin_set("Mesh read in serial",true);
       porous_mesh = new Mesh(optarg);
+      dolfin_set("Mesh read in serial",readInSerial);
+      break;
+    case 'a':
+      dolfin_set("Mesh read in serial",true);
+      papillary_mesh = new Mesh(optarg);
       dolfin_set("Mesh read in serial",readInSerial);
       break;
     default:

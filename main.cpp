@@ -46,7 +46,7 @@ using namespace dolfin;
 using namespace unicorn;
 
 void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit, 
-    timeval& s_time, Mesh* structure_mesh, Mesh* porous_mesh)
+    timeval& s_time, Mesh* solid_mesh, Mesh* porous_mesh, Mesh* papillary_mesh)
 
 {
   if(dolfin::MPI::processNumber() == 0)
@@ -197,6 +197,13 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   porousvertices.sync_ghosts();
   porousvertices.vector().zero();
 
+  // to mark papillary muscle vertices. These are also solid, but have different stiffness than other solids (i.e. leaflets)
+  Function papillaryvertices;
+  Vector papillaryverticesvec;
+  papillaryvertices.init(mesh, papillaryverticesvec, *fform, 0);
+  papillaryvertices.sync_ghosts();
+  papillaryvertices.vector().zero();
+
   // TODO: Write a comment explaining this
   Function backup;
   Vector backupvec;
@@ -223,7 +230,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   /////////////////////////////////////////////////////////////////////////////
   /////////////////////////////////////////////////////////////////////////////
 
-  // Attempt at defining solid region, copied from heart-valves
+  // Attempt at defining solid region, copied from heart-valves. Solid includes both leaflets and papillary muscles
   real value = 0.0;
   uint number = 1;
   uint gi = 0;
@@ -231,16 +238,16 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   MeshFunction<bool> solid_cells(mesh, mesh.topology().dim());
   MeshFunction<bool> solid_vertices(mesh, 0);
   solid_vertices = false;
-  bool existRegionFile = structure_mesh;
+  bool exist_solid_file = solid_mesh;
   dolfin_set("GTS Tolerance", hmin*1.0e-2);
   dolfin_set("Geometrical Tolerance Triangle", hmin*1.0e-2);
 
   IntersectionDetector *idetector;
 
-  if (existRegionFile)
+  if (exist_solid_file)
   {
     message("Solid file exists");
-    idetector = new IntersectionDetector(*structure_mesh);
+    idetector = new IntersectionDetector(*solid_mesh);
   }
   else
   {
@@ -249,12 +256,22 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Defining porous region, just like solid
   MeshFunction<bool> porous_cells(mesh, mesh.topology().dim());
-  bool existPorousFile = porous_mesh;
+  bool exist_porous_file = porous_mesh;
   IntersectionDetector *idetector_porous;
-  if (existPorousFile)
+  if (exist_porous_file)
   {
     message("Porous file exists");
     idetector_porous = new IntersectionDetector(*porous_mesh);
+  }
+
+  // Defining papillary muscle region, just like solid
+  MeshFunction<bool> papillary_cells(mesh, mesh.topology().dim());
+  bool exist_papillary_file = papillary_mesh;
+  IntersectionDetector *idetector_papillary;
+  if (exist_papillary_file)
+  {
+    message("Papillary muscle file exists");
+    idetector_papillary = new IntersectionDetector(*papillary_mesh);
   }
 
   /////////////////////////////////////////////////////////////////////////////
@@ -404,7 +421,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   else
   {
     // Solid regions, copied from heart-valves
-    if(existRegionFile)
+    if(exist_solid_file)
     {
       for (CellIterator c(mesh); !c.end(); ++c)
       {
@@ -420,8 +437,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
         for(int i=0; i < overlap_cells.size(); i++)
         {
-          Cell testcell(*structure_mesh, overlap_cells[i]);
-          if (structure_mesh->type().intersects(testcell,mp))
+          Cell testcell(*solid_mesh, overlap_cells[i]);
+          if (solid_mesh->type().intersects(testcell,mp))
           {
             bfnd = true;
             bfnd_s=1;
@@ -463,7 +480,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       }
     }
     // Solid regions finished. Now doing the same for porous regions. Should really make functions for this instead of copying code...
-    if(existPorousFile)
+    if(exist_porous_file)
     {
       for (CellIterator c(mesh); !c.end(); ++c)
       {
@@ -519,7 +536,64 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
         porousvertices.vector().set(&value, number, &gi);
       }
     }
-    // Porous regions finished
+    // Porous regions finished. And now the same for papillary muscle regions. Stop being lazy and write a function instead of copying code!
+    if(exist_papillary_file)
+    {
+      for (CellIterator c(mesh); !c.end(); ++c)
+      {
+        Cell& cell = *c;
+        Point mp = cell.midpoint();
+
+        bool bfnd = false;
+        dolfin::uint bfnd_s=0;
+
+        Array<unsigned int> overlap_cells;
+        overlap_cells.clear();
+        idetector_papillary->overlap(mp, overlap_cells);
+
+        for(int i=0; i < overlap_cells.size(); i++)
+        {
+          Cell testcell(*papillary_mesh, overlap_cells[i]);
+          if (papillary_mesh->type().intersects(testcell,mp))
+          {
+            bfnd = true;
+            bfnd_s=1;
+            dolfin::uint bfnd_s=1;
+
+            break;
+          }
+        }
+        papillary_cells.set(cell, bfnd);
+      }
+    }
+
+    for (CellIterator c(mesh); !c.end(); ++c)
+    {
+      Cell& cell = *c;
+      if(papillary_cells.get(c->index()))
+      {
+        for (VertexIterator v(cell); !v.end(); ++v)
+        {
+          gi=(mesh.distdata().get_global(v->index(),0));
+          value = 1.0;
+          papillaryvertices.vector().add(&value, number, &gi);
+        }
+      }
+    }
+    papillaryvertices.vector().apply();
+    papillaryvertices.sync_ghosts();
+
+    for (VertexIterator v(mesh); !v.end(); ++v)
+    {
+      gi=(mesh.distdata().get_global(v->index(),0));
+      papillaryvertices.vector().get(&value, number, &gi);
+      if(value>0.0)
+      {
+        value = 1.0;
+        papillaryvertices.vector().set(&value, number, &gi);
+      }
+    }
+    // Papillary muscle region finished. Next time, don't copy code!
 
     MeshFunction<dolfin::uint> cellfunction(mesh, 2);
 
@@ -882,6 +956,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       solidvertices,  // Function. Why both?
       porous_cells,
       porousvertices,
+      papillary_cells,
+      papillaryvertices,
       testsurface,
       centrum,
       chkp,
@@ -898,20 +974,27 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   // and GO!
   pde.solve(U,U0);
 
-  for (int i = 0; i < DIM*NO_SAMPLES; ++i){
+  for (int i = 0; i < DIM*NO_SAMPLES; ++i)
+  {
     delete surf_mesh_funcs_dist[i];
     delete velo_mesh_funcs_dist[i];
     delete surf_mesh_funcs_dist_new[i];
     delete velo_mesh_funcs_dist_new[i];
   }
-  if(existRegionFile){
-    delete structure_mesh;
+  if(exist_solid_file)
+  {
+    delete solid_mesh;
     delete idetector;
   }
-  if(existPorousFile)
+  if(exist_porous_file)
   {
     delete porous_mesh;
     delete idetector_porous;
+  }
+  if(exist_papillary_file)
+  {
+    delete papillary_mesh;
+    delete idetector_papillary;
   }
 }
 
@@ -986,9 +1069,10 @@ int main(int argc, char* argv[])
   dolfin_set("Mesh read in serial", false);
 
   Mesh mesh;
-  Mesh* structure_mesh = 0;
+  Mesh* solid_mesh = 0;
   Mesh* porous_mesh = 0;
-  unicorn_init(argc, argv, mesh, chkp, w_limit, iter, structure_mesh, porous_mesh);
+  Mesh* papillary_mesh = 0;
+  unicorn_init(argc, argv, mesh, chkp, w_limit, iter, solid_mesh, porous_mesh, papillary_mesh);
 
   const std::string output_format = dolfin_get("output_format");  
   
@@ -997,7 +1081,7 @@ int main(int argc, char* argv[])
   else if(output_format == "binary")
     dolfin_set("solution file name","solution.bin"); 
 
-  unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve, structure_mesh, porous_mesh);
+  unicorn_solve(mesh, chkp, w_limit, s_time, iter, 0, 0, &alesolve, solid_mesh, porous_mesh, papillary_mesh);
 
   dolfin_finalize();
   return 0;
