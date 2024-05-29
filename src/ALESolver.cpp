@@ -857,7 +857,7 @@ void ALESolver::computeTripleDecomposition()
     ufc.update(*cell, mesh().distdata());
     (aGrad->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
     gradU.vector().get(gradU_block, d*d, idx);
-    global_index = mesh().distdata().get_global(cell->index(),3);
+    global_index = mesh().distdata().get_cell_global(cell->index());
     // Compute the triple decomposition
     tripleDecomposition(gradU_block, &shear, &strain, &rotation);
     triple_shear.vector().set(&shear, 1, &global_index);
@@ -954,7 +954,7 @@ void ALESolver::ComputeCellQuality(bool print_to_file)
     qq = mqual->cellQuality(*c);
     qual = 1.0 / pow(qq, 2.0);
     cell_qual.set(*c, qual);
-    global_index = mesh().distdata().get_global(c->index(),3);
+    global_index = mesh().distdata().get_cell_global(c->index());
     cell_qual_global.vector().set(&qual, 1, &global_index);
     // If cell quality is bad, check whether to make the cell solid
 //    if(phase == CONTRACTION_PHASE && sample > 10 && qual > 5 && !solid_cells.get(*c) && !print_to_file)
@@ -981,6 +981,8 @@ void ALESolver::ComputeCellQuality(bool print_to_file)
       }
     }
   }
+  cell_qual_global.vector().apply();
+  cell_qual_global.sync_ghosts();
 
   if(false)
 //  if(print_to_file)
