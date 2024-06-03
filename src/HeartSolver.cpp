@@ -66,6 +66,26 @@ int Heart_Solver::check_BC(real t)
   if (phase == CONTRACTION_PHASE && sys_dia_end) {
       message("Changing BC from Contraction to Expansion (sys-dia) t %f, ms_since %f, limit %f, L %f, iso_sys_dia %f", t, ms_since_cycle_start, L*sample_times[NO_SAMPLES]+iso_sys_dia[1], L, iso_sys_dia[1]);
       phase= EXPANSION_PHASE;
+      init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0); // Turn on solid MV leaflets. Also need to make sure solid_vertices are used for deformation
+      init_subdomain_function(solid_cells, mu, mu_s, mu_f);
+      init_subdomain_function(solid_cells, rho, rho_s, rho_f);
+      
+      real boundary = 0.0;
+      real solid = 0.0;
+      uint number = 1;
+      uint gi=0;
+      for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
+      {
+        gi=(mesh().distdata().get_global(vertex->index(),0));
+        alebool.vector().get(&boundary, number, &gi);
+        phi_solid.vector().get(&solid, number, &gi);
+//        solidvertices.vector().get(&solid, number, &gi);
+//        papillaryvertices.vector().get(&solid, number, &gi);
+        if(boundary > 0.0 || solid < 1.0)
+        {
+          masked_vertices.set(vertex->index(), true);
+        }
+      }
   }
 
   // Update InflowProfile with current time and phase

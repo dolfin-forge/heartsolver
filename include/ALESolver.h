@@ -42,7 +42,7 @@ namespace dolfin {
             real density_s,
             real K_inv,
             real total_time,
-	    real time_step_size,
+            real time_step_size,
             Mesh_Deformer& mesh_deformer,
             MBC_Function& bcf_mom_wall,
             MBC_Function& bcf_mom_in,
@@ -55,8 +55,9 @@ namespace dolfin {
             Function& solidvertices,
             MeshFunction<bool>& pororus_cells,
             Function& porousvertices,
-	    MeshFunction<bool>& papillary_cells,
-	    Function& papillaryvertices,
+            MeshFunction<bool>& papillary_cells,
+            MeshFunction<bool>& papillary_vertices,
+            Function& papillaryvertices,
             Function& testsurface,
             real* centrum,
             Checkpoint& chkp,
@@ -104,17 +105,30 @@ namespace dolfin {
         void savecoordinates(Mesh& , std::vector<Function*>&);
         //Checking if a core contains the outflow domain
         void containsoutflow(Mesh&, bool& , real*, uint&, real&);
-
         // Center of mass of the triangles marked as inflow triangles
-        void computeInflowCenter(real inflow_center[3]); 
+        void computeInflowCenter(real inflow_center[3]);
+        // Initialize functions that have different values for different subdomains, e.g. density in fluid and solid part
+        void init_subdomain_function(MeshFunction<bool>& cell_marker, Function& property_function, real true_value, real false_value);
 
         Array <BoundaryCondition*>& bc_mom;
         Array <BoundaryCondition*>& bc_con;
         Function& U; // fluid velocity
         Function W; // mesh velocity
+        Function phi_solid;   // Phase function for solid subdomain
+        Function mu;          // Dynamic viscosity (fluid)/shear modulus (solid)
+        Function rho;         // Density
+        Function alebool;     // True for surface, false for internal vertices
+
+        MeshFunction<bool>& solid_cells;
+        MeshFunction<bool> masked_vertices;
 
         uint nsd, local_dim; 
         real total_area;
+
+        real mu_f;            // Dynamic viscosity
+        real mu_s;            // Shear modulus
+        real rho_f;           // Fluid density
+        real rho_s;           // Solid density
 
       private:
         //Computing the incremental change of X used to deform the solid
@@ -142,13 +156,11 @@ namespace dolfin {
         void computeMean(Mesh&, Function&, Function&);
         //Shifting the velocity for calculating the relative velocity
         void positionshift(Function& , Function&, std::vector<real>&);
-        // Initialize functions that have different values for different subdomains, e.g. density in fluid and solid part
-        void init_subdomain_function(MeshFunction<bool>& cell_marker, Function& property_function, real true_value, real false_value);
 
-        real mu_f;            // Dynamic viscosity
-        real mu_s;            // Shear modulus
-        real rho_f;           // Fluid density
-        real rho_s;           // Solid density
+//        real mu_f;            // Dynamic viscosity
+//        real mu_s;            // Shear modulus
+//        real rho_f;           // Fluid density
+//        real rho_s;           // Solid density
         real K_inv;           // Inverse of permeability of porous part
         real Presnorm;
 
@@ -164,8 +176,8 @@ namespace dolfin {
         Function d2;          // Stabilization parameter
         Function* kf;         // Time step (f is for function)
         Function normal_ale;  // Normal vector to heart boundary
-        Function mu;          // Dynamic viscosity (fluid)/shear modulus (solid)
-        Function rho;         // Density
+//        Function mu;          // Dynamic viscosity (fluid)/shear modulus (solid)
+//        Function rho;         // Density
         Function K_invf;      // Inverse of permeability of porous part
         Function U_eval;
         Function U_eval_mean;
@@ -176,9 +188,8 @@ namespace dolfin {
         Function X;
         Function dtu;         // Time derivative of velocity
         Function alesurface;
-        Function alebool;     // True for surface, false for internal vertices
+//        Function alebool;     // True for surface, false for internal vertices
         Function Ela;
-        Function phi_solid;   // Phase function for solid subdomain
         Function phi_porous;  // Phase function for porous subdomain
         Function S;           // Stress tensor
         Function S0;          // Stress tensor from the last time step
@@ -267,7 +278,7 @@ namespace dolfin {
         ElasticSmoother* smoother;
         LaplacianSmoother* lsmoother;
         MeshQuality* mqual;
-        MeshFunction<bool> masked_vertices;
+//        MeshFunction<bool> masked_vertices;
         int smooth_counter;
         real mu_bar;
 
@@ -280,10 +291,10 @@ namespace dolfin {
         std::vector<Vector *> vec;
         std::vector<Vector*> testvec;
 
-        MeshFunction<bool>& solid_cells;
         MeshFunction<bool> original_solid_cells;
         MeshFunction<bool>& solid_vertices;
-	MeshFunction<bool>& porous_cells;
+        MeshFunction<bool>& porous_cells;
+        MeshFunction<bool>& papillary_vertices;
 
         double volume_pressure;
         double time_since_cycle_start;

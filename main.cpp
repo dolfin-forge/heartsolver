@@ -266,6 +266,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Defining papillary muscle region, just like solid
   MeshFunction<bool> papillary_cells(mesh, mesh.topology().dim());
+  MeshFunction<bool> papillary_vertices(mesh, 0);
+  papillary_vertices = false;
   bool exist_papillary_file = papillary_mesh;
   IntersectionDetector *idetector_papillary;
   if (exist_papillary_file)
@@ -589,6 +591,7 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       papillaryvertices.vector().get(&value, number, &gi);
       if(value>0.0)
       {
+        papillary_vertices.set(v->index(), true);
         value = 1.0;
         papillaryvertices.vector().set(&value, number, &gi);
       }
@@ -699,12 +702,12 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // Momentum equation (systole)
   DirichletBC bc_mom_sys_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
-//  DirichletBC bc_mom_sys_inflow(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
+  DirichletBC bc_mom_sys_inflow(bcf_mom_in, sub_domains_facets, INFLOW_BOUNDARY);
 
   // Continuity equation (systole)
   DirichletBC bc_con_sys_outflow(bcf_con, sub_domains_facets, OUTFLOW_BOUNDARY);
   // MV open in systole
-  DirichletBC bc_con_sys_inflow(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
+//  DirichletBC bc_con_sys_inflow(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
 
   // Momentum equation (diastole)
   DirichletBC bc_mom_dia_wall(bcf_mom_wall, sub_domains_facets, WALL_BOUNDARY);
@@ -726,8 +729,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
   // BC for Systole
   bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_wall);
-//  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_inflow);
-  bc_con[CONTRACTION_PHASE].push_back(&bc_con_sys_inflow);
+  bc_mom[CONTRACTION_PHASE].push_back(&bc_mom_sys_inflow);
+//  bc_con[CONTRACTION_PHASE].push_back(&bc_con_sys_inflow);
   bc_con[CONTRACTION_PHASE].push_back(&bc_con_sys_outflow);
 
   // BC for Diastole
@@ -951,12 +954,13 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
       fix_point,
       fix_point_core,
       boolbc,
-      solid_cells,    // MeshFunction
-      solid_vertices, // MeshFunction
+      solid_cells,    // MeshFunction, for filling out phi_solid for form file
+      solid_vertices, // MeshFunction, for deformation
       solidvertices,  // Function. Why both?
       porous_cells,
       porousvertices,
       papillary_cells,
+      papillary_vertices,
       papillaryvertices,
       testsurface,
       centrum,

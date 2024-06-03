@@ -50,6 +50,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     MeshFunction<bool>& porous_cells,
     Function& porousvertices,
     MeshFunction<bool>& papillary_cells,
+    MeshFunction<bool>& papillary_vertices,
     Function& papillaryvertices,
     Function& testsurface,
     real centrum[],
@@ -77,6 +78,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
       solid_cells(solid_cells), original_solid_cells(solid_cells), solid_vertices(solid_vertices),
       porous_cells(porous_cells),
+      papillary_vertices(papillary_vertices),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta)
@@ -332,10 +334,17 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
   // Set function values for different subdomains
   init_subdomain_function(porous_cells, phi_porous, 0.0, 1.0);
-  init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0);
-  init_subdomain_function(solid_cells, mu, mu_s, mu_f);
-  init_subdomain_function(solid_cells, rho, rho_s, rho_f);
+//  init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0);
+  init_subdomain_function(papillary_cells, phi_solid, 0.0, 1.0); // Setting only papillary muscles solid in systole, later everything
+//  init_subdomain_function(solid_cells, mu, mu_s, mu_f);
+//  init_subdomain_function(solid_cells, rho, rho_s, rho_f);
+  init_subdomain_function(papillary_cells, mu, mu_s, mu_f);
+  init_subdomain_function(papillary_cells, rho, rho_s, rho_f);
   init_subdomain_function(papillary_cells, K_invf, K_inv, 5.0*K_inv);
+  // Temporary test with nothing solid in systole
+//  init_subdomain_function(solid_cells, phi_solid, 1.0, 1.0);
+//  init_subdomain_function(solid_cells, mu, mu_f, mu_f);
+//  init_subdomain_function(solid_cells, rho, rho_f, rho_f);
 
   has_outflow = false;
   normal_index = 0;
@@ -446,7 +455,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   {
     gi=(mesh.distdata().get_global(vertex->index(),0));
     alebool.vector().get(&boundary, number, &gi);
-    solidvertices.vector().get(&solid, number, &gi);
+//    solidvertices.vector().get(&solid, number, &gi);
+    papillaryvertices.vector().get(&solid, number, &gi);
     if(boundary > 0.0 || solid > 0.0)
     {
       masked_vertices.set(vertex->index(), true);
@@ -1138,7 +1148,10 @@ void ALESolver::deform_solid(Function& XX)
       Vertex& vertex = *v;
       gi=mesh().distdata().get_global(vertex.index(),0);
       alebool.vector().get(&value, number,&gi);
-      if(solid_vertices.get(vertex) && value<1.0)
+      if((phase == EXPANSION_PHASE && solid_vertices.get(vertex) && value<1.0) ||
+         (phase == CONTRACTION_PHASE && papillary_vertices.get(vertex) && value < 1.0))
+//      if((time_since_cycle_start*1000.0 >= 5 && solid_vertices.get(vertex) && value<1.0) ||
+//         (time_since_cycle_start*1000.0 < 5 && papillary_vertices.get(vertex) && value < 1.0))
       {
         for(unsigned int i = 0; i < d; i++)
         {
@@ -1244,7 +1257,9 @@ void ALESolver::smoothMesh(bool adaptive)
   smooth_counter++;
 
   Xtmp2.sync_ghosts();
-  deform_solid(Xtmp2);
+  // Temporary test
+//  if(phase == EXPANSION_PHASE)
+    deform_solid(Xtmp2);
 }
 //-----------------------------------------------------------------------------
 void ALESolver::preparestep()
@@ -1532,7 +1547,8 @@ void ALESolver::preparestep()
 void ALESolver::prepareiteration()
 {
   computeXinc();
-  deform_solid(Xinc);
+//  if(phase == EXPANSION_PHASE)
+    deform_solid(Xinc);
   computeX(X);
   computeW();
 
@@ -1541,7 +1557,8 @@ void ALESolver::prepareiteration()
   computeStabilization(mesh(), U, W, k,
       d1x, d2x,d3x);
   computeP();
-  computeS();
+//  if(phase == EXPANSION_PHASE)
+    computeS();
   reassemble = true;
 }
 //-----------------------------------------------------------------------------
