@@ -481,6 +481,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
         solidvertices.vector().set(&value, number, &gi);
       }
     }
+    solidvertices.vector().apply();
+    solidvertices.sync_ghosts();
     // Solid regions finished. Now doing the same for porous regions. Should really make functions for this instead of copying code...
     if(exist_porous_file)
     {

@@ -76,7 +76,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       mesh_deformer(mesh_deformer),sample(0),cell_marker(mesh), indices(0),
       c_indices(0), node_normal(mesh), cell_b_marker(mesh),
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
-      solid_cells(solid_cells), original_solid_cells(solid_cells), solid_vertices(solid_vertices),
+      solid_cells(solid_cells), original_solid_cells(solid_cells), solid_vertices(solid_vertices), solidvertices(solidvertices),
       porous_cells(porous_cells),
       papillary_vertices(papillary_vertices),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
@@ -335,16 +335,17 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   // Set function values for different subdomains
   init_subdomain_function(porous_cells, phi_porous, 0.0, 1.0);
 //  init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0);
-  init_subdomain_function(papillary_cells, phi_solid, 0.0, 1.0); // Setting only papillary muscles solid in systole, later everything
 //  init_subdomain_function(solid_cells, mu, mu_s, mu_f);
 //  init_subdomain_function(solid_cells, rho, rho_s, rho_f);
-  init_subdomain_function(papillary_cells, mu, mu_s, mu_f);
-  init_subdomain_function(papillary_cells, rho, rho_s, rho_f);
-  init_subdomain_function(papillary_cells, K_invf, K_inv, 5.0*K_inv);
+//  init_subdomain_function(papillary_cells, phi_solid, 0.0, 1.0); // Setting only papillary muscles solid in systole, later everything
+//  init_subdomain_function(papillary_cells, mu, mu_s, mu_f); // Temporary only papillary muscles solid in systole
+//  init_subdomain_function(papillary_cells, rho, rho_s, rho_f); // Temporary only papillary muscles solid in systole
+//  init_subdomain_function(papillary_cells, K_invf, K_inv, 5.0*K_inv); // Setting higher stiffness in leaflets than papillary muscles
+  init_subdomain_function(papillary_cells, K_invf, K_inv, K_inv); // Don't know if this makes any difference. Change back later
   // Temporary test with nothing solid in systole
-//  init_subdomain_function(solid_cells, phi_solid, 1.0, 1.0);
-//  init_subdomain_function(solid_cells, mu, mu_f, mu_f);
-//  init_subdomain_function(solid_cells, rho, rho_f, rho_f);
+  init_subdomain_function(solid_cells, phi_solid, 1.0, 1.0);
+  init_subdomain_function(solid_cells, mu, mu_f, mu_f);
+  init_subdomain_function(solid_cells, rho, rho_f, rho_f);
 
   has_outflow = false;
   normal_index = 0;
@@ -456,7 +457,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     gi=(mesh.distdata().get_global(vertex->index(),0));
     alebool.vector().get(&boundary, number, &gi);
 //    solidvertices.vector().get(&solid, number, &gi);
-    papillaryvertices.vector().get(&solid, number, &gi);
     if(boundary > 0.0 || solid > 0.0)
     {
       masked_vertices.set(vertex->index(), true);
@@ -1258,7 +1258,7 @@ void ALESolver::smoothMesh(bool adaptive)
 
   Xtmp2.sync_ghosts();
   // Temporary test
-//  if(phase == EXPANSION_PHASE)
+  if(phase == EXPANSION_PHASE)
     deform_solid(Xtmp2);
 }
 //-----------------------------------------------------------------------------
@@ -1547,7 +1547,7 @@ void ALESolver::preparestep()
 void ALESolver::prepareiteration()
 {
   computeXinc();
-//  if(phase == EXPANSION_PHASE)
+  if(phase == EXPANSION_PHASE)
     deform_solid(Xinc);
   computeX(X);
   computeW();
@@ -1557,7 +1557,7 @@ void ALESolver::prepareiteration()
   computeStabilization(mesh(), U, W, k,
       d1x, d2x,d3x);
   computeP();
-//  if(phase == EXPANSION_PHASE)
+  if(phase == EXPANSION_PHASE)
     computeS();
   reassemble = true;
 }

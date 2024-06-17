@@ -114,10 +114,11 @@ namespace dolfin {
         Array <BoundaryCondition*>& bc_con;
         Function& U; // fluid velocity
         Function W; // mesh velocity
-        Function phi_solid;   // Phase function for solid subdomain
+        Function phi_solid;   // Phase function for solid subdomain. 1 in fluid, 0 in solid
         Function mu;          // Dynamic viscosity (fluid)/shear modulus (solid)
         Function rho;         // Density
         Function alebool;     // True for surface, false for internal vertices
+        Function solidvertices; // 1 in solid, 0 in fluid. Not sure why this isn't just phi_solid inverted, but they seem to work differently
 
         MeshFunction<bool>& solid_cells;
         MeshFunction<bool> masked_vertices;

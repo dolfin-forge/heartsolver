@@ -40,6 +40,15 @@ install:
 	cp parameters ${PATIENT_DIRECTORY}
 	cp post.sh ${PATIENT_DIRECTORY}
 
+# Reinstallation in patient specific folder
+reinstall:
+	rm ${PATIENT_DIRECTORY}/heartsolver
+	cp ${DATA_DIR}/heart.h ${PATIENT_DIRECTORY}
+	mv heartsolver ${PATIENT_DIRECTORY}
+	cp submit.sh ${PATIENT_DIRECTORY}
+	cp parameters ${PATIENT_DIRECTORY}
+	cp post.sh ${PATIENT_DIRECTORY}
+
 # Run the heartsolver
 run:
 	(cd ${PATIENT_DIRECTORY} && sbatch submit.sh)	

@@ -66,6 +66,11 @@ int Heart_Solver::check_BC(real t)
   if (phase == CONTRACTION_PHASE && sys_dia_end) {
       message("Changing BC from Contraction to Expansion (sys-dia) t %f, ms_since %f, limit %f, L %f, iso_sys_dia %f", t, ms_since_cycle_start, L*sample_times[NO_SAMPLES]+iso_sys_dia[1], L, iso_sys_dia[1]);
       phase= EXPANSION_PHASE;
+
+// Testing earlier switch. Remove this if
+//  }
+//  if(ms_since_cycle_start >= 5) {
+//      dolfin_set("output destination", "terminal");
       init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0); // Turn on solid MV leaflets. Also need to make sure solid_vertices are used for deformation
       init_subdomain_function(solid_cells, mu, mu_s, mu_f);
       init_subdomain_function(solid_cells, rho, rho_s, rho_f);
@@ -78,14 +83,17 @@ int Heart_Solver::check_BC(real t)
       {
         gi=(mesh().distdata().get_global(vertex->index(),0));
         alebool.vector().get(&boundary, number, &gi);
-        phi_solid.vector().get(&solid, number, &gi);
-//        solidvertices.vector().get(&solid, number, &gi);
+//        phi_solid.vector().get(&solid, number, &gi);
+        solidvertices.vector().get(&solid, number, &gi);
 //        papillaryvertices.vector().get(&solid, number, &gi);
-        if(boundary > 0.0 || solid < 1.0)
+        if(boundary > 0.0 || solid > 0.0)
         {
+//          message("%g, %g, %g", vertex->x(0), vertex->x(1), vertex->x(2));
           masked_vertices.set(vertex->index(), true);
         }
       }
+//      MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
+//      exit(0);
   }
 
   // Update InflowProfile with current time and phase
