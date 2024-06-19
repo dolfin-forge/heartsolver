@@ -162,7 +162,6 @@ namespace dolfin {
 //        real mu_s;            // Shear modulus
 //        real rho_f;           // Fluid density
 //        real rho_s;           // Solid density
-        real K_inv;           // Inverse of permeability of porous part
         real Presnorm;
 
         Function P;           // pressure
@@ -218,7 +217,6 @@ namespace dolfin {
         Vector normalx;
         Vector mux;
         Vector rhox;
-        Vector K_invx;
         Vector indicatorx;
         Vector Xtmpx, Xtmp2x;
         Vector motionx;

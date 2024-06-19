@@ -69,7 +69,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       mu_s(shear_modulus),
       rho_f(density_f),
       rho_s(density_s),
-      K_inv(K_inv),
       bc_mom(bc_mom),
       bc_con(bc_con),
       phase(CONTRACTION_PHASE),
@@ -161,8 +160,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   phi_porous.init(mesh, phi_porousx, *L, 9);
   mu.init(mesh, mux, *L, 9);
   rho.init(mesh, rhox, *L, 9);
-//  K_invf.init(mesh, K_inv);
-  K_invf.init(mesh, K_invx, *L, 9);
+  K_invf.init(mesh, K_inv);
   S.init(mesh, Sx, *aS, 0);
   S0.init(mesh, S0x, *aS, 0);
   Sdot.init(mesh, Sdotx, *aS, 0);
@@ -340,8 +338,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 //  init_subdomain_function(papillary_cells, phi_solid, 0.0, 1.0); // Setting only papillary muscles solid in systole, later everything
 //  init_subdomain_function(papillary_cells, mu, mu_s, mu_f); // Temporary only papillary muscles solid in systole
 //  init_subdomain_function(papillary_cells, rho, rho_s, rho_f); // Temporary only papillary muscles solid in systole
-//  init_subdomain_function(papillary_cells, K_invf, K_inv, 5.0*K_inv); // Setting higher stiffness in leaflets than papillary muscles
-  init_subdomain_function(papillary_cells, K_invf, K_inv, K_inv); // Don't know if this makes any difference. Change back later
   // Temporary test with nothing solid in systole
   init_subdomain_function(solid_cells, phi_solid, 1.0, 1.0);
   init_subdomain_function(solid_cells, mu, mu_f, mu_f);
@@ -1310,7 +1306,6 @@ void ALESolver::preparestep()
   init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0);
   init_subdomain_function(solid_cells, mu, mu_s, mu_f);
   init_subdomain_function(solid_cells, rho, rho_s, rho_f);
-  init_subdomain_function(papillary_cells, K_invf, K_inv, 5.0*K_inv);
 */
   // copied from heart-valves
   S0.vector() = S.vector();
