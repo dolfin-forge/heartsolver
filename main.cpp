@@ -690,11 +690,11 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   real mass_flow_rate_inflow = 10.0;
   
   InflowProfile bcf_mom_inflow(
-      mesh, 
-      theta_inflow, 
-      phi_inflow, 
-      mass_flow_rate_inflow, 
-      &mitral_valve);
+      mesh,
+      theta_inflow,
+      phi_inflow,
+      mass_flow_rate_inflow);
+//      &mitral_valve);
 
 
   
@@ -721,8 +721,8 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
 
 
   // Continuity equation (diastole)
-  DirichletBC bc_con_dia_inflow(bcf_con, mesh, mitral_valve);
-  // DirichletBC bc_con_dia_inflow(bcf_con, sub_domains_facets, INFLOW_BOUNDARY);
+//  DirichletBC bc_con_dia_inflow(bcf_con, mesh, mitral_valve); // Pressure = 0 only new mitral valve area
+  DirichletBC bc_con_dia_inflow(bcf_con, sub_domains_facets, INFLOW_BOUNDARY); // Pressure = 0 on the whole MV subdomain
 
   // BC for isovolumetric phase not created in this version. 
   // Thus 2 could be enough instead of 3
