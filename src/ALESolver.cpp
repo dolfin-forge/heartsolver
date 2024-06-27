@@ -1254,7 +1254,7 @@ void ALESolver::smoothMesh(bool adaptive)
 
   Xtmp2.sync_ghosts();
   // Temporary test
-  if(phase == EXPANSION_PHASE)
+  if(phase == EXPANSION_PHASE || t >= 0.8)
     deform_solid(Xtmp2);
 }
 //-----------------------------------------------------------------------------
@@ -1542,7 +1542,7 @@ void ALESolver::preparestep()
 void ALESolver::prepareiteration()
 {
   computeXinc();
-  if(phase == EXPANSION_PHASE)
+  if(phase == EXPANSION_PHASE || t >= 0.8)
     deform_solid(Xinc);
   computeX(X);
   computeW();
@@ -1552,7 +1552,7 @@ void ALESolver::prepareiteration()
   computeStabilization(mesh(), U, W, k,
       d1x, d2x,d3x);
   computeP();
-  if(phase == EXPANSION_PHASE)
+  if(phase == EXPANSION_PHASE || t >= 0.8)
     computeS();
   reassemble = true;
 }
