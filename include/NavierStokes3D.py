@@ -84,7 +84,7 @@ S = mult(phi, Sf) + mult(1.0 - phi, Ss)
 def f(u, v):
     return -dot(mult(rho, ugradu(UPale, u)), v) + \
         dot(S, grad(v)) + \
-        -mult((1.0 - phi_porous), mult(mu, brink(u, v))) + \
+        -mult((1.0 - phi_porous), mult(mu, brink(UPalem, v))) + \
         -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v)))) + \
         -dot(mult(d2, div(u)), div(v)) + \
         dot(mult(1.0 - phi, ff), v)

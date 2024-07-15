@@ -3,7 +3,7 @@ binary   output_format - otherwise: pvd output format, binary
 0.1      adapt_tol - in HeartSolver used to define cfl number
 0.0      beta - in HeartSolver used to define if simulation starts with systole (1.0) or diastole (0.0)
 0.000027 mu_f - dynamic viscosity [Ns/dm^2]
-990      mu_s - solid stiffness [N/dm^2], 3x more stiffness than aortic valve
+2400     mu_s - solid stiffness (shear modulus) [N/dm^2], from Thubrikar et al (1980)
 1.0      rho_s - solid density [kg/dm^3]
 1.06     rho_f - solid density [kg/dm^3]
-10000000 K_inv - inverse of permeability [1/dm^2]
+1000000 K_inv - inverse of permeability [1/dm^2], similar to well-sorted gravel (Wikipedia, 1e-7 - 1e-5 dm^2)
