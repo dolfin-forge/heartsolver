@@ -27,9 +27,9 @@ U1 = TrialFunction(K)
 UP = Function(K)        # Velocity previous iteration
 U0 = Function(K)        # Velocity previous time step
 
-UPm = Function(K4)      # Average velocity previous iteration
+UPm = Function(K4)      # Cell average velocity previous iteration
 WP = Function(K)        # Mesh velocity previous iteration
-WPm = Function(K4)      # Average mesh velocity previous iteration
+WPm = Function(K4)      # Cell average mesh velocity previous iteration
 P = Function(K2)        # Pressure
 #nu = Function(K3)       # Kinematic viscosity
 d1 = Function(K3)       # Stabilization parameter

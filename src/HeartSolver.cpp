@@ -63,18 +63,21 @@ int Heart_Solver::check_BC(real t)
       phase = CONTRACTION_PHASE;
   }
 
-  if (phase == CONTRACTION_PHASE && sys_dia_end) {
-      message("Changing BC from Contraction to Expansion (sys-dia) t %f, ms_since %f, limit %f, L %f, iso_sys_dia %f", t, ms_since_cycle_start, L*sample_times[NO_SAMPLES]+iso_sys_dia[1], L, iso_sys_dia[1]);
-      phase= EXPANSION_PHASE;
+  // Switch from systole to diastole
+  if (phase == CONTRACTION_PHASE && sys_dia_end)
+  {
+    message("Changing BC from Contraction to Expansion (sys-dia) t %f, ms_since %f, limit %f, L %f, iso_sys_dia %f", t, ms_since_cycle_start, L*sample_times[NO_SAMPLES]+iso_sys_dia[1], L, iso_sys_dia[1]);
+    phase = EXPANSION_PHASE;
 
-// Testing earlier switch. Remove this if
-//  }
-//  if(ms_since_cycle_start >= 5) {
-//      dolfin_set("output destination", "terminal");
+    // Turn on solids to use for FSI. If only wanting solids in the last heartbeat, change the time to 4.5
+    if(t >= 0.8) // (t >= 4.5)
+    {
+      // Set phase function for solid, viscosity and density to differ between solid and fluid
       init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0); // Turn on solid MV leaflets. Also need to make sure solid_vertices are used for deformation
       init_subdomain_function(solid_cells, mu, mu_s, mu_f);
       init_subdomain_function(solid_cells, rho, rho_s, rho_f);
       
+      // Add solids to masked_vertices to make sure it's not affected by mesh smoothing
       real boundary = 0.0;
       real solid = 0.0;
       uint number = 1;
@@ -88,12 +91,10 @@ int Heart_Solver::check_BC(real t)
 //        papillaryvertices.vector().get(&solid, number, &gi);
         if(boundary > 0.0 || solid > 0.0)
         {
-//          message("%g, %g, %g", vertex->x(0), vertex->x(1), vertex->x(2));
           masked_vertices.set(vertex->index(), true);
         }
       }
-//      MPI_Barrier(dolfin::MPI::DOLFIN_COMM);
-//      exit(0);
+    }
   }
 
   // Update InflowProfile with current time and phase
