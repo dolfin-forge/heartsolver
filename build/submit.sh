@@ -1,5 +1,5 @@
 #!/bin/bash -l
-#SBATCH -A naiss2023-5-33
+#SBATCH -A naiss2024-5-25
 #SBATCH -J heartsimulation
 #SBATCH -t 24:00:00
 #SBATCH -N 1
