@@ -1,0 +1,41 @@
+# Implemented by Niyazi Cem Degirmenci, Jeannette Spuhler
+# First added:  2013-05-27
+# Last changed: 2013-05-30
+#
+# The bilinear form for the Eikonal Equation
+# Compile this form with FFC: ffc -l dolfin -f split_implementation eikon.form
+
+
+cell = "tetrahedron"
+#cell = "triangle"
+K1 = VectorElement("Lagrange", cell, 1)
+# Dimension of domain
+K2 = FiniteElement("Lagrange", cell, 1)
+K3 = FiniteElement("Discontinuous Lagrange", cell, 0)
+
+
+K = K2
+
+v = TestFunction(K)
+U = TrialFunction(K)
+U0 = Function(K)
+
+d1 = Function(K3)
+ff = Function(K)
+
+# cG(1)
+def F(u, v):
+    #return mult(dot(grad(u), grad(u)),v)-mult(ff,v)
+    return mult(d1,dot(grad(u), grad(v)))+mult(dot(grad(u), grad(u)),v)-mult(ff,v)
+
+def dFdub(u,u0, v):
+    return 2*mult(d1,dot(grad(u), grad(v)))+2*mult(dot(grad(u0), grad(u)),v) 
+def dFdu(u,u0, v):
+    #return 	2*mult(dot(grad(u0), grad(u)),v)
+    #return -mult(d1,dot(grad(u), grad(v)))+2*mult(dot(grad(u0), grad(u)),v)
+    return mult(d1,dot(grad(u), grad(v)))+2*mult(dot(grad(u0), grad(u)),v)
+
+#Newton Solver
+a = dFdu(U,U0, v)*dx
+L = dFdu(U0,U0,v)*dx-F(U0, v)*dx
+
