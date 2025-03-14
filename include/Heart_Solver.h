@@ -11,6 +11,7 @@
 #include "ALESolver.h"
 #include "heart.h"
 #include "InflowProfile.h"
+#include "Eikonal.h"
 
 #ifndef __HEART_SOLVER_
 #define __HEART_SOLVER_
@@ -127,7 +128,6 @@ namespace dolfin {
         // geometry moves 
         void updateICAxisCenter(); 
        
-
         // Member variables
         Function bcf_mom;
         InflowProfile& inflow_profile;  // For update of time dependent 
@@ -147,6 +147,13 @@ namespace dolfin {
         bool dia_sys_start;
         bool dia_sys_end;
         MeshFunction<dolfin::uint> sub_domains_nodes_solver;
+
+        Function UEikonal;
+        Vector UEikonal_x;
+        Form* EikonalL; 
+        
+        void computeDistance(real& check_distance);
+
 
     };
   }

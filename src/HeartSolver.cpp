@@ -58,6 +58,21 @@ int Heart_Solver::check_BC(real t)
   sys_dia_start = (0 <= ms_since_cycle_start && ms_since_cycle_start<iso_sys_dia[1]-iso_sys_dia[0]);//changing to Expansion starts
   sys_dia_end = (ms_since_cycle_start>iso_sys_dia[1]-iso_sys_dia[0]);//changing to Expansion ends
 
+
+  if(!mark)
+  {
+    Eikon->calculate_distance(mesh(), UEikonal);
+  }
+
+  if (phase == EXPANSION_PHASE &&  sys_dia_end && mark)
+    {
+            
+      Eikon->calculate_distance(mesh(), UEikonal);
+
+      mark = false; 
+    }
+
+
   if (phase == EXPANSION_PHASE && sys_dia_start ) {
       message("Changing BC from Expansion to Contraction (dia-sys) t %f, ms_since %f, limit %f, L %f, iso_sys_dia %f", t, ms_since_cycle_start, L*sample_times[NO_SAMPLES]+iso_sys_dia[1], L, iso_sys_dia[1]);
       phase = CONTRACTION_PHASE;
@@ -189,6 +204,25 @@ void Heart_Solver::updateICAxisCenter()
   // Calculate center of IC axis from the center of the inflow triangles and the
   // length of the short axes of the mitral valve
   mitral_valve.updateICAxisCenter(inflow_center);
+}
+
+
+
+void Heart_Solver::computeDistance(real& check_distance){
+
+  UEikonal.init(mesh, UEikonal_x, *EikonalL, 1);
+
+  EikonV1 = new Eikonal(mesh, sub_domains_facets);
+       
+  EikonV1->calculate_distance(mesh, UEikonal);
+  
+  File test_file("UEikonal.bin");
+  test_file<<UEikonal;
+
+  File singel_File("papillaryvertices.bin");
+  singel_File<<papillaryvertices;
+
+
 }
 
 
