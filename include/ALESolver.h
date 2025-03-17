@@ -20,6 +20,8 @@
 #include "heart.h"
 #include "InflowProfile.h"
 
+#include "Eikonal.h"
+
 #ifndef __ALE_SOLVER_
 #define __ALE_SOLVER_
 
@@ -85,6 +87,21 @@ namespace dolfin {
         void deform_solid(Function& X);
         // Copy mesh coordinates into X array/function
         void computeX(Function& X);
+
+
+        void markFacetforEikonalBC(MeshFunction<dolfin::uint>& , MeshFunction<dolfin::uint>&, Point&, Function&, int&);
+        Eikonal* EikonRight;
+        Eikonal* EikonV1;
+        Form* EikonalL; 
+        Form* Eikonala;
+        Matrix EikonalA; 
+        Vector Eikonalb, Eikonalx; 
+        Function UEikonal, UEikonal_V1;
+        Function Grad_UEikonal; 
+        Vector Ueikonal_x, Grad_Ueikonal_x, UEikonal_V1_x;
+        KrylovSolver eikonal_solver;
+        Assembler* assemblerEikonal;
+
 
       protected:
         //Computing the inverse of volume

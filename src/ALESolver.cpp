@@ -82,6 +82,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta)
 {
+
+  assemblerEikonal = new Assembler(mesh); 
+  EikonalL = new GraduLinearForm(UEikonal_V3);
+  Eikonala = new GraduBilinearForm();
+
   real beta = dolfin_get("beta");
   //which phase
   if(beta>0.0)
@@ -174,6 +179,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   vol_inv.init(mesh, vol_invx, *LS, 4); // Index? 4 should correspond to mu, i.e. piecewise constant on cell level, which is ok
   cell_qual_global.init(mesh, cell_qual_globalx, *LS, 4); 
 
+  UEikonal.init(mesh(), Ueikonal_x, *EikonalL, 1);
+  UEikonal_V1.init(mesh(), UEikonal_V1_x, *EikonalL, 1);
+
   for (int l = 0; l<DIM; l++){
     testmesh.push_back(new Function); 
     testvec.push_back(new Vector);
@@ -234,6 +242,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   if(!indices) {
     error("indices not initialized for constructor");
   }
+
+  UEikonal.vector().zero();
+
 
   if(chkp.restart()){
     message("before adding %.50f", (chkp.restart_time()+k)*1000.0*((real)savecounter));
