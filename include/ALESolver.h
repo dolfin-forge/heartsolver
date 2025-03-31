@@ -157,6 +157,9 @@ namespace dolfin {
         void computeMean(Mesh&, Function&, Function&);
         //Shifting the velocity for calculating the relative velocity
         void positionshift(Function& , Function&, std::vector<real>&);
+        
+        // Computes the distances between poits in solid parts (leaflets)
+        void ALESolver::computeDistances();
 
 //        real mu_f;            // Dynamic viscosity
 //        real mu_s;            // Shear modulus

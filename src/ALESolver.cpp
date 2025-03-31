@@ -1552,6 +1552,7 @@ void ALESolver::prepareiteration()
   computeStabilization(mesh(), U, W, k,
       d1x, d2x,d3x);
   computeP();
+  computeDistances();
   if(phase == EXPANSION_PHASE && t >= 0.8) // t >= 4.5 if only wanting solid in the last heartbeat
     computeS();
   reassemble = true;
@@ -2085,3 +2086,29 @@ void ALESolver::init_subdomain_function(MeshFunction<bool>& cell_marker, Functio
   delete[] block;
 }
 
+void ALESolver::computeDistances(){
+  for (CellIterator c(mesh); !c.end(); ++c)
+  {
+    // TODO: Check how to loop over solid cells
+    if (solid_cells[c] == 1){
+      Point p = c.midpoint();
+
+      // To only get leaflets
+      if (p.y()>0.7){
+        real distance1 = std::sqrt(std::pow(right_papillary_muscle_point[0]-p.x(),2) +  std::pow(right_papillary_muscle_point[1]-p.y(),2) +  std::pow(right_papillary_muscle_point[2]-p.z(),2));
+        real distance2 = std::sqrt(std::pow(left_papillary_muscle_point[0]-p.x(),2) +  std::pow(left_papillary_muscle_point[1]-p.y(),2) +  std::pow(left_papillary_muscle_point[2]-p.z(),2));
+        
+        // Shortest distance is to leaflet on same side
+        // TODO: Find better way to this
+        if (distance1 < distance2){
+          // TODO: Store distance
+          message("distance %d", distance1);
+        }
+        else {
+          // TODO: Store distance
+          message("distance %d", distance2);
+        } 
+      }
+    }
+  }
+}

@@ -108,6 +108,10 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     scale_posterior       = 0.2839;
   }
 
+  real left_papillary_muscle_point[3] = {-0.150706,0.586878,0.0699294};
+  real right_papillary_muscle_point[3] = {0.0931401,0.5906,0.118699};
+
+
   // Create anterior and posterior leaflets of the mitral valve 
   Leaflet anterior_leaflet(
       ic_axis_center, 
