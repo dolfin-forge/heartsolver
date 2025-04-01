@@ -27,7 +27,7 @@
 #include <NodeNormal.h>
 #include <ErrorEstimate.h>
 #include <init.h>
-#include "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
+#include "/cfs/klemming/home/l/lstrange/Private/old/repos/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
 #include "UniParameters.h" //Frida, for writing fixed time step to paramters file and reading it upon restart from chkp //TODO 
 
 #include "BF.h"
@@ -39,7 +39,7 @@
 
 #include "leaflet_motion_v0.h"  
 
-char DATA_DIR[256] = "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-pm-collars/";
+char DATA_DIR[256] = "/cfs/klemming/home/l/lstrange/Private/old/repos/heartsolver/patient_directory/mv-pm-collars/";
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;
@@ -107,10 +107,6 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     scale_anterior        = 0.2022;       // From Matlab code; scale of the left side of the clip based on length of the leaflet
     scale_posterior       = 0.2839;
   }
-
-  real left_papillary_muscle_point[3] = {-0.150706,0.586878,0.0699294};
-  real right_papillary_muscle_point[3] = {0.0931401,0.5906,0.118699};
-
 
   // Create anterior and posterior leaflets of the mitral valve 
   Leaflet anterior_leaflet(

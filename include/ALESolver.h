@@ -159,7 +159,7 @@ namespace dolfin {
         void positionshift(Function& , Function&, std::vector<real>&);
         
         // Computes the distances between poits in solid parts (leaflets)
-        void ALESolver::computeDistances();
+        void computeDistances();
 
 //        real mu_f;            // Dynamic viscosity
 //        real mu_s;            // Shear modulus
@@ -330,7 +330,12 @@ namespace dolfin {
         real Mean_parallel;
         real Max_parallel;
         real cfl; 
-        real tolerance; 
+        real tolerance;
+
+        real left_papillary_muscle_point[3] = {-0.150706,0.586878,0.0699294};
+	real right_papillary_muscle_point[3] = {0.0931401,0.5906,0.118699};
+
+ 
     }; // class ALESolver
   } // namespace unicorn
 } // namespace dolfin

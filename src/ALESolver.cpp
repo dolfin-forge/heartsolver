@@ -2087,11 +2087,13 @@ void ALESolver::init_subdomain_function(MeshFunction<bool>& cell_marker, Functio
 }
 
 void ALESolver::computeDistances(){
-  for (CellIterator c(mesh); !c.end(); ++c)
+  for (CellIterator c(mesh()); !c.end(); ++c)
   {
+
+    Cell& cell = *c;
     // TODO: Check how to loop over solid cells
-    if (solid_cells[c] == 1){
-      Point p = c.midpoint();
+   // if (solid_cells[cell] == 1){
+      Point p = cell.midpoint();
 
       // To only get leaflets
       if (p.y()>0.7){
@@ -2109,6 +2111,6 @@ void ALESolver::computeDistances(){
           message("distance %d", distance2);
         } 
       }
-    }
+   // }
   }
 }
