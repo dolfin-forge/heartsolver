@@ -2087,30 +2087,42 @@ void ALESolver::init_subdomain_function(MeshFunction<bool>& cell_marker, Functio
 }
 
 void ALESolver::computeDistances(){
+  // Defined to be able to check if a vertex is solid
+  real solid = 0.0;
+  uint number = 1;
+  uint gi=0;
+
   for (CellIterator c(mesh()); !c.end(); ++c)
   {
-
+    
     Cell& cell = *c;
-    // TODO: Check how to loop over solid cells
-   // if (solid_cells[cell] == 1){
+    solidvertices.vector().get(&solid, number, &gi);
+
+    // Checking if solid
+    if(solid > 0.0){
       Point p = cell.midpoint();
 
-      // To only get leaflets
-      if (p.y()>0.7){
-        real distance1 = std::sqrt(std::pow(right_papillary_muscle_point[0]-p.x(),2) +  std::pow(right_papillary_muscle_point[1]-p.y(),2) +  std::pow(right_papillary_muscle_point[2]-p.z(),2));
-        real distance2 = std::sqrt(std::pow(left_papillary_muscle_point[0]-p.x(),2) +  std::pow(left_papillary_muscle_point[1]-p.y(),2) +  std::pow(left_papillary_muscle_point[2]-p.z(),2));
-        
+      // To only get leaflets, not papillary muscles since leaflets are higher up
+      if (p.y()>0.7){        
         // Shortest distance is to leaflet on same side
-        // TODO: Find better way to this
-        if (distance1 < distance2){
-          // TODO: Store distance
-          message("distance %d", distance1);
+        if (p.x() > 0){
+          real distance = std::sqrt(std::pow(left_papillary_muscle_point[0]-p.x(),2) +  std::pow(left_papillary_muscle_point[1]-p.y(),2) +  std::pow(left_papillary_muscle_point[2]-p.z(),2));
+
+           // Store distance to file
+           distance_file_left << distance;
+           distance_file_left << "\n";
+
         }
         else {
-          // TODO: Store distance
-          message("distance %d", distance2);
-        } 
+           real distance = std::sqrt(std::pow(right_papillary_muscle_point[0]-p.x(),2) +  std::pow(right_papillary_muscle_point[1]-p.y(),2) +  std::pow(right_papillary_muscle_point[2]-p.z(),2));
+           
+           // Store distance to file
+           distance_file_right << distance;
+           distance_file_right << "\n"
+         
+        }
+         
       }
-   // }
+    }
   }
 }
