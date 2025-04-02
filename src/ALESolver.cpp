@@ -1326,7 +1326,7 @@ void ALESolver::definedofs(Form& form){
   }
 }
 
-void ALESolver::computeEnblad(){
+void ALESolver::computeEnblad(MeshFunction<dolfin::uint>& sub_domains_nodes){
   BoundaryMesh boundary_mesh_enblad;
   boundary_mesh_enblad.init(mesh());
   enblad.vector().zero(); 
@@ -1346,20 +1346,33 @@ void ALESolver::computeEnblad(){
     real *enblad_block= new real[mesh().numCells()];
     memset(enblad_block, 0.0, mesh().numCells()*sizeof(real));
 
+    // Counters for statistics
+    uint total_boundary_cells = 0;
+    uint wall_boundary_cells = 0;
+
     // For all phases, we only care about wall boundaries
     for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
       Vertex vb(mesh(),  vertex_map_enblad->get(v->index()));
       gi=(mesh().distdata().get_global(vb.index(),0));
-      alesurface.vector().get(&value, number,&gi);
+      sub_domains_nodes.get(&value, number,&gi);
+      
+      // Debug print to see what values we're getting
+      message("Vertex %d has value %f", vb.index(), value);
+
       if(value == WALL_BOUNDARY){
         for(CellIterator cell(*v); !cell.end(); ++cell){
           Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
-          Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
+          Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);    
           enblad_marker.set(cc.index(), 1.0);
           enblad_block[cc.index()] = 1.0;
+          wall_boundary_cells++;
         }
       }
+      total_boundary_cells++;
     }
+    
+    // Print statistics
+    message("Wall boundary cells: %d out of %d total boundary cells", wall_boundary_cells, total_boundary_cells);
     
     enblad.vector().set(enblad_block);
     delete[] enblad_block;
