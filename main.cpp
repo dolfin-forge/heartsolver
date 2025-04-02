@@ -626,9 +626,6 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
     File Test("solid.pvd");
     Test<<solid_cells;
 
-    File distance_file_left("distance_left.txt");
-    File distance_file_right("distance_right.txt");
-
 
     std::stringstream surf_file_name;
     std::stringstream velo_file_name;

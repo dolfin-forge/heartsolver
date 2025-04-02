@@ -185,7 +185,6 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   alesurface.init(mesh, surfacevec, *aC, 0);
   alebool.init(mesh, boolvec, *aC, 0);
 
-
   // initialize special BC for moving boundaries
   bcf_mom_in.init(W, *L);
   bcf_mom_wall.init(W, *L);
@@ -2092,6 +2091,10 @@ void ALESolver::computeDistances(){
   uint number = 1;
   uint gi=0;
 
+  // TODO: Do writing to file some better way
+  distance_file_left.open("distance_left.txt");
+  distance_file_right.open("distance_right.txt");
+
   for (CellIterator c(mesh()); !c.end(); ++c)
   {
     
@@ -2118,11 +2121,13 @@ void ALESolver::computeDistances(){
            
            // Store distance to file
            distance_file_right << distance;
-           distance_file_right << "\n"
+           distance_file_right << "\n";
          
         }
          
       }
     }
   }
+  distance_file_left.close();
+  distance_file_right.close();
 }

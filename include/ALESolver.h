@@ -20,6 +20,9 @@
 #include "heart.h"
 #include "InflowProfile.h"
 
+#include <fstream>
+#include <iostream>
+
 #ifndef __ALE_SOLVER_
 #define __ALE_SOLVER_
 
@@ -334,6 +337,9 @@ namespace dolfin {
 
         real left_papillary_muscle_point[3] = {-0.150706,0.586878,0.0699294};
 	real right_papillary_muscle_point[3] = {0.0931401,0.5906,0.118699};
+
+        std::ofstream distance_file_left;
+        std:: ofstream distance_file_right;
 
  
     }; // class ALESolver
