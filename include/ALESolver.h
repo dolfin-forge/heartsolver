@@ -81,7 +81,9 @@ namespace dolfin {
         //Defining the dofs map according the forms
         void definedofs(Form& );
         //Computing alpha for marking the domains for different boundary conditions
-        void computeAlpha(MeshFunction<dolfin::uint>& );
+        void computeAlpha();
+        //Simpler version of alpha
+        void computeEnblad();
         //Computing the time derivative
         void ComputeTimeDerivative(Mesh& mesh, Function& w, Function& w0, real k, Function& dtw);
         //Saving the coordinates for communicatin in parallel
@@ -121,6 +123,7 @@ namespace dolfin {
 
         Function P; // pressure
         Function alpha;
+        Function enblad;
         Function Um;
         Function Wm;
         Function Fake;
@@ -166,6 +169,7 @@ namespace dolfin {
         Vector Presidual;
         Vector Uevalmeanx,Uevalx;
         Vector Alphax;
+        Vector Enbladx;
         Vector Pb;
         Vector nux;
         Vector Elax; 
@@ -196,6 +200,7 @@ namespace dolfin {
         MeshFunction<int> cell_b_marker;
         MeshFunction<int> cell_marker;
         MeshFunction<real> alpha_marker;
+        MeshFunction<real> enblad_marker;
         MeshFunction<real> h0;
         MeshQuality qual;
         MeshFunction<bool> smoothed_cells;

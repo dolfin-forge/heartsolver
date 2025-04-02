@@ -42,7 +42,8 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Function& volume,
 				  Form*& MeanP,
 				  Function& normal,
-				  Function& alpha) 
+				  Function& alpha,
+				  Function& enblad) 
 				  //				  Form**& MF, 
 				  // Array<Function*>& aero_f, 
 //				  Function& dtu, 
@@ -56,8 +57,8 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
   Function* beta_n = new Function(mesh, 100.0); //normal penalty parameter
   Function* beta_t = new Function(mesh, 0.7); //tangential penalty parameter
 
-  a = new NavierStokes3DBilinearForm(Um, Wm, nu, d1, d2, *phi, *mu, *lmbda, kf, nu, alpha, normal, U, *beta_n, *beta_t);
-  L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, *phi, f, *mu, *lmbda, kf, normal, alpha, *beta_n, *beta_t);
+  a = new NavierStokes3DBilinearForm(U, Um, W, Wm, nu, d1, d2, *phi, *mu, *lmbda, kf, normal, alpha, enblad, *beta_n, *beta_t);
+  L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, nu, d1, d2, *phi, f, *mu, *lmbda, kf, normal, alpha, enblad, *beta_n, *beta_t);
   aC = new NavierStokesPressure3DBilinearForm(d1);
   LC = new NavierStokesPressure3DLinearForm(U,U0,d1,Um, Wm);
   // Lres= new ResidualHeart3DLinearForm(U, U0, Um, W, Wm, P,f,kf);

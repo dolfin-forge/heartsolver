@@ -5641,28 +5641,6 @@ public:
 
 };
 
-/// This class defines the interface for the tabulation of the
-/// exterior facet tensor corresponding to the local contribution to
-/// a form from the integral over an exterior facet.
-
-class UFC_NavierStokes3DBilinearForm_exterior_facet_integral_1: public ufc::exterior_facet_integral
-{
-public:
-
-  /// Constructor
-  UFC_NavierStokes3DBilinearForm_exterior_facet_integral_1();
-
-  /// Destructor
-  virtual ~UFC_NavierStokes3DBilinearForm_exterior_facet_integral_1();
-
-  /// Tabulate the tensor for the contribution from a local exterior facet
-  virtual void tabulate_tensor(double* A,
-                               const double * const * w,
-                               const ufc::cell& c,
-                               unsigned int facet) const;
-
-};
-
 /// This class defines the interface for the assembly of the global
 /// tensor corresponding to a form with r + n arguments, that is, a
 /// mapping
@@ -12078,28 +12056,6 @@ public:
 
   /// Destructor
   virtual ~UFC_NavierStokes3DLinearForm_exterior_facet_integral_0();
-
-  /// Tabulate the tensor for the contribution from a local exterior facet
-  virtual void tabulate_tensor(double* A,
-                               const double * const * w,
-                               const ufc::cell& c,
-                               unsigned int facet) const;
-
-};
-
-/// This class defines the interface for the tabulation of the
-/// exterior facet tensor corresponding to the local contribution to
-/// a form from the integral over an exterior facet.
-
-class UFC_NavierStokes3DLinearForm_exterior_facet_integral_1: public ufc::exterior_facet_integral
-{
-public:
-
-  /// Constructor
-  UFC_NavierStokes3DLinearForm_exterior_facet_integral_1();
-
-  /// Destructor
-  virtual ~UFC_NavierStokes3DLinearForm_exterior_facet_integral_1();
 
   /// Tabulate the tensor for the contribution from a local exterior facet
   virtual void tabulate_tensor(double* A,

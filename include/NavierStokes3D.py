@@ -51,6 +51,7 @@ lmbda = Function(K3)
 k = Function(K3)
 n   = Function(vector)
 alpha =  Function(K3)
+enblad = Function(K3)
 beta_n = Function(K3) #normal penalty parameter
 beta_t = Function(K3) #tangential penalty parameter
 #alpha =  Function(K4)
@@ -130,9 +131,7 @@ UC=mult(0.5,U0+UP)
 #a = (dFdu(U1, U0, k, v)) * dx+mult(alpha,mult(k,mult(nu,dot(dSdu(U1, U0, k, v),v))))*ds
 ##a = (dFdu(U1, U0, k, v)) * dx
 #new:
-a = (dFdu(U1, U0, k, v)) * dx + \
-    mult(alpha,mult(k,mult(nu,dot(dSdu(U1, U0, k, v),v))))*ds + \
-    (mult(beta_n, mult(un,vn)) + mult(beta_t, ut_dot_vt))*ds(1)
+a = (dFdu(U1, U0, k, v)) * dx + mult(enblad, mult(beta_n, mult(un,vn)))*ds + mult(enblad,mult(beta_t, ut_dot_vt))*ds
 
 #L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
 
@@ -140,12 +139,7 @@ a = (dFdu(U1, U0, k, v)) * dx + \
 #old:
 #L = dFdu(UP, U0, k, v)*dx +mult(alpha, mult(k,mult(nu,dot(dSdu(UP, U0, k, v),v))))*ds- F(UP, U0, k, v) * dx+mult(alpha,mult(k,dot(Sn,v)))*ds-mult(alpha,mult(k,mult(nu,dot(S(UP, U0, k, v),v))))*ds
 #new:
-L = dFdu(UP, U0, k, v)*dx + \
-    mult(alpha, mult(k,mult(nu,dot(dSdu(UP, U0, k, v),v))))*ds - \
-    F(UP, U0, k, v) * dx + \
-    mult(alpha,mult(k,dot(Sn,v)))*ds - \
-    mult(alpha,mult(k,mult(nu,dot(S(UP, U0, k, v),v))))*ds + \
-    (mult(beta_n, mult(un,vn)) + mult(beta_t, ut_dot_vt))*ds(1)
+L = dFdu(UP, U0, k, v)*dx - F(UP, U0, k, v) * dx + mult(enblad, mult(beta_n, mult(un,vn)))*ds + mult(enblad, mult(beta_t, ut_dot_vt))*ds
 
 
 compile([a, L, M, element], "/content/drive/MyDrive/NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})
