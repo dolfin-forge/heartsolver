@@ -1339,7 +1339,10 @@ void ALESolver::preparestep()
   computeW();
   message("W0 norm: %f" ,W.vector().norm(linf));
 
-  //calculate normal to outflow or inflow area
+  computeDistances();
+  message("computed distances");  
+
+//calculate normal to outflow or inflow area
   // this part can be improved by iterating over inner_boundary instead of whole mesh
   real *ale_block = new real[nsd * local_dim * mesh().numCells()];
   uint *ale_indices = new uint[nsd * local_dim * mesh().numCells()];
@@ -1551,7 +1554,6 @@ void ALESolver::prepareiteration()
   computeStabilization(mesh(), U, W, k,
       d1x, d2x,d3x);
   computeP();
-  computeDistances();
   if(phase == EXPANSION_PHASE && t >= 0.8) // t >= 4.5 if only wanting solid in the last heartbeat
     computeS();
   reassemble = true;
@@ -2092,8 +2094,8 @@ void ALESolver::computeDistances(){
   uint gi=0;
 
   // TODO: Do writing to file some better way
-  distance_file_left.open("distance_left.txt");
-  distance_file_right.open("distance_right.txt");
+  distance_file_left.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_left.txt");
+  distance_file_right.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_right.txt");
 
   for (CellIterator c(mesh()); !c.end(); ++c)
   {
@@ -2104,12 +2106,14 @@ void ALESolver::computeDistances(){
     // Checking if solid
     if(solid > 0.0){
       Point p = cell.midpoint();
-
+      message("solid part found");
       // To only get leaflets, not papillary muscles since leaflets are higher up
       if (p.y()>0.7){        
         // Shortest distance is to leaflet on same side
         if (p.x() > 0){
           real distance = std::sqrt(std::pow(left_papillary_muscle_point[0]-p.x(),2) +  std::pow(left_papillary_muscle_point[1]-p.y(),2) +  std::pow(left_papillary_muscle_point[2]-p.z(),2));
+
+           message("Writing to left file");
 
            // Store distance to file
            distance_file_left << distance;
@@ -2119,6 +2123,7 @@ void ALESolver::computeDistances(){
         else {
            real distance = std::sqrt(std::pow(right_papillary_muscle_point[0]-p.x(),2) +  std::pow(right_papillary_muscle_point[1]-p.y(),2) +  std::pow(right_papillary_muscle_point[2]-p.z(),2));
            
+	   message("Writing to right file");
            // Store distance to file
            distance_file_right << distance;
            distance_file_right << "\n";
