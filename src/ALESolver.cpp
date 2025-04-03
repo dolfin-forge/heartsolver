@@ -1346,51 +1346,48 @@ void ALESolver::computeEnblad(){
     real *enblad_block= new real[mesh().numCells()];
     memset(enblad_block, 0.0, mesh().numCells()*sizeof(real));
 
-    // Counters for statistics
-    uint total_boundary_cells = 0;
-    uint wall_boundary_cells = 0;
-    uint outflow_boundary_cells = 0;
-    uint inflow_boundary_cells = 0;
-
-    // For all phases, we only care about wall boundaries
-    for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
-      Vertex vb(mesh(),  vertex_map_enblad->get(v->index()));
-      gi=(mesh().distdata().get_global(vb.index(),0));
-      alesurface.vector().get(&value, number,&gi);
-      
-      // Debug print to see what values we're getting
-      message("Vertex %d has boundary type %d (1=WALL, 2=OUTFLOW, 3=INFLOW)", vb.index(), (int)value);
-
-      if(value == WALL_BOUNDARY){
-        for(CellIterator cell(*v); !cell.end(); ++cell){
-          Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
-          Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);    
-          enblad_marker.set(cc.index(), 1.0);
-          enblad_block[cc.index()] = 1.0;
-          wall_boundary_cells++;
-        }
-      } else if (value == OUTFLOW_BOUNDARY || value == INFLOW_BOUNDARY) {
-        for(CellIterator cell(*v); !cell.end(); ++cell){
-          Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
-          Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);    
-          enblad_marker.set(cc.index(), 0.0);
-          enblad_block[cc.index()] = 0.0;
-          if (value == OUTFLOW_BOUNDARY) {
-            outflow_boundary_cells++;
-          } else {
-            inflow_boundary_cells++;
+    if(phase == CONTRACTION_PHASE) {
+      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
+        Vertex vb(mesh(), vertex_map_enblad->get(v->index()));
+        gi=(mesh().distdata().get_global(vb.index(),0));
+        alesurface.vector().get(&value, number,&gi);
+        if( value > (real) WALL_BOUNDARY && value < (real)INFLOW_BOUNDARY){
+          for(CellIterator cell(*v); !cell.end(); ++cell){
+            Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
+            Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
+            enblad_marker.set(cc.index(), 1.0);
+            uint cid = mesh().distdata().get_cell_global(cc.index());
+            enblad_block[cc.index()] = 1.0;
           }
         }
       }
-      total_boundary_cells++;
     }
-    
-    // Print detailed statistics
-    message("Boundary cell statistics:");
-    message("- Total boundary cells: %d", total_boundary_cells);
-    message("- Wall boundary cells: %d", wall_boundary_cells);
-    message("- Outflow boundary cells: %d", outflow_boundary_cells);
-    message("- Inflow boundary cells: %d", inflow_boundary_cells);
+    else if(phase == EXPANSION_PHASE) {
+      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
+        Vertex vb(mesh(), vertex_map_enblad->get(v->index()));
+        gi=(mesh().distdata().get_global(vb.index(),0));
+        alesurface.vector().get(&value, number,&gi);
+        if( value > (real) WALL_BOUNDARY && value < (real)INFLOW_BOUNDARY){
+          for(CellIterator cell(*v); !cell.end(); ++cell){
+            Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
+            Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
+            enblad_marker.set(cc.index(), 1.0);
+            uint cid = mesh().distdata().get_cell_global(cc.index());
+            enblad_block[cc.index()] = 1.0;
+          }
+        }
+      }
+    }
+    else{
+      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
+        for(CellIterator cell(*v); !cell.end(); ++cell){
+          Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
+          Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
+          uint cid = mesh().distdata().get_cell_global(cc.index());
+          enblad_block[cc.index()] = 0.0;
+        }
+      }
+    }
     
     enblad.vector().set(enblad_block);
     delete[] enblad_block;
