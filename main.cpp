@@ -906,9 +906,18 @@ void alesolve(Mesh& mesh, Checkpoint& chkp, long& w_limit,
   Function U;
   Function U0(mesh, 0.0);
 
+  real l = 1.0;
+
+  while (floor((hmin)*l)<1.0){
+
+    l=l*10;
+
+  }
+
+  real time_step_size=10.0/l;
   // Set step size to the largest power of 10 ≤ hmin, e.g. 0.01 for hmin=0.074
-  real time_step_size = pow(10, floor(log10(hmin))) * 10; // TODO: Remove *10. The MV mesh has a few small cells that cause the time step to become super small, so the *10 makes it more reasonable with the current mesh.
-  const real T = sample_times[NO_SAMPLES]*0.001;  // time for one cycle in seconds
+  //real time_step_size = pow(10, floor(log10(hmin))) * 10; // TODO: Remove *10. The MV mesh has a few small cells that cause the time step to become super small, so the *10 makes it more reasonable with the current mesh.
+  //const real T = sample_times[NO_SAMPLES]*0.001;  // time for one cycle in seconds
 
   // Fixed time step
   // Write initial time step to file to be able to read it at restart from chkp (Frida) 
