@@ -181,6 +181,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   dolfin_set("Mesh read in serial", false);
 
   gmarg = hmin*1.0e-2;//Defines size of detection cube-4.
+  message("Test surface vector before findSurface: %g", testsurface.vector().norm());
   SurfaceDistribution::findSurface(mesh_surf, mesh, gmarg, Iter,boolbc, testsurface, sub_domains_nodes_Org);
   testsurface.vector().apply();
 
@@ -718,6 +719,12 @@ void SurfaceDistribution::findSurface(Mesh& mesh_org,
   real ivalue = real(INFLOW_BOUNDARY);
   real ovalue = real(OUTFLOW_BOUNDARY);
   MeshFunction<dolfin::uint>* vertex_map = 0;
+
+  // Print sub_domains_nodes_org information
+  message("Printing sub_domains_nodes_org values:");
+  for (VertexIterator v(mesh_org); !v.end(); ++v) {
+    message("Vertex %d has value %d", v->index(), sub_domains_nodes_org.get(*v));
+  }
 
   BoundaryMesh ib;
   ib.init(mesh);
