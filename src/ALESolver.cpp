@@ -457,6 +457,22 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     vol_core += cell->volume();
   MPI_Allreduce(&vol_core, &total_volume_ale, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
   old_volume = total_volume_ale;
+
+  // Declare local and global counter variables
+  real inflow_count = 0.0;
+  real outflow_count = 0.0;
+  real inflow_count_parallel = 0.0;
+  real outflow_count_parallel = 0.0;
+
+  // Call the new counting function
+  countBoundaryVertices(mesh, inflow_count, outflow_count);
+
+  // Reduce across all processes
+  MPI_Allreduce(&inflow_count, &inflow_count_parallel, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
+  MPI_Allreduce(&outflow_count, &outflow_count_parallel, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
+
+  // Print the results
+  message("Boundary vertices - Inflow: %f, Outflow: %f", inflow_count_parallel, outflow_count_parallel);
 }
 //-----------------------------------------------------------------------------
 ALESolver::~ALESolver()
@@ -1353,7 +1369,7 @@ void ALESolver::computeEnblad(){
         Vertex vb(mesh(), vertex_map_enblad->get(v->index()));
         gi=(mesh().distdata().get_global(vb.index(),0));
         alesurface.vector().get(&value, number,&gi);
-        if( value > (real) WALL_BOUNDARY && value < (real)INFLOW_BOUNDARY){
+        if(1.1 > (real) WALL_BOUNDARY && value < 0.9){
           for(CellIterator cell(*v); !cell.end(); ++cell){
             Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
             Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
@@ -1369,7 +1385,7 @@ void ALESolver::computeEnblad(){
         Vertex vb(mesh(), vertex_map_enblad->get(v->index()));
         gi=(mesh().distdata().get_global(vb.index(),0));
         alesurface.vector().get(&value, number,&gi);
-        if( value > (real) WALL_BOUNDARY && value < (real)INFLOW_BOUNDARY){
+        if(1.1 > (real) WALL_BOUNDARY && value < 0.9){
           for(CellIterator cell(*v); !cell.end(); ++cell){
             Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
             Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
@@ -1637,3 +1653,38 @@ void ALESolver::containsoutflow(Mesh& mesh, bool& has_outflow, real centrum[], u
   }
 }
 
+void ALESolver::countBoundaryVertices(Mesh& mesh, real& inflow_count, real& outflow_count) {
+  inflow_count = 0.0;
+  outflow_count = 0.0;
+  
+  BoundaryMesh ib;
+  ib.init_local(mesh);
+  MeshFunction<dolfin::uint>* vertex_map_ib = ib.data().meshFunction("vertex map");
+  
+  real value = 0.0;
+  real bvalue = 0.0;
+  uint number = 1;
+  uint gi = 0;
+  
+  for (VertexIterator vertex(ib); !vertex.end(); ++vertex) {
+    Vertex vb(mesh, vertex_map_ib->get(vertex->index()));
+    gi = (mesh.distdata().get_global(vb.index(), 0));
+    
+    // Get the surface type value and the boolean flag
+    alesurface.vector().get(&value, number, &gi);
+    alebool.vector().get(&bvalue, number, &gi);
+    
+    // Only count non-ghost vertices
+    if (!mesh.distdata().is_ghost(vb.index(), 0)) {
+      // Count outflow vertices
+      if (bvalue && (value > WALL_BOUNDARY) && (value < INFLOW_BOUNDARY)) {
+        outflow_count += 1.0;
+      }
+      
+      // Count inflow vertices
+      if (bvalue && (value >= INFLOW_BOUNDARY)) {
+        inflow_count += 1.0;
+      }
+    }
+  }
+}

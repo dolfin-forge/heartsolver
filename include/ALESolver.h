@@ -68,6 +68,7 @@ namespace dolfin {
         void deform(Function& X);
         // Copy mesh coordinates into X array/function
         void computeX(Function& X);
+        void countBoundaryVertices(Mesh& mesh, real& inflow_count, real& outflow_count);
 
       protected:
         //Computing the inverse of volume
