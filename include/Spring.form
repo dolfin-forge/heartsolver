@@ -1,0 +1,10 @@
+K1  = FiniteElement("Discontinuous Lagrange", "tetrahedron",0)
+
+v = TestFunction(K1)
+F = TrialFunction(K1) # Force
+
+k = Function(K1) # Spring constant
+deltax = Function(K1) # Distance
+
+a = (dot(F,v))*dx
+L = mult(k,dot(deltax,v))*dx
