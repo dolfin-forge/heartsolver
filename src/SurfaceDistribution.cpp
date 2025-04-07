@@ -181,7 +181,7 @@ SurfaceDistribution::SurfaceDistribution(Mesh& mesh,
   dolfin_set("Mesh read in serial", false);
 
   gmarg = hmin*1.0e-2;//Defines size of detection cube-4.
-  message("Test surface vector before findSurface: %g", testsurface.vector().norm());
+  SurfaceDistribution::findSurface(mesh_surf, mesh, gmarg, Iter,boolbc, testsurface, sub_domains_nodes_Org);
   testsurface.vector().apply();
 
   //Define the new surface functions
