@@ -1355,6 +1355,10 @@ void ALESolver::computeEnblad(){
   BoundaryMesh boundary_mesh_enblad;
   boundary_mesh_enblad.init(mesh());
   
+  // Initialize counters
+  uint wall_facet_count = 0;
+  uint marked_tetra_count = 0;
+
   if(boundary_mesh_enblad.numCells()) {
     MeshFunction<dolfin::uint>* cell_map_enblad = boundary_mesh_enblad.data().meshFunction("cell map");
     
@@ -1368,12 +1372,15 @@ void ALESolver::computeEnblad(){
       
       // Check if this facet is marked as a wall boundary in sub_domains_facets_ale
       if(sub_domains_facets_ale.get(fc.index()) == WALL_BOUNDARY) {
+        wall_facet_count++;
+        
         // Get the cell connected to this facet
         Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);
         
         // Mark the cell (tetrahedron)
         enblad_marker.set(cc.index(), 1.0);
         enblad_block[cc.index()] = 1.0;
+        marked_tetra_count++;
       }
     }
     
@@ -1382,6 +1389,17 @@ void ALESolver::computeEnblad(){
   }
   
   enblad.vector().apply();
+  // Collect counts across all processes
+  uint global_wall_facet_count = 0;
+  uint global_marked_tetra_count = 0;
+  MPI_Allreduce(&wall_facet_count, &global_wall_facet_count, 1, MPI_UNSIGNED, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
+  MPI_Allreduce(&marked_tetra_count, &global_marked_tetra_count, 1, MPI_UNSIGNED, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
+  
+  // Print the counts (only on the root process to avoid flooding the log)
+  if(dolfin::MPI::processNumber() == 0) {
+    message("WALL boundary facets: %d, Marked tetrahedra: %d", 
+           global_wall_facet_count, global_marked_tetra_count);
+  }
 }
 
 // //-----------------------------------------------------------------------------
