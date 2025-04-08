@@ -2104,6 +2104,7 @@ void ALESolver::computeDistances(){
   uint number = 1;
   uint gi=0;
   real distance =0;
+  real d0 = 0.3;
 
   // TODO: Do writing to file some better way
  // distance_file_left.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_left.txt");
@@ -2124,7 +2125,7 @@ void ALESolver::computeDistances(){
       if (p.y()>0.7){        
         // Shortest distance is to leaflet on same side
         if (p.x() > 0){
-          distance = std::sqrt(std::pow(left_papillary_muscle_point[0]-p.x(),2) +  std::pow(left_papillary_muscle_point[1]-p.y(),2) +  std::pow(left_papillary_muscle_point[2]-p.z(),2));
+          distance = std::sqrt(std::pow(left_papillary_muscle_point[0]-p.x(),2) +  std::pow(left_papillary_muscle_point[1]-p.y(),2) +  std::pow(left_papillary_muscle_point[2]-p.z(),2)) - d0;
           message("Computing left distance");
 
            // Store distance to file
@@ -2133,7 +2134,7 @@ void ALESolver::computeDistances(){
 
         }
         else {
-           distance = std::sqrt(std::pow(right_papillary_muscle_point[0]-p.x(),2) +  std::pow(right_papillary_muscle_point[1]-p.y(),2) +  std::pow(right_papillary_muscle_point[2]-p.z(),2));
+           distance = std::sqrt(std::pow(right_papillary_muscle_point[0]-p.x(),2) +  std::pow(right_papillary_muscle_point[1]-p.y(),2) +  std::pow(right_papillary_muscle_point[2]-p.z(),2)) - d0;
            
 	         message("Computing right distance");
            // Store distance to file
@@ -2141,14 +2142,14 @@ void ALESolver::computeDistances(){
            //distance_file_right << "\n";
          
         }
+        dx.vector().set(&distance, 1, &gi);
          
       }
     }
   }
-  dx.vector().set(&distance, 1, &gi);
-
   dx.vector().apply();
   dx.sync_ghosts();
+
   assembler->assemble(f, *LSpring, reset_tensor);
 
  // distance_file_left.close();
