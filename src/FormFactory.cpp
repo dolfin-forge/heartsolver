@@ -11,6 +11,7 @@
 #include "NavierStokesPressure3D.h"
 #include "NavierStokesStress3D.h"
 #include "MeanPressure.h"
+#include "Spring.h"
 #include "Gradient.h"
 #include <ufc.h>
 #include <dolfin/fem/UFC.h>
@@ -45,7 +46,8 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Function& alpha,
                                   Function& S,
                                   Function& vol_inv,
-                                  Function& kSpring,
+                                  Form*& LSpring,
+                                  Function& kSpringf,
                                   Function& dx)
 {
   Function* lmbda = new Function(mesh, 1.0);
@@ -62,7 +64,7 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
   MeanP=new MeanPressureFunctional(P);
   aGrad = new GradientBilinearForm;
   LGrad = new GradientLinearForm(U, vol_inv);
-  LSpring = new SpringLinearForm(kSpring,dx);
+  LSpring = new SpringLinearForm(kSpringf,dx);
 }
 
 void dolfin::unicorn::FormIncinerationPlant(Form* a,

@@ -33,7 +33,7 @@ void FormFactory(Mesh& mesh,
      Function& S,
      Function& vol_inv,
 	 Form*& LSpring,
-	 Function& kSpring,
+	 Function& kSpringf,
 	 Function& dx
 	);
  

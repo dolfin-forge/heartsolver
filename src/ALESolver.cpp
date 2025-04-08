@@ -118,15 +118,15 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   message("savecounter: %d", savecounter);
   setParameters();
 
-  dx = new Function(mesh); 
-  kSpring = new Function(mesh);
+  //dx = new Function(mesh); 
+  //kSpring = new Function(mesh);
 
   kf = new Function(mesh, k);
   Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
 
   FormFactory(mesh,
-      a, L, aC, LC, aS, LS, aGrad, LGrad, LSpring
-      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, K_invf, phi_solid, phi_porous, *kf, f, MeanP, normal_ale, alpha, S, vol_inv, kSpring, dx);
+      a, L, aC, LC, aS, LS, aGrad, LGrad, 
+      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, K_invf, phi_solid, phi_porous, *kf, f, MeanP, normal_ale, alpha, S, vol_inv, LSpring, kSpringf, dx);
 
   init(*a, *L, 0,0,0);
   init(U, U0);
@@ -225,7 +225,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&S);
   func.push_back(&Sdot);
   func.push_back(&vol_inv);
-  func.push_back(&kSpring);
+  func.push_back(&kSpringf);
   func.push_back(&dx);
 
   if(!chkp.restart()){
@@ -537,7 +537,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 //-----------------------------------------------------------------------------
 ALESolver::~ALESolver()
 {
-  FormIncinerationPlant(_a, _Lf, aC, LC, aS, LS, aGrad, LGrad, MeanP);
+  FormIncinerationPlant(_a, _Lf, aC, LC, aS, LS, aGrad, LGrad, MeanP,LSpring);
   delete[] c_indices;
   delete[] indices;
 
@@ -2113,6 +2113,7 @@ void ALESolver::computeDistances(){
   {
     
     Cell& cell = *c;
+    gi = mesh().distdata().get_cell_global(c->index());
     solidvertices.vector().get(&solid, number, &gi);
 
     // Checking if solid
@@ -2144,7 +2145,7 @@ void ALESolver::computeDistances(){
       }
     }
   }
-  dx.vector().set(&distance, 1, &global_index);
+  dx.vector().set(&distance, 1, &gi);
 
   dx.vector().apply();
   dx.sync_ghosts();
