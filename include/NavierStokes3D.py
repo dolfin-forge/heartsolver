@@ -139,7 +139,7 @@ a = (dFdu(U1, U0, k, v)) * dx + mult(enblad, mult(beta_n, mult(un,vn)))*ds + mul
 #old:
 #L = dFdu(UP, U0, k, v)*dx +mult(alpha, mult(k,mult(nu,dot(dSdu(UP, U0, k, v),v))))*ds- F(UP, U0, k, v) * dx+mult(alpha,mult(k,dot(Sn,v)))*ds-mult(alpha,mult(k,mult(nu,dot(S(UP, U0, k, v),v))))*ds
 #new:
-L = dFdu(UP, U0, k, v)*dx - F(UP, U0, k, v) * dx + mult(enblad, mult(beta_n, mult(un,vn)))*ds + mult(enblad, mult(beta_t, ut_dot_vt))*ds
+L = dFdu(UP, U0, k, v)*dx - F(UP, U0, k, v) * dx
 
 
 compile([a, L, M, element], "/content/drive/MyDrive/NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})
