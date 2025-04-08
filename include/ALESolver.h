@@ -122,6 +122,10 @@ namespace dolfin {
         Function rho;         // Density
         Function alebool;     // True for surface, false for internal vertices
         Function solidvertices; // 1 in solid, 0 in fluid. Not sure why this isn't just phi_solid inverted, but they seem to work differently
+        
+        Function dx; //change in distance between papillary muscle and leaflet between timesteps 
+        Function kSpringf;
+        real kSpring = 2.0; // Spring constant
 
         MeshFunction<bool>& solid_cells;
         MeshFunction<bool> masked_vertices;
@@ -247,6 +251,9 @@ namespace dolfin {
         Vector vol_invx;
         Vector cell_qual_globalx;
 
+        Vector f; // For storing forces
+        Vector dxx; // Storing distance changes
+
         Matrix PM;
         Matrix M;
 
@@ -259,6 +266,8 @@ namespace dolfin {
         Form* LS;
         Form* aGrad;
         Form* LGrad;
+
+        Form* LSpring; // For computing forces
 
         File pfile;
         File afile;

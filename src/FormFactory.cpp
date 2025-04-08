@@ -44,7 +44,9 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Function& normal,
 				  Function& alpha,
                                   Function& S,
-                                  Function& vol_inv)
+                                  Function& vol_inv,
+                                  Function& kSpring,
+                                  Function& dx)
 {
   Function* lmbda = new Function(mesh, 1.0);
   Function* normal_dummy = new Function(mesh, 0.0);
@@ -60,6 +62,7 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
   MeanP=new MeanPressureFunctional(P);
   aGrad = new GradientBilinearForm;
   LGrad = new GradientLinearForm(U, vol_inv);
+  LSpring = new SpringLinearForm(kSpring,dx);
 }
 
 void dolfin::unicorn::FormIncinerationPlant(Form* a,
@@ -70,7 +73,8 @@ void dolfin::unicorn::FormIncinerationPlant(Form* a,
                                             Form* LS,
                                             Form* aGrad,
                                             Form* LGrad,
-                                            Form* MeanP)
+                                            Form* MeanP,
+                                            Form* LSpring)
 {
   if (a) delete a;
   if (L) delete L;
@@ -81,4 +85,5 @@ void dolfin::unicorn::FormIncinerationPlant(Form* a,
   if (aGrad) delete aGrad;
   if (LGrad) delete LGrad;
   if (MeanP) delete MeanP;
+  if (LSpring) delete LSpring;
 }

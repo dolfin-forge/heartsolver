@@ -31,7 +31,11 @@ void FormFactory(Mesh& mesh,
 		 Function& normal,
 		 Function& alpha,
      Function& S,
-     Function& vol_inv);
+     Function& vol_inv,
+	 Form*& LSpring,
+	 Function& kSpring,
+	 Function& dx
+	);
  
  void FormIncinerationPlant(Form* a,
                             Form* L,
@@ -41,7 +45,8 @@ void FormFactory(Mesh& mesh,
                             Form* LS,
                             Form* aGrad,
                             Form* LGrad,
-                            Form* MeanP);
+                            Form* MeanP,
+						    Form* LSpring);
 }}
 
 #endif

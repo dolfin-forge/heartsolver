@@ -118,12 +118,15 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   message("savecounter: %d", savecounter);
   setParameters();
 
+  dx = new Function(mesh); 
+  kSpring = new Function(mesh);
+
   kf = new Function(mesh, k);
   Function* lmbdaf = new Function(mesh, 0.0 * 2.0 / 3.0 );
 
   FormFactory(mesh,
-      a, L, aC, LC, aS, LS, aGrad, LGrad,
-      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, K_invf, phi_solid, phi_porous, *kf, f, MeanP, normal_ale, alpha, S, vol_inv);
+      a, L, aC, LC, aS, LS, aGrad, LGrad, LSpring
+      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, K_invf, phi_solid, phi_porous, *kf, f, MeanP, normal_ale, alpha, S, vol_inv, kSpring, dx);
 
   init(*a, *L, 0,0,0);
   init(U, U0);
@@ -174,6 +177,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   vol_inv.init(mesh, vol_invx, *LS, 4); // Index? 4 should correspond to mu, i.e. piecewise constant on cell level, which is ok
   cell_qual_global.init(mesh, cell_qual_globalx, *LS, 4); 
 
+  dx.init(mesh, dxx, *LSpring,0);
+  kSpringf.init(mesh,kSpring);
+
   for (int l = 0; l<DIM; l++){
     testmesh.push_back(new Function); 
     testvec.push_back(new Vector);
@@ -219,6 +225,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&S);
   func.push_back(&Sdot);
   func.push_back(&vol_inv);
+  func.push_back(&kSpring);
+  func.push_back(&dx);
 
   if(!chkp.restart()){
     alesurface.vector() = testsurface.vector();
@@ -283,6 +291,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> sh_output(&triple_shear, "Shear");
   std::pair<Function*, std::string> el_output(&triple_strain, "Strain");
   std::pair<Function*, std::string> rr_output(&triple_rotation, "Rotation");
+  std::pair<Function*, std::string> dx_output(&dx, "Distance");
+
   output.push_back(u_output);
   output.push_back(p_output);
   output.push_back(s_output);
@@ -292,6 +302,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   output.push_back(sh_output);
   output.push_back(el_output);
   output.push_back(rr_output);
+  output.push_back(dx_output);
 
   real *ale_block = new real[nsd * local_dim * mesh.numCells()];
   uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
@@ -2092,10 +2103,11 @@ void ALESolver::computeDistances(){
   real solid = 0.0;
   uint number = 1;
   uint gi=0;
+  real distance =0;
 
   // TODO: Do writing to file some better way
-  distance_file_left.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_left.txt");
-  distance_file_right.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_right.txt");
+ // distance_file_left.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_left.txt");
+ // distance_file_right.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_right.txt");
 
   for (CellIterator c(mesh()); !c.end(); ++c)
   {
@@ -2111,28 +2123,33 @@ void ALESolver::computeDistances(){
       if (p.y()>0.7){        
         // Shortest distance is to leaflet on same side
         if (p.x() > 0){
-          real distance = std::sqrt(std::pow(left_papillary_muscle_point[0]-p.x(),2) +  std::pow(left_papillary_muscle_point[1]-p.y(),2) +  std::pow(left_papillary_muscle_point[2]-p.z(),2));
-
-           message("Writing to left file");
+          distance = std::sqrt(std::pow(left_papillary_muscle_point[0]-p.x(),2) +  std::pow(left_papillary_muscle_point[1]-p.y(),2) +  std::pow(left_papillary_muscle_point[2]-p.z(),2));
+          message("Computing left distance");
 
            // Store distance to file
-           distance_file_left << distance;
-           distance_file_left << "\n";
+           // distance_file_left << distance;
+          // distance_file_left << "\n";
 
         }
         else {
-           real distance = std::sqrt(std::pow(right_papillary_muscle_point[0]-p.x(),2) +  std::pow(right_papillary_muscle_point[1]-p.y(),2) +  std::pow(right_papillary_muscle_point[2]-p.z(),2));
+           distance = std::sqrt(std::pow(right_papillary_muscle_point[0]-p.x(),2) +  std::pow(right_papillary_muscle_point[1]-p.y(),2) +  std::pow(right_papillary_muscle_point[2]-p.z(),2));
            
-	   message("Writing to right file");
+	         message("Computing right distance");
            // Store distance to file
-           distance_file_right << distance;
-           distance_file_right << "\n";
+           // distance_file_right << distance;
+           //distance_file_right << "\n";
          
         }
          
       }
     }
   }
-  distance_file_left.close();
-  distance_file_right.close();
+  dx.vector().set(&distance, 1, &global_index);
+
+  dx.vector().apply();
+  dx.sync_ghosts();
+  assembler->assemble(f, *LSpring, reset_tensor);
+
+ // distance_file_left.close();
+ // distance_file_right.close();
 }
