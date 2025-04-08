@@ -149,7 +149,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   bcf_mom_in.init(W, *L);
   bcf_mom_wall.init(W, *L);
   inflow_profile.init(W, *L);
-  normal_ale.init(mesh, normalx, *L, 15);
+  normal_ale.init(mesh, normalx, *L, 0);
   normal_ale.sync_ghosts();
 
   func.push_back(&U);
