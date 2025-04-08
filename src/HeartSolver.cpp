@@ -70,8 +70,8 @@ int Heart_Solver::check_BC(real t)
     phase = EXPANSION_PHASE;
 
     // Turn on solids to use for FSI. If only wanting solids in the last heartbeat, change the time to 4.5
-    if(t >= 0.8) // (t >= 4.5)
-    {
+   // if(t >= 0.8) // (t >= 4.5)
+   // {
       // Set phase function for solid, viscosity and density to differ between solid and fluid
       init_subdomain_function(solid_cells, phi_solid, 0.0, 1.0); // Turn on solid MV leaflets. Also need to make sure solid_vertices are used for deformation
       init_subdomain_function(solid_cells, mu, mu_s, mu_f);
@@ -94,7 +94,7 @@ int Heart_Solver::check_BC(real t)
           masked_vertices.set(vertex->index(), true);
         }
       }
-    }
+   // }
   }
 
   // Update InflowProfile with current time and phase
