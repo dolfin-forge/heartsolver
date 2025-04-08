@@ -1345,71 +1345,42 @@ void ALESolver::definedofs(Form& form){
 }
 
 void ALESolver::computeEnblad(){
+  enblad.vector().zero(); 
+  for (CellIterator c(mesh()); !c.end(); ++c) {
+    Cell& cell = *c;
+    enblad_marker.set(cell, 0.0);
+  }
+
+  // Get the boundary mesh
   BoundaryMesh boundary_mesh_enblad;
   boundary_mesh_enblad.init(mesh());
-  enblad.vector().zero(); 
-  for (CellIterator c(mesh()); !c.end(); ++c)
-    {
-      Cell& cell = *c;
-      enblad_marker.set(cell, 0.0);
-    }
-
-  if(boundary_mesh_enblad.numCells()){
-    real value = 0.0;
-    uint number = 1;
-    uint gi=0;
+  
+  if(boundary_mesh_enblad.numCells()) {
     MeshFunction<dolfin::uint>* cell_map_enblad = boundary_mesh_enblad.data().meshFunction("cell map");
-    MeshFunction<dolfin::uint>* vertex_map_enblad = boundary_mesh_enblad.data().meshFunction("vertex map");
-
-    real *enblad_block= new real[mesh().numCells()];
+    
+    real *enblad_block = new real[mesh().numCells()];
     memset(enblad_block, 0.0, mesh().numCells()*sizeof(real));
 
-    if(phase == CONTRACTION_PHASE) {
-      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
-        Vertex vb(mesh(), vertex_map_enblad->get(v->index()));
-        gi=(mesh().distdata().get_global(vb.index(),0));
-        alesurface.vector().get(&value, number,&gi);
-        if(1.1 > (real) WALL_BOUNDARY && value < 0.9){
-          for(CellIterator cell(*v); !cell.end(); ++cell){
-            Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
-            Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
-            enblad_marker.set(cc.index(), 1.0);
-            uint cid = mesh().distdata().get_cell_global(cc.index());
-            enblad_block[cc.index()] = 1.0;
-          }
-        }
-      }
-    }
-    else if(phase == EXPANSION_PHASE) {
-      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
-        Vertex vb(mesh(), vertex_map_enblad->get(v->index()));
-        gi=(mesh().distdata().get_global(vb.index(),0));
-        alesurface.vector().get(&value, number,&gi);
-        if(1.1 > (real) WALL_BOUNDARY && value < 0.9){
-          for(CellIterator cell(*v); !cell.end(); ++cell){
-            Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
-            Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
-            enblad_marker.set(cc.index(), 1.0);
-            uint cid = mesh().distdata().get_cell_global(cc.index());
-            enblad_block[cc.index()] = 1.0;
-          }
-        }
-      }
-    }
-    else{
-      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
-        for(CellIterator cell(*v); !cell.end(); ++cell){
-          Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
-          Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
-          uint cid = mesh().distdata().get_cell_global(cc.index());
-          enblad_block[cc.index()] = 0.0;
-        }
+    // Loop through facets in the boundary mesh
+    for (CellIterator facet(boundary_mesh_enblad); !facet.end(); ++facet) {
+      // Get the corresponding facet in the main mesh
+      Facet fc(mesh(), cell_map_enblad->get(facet->index()));
+      
+      // Check if this facet is marked as a wall boundary in sub_domains_facets_ale
+      if(sub_domains_facets_ale.get(fc.index()) == WALL_BOUNDARY) {
+        // Get the cell connected to this facet
+        Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);
+        
+        // Mark the cell (tetrahedron)
+        enblad_marker.set(cc.index(), 1.0);
+        enblad_block[cc.index()] = 1.0;
       }
     }
     
     enblad.vector().set(enblad_block);
     delete[] enblad_block;
   }
+  
   enblad.vector().apply();
 }
 
