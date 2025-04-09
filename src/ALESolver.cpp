@@ -95,6 +95,9 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     dolfin_set("output destination", "silent");
   cfl=dolfin_get("adapt_tol");
   k = cfl*time_step_size;
+  
+  message("cfl: %f", cfl);
+  message("time step size: %f ", time_step_size);
 
   message("k %f, timestep: %f, final T %f, cfl %f", k, time_step_size, T, cfl);  
   no_samples = NO_CYCLES*sample_times[NO_SAMPLES];
@@ -679,8 +682,11 @@ void ALESolver::save(Function& U, real t)
     for (uint i = 0; i < nsd; i++) 
       for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
         vertex->x()[i] -= space_shift[i];
-    chkp.write("primal", false, this->t-k, mesh(), func, vec,false);//check t+k       
+	message("time: %f",t);
+        message("k: %f",k);
 
+    chkp.write("primal", false, this->t-k, mesh(), func, vec,false);//check t+k       
+   	
     sample+=1;
   }
 
@@ -1264,7 +1270,7 @@ void ALESolver::smoothMesh(bool adaptive)
 
   Xtmp2.sync_ghosts();
   // Temporary test
-  if(phase == EXPANSION_PHASE && t >= 0.8) // t >= 4.5 if only wanting solid in the last heartbeat
+  if(phase == EXPANSION_PHASE || t >= 0.8) // t >= 4.5 if only wanting solid in the last heartbeat
     deform_solid(Xtmp2);
 }
 //-----------------------------------------------------------------------------
@@ -1350,7 +1356,7 @@ void ALESolver::preparestep()
   computeW();
   message("W0 norm: %f" ,W.vector().norm(linf));
 
-  computeDistances();
+ // computeDistances();
   message("computed distances");  
 
 //calculate normal to outflow or inflow area
@@ -1555,7 +1561,7 @@ void ALESolver::preparestep()
 void ALESolver::prepareiteration()
 {
   computeXinc();
-  if(phase == EXPANSION_PHASE && t >= 0.8) // t >= 4.5 if only wanting solid in the last heartbeat
+  if(phase == EXPANSION_PHASE || t >= 0.8) // t >= 4.5 if only wanting solid in the last heartbeat
     deform_solid(Xinc);
   computeX(X);
   computeW();
@@ -1565,7 +1571,7 @@ void ALESolver::prepareiteration()
   computeStabilization(mesh(), U, W, k,
       d1x, d2x,d3x);
   computeP();
-  if(phase == EXPANSION_PHASE && t >= 0.8) // t >= 4.5 if only wanting solid in the last heartbeat
+  if(phase == EXPANSION_PHASE || t >= 0.8) // t >= 4.5 if only wanting solid in the last heartbeat
     computeS();
   reassemble = true;
 }
