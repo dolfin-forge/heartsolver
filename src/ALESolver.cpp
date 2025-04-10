@@ -228,8 +228,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&S);
   func.push_back(&Sdot);
   func.push_back(&vol_inv);
-  func.push_back(&kSpringf);
-  func.push_back(&dx);
+  //func.push_back(&kSpringf);
+ // func.push_back(&dx);
 
   if(!chkp.restart()){
     alesurface.vector() = testsurface.vector();
@@ -1356,7 +1356,7 @@ void ALESolver::preparestep()
   computeW();
   message("W0 norm: %f" ,W.vector().norm(linf));
 
- // computeDistances();
+  computeDistances();
   message("computed distances");  
 
 //calculate normal to outflow or inflow area
