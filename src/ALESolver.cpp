@@ -1385,9 +1385,12 @@ void ALESolver::computeEnblad(){
         // Get the cell connected to this facet
         Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);
         
-        // Mark the cell (tetrahedron)
-        enblad_marker.set(cc.index(), 1.0);
-        enblad_block[cc.index()] = 1.0;
+        // Calculate current cell diameter
+        real h = MeshQuality::myDiameter(cc);
+        
+        // Mark the cell (tetrahedron) with value 1/h
+        enblad_marker.set(cc.index(), 1.0/h);
+        enblad_block[cc.index()] = 1.0/h;
         marked_tetra_count++;
         
         // Write cell info to file - commented out
