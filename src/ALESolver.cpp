@@ -1358,32 +1358,62 @@ void ALESolver::computeEnblad(){
   // Initialize counters
   uint wall_facet_count = 0;
   uint marked_tetra_count = 0;
-
-  // File for storing vertex coordinates (one per processor)
-  // Commented out to avoid creating files on every run
-  /*
-  std::stringstream filename;
-  filename << "marked_cells_vertices_proc_" << dolfin::MPI::processNumber() << ".txt";
-  FILE* fp = fopen(filename.str().c_str(), "w");
-  */
+  uint mixed_boundary_count = 0;
 
   if(boundary_mesh_enblad.numCells()) {
     MeshFunction<dolfin::uint>* cell_map_enblad = boundary_mesh_enblad.data().meshFunction("cell map");
     
     real *enblad_block = new real[mesh().numCells()];
     memset(enblad_block, 0.0, mesh().numCells()*sizeof(real));
-
-    // Loop through facets in the boundary mesh
+    
+    // First, identify cells with mixed boundary types
+    std::map<uint, std::set<uint>> cell_boundary_types;
+    
+    // Collect boundary types for each cell
     for (CellIterator facet(boundary_mesh_enblad); !facet.end(); ++facet) {
       // Get the corresponding facet in the main mesh
       Facet fc(mesh(), cell_map_enblad->get(facet->index()));
       
-      // Check if this facet is marked as a wall boundary in sub_domains_facets_ale
-      if(sub_domains_facets_ale.get(fc.index()) == WALL_BOUNDARY) {
-        wall_facet_count++;
-        
+      // Get the boundary type for this facet
+      uint boundary_type = sub_domains_facets_ale.get(fc.index());
+      
+      // Skip facets not on any boundary
+      if (boundary_type != INNER) {
         // Get the cell connected to this facet
         Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);
+        
+        // Add this boundary type to the cell's set of boundary types
+        cell_boundary_types[cc.index()].insert(boundary_type);
+      }
+    }
+    
+    // Mark cells based on their boundary types
+    for (CellIterator facet(boundary_mesh_enblad); !facet.end(); ++facet) {
+      // Get the corresponding facet in the main mesh
+      Facet fc(mesh(), cell_map_enblad->get(facet->index()));
+      
+      // Check if this facet is marked as a wall boundary
+      if(sub_domains_facets_ale.get(fc.index()) == WALL_BOUNDARY) {
+        // Get the cell connected to this facet
+        Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);
+        
+        // Skip if already processed
+        if (enblad_block[cc.index()] != 0.0) {
+          continue;
+        }
+        
+        // Get the set of boundary types for this cell
+        std::set<uint>& boundary_types = cell_boundary_types[cc.index()];
+        
+        // Check if the cell has mixed boundary types (both wall and inflow/outflow)
+        if (boundary_types.size() > 1) {
+          // Cell has mixed boundary types - do not mark it
+          mixed_boundary_count++;
+          continue;
+        }
+        
+        // Wall-only boundary - mark with 1/h
+        wall_facet_count++;
         
         // Calculate current cell diameter
         real h = MeshQuality::myDiameter(cc);
@@ -1392,22 +1422,6 @@ void ALESolver::computeEnblad(){
         enblad_marker.set(cc.index(), 1.0/h);
         enblad_block[cc.index()] = 1.0/h;
         marked_tetra_count++;
-        
-        // Write cell info to file - commented out
-        /*
-        fprintf(fp, "Marked Cell %d (Global ID: %d):\n", 
-                cc.index(), mesh().distdata().get_cell_global(cc.index()));
-        
-        // Write vertex coordinates to file
-        int vertex_count = 0;
-        for (VertexIterator vertex(cc); !vertex.end(); ++vertex) {
-          fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
-                 vertex_count++,
-                 vertex->x()[0],
-                 vertex->x()[1],
-                 vertex->x()[2]);
-        }
-        */
       }
     }
     
@@ -1415,21 +1429,20 @@ void ALESolver::computeEnblad(){
     delete[] enblad_block;
   }
   
-  // Close the file - commented out
-  // fclose(fp);
-  
   enblad.vector().apply();
+  
   // Collect counts across all processes
   uint global_wall_facet_count = 0;
   uint global_marked_tetra_count = 0;
+  uint global_mixed_boundary_count = 0;
   MPI_Allreduce(&wall_facet_count, &global_wall_facet_count, 1, MPI_UNSIGNED, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
   MPI_Allreduce(&marked_tetra_count, &global_marked_tetra_count, 1, MPI_UNSIGNED, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
+  MPI_Allreduce(&mixed_boundary_count, &global_mixed_boundary_count, 1, MPI_UNSIGNED, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
   
   // Print the summary counts from process 0
   if(dolfin::MPI::processNumber() == 0) {
-    message("WALL boundary facets: %d, Marked tetrahedra: %d", 
-           global_wall_facet_count, global_marked_tetra_count);
-    // message("Vertex coordinates for marked cells written to marked_cells_vertices_proc_*.txt files");
+    message("WALL boundary facets: %d, Marked tetrahedra: %d, Mixed boundary cells (skipped): %d", 
+           global_wall_facet_count, global_marked_tetra_count, global_mixed_boundary_count);
   }
 }
 
