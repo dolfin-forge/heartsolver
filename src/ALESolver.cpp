@@ -149,7 +149,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   bcf_mom_in.init(W, *L);
   bcf_mom_wall.init(W, *L);
   inflow_profile.init(W, *L);
-  normal_ale.init(mesh, normalx, *L, 15);
+  normal_ale.init(mesh, normalx, *L, 0);
   normal_ale.sync_ghosts();
 
   func.push_back(&U);
@@ -1338,6 +1338,13 @@ void ALESolver::computeEnblad(){
     enblad_marker.set(cell, 0.0);
   }
 
+  // Use a MeshFunction to track which cells have been marked
+  MeshFunction<bool> marked_cells(mesh(), mesh().topology().dim());
+  marked_cells = false;  // Initialize all to false (not marked)
+
+  // Initialize counter
+  uint tetrahedra_count = 0;
+
   if(boundary_mesh_enblad.numCells()){
     real value = 0.0;
     uint number = 1;
@@ -1357,6 +1364,11 @@ void ALESolver::computeEnblad(){
           for(CellIterator cell(*v); !cell.end(); ++cell){
             Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
             Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
+            
+            // Skip if this cell has already been marked
+            if(marked_cells.get(cc.index()))
+              continue;
+            
             // Calculate current cell diameter
             real h = MeshQuality::myDiameter(cc);
             
@@ -1364,6 +1376,10 @@ void ALESolver::computeEnblad(){
             enblad_marker.set(cc.index(), 1.0/h);
             uint cid = mesh().distdata().get_cell_global(cc.index());
             enblad_block[cc.index()] = 1.0/h;
+            
+            // Mark this cell as processed and count it once
+            marked_cells.set(cc.index(), true);
+            tetrahedra_count++;
           }
         }
       }
@@ -1377,6 +1393,11 @@ void ALESolver::computeEnblad(){
           for(CellIterator cell(*v); !cell.end(); ++cell){
             Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
             Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
+            
+            // Skip if this cell has already been marked
+            if(marked_cells.get(cc.index()))
+              continue;
+              
             // Calculate current cell diameter
             real h = MeshQuality::myDiameter(cc);
             
@@ -1384,6 +1405,10 @@ void ALESolver::computeEnblad(){
             enblad_marker.set(cc.index(), 1.0/h);
             uint cid = mesh().distdata().get_cell_global(cc.index());
             enblad_block[cc.index()] = 1.0/h;
+            
+            // Mark this cell as processed and count it once
+            marked_cells.set(cc.index(), true);
+            tetrahedra_count++;
           }
         }
       }
@@ -1394,7 +1419,7 @@ void ALESolver::computeEnblad(){
           Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
           Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
           uint cid = mesh().distdata().get_cell_global(cc.index());
-          enblad_block[cc.index()] = 0.0;//check 1.0?
+          enblad_block[cc.index()] = 0.0;
         }
       }
     }
@@ -1402,6 +1427,17 @@ void ALESolver::computeEnblad(){
     delete[] enblad_block;
   }
   enblad.vector().apply();
+  enblad.sync_ghosts();
+  
+  // Collect counts across all processes
+  uint global_tetrahedra_count = 0;
+  MPI_Allreduce(&tetrahedra_count, &global_tetrahedra_count, 1, MPI_UNSIGNED, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
+  
+  // Print in log how many tetrahedra are marked with enblad
+  if(dolfin::MPI::processNumber() == 0) {
+    message("Enblad marked tetrahedra: %d", 
+           global_tetrahedra_count);
+  }
 }
 
 // //-----------------------------------------------------------------------------
