@@ -51,6 +51,8 @@ lmbda = Function(K3)
 k = Function(K3)
 n   = Function(vector)
 alpha =  Function(K3)
+enblad = Function(K3)
+beta_all = Function(K3)
 #alpha =  Function(K4)
 indicator =  Function(K2)
 
@@ -72,6 +74,7 @@ def surface(v,indicator):
 
 UPale = UP - WP
 UPalem = UPm - WPm
+UPalem_dot_v = dot(UPalem,v)
 
 sigmaM = tomatrix(sigma)
 
@@ -119,13 +122,13 @@ Sn = [dot(SP[i], n) for i in range(d)]
 UC=mult(0.5,U0+UP)
 
 #with pressure on wall
-a = (dFdu(U1, U0, k, v)) * dx+mult(alpha,mult(k,mult(nu,dot(dSdu(U1, U0, k, v),v))))*ds
+a = (dFdu(U1, U0, k, v)) * dx + mult(enblad,mult(beta_all,dot(UPalem,v)))*ds
 #a = (dFdu(U1, U0, k, v)) * dx
 
 #L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
 
 #with pressure on wall
-L = dFdu(UP, U0, k, v)*dx +mult(alpha, mult(k,mult(nu,dot(dSdu(UP, U0, k, v),v))))*ds- F(UP, U0, k, v) * dx+mult(alpha,mult(k,dot(Sn,v)))*ds-mult(alpha,mult(k,mult(nu,dot(S(UP, U0, k, v),v))))*ds
+L = dFdu(UP, U0, k, v)*dx - F(UP, U0, k, v) * dx
 
 
-compile([a, L, M, element], "NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})
+compile([a, L, M, element], "/content/drive/MyDrive/NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})

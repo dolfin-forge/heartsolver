@@ -61,7 +61,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       c_indices(0), node_normal(mesh), cell_b_marker(mesh),
       fix_point(fix_point),  h0(mesh), qual(mesh), smoothed_cells(mesh),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
-      afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
+      afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh), enblad_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta)
 {  
   real beta = dolfin_get("beta");
@@ -106,7 +106,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
   FormFactory(mesh,
       a, L, aC, LC,
-      U, U0,Um, W, Wm, P, *nuf, d1, d2, d3,rho,*kf,f,volume, MeanP, normal_ale, alpha);
+      U, U0,Um, W, Wm, P, *nuf, d1, d2, d3,rho,*kf,f,volume, MeanP, normal_ale, alpha, enblad);
 
   init(*a, *L, 0,0,0);
   init(U, U0);
@@ -127,6 +127,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   U_eval_mean.init(mesh,Uevalmeanx,*L,3);
   volume.init(mesh, volumex,*L,9);
   alpha.init(mesh, Alphax,*L,9);
+  enblad.init(mesh, Enbladx,*L,9);
   Fake.init(mesh, ALEx,*L,0);
   dtu.init(mesh, dtux, *L, 0);
   Ela.init(mesh, Elax, *L, 0);
@@ -166,6 +167,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&U_eval_mean);
   func.push_back(&volume);
   func.push_back(&alpha);
+  func.push_back(&enblad);
   func.push_back(&Fake);
   func.push_back(&dtu);
   func.push_back(&d3);
@@ -230,8 +232,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   //write files
   std::pair<Function*, std::string> u_output(&Fake, "Velocity");//velocity relative to apex is saved
   std::pair<Function*, std::string> p_output(&P, "Pressure");
+  std::pair<Function*, std::string> e_output(&enblad, "Enblad");
   output.push_back(u_output);
   output.push_back(p_output);
+  output.push_back(e_output);
 
   real *ale_block = new real[nsd * local_dim * mesh.numCells()];
   uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
@@ -351,6 +355,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
   h0.init(mesh.topology().dim());
   alpha_marker.init(mesh.topology().dim());
+  enblad_marker.init(mesh.topology().dim());
 
   smoothed_cells.init(mesh.topology().dim());
   masked_vertices.init(0);
@@ -364,6 +369,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     Cell& cell = *c;
     h0.set(cell, MeshQuality::myDiameter(cell));
     alpha_marker.set(cell, 0.0);
+    enblad_marker.set(cell, 0.0);
   }
 
   if(!chkp.restart())
@@ -1093,6 +1099,7 @@ void ALESolver::u0()
   d2.vector().zero();
   volume.vector().zero();
   alpha.vector().zero();
+  enblad.vector().zero();
   Fake.vector().zero();
   dtu.vector().zero();
 
@@ -1320,6 +1327,83 @@ void ALESolver::definedofs(Form& form){
     }
   }
 }
+
+void ALESolver::computeEnblad(){
+  BoundaryMesh boundary_mesh_enblad;
+  boundary_mesh_enblad.init(mesh());
+  enblad.vector().zero(); 
+  for (CellIterator c(mesh()); !c.end(); ++c)
+  {
+    Cell& cell = *c;
+    enblad_marker.set(cell, 0.0);
+  }
+
+  if(boundary_mesh_enblad.numCells()){
+    real value = 0.0;
+    uint number = 1;
+    uint gi=0;
+    MeshFunction<dolfin::uint>* cell_map_enblad = boundary_mesh_enblad.data().meshFunction("cell map");
+    MeshFunction<dolfin::uint>* vertex_map_enblad = boundary_mesh_enblad.data().meshFunction("vertex map");
+
+    real *enblad_block= new real[mesh().numCells()];
+    memset(enblad_block, 0.0, mesh().numCells()*sizeof(real));
+
+    if(phase == CONTRACTION_PHASE) {
+      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
+        Vertex vb(mesh(),  vertex_map_enblad->get(v->index()));
+        gi=(mesh().distdata().get_global(vb.index(),0));
+        alesurface.vector().get(&value, number,&gi);
+        if((int)value == WALL_BOUNDARY){
+          for(CellIterator cell(*v); !cell.end(); ++cell){
+            Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
+            Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
+            // Calculate current cell diameter
+            real h = MeshQuality::myDiameter(cc);
+            
+            // Mark the cell (tetrahedron) with value 1/h
+            enblad_marker.set(cc.index(), 1.0/h);
+            uint cid = mesh().distdata().get_cell_global(cc.index());
+            enblad_block[cc.index()] = 1.0/h;
+          }
+        }
+      }
+    }
+    else if(phase == EXPANSION_PHASE) {
+      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
+        Vertex vb(mesh(),  vertex_map_enblad->get(v->index()));
+        gi=(mesh().distdata().get_global(vb.index(),0));
+        alesurface.vector().get(&value, number,&gi);
+        if((int)value == WALL_BOUNDARY){
+          for(CellIterator cell(*v); !cell.end(); ++cell){
+            Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
+            Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
+            // Calculate current cell diameter
+            real h = MeshQuality::myDiameter(cc);
+            
+            // Mark the cell (tetrahedron) with value 1/h
+            enblad_marker.set(cc.index(), 1.0/h);
+            uint cid = mesh().distdata().get_cell_global(cc.index());
+            enblad_block[cc.index()] = 1.0/h;
+          }
+        }
+      }
+    }
+    else{
+      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
+        for(CellIterator cell(*v); !cell.end(); ++cell){
+          Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
+          Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
+          uint cid = mesh().distdata().get_cell_global(cc.index());
+          enblad_block[cc.index()] = 0.0;//check 1.0?
+        }
+      }
+    }
+    enblad.vector().set(enblad_block);
+    delete[] enblad_block;
+  }
+  enblad.vector().apply();
+}
+
 // //-----------------------------------------------------------------------------
 // void ALESolver::computeAlpha(MeshFunction<dolfin::uint>& sub_domains_nodes){
 //   BoundaryMesh boundary_mesh_alpha;
@@ -1512,16 +1596,6 @@ void ALESolver::computeInflowCenter(real inflow_center[3])
   } 
 }
 
-// //-----------------------------------------------------------------------------
-// void ALESolver::ComputeTimeDerivative(Mesh& mesh, Function& w, Function& w0,
-//                                       real k, Function& dtw)
-// {
-//   dtw.vector() = w.vector();
-//   dtw.vector() -= w0.vector();
-//   dtw.vector() *= 1.0 / k;
-
-//   dtw.vector().apply();
-// }
 //-----------------------------------------------------------------------------
 void ALESolver::savecoordinates(Mesh& mesh, std::vector<Function*>& testmesh){
   real value = 0.0;

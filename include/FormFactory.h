@@ -27,7 +27,8 @@ void FormFactory(Mesh& mesh,
 		 Function& volume, 
 		 Form*& MeanP, 
 		 Function& normal, 
-		 Function& alpha);
+		 Function& alpha
+		 Function& enblad);
 		 // Form**& MF,
 		 //		 Array<Function*>& aero_f, 
 		 //Function& dtu,
