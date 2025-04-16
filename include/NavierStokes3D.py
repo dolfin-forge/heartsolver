@@ -74,7 +74,6 @@ def surface(v,indicator):
 
 UPale = UP - WP
 UPalem = UPm - WPm
-UPalem_dot_v = dot(UPalem,v)
 
 sigmaM = tomatrix(sigma)
 
@@ -122,13 +121,13 @@ Sn = [dot(SP[i], n) for i in range(d)]
 UC=mult(0.5,U0+UP)
 
 #with pressure on wall
-a = (dFdu(U1, U0, k, v)) * dx + mult(enblad,mult(beta_all,dot(UPalem,v)))*ds
+a = (dFdu(U1, U0, k, v)) * dx + mult(enblad,mult(beta_all,dot(UPm,v)))*ds
 #a = (dFdu(U1, U0, k, v)) * dx
 
 #L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
 
 #with pressure on wall
-L = dFdu(UP, U0, k, v)*dx - F(UP, U0, k, v) * dx
+L = dFdu(UP, U0, k, v)*dx - F(UP, U0, k, v) * dx - mult(enblad,mult(beta_all,dot(WPm,v)))*ds
 
 
 compile([a, L, M, element], "/content/drive/MyDrive/NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})
