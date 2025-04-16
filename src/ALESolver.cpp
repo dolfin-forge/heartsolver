@@ -1328,12 +1328,20 @@ void ALESolver::definedofs(Form& form){
   }
 }
 
-void ALESolver::computeEnblad(){
+void ALESolver::computeEnblad() {
   BoundaryMesh boundary_mesh_enblad;
   boundary_mesh_enblad.init(mesh());
   enblad.vector().zero(); 
-  for (CellIterator c(mesh()); !c.end(); ++c)
-  {
+
+  // File for storing vertex coordinates (one per processor)
+  /*
+  std::stringstream filename;
+  filename << "adjusted_proc_" << dolfin::MPI::processNumber() << ".txt";
+  FILE* fp = fopen(filename.str().c_str(), "w");
+  */
+  
+  // Initialize all cell markers to zero
+  for (CellIterator c(mesh()); !c.end(); ++c) {
     Cell& cell = *c;
     enblad_marker.set(cell, 0.0);
   }
@@ -1342,90 +1350,101 @@ void ALESolver::computeEnblad(){
   MeshFunction<bool> marked_cells(mesh(), mesh().topology().dim());
   marked_cells = false;  // Initialize all to false (not marked)
 
-  // Initialize counter
+  // Initialize counter for marked cells
   uint tetrahedra_count = 0;
 
-  if(boundary_mesh_enblad.numCells()){
+  if(boundary_mesh_enblad.numCells()) {
     real value = 0.0;
     uint number = 1;
-    uint gi=0;
+    uint gi = 0;
+    
+    // Get the mappings between boundary mesh and main mesh
     MeshFunction<dolfin::uint>* cell_map_enblad = boundary_mesh_enblad.data().meshFunction("cell map");
     MeshFunction<dolfin::uint>* vertex_map_enblad = boundary_mesh_enblad.data().meshFunction("vertex map");
 
-    real *enblad_block= new real[mesh().numCells()];
+    // Array to store cell values before applying to function
+    real *enblad_block = new real[mesh().numCells()];
     memset(enblad_block, 0.0, mesh().numCells()*sizeof(real));
 
-    if(phase == CONTRACTION_PHASE) {
-      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
-        Vertex vb(mesh(),  vertex_map_enblad->get(v->index()));
-        gi=(mesh().distdata().get_global(vb.index(),0));
-        alesurface.vector().get(&value, number,&gi);
-        if((int)value == WALL_BOUNDARY){
-          for(CellIterator cell(*v); !cell.end(); ++cell){
-            Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
-            Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	
-            
-            // Skip if this cell has already been marked
-            if(marked_cells.get(cc.index()))
-              continue;
-            
-            // Calculate current cell diameter
-            real h = MeshQuality::myDiameter(cc);
-            
-            // Mark the cell (tetrahedron) with value 1/h
-            enblad_marker.set(cc.index(), 1.0/h);
-            uint cid = mesh().distdata().get_cell_global(cc.index());
-            enblad_block[cc.index()] = 1.0/h;
-            
-            // Mark this cell as processed and count it once
-            marked_cells.set(cc.index(), true);
-            tetrahedra_count++;
+    // Only process during contraction or expansion phases
+    if(phase == CONTRACTION_PHASE || phase == EXPANSION_PHASE) {
+      // Iterate through all facets in the boundary mesh
+      for (CellIterator facet(boundary_mesh_enblad); !facet.end(); ++facet) {
+        // Get the corresponding facet in the main mesh
+        Facet fc(mesh(), cell_map_enblad->get(facet->index()));
+        
+        // Get the cell connected to this facet
+        // For boundary facets, there's only one such cell
+        Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);
+        
+        // Skip if this cell has already been marked
+        if(marked_cells.get(cc.index()))
+          continue;
+          
+        // Count vertices by boundary type
+        int wall_vertex_count = 0;
+        int inflow_outflow_count = 0;
+        int num_vertices = 0;
+        
+        // Examine each vertex of the facet
+        for (VertexIterator v(*facet); !v.end(); ++v) {
+          num_vertices++;
+          Vertex vb(mesh(), vertex_map_enblad->get(v->index()));
+          gi = (mesh().distdata().get_global(vb.index(), 0));
+          alesurface.vector().get(&value, number, &gi);
+          
+          if ((int)value == WALL_BOUNDARY) {
+            wall_vertex_count++;
+          } else if ((int)value == INFLOW_BOUNDARY || (int)value == OUTFLOW_BOUNDARY) {
+            inflow_outflow_count++;
           }
         }
-      }
-    }
-    else if(phase == EXPANSION_PHASE) {
-      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
-        Vertex vb(mesh(),  vertex_map_enblad->get(v->index()));
-        gi=(mesh().distdata().get_global(vb.index(),0));
-        alesurface.vector().get(&value, number,&gi);
-        if((int)value == WALL_BOUNDARY){
-          for(CellIterator cell(*v); !cell.end(); ++cell){
-            Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
-            Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
-            
-            // Skip if this cell has already been marked
-            if(marked_cells.get(cc.index()))
-              continue;
-              
-            // Calculate current cell diameter
-            real h = MeshQuality::myDiameter(cc);
-            
-            // Mark the cell (tetrahedron) with value 1/h
-            enblad_marker.set(cc.index(), 1.0/h);
-            uint cid = mesh().distdata().get_cell_global(cc.index());
-            enblad_block[cc.index()] = 1.0/h;
-            
-            // Mark this cell as processed and count it once
-            marked_cells.set(cc.index(), true);
-            tetrahedra_count++;
+        
+        // Only mark cells where all vertices of the facet are wall (1)
+        // and none are inflow/outflow
+        if (wall_vertex_count == num_vertices && inflow_outflow_count == 0) {
+          // Calculate cell diameter
+          real h = MeshQuality::myDiameter(cc);
+          
+          // Mark the cell with inverse of diameter
+          enblad_marker.set(cc.index(), 1.0/h);
+          enblad_block[cc.index()] = 1.0/h;
+
+          /*
+          // Write cell info to file
+          fprintf(fp, "Marked Cell %d (Global ID: %d):\n", 
+                  cc.index(), mesh().distdata().get_cell_global(cc.index()));
+        
+          // Write vertex coordinates to file
+          
+          int vertex_count = 0;
+          for (VertexIterator vertex(cc); !vertex.end(); ++vertex) {
+            fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
+                   vertex_count++,
+                   vertex->x()[0],
+                   vertex->x()[1],
+                   vertex->x()[2]);
           }
+          */
+          
+          // Mark as processed and increment counter
+          marked_cells.set(cc.index(), true);
+          tetrahedra_count++;
         }
       }
     }
-    else{
-      for (VertexIterator v(boundary_mesh_enblad); !v.end(); ++v){
-        for(CellIterator cell(*v); !cell.end(); ++cell){
-          Facet fc(mesh(), cell_map_enblad->get((*cell).index()));
-          Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);	  
-          uint cid = mesh().distdata().get_cell_global(cc.index());
-          enblad_block[cc.index()] = 0.0;
-        }
-      }
-    }
+    
+    // Apply the calculated values to the function
     enblad.vector().set(enblad_block);
     delete[] enblad_block;
   }
+
+  // Close the file
+  /*
+  fclose(fp);
+  */
+  
+  // Finalize the function vector
   enblad.vector().apply();
   enblad.sync_ghosts();
   
@@ -1433,10 +1452,9 @@ void ALESolver::computeEnblad(){
   uint global_tetrahedra_count = 0;
   MPI_Allreduce(&tetrahedra_count, &global_tetrahedra_count, 1, MPI_UNSIGNED, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
   
-  // Print in log how many tetrahedra are marked with enblad
+  // Report the total number of marked cells
   if(dolfin::MPI::processNumber() == 0) {
-    message("Enblad marked tetrahedra: %d", 
-           global_tetrahedra_count);
+    message("Enblad marked tetrahedra (facets with only wall vertices): %d", global_tetrahedra_count);
   }
 }
 
