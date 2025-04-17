@@ -77,9 +77,10 @@ UPale = UP - WP
 UPalem = UPm - WPm
 
 # Definitions needed for the weak BC terms
-un = dot(UPalem,n)
+U0ale = U0 - WP
+un = dot(U0ale,n)
 vn = dot(v,n)
-ut_dot_vt = dot(UPalem,v) - mult(un,vn)
+ut_dot_vt = dot(U0ale,v) - mult(un,vn)
 
 sigmaM = tomatrix(sigma)
 
@@ -127,13 +128,13 @@ Sn = [dot(SP[i], n) for i in range(d)]
 UC=mult(0.5,U0+UP)
 
 #with pressure on wall
-a = (dFdu(U1, U0, k, v)) * dx + mult(enblad, mult(beta_n, mult(un,vn)))*ds + mult(enblad,mult(beta_t, ut_dot_vt))*ds
+a = (dFdu(U1, U0, k, v)) * dx
 #a = (dFdu(U1, U0, k, v)) * dx
 
 #L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
 
 #with pressure on wall
-L = dFdu(UP, U0, k, v)*dx - F(UP, U0, k, v) * dx
+L = dFdu(UP, U0, k, v)*dx - F(UP, U0, k, v) * dx - mult(enblad, mult(beta_n, mult(un,vn)))*ds - mult(enblad,mult(beta_t, ut_dot_vt))*ds
 
 
 compile([a, L, M, element], "/content/drive/MyDrive/NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})
