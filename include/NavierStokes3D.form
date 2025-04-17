@@ -44,7 +44,8 @@ k = Function(K3)
 n   = Function(vector)
 alpha =  Function(K3)
 enblad = Function(K3)
-beta_all = Function(K3)
+beta_n = Function(K3) # Normal penalty parameter
+beta_t = Function(K3) # Tangential penalty parameter
 #alpha =  Function(K4)
 indicator =  Function(K2)
 
@@ -66,6 +67,11 @@ def surface(v,indicator):
 
 UPale = UP - WP
 UPalem = UPm - WPm
+
+# Definitions needed for the weak BC terms
+un = dot(UPalem,n)
+vn = dot(v,n)
+ut_dot_vt = dot(UPalem,v) - mult(un,vn)
 
 sigmaM = tomatrix(sigma)
 
@@ -113,11 +119,11 @@ Sn = [dot(SP[i], n) for i in range(d)]
 UC=mult(0.5,U0+UP)
 
 #with pressure on wall
-a = (dFdu(U1, U0, k, v)) * dx 
+a = (dFdu(U1, U0, k, v)) * dx + mult(enblad, mult(beta_n, mult(un,vn)))*ds + mult(enblad,mult(beta_t, ut_dot_vt))*ds
 #a = (dFdu(U1, U0, k, v)) * dx
 
 #L = (dFdu(UP, U0, k, v) - F(UP, U0, k, v)) * dx
 
 #with pressure on wall
-L = dFdu(UP, U0, k, v)*dx - F(UP, U0, k, v) * dx - mult(enblad,mult(beta_all,dot(U0,v)))*ds + mult(enblad,mult(beta_all,dot(WPm,v)))*ds
+L = dFdu(UP, U0, k, v)*dx - F(UP, U0, k, v) * dx
 
