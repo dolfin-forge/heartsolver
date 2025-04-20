@@ -344,8 +344,8 @@ namespace dolfin {
         real cfl; 
         real tolerance;
 
-        real left_papillary_muscle_point[3] = {-0.150706,0.586878,0.0699294};
-	real right_papillary_muscle_point[3] = {0.0931401,0.5906,0.118699};
+        uint left_papillary_muscle_index= 130091;
+	uint right_papillary_muscle_index = 116308;
 
         std::ofstream distance_file_left;
         std:: ofstream distance_file_right;
