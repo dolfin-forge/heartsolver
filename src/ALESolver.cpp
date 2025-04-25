@@ -1811,11 +1811,9 @@ void ALESolver::computeEnblad() {
   enblad.vector().zero(); 
 
   // File for storing vertex coordinates (one per processor)
-  /*
   std::stringstream filename;
-  filename << "adjusted_proc_" << dolfin::MPI::processNumber() << ".txt";
+  filename << "adjusted_proc_" << dolfin::MPI::processNumber() << "_time_" << std::fixed << std::setprecision(6) << t << ".txt";
   FILE* fp = fopen(filename.str().c_str(), "w");
-  */
   
   // Initialize all cell markers to zero
   for (CellIterator c(mesh()); !c.end(); ++c) {
@@ -1885,7 +1883,7 @@ void ALESolver::computeEnblad() {
               enblad_marker.set(cc.index(), 1.0);
               enblad_block[cc.index()] = 1.0;
           
-              /*
+              
               // Write cell info to file
               fprintf(fp, "Marked Cell %d (Global ID: %d):\n", 
                       cc.index(), mesh().distdata().get_cell_global(cc.index()));
@@ -1900,7 +1898,7 @@ void ALESolver::computeEnblad() {
                       vertex->x()[1],
                       vertex->x()[2]);
               }
-              */
+              
               
               // Mark as processed and increment counter
               marked_cells.set(cc.index(), true);
@@ -1916,9 +1914,9 @@ void ALESolver::computeEnblad() {
   }
 
   // Close the file
-  /*
+  
   fclose(fp);
-  */
+  
   
   // Finalize the function vector
   enblad.vector().apply();
