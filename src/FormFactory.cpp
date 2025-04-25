@@ -43,6 +43,7 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 				  Form*& MeanP,
 				  Function& normal,
 				  Function& alpha,
+          Function& enblad,
                                   Function& S,
                                   Function& vol_inv)
 {
@@ -51,8 +52,8 @@ void dolfin::unicorn::FormFactory(Mesh& mesh,
 //  Function* mu = new Function(mesh, 1.0);
 //  Function* phi = new Function(mesh, 1.0);
 
-  a = new NavierStokes3DBilinearForm(Um, Wm, d1, d2, rho, phi_solid, mu, *lmbda, kf, *normal_dummy, alpha, phi_porous, K_inv);
-  L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, d1, d2, rho, phi_solid, S, f, mu, *lmbda, kf, *normal_dummy, alpha, phi_porous, K_inv);
+  a = new NavierStokes3DBilinearForm(Um, Wm, d1, d2, rho, phi_solid, mu, *lmbda, kf, *normal_dummy, alpha, enblad, phi_porous, K_inv);
+  L = new NavierStokes3DLinearForm(U, U0, Um, W, Wm, P, d1, d2, rho, phi_solid, S, f, mu, *lmbda, kf, *normal_dummy, alpha, enblad, phi_porous, K_inv);
   aC = new NavierStokesPressure3DBilinearForm(d1);
   LC = new NavierStokesPressure3DLinearForm(U,U0,d1,Um, Wm);
   aS = new NavierStokesStress3DBilinearForm;

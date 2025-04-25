@@ -24,6 +24,7 @@ void UniParameters::parse_parameters(std::string fname)
   std::map<std::string, Type> parameters;
   
   parameters["alpha"] = _REAL_;
+  parameters["enblad"] = _REAL_;
   parameters["beta"] = _REAL_;
   parameters["mu_f"] = _REAL_;
   parameters["Ma"] = _REAL_;

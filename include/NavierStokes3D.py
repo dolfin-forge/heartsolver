@@ -51,6 +51,7 @@ lmbda = Function(K3)    # Lame parameter
 k = Function(K3)        # Time step size
 n = Function(vector)    # Facet normal
 alpha =  Function(K3)   # Phase function to mark open/closed part of boundary
+enblad = Function(K3)
 #alpha =  Function(K4)
 indicator = Function(K2)
 phi_porous = Function(K3) # Phase function to mark porous parts
@@ -85,6 +86,7 @@ def f(u, v):
     return -dot(mult(rho, ugradu(UPale, u)), v) + \
         dot(S, grad(v)) + \
         -mult((1.0 - phi_porous), mult(mu, brink(UPalem, v))) + \
+        -mult(enblad, mult(mu, brink(UPalem, v))) + \
         -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v)))) + \
         -dot(mult(d2, div(u)), div(v)) + \
         dot(mult(1.0 - phi, ff), v)
@@ -95,6 +97,7 @@ def dfdu(u, k, v):
         -mult(1 - phi, mult(k, dot(E(epsilon(u), mu, lmbda), grad(v)))) + \
         -mult(phi, mult(mu, dot(grad(u), grad(v)))) + \
         -mult((1.0 - phi_porous), mult(mu, brink(u, v))) + \
+        -mult(enblad, mult(mu, brink(u, v))) + \
         -mult(d2, dot(div(u), div(v))) + \
         -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v))))
         
@@ -139,4 +142,4 @@ a = (dFdu(U1, U0, k, v))*dx + mult(alpha,mult(k,mult(mu,dot(dSdu(U1, U0, k, v),v
 L = dFdu(UP, U0, k, v)*dx + mult(alpha, mult(k,mult(mu,dot(dSdu(UP, U0, k, v),v))))*ds - F(UP, U0, k, v)*dx + mult(alpha,mult(k,dot(Sn,v)))*ds - mult(alpha,mult(k,mult(mu,dot(SB(UP, U0, k, v),v))))*ds
 
 
-compile([a, L, M, element], "NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})
+compile([a, L, M, element], "/content/drive/MyDrive/NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})

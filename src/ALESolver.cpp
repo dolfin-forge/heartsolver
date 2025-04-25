@@ -79,7 +79,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
       porous_cells(porous_cells),
       papillary_vertices(papillary_vertices),
       smoother(0), lsmoother(0), masked_vertices(mesh), pfile("velo.bin"),
-      afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh),
+      afile("stabi.bin"), chkp(chkp), vec(0), alpha_marker(mesh), enblad_marker(mesh),
       fix_point_core(fix_point_core), mass_flow_rate(&mass_flow_rate), sub_domains_facets_ale(sub_domains_facets), old_volume(0), mitral_point(mitral_point), mitral_point_core(mitral_point_core), check_restart(false), cfl(0.1), tolerance(1.0e-02), total_Entry(0.0), phi(&phi), theta(&theta)
 {
   real beta = dolfin_get("beta");
@@ -123,7 +123,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
   FormFactory(mesh,
       a, L, aC, LC, aS, LS, aGrad, LGrad,
-      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, K_invf, phi_solid, phi_porous, *kf, f, MeanP, normal_ale, alpha, S, vol_inv);
+      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, K_invf, phi_solid, phi_porous, *kf, f, MeanP, normal_ale, alpha, enblad, S, vol_inv);
 
   init(*a, *L, 0,0,0);
   init(U, U0);
@@ -153,6 +153,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   U_eval.init(mesh,Uevalx,*L,0);
   U_eval_mean.init(mesh,Uevalmeanx,*L,3);
   alpha.init(mesh, Alphax,*L,9);
+  enblad.init(mesh, Enbladx,*L,9);
   Fake.init(mesh, ALEx,*L,0);
   dtu.init(mesh, dtux, *L, 0);
   Ela.init(mesh, Elax, *L, 0);
@@ -207,6 +208,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&U_eval);
   func.push_back(&U_eval_mean);
   func.push_back(&alpha);
+  func.push_back(&enblad);
   func.push_back(&Fake);
   func.push_back(&dtu);
   func.push_back(&d3);
@@ -425,6 +427,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
   h0.init(mesh.topology().dim());
   alpha_marker.init(mesh.topology().dim());
+  enblad_marker.init(mesh.topology().dim());
 
   smoothed_cells.init(mesh.topology().dim());
   masked_vertices.init(0);
@@ -438,6 +441,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
     Cell& cell = *c;
     h0.set(cell, MeshQuality::myDiameter(cell));
     alpha_marker.set(cell, 0.0);
+    enblad_marker.set(cell, 0.0);
   }
 
   if(!chkp.restart())
@@ -1571,6 +1575,7 @@ void ALESolver::u0()
   d1.vector().zero();
   d2.vector().zero();
   alpha.vector().zero();
+  enblad.vector().zero();
   Fake.vector().zero();
   dtu.vector().zero();
 
@@ -1799,6 +1804,140 @@ void ALESolver::definedofs(Form& form){
     }
   }
 }
+
+void ALESolver::computeEnblad() {
+  BoundaryMesh boundary_mesh_enblad;
+  boundary_mesh_enblad.init(mesh());
+  enblad.vector().zero(); 
+
+  // File for storing vertex coordinates (one per processor)
+  /*
+  std::stringstream filename;
+  filename << "adjusted_proc_" << dolfin::MPI::processNumber() << ".txt";
+  FILE* fp = fopen(filename.str().c_str(), "w");
+  */
+  
+  // Initialize all cell markers to zero
+  for (CellIterator c(mesh()); !c.end(); ++c) {
+    Cell& cell = *c;
+    enblad_marker.set(cell, 0.0);
+  }
+
+  // Use a MeshFunction to track which cells have been marked
+  MeshFunction<bool> marked_cells(mesh(), mesh().topology().dim());
+  marked_cells = false;  // Initialize all to false (not marked)
+
+  // Initialize counter for marked cells
+  uint tetrahedra_count = 0;
+
+  if(boundary_mesh_enblad.numCells()) {
+    real value = 0.0;
+    uint number = 1;
+    uint gi = 0;
+    
+    // Get the mappings between boundary mesh and main mesh
+    MeshFunction<dolfin::uint>* cell_map_enblad = boundary_mesh_enblad.data().meshFunction("cell map");
+    MeshFunction<dolfin::uint>* vertex_map_enblad = boundary_mesh_enblad.data().meshFunction("vertex map");
+
+    // Array to store cell values before applying to function
+    real *enblad_block = new real[mesh().numCells()];
+    memset(enblad_block, 0.0, mesh().numCells()*sizeof(real));
+
+    // Only process during contraction or expansion phases
+    if(phase == CONTRACTION_PHASE || phase == EXPANSION_PHASE) {
+      // Iterate through all facets in the boundary mesh
+      for (CellIterator facet(boundary_mesh_enblad); !facet.end(); ++facet) {
+        // Get the corresponding facet in the main mesh
+        Facet fc(mesh(), cell_map_enblad->get(facet->index()));
+        
+        // Get the cell connected to this facet
+        Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);
+        
+        // Skip if this cell has already been marked
+        if(marked_cells.get(cc.index()))
+          continue;
+          
+        // Count vertices by boundary type
+        int wall_vertex_count = 0;
+        int inflow_outflow_count = 0;
+        int num_vertices = 0;
+        
+        // Examine each vertex of the facet
+        for (VertexIterator v(*facet); !v.end(); ++v) {
+          num_vertices++;
+          Vertex vb(mesh(), vertex_map_enblad->get(v->index()));
+          gi = (mesh().distdata().get_global(vb.index(), 0));
+          alesurface.vector().get(&value, number, &gi);
+          
+          if ((int)value == WALL_BOUNDARY) {
+            wall_vertex_count++;
+          } else if ((int)value == INFLOW_BOUNDARY || (int)value == OUTFLOW_BOUNDARY) {
+            inflow_outflow_count++;
+          }
+        }
+        
+        // Only mark cells where all vertices of the facet are wall (1)
+        // and none are inflow/outflow
+        if (wall_vertex_count == num_vertices && inflow_outflow_count == 0) {
+          
+          // Get the value of phi_solid for this cell
+          real solid_value;
+          phi_solid.vector().get(&solid_value, 1, &cc.index());
+
+          // Only mark if it's in the fluid domain (phi_solid = 1)
+          if (solid_value > 0.5) {  // phi_solid is 1 in fluid, 0 in solid
+              enblad_marker.set(cc.index(), 1.0);
+              enblad_block[cc.index()] = 1.0;
+          
+              /*
+              // Write cell info to file
+              fprintf(fp, "Marked Cell %d (Global ID: %d):\n", 
+                      cc.index(), mesh().distdata().get_cell_global(cc.index()));
+            
+              // Write vertex coordinates to file
+              
+              int vertex_count = 0;
+              for (VertexIterator vertex(cc); !vertex.end(); ++vertex) {
+                fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
+                      vertex_count++,
+                      vertex->x()[0],
+                      vertex->x()[1],
+                      vertex->x()[2]);
+              }
+              */
+              
+              // Mark as processed and increment counter
+              marked_cells.set(cc.index(), true);
+              tetrahedra_count++;
+          }
+        }
+      }
+    }
+    
+    // Apply the calculated values to the function
+    enblad.vector().set(enblad_block);
+    delete[] enblad_block;
+  }
+
+  // Close the file
+  /*
+  fclose(fp);
+  */
+  
+  // Finalize the function vector
+  enblad.vector().apply();
+  enblad.sync_ghosts();
+  
+  // Collect counts across all processes
+  uint global_tetrahedra_count = 0;
+  MPI_Allreduce(&tetrahedra_count, &global_tetrahedra_count, 1, MPI_UNSIGNED, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
+  
+  // Report the total number of marked cells
+  if(dolfin::MPI::processNumber() == 0) {
+    message("Enblad marked tetrahedra: %d", global_tetrahedra_count);
+  }
+}
+
 // //-----------------------------------------------------------------------------
 // void ALESolver::computeAlpha(MeshFunction<dolfin::uint>& sub_domains_nodes){
 //   BoundaryMesh boundary_mesh_alpha;

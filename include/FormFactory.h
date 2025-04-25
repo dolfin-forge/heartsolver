@@ -30,6 +30,7 @@ void FormFactory(Mesh& mesh,
 		 Form*& MeanP,
 		 Function& normal,
 		 Function& alpha,
+		 Function& enblad,
      Function& S,
      Function& vol_inv);
  
