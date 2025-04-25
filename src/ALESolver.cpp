@@ -1879,13 +1879,9 @@ void ALESolver::computeEnblad() {
         // Only mark cells where all vertices of the facet are wall (1)
         // and none are inflow/outflow
         if (wall_vertex_count == num_vertices && inflow_outflow_count == 0) {
-          
-          // Get the value of phi_solid for this cell
-          real solid_value;
-          phi_solid.vector().get(&solid_value, 1, &cc.index());
 
-          // Only mark if it's in the fluid domain (phi_solid = 1)
-          if (solid_value > 0.5) {  // phi_solid is 1 in fluid, 0 in solid
+          // Only mark if it's in the fluid domain (not solid)
+          if (!solid_cells.get(cc)) {  // if not solid
               enblad_marker.set(cc.index(), 1.0);
               enblad_block[cc.index()] = 1.0;
           
