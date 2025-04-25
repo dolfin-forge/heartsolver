@@ -27,7 +27,7 @@
 #include <NodeNormal.h>
 #include <ErrorEstimate.h>
 #include <init.h>
-#include "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
+#include "/cfs/klemming/home/e/enblad/Private/old/repos/heartsolver/include/util.h" // To avoid conflicts with Dolfin's util.h
 #include "UniParameters.h" //Frida, for writing fixed time step to paramters file and reading it upon restart from chkp //TODO 
 
 #include "BF.h"
@@ -39,7 +39,7 @@
 
 #include "leaflet_motion_v0.h"  
 
-char DATA_DIR[256] = "/cfs/klemming/home/j/joelkro/Private/old/repos/heartsolver/patient_directory/mv-pm-collars/";
+char DATA_DIR[256] = "/cfs/klemming/home/e/enblad/Private/old/repos/heartsolver/patient_directory/mv-pm-collars/";
 // char UMU_DATA_DIR[256];  
 
 using namespace dolfin;

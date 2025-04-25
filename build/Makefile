@@ -14,7 +14,7 @@ CXX     = `pkg-config --variable=compiler dolfin`
 
 # Patient specific parameters for local installation
 PATIENT_NAME=temp2
-PATIENT_DIRECTORY=/cfs/klemming/projects/snic/heartsolver/joel/${PATIENT_NAME}
+PATIENT_DIRECTORY=/cfs/klemming/projects/snic/heartsolver/enblad/${PATIENT_NAME}
 
 TARGET  = heartsolver
 
