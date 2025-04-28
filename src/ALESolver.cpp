@@ -1821,9 +1821,11 @@ void ALESolver::computeEnblad() {
     enblad_marker.set(cell, 0.0);
   }
 
-  // Use a MeshFunction to track which cells have been marked
-  MeshFunction<bool> marked_cells(mesh(), mesh().topology().dim());
-  marked_cells = false;  // Initialize all to false (not marked)
+  // Use two MeshFunctions to track marked cells
+  MeshFunction<bool> original_marked_cells(mesh(), mesh().topology().dim());
+  MeshFunction<bool> all_marked_cells(mesh(), mesh().topology().dim());
+  original_marked_cells = false;
+  all_marked_cells = false;
 
   // Initialize counter for marked cells
   uint tetrahedra_count = 0;
@@ -1843,7 +1845,7 @@ void ALESolver::computeEnblad() {
 
     // Only process during contraction or expansion phases
     if(phase == CONTRACTION_PHASE || phase == EXPANSION_PHASE) {
-      // Iterate through all facets in the boundary mesh
+      // First pass: mark the original cells
       for (CellIterator facet(boundary_mesh_enblad); !facet.end(); ++facet) {
         // Get the corresponding facet in the main mesh
         Facet fc(mesh(), cell_map_enblad->get(facet->index()));
@@ -1852,7 +1854,7 @@ void ALESolver::computeEnblad() {
         Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);
         
         // Skip if this cell has already been marked
-        if(marked_cells.get(cc.index()))
+        if(original_marked_cells.get(cc.index()))
           continue;
           
         // Count vertices by boundary type
@@ -1877,33 +1879,86 @@ void ALESolver::computeEnblad() {
         // Only mark cells where all vertices of the facet are wall (1)
         // and none are inflow/outflow
         if (wall_vertex_count == num_vertices && inflow_outflow_count == 0) {
-
           // Only mark if it's in the fluid domain (not solid)
-          if (!solid_cells.get(cc)) {  // if not solid
-              enblad_marker.set(cc.index(), 1.0);
-              enblad_block[cc.index()] = 1.0;
-          
-              
-              // Write cell info to file
-              fprintf(fp, "Marked Cell %d (Global ID: %d):\n", 
-                      cc.index(), mesh().distdata().get_cell_global(cc.index()));
+          if (!solid_cells.get(cc)) {
+            enblad_marker.set(cc.index(), 1.0);
+            enblad_block[cc.index()] = 1.0;
+            original_marked_cells.set(cc.index(), true);
+            all_marked_cells.set(cc.index(), true);
             
-              // Write vertex coordinates to file
-              
-              int vertex_count = 0;
-              for (VertexIterator vertex(cc); !vertex.end(); ++vertex) {
-                fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
-                      vertex_count++,
-                      vertex->x()[0],
-                      vertex->x()[1],
-                      vertex->x()[2]);
-              }
-              
-              
-              // Mark as processed and increment counter
-              marked_cells.set(cc.index(), true);
-              tetrahedra_count++;
+            // Write cell info to file
+            fprintf(fp, "Marked Cell %d (Global ID: %d):\n", 
+                    cc.index(), mesh().distdata().get_cell_global(cc.index()));
+          
+            // Write vertex coordinates to file
+            int vertex_count = 0;
+            for (VertexIterator vertex(cc); !vertex.end(); ++vertex) {
+              fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
+                    vertex_count++,
+                    vertex->x()[0],
+                    vertex->x()[1],
+                    vertex->x()[2]);
+            }
+            
+            tetrahedra_count++;
           }
+        }
+      }
+
+      // Second pass: mark cells adjacent to original marked cells
+      for (CellIterator c(mesh()); !c.end(); ++c) {
+        Cell& cell = *c;
+        
+        // Skip if already marked or if it's a solid cell
+        if (all_marked_cells.get(cell) || solid_cells.get(cell))
+          continue;
+
+        // Check if this cell is adjacent to any originally marked cell
+        bool is_adjacent_to_original = false;
+        bool has_inflow_outflow = false;
+
+        // Check all vertices of this cell
+        for (VertexIterator v(cell); !v.end(); ++v) {
+          gi = (mesh().distdata().get_global(v->index(), 0));
+          alesurface.vector().get(&value, number, &gi);
+          
+          // Check if vertex is on inflow/outflow boundary
+          if ((int)value == INFLOW_BOUNDARY || (int)value == OUTFLOW_BOUNDARY) {
+            has_inflow_outflow = true;
+            break;
+          }
+
+          // Check if vertex is shared with any originally marked cell
+          for (CellIterator neighbor(*v); !neighbor.end(); ++neighbor) {
+            if (original_marked_cells.get(*neighbor)) {
+              is_adjacent_to_original = true;
+              break;
+            }
+          }
+          if (is_adjacent_to_original) break;
+        }
+
+        // Mark the cell if it's adjacent to an original marked cell and has no inflow/outflow nodes
+        if (is_adjacent_to_original && !has_inflow_outflow) {
+          enblad_marker.set(cell.index(), 1.0);
+          enblad_block[cell.index()] = 1.0;
+          all_marked_cells.set(cell.index(), true);
+          
+          // Write adjacent cell info to file
+          fprintf(fp, "Marked Adjacent Cell %d (Global ID: %d):\n", 
+                  cell.index(), mesh().distdata().get_cell_global(cell.index()));
+        
+          // Write vertex coordinates to file
+          int vertex_count = 0;
+          for (VertexIterator vertex(cell); !vertex.end(); ++vertex) {
+            fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
+                  vertex_count++,
+                  vertex->x()[0],
+                  vertex->x()[1],
+                  vertex->x()[2]);
+          }
+          
+          tetrahedra_count++;
         }
       }
     }
@@ -1914,9 +1969,7 @@ void ALESolver::computeEnblad() {
   }
 
   // Close the file
-  
   fclose(fp);
-  
   
   // Finalize the function vector
   enblad.vector().apply();
