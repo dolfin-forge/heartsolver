@@ -1810,10 +1810,11 @@ void ALESolver::computeEnblad() {
   boundary_mesh_enblad.init(mesh());
   enblad.vector().zero(); 
 
-  //File for storing vertex coordinates (one per processor)
+  /* File for storing vertex coordinates (one per processor)
   std::stringstream filename;
   filename << "enblad_proc_" << dolfin::MPI::processNumber() << "_time_" << std::fixed << std::setprecision(6) << t << ".txt";
   FILE* fp = fopen(filename.str().c_str(), "w");
+  */
   
   // Initialize all cell markers to zero
   for (CellIterator c(mesh()); !c.end(); ++c) {
@@ -1892,7 +1893,7 @@ void ALESolver::computeEnblad() {
             first_pass_cells.set(cc.index(), true);
             all_marked_cells.set(cc.index(), true);
             
-            // Write cell info to file
+            /* Write cell info to file
             fprintf(fp, "Marked Cell %d (Global ID: %d):\n", 
                     cc.index(), mesh().distdata().get_cell_global(cc.index()));
           
@@ -1905,7 +1906,7 @@ void ALESolver::computeEnblad() {
                     vertex->x()[1],
                     vertex->x()[2]);
             }
-            
+            */
             tetrahedra_count++;
           }
         }
@@ -1958,6 +1959,7 @@ void ALESolver::computeEnblad() {
             second_pass_cells.set(cell.index(), true);
             all_marked_cells.set(cell.index(), true);
             
+            /*
             // Write adjacent cell info to file
             fprintf(fp, "Marked Second Pass Cell %d (Global ID: %d) y=%.6f:\n", 
                     cell.index(), mesh().distdata().get_cell_global(cell.index()), midpoint[1]);
@@ -1971,7 +1973,7 @@ void ALESolver::computeEnblad() {
                     vertex->x()[1],
                     vertex->x()[2]);
             }
-            
+            */
             tetrahedra_count++;
           }
         }
@@ -2023,7 +2025,7 @@ void ALESolver::computeEnblad() {
             enblad_block[cell.index()] = 2.0;
             all_marked_cells.set(cell.index(), true);
             
-            // Write third pass cell info to file
+            /* Write third pass cell info to file
             Point midpoint = cell.midpoint();
             fprintf(fp, "Marked Third Pass Cell %d (Global ID: %d) y=%.6f:\n", 
                     cell.index(), mesh().distdata().get_cell_global(cell.index()), midpoint[1]);
@@ -2037,7 +2039,7 @@ void ALESolver::computeEnblad() {
                     vertex->x()[1],
                     vertex->x()[2]);
             }
-            
+            */
             tetrahedra_count++;
           }
         }
@@ -2085,7 +2087,7 @@ void ALESolver::computeEnblad() {
             second_pass_cells.set(cell.index(), true);
             all_marked_cells.set(cell.index(), true);
             
-            // Write adjacent cell info to file
+            /* Write adjacent cell info to file
             Point midpoint = cell.midpoint();
             fprintf(fp, "Marked Second Pass Cell %d (Global ID: %d) y=%.6f:\n", 
                     cell.index(), mesh().distdata().get_cell_global(cell.index()), midpoint[1]);
@@ -2099,7 +2101,7 @@ void ALESolver::computeEnblad() {
                     vertex->x()[1],
                     vertex->x()[2]);
             }
-            
+            */
             tetrahedra_count++;
           }
         }
@@ -2148,7 +2150,7 @@ void ALESolver::computeEnblad() {
             third_pass_cells.set(cell.index(), true);
             all_marked_cells.set(cell.index(), true);
             
-            // Write third pass cell info to file
+            /* Write third pass cell info to file
             fprintf(fp, "Marked Third Pass Cell %d (Global ID: %d) y=%.6f:\n", 
                     cell.index(), mesh().distdata().get_cell_global(cell.index()), midpoint[1]);
           
@@ -2161,7 +2163,7 @@ void ALESolver::computeEnblad() {
                     vertex->x()[1],
                     vertex->x()[2]);
             }
-            
+            */
             tetrahedra_count++;
           }
         }
@@ -2213,7 +2215,7 @@ void ALESolver::computeEnblad() {
             enblad_block[cell.index()] = 1.0;
             all_marked_cells.set(cell.index(), true);
             
-            // Write fourth pass cell info to file
+            /* Write fourth pass cell info to file
             Point midpoint = cell.midpoint();
             fprintf(fp, "Marked Fourth Pass Cell %d (Global ID: %d) y=%.6f:\n", 
                     cell.index(), mesh().distdata().get_cell_global(cell.index()), midpoint[1]);
@@ -2227,7 +2229,7 @@ void ALESolver::computeEnblad() {
                     vertex->x()[1],
                     vertex->x()[2]);
             }
-            
+            */
             tetrahedra_count++;
           }
         }
@@ -2239,8 +2241,9 @@ void ALESolver::computeEnblad() {
     delete[] enblad_block;
   }
 
-  // Close the file
+  /* Close the file
   fclose(fp);
+  */
   
   // Finalize the function vector
   enblad.vector().apply();
