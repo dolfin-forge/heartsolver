@@ -1810,9 +1810,9 @@ void ALESolver::computeEnblad() {
   boundary_mesh_enblad.init(mesh());
   enblad.vector().zero(); 
 
-  // File for storing vertex coordinates (one per processor)
+  //File for storing vertex coordinates (one per processor)
   std::stringstream filename;
-  filename << "adjusted_proc_" << dolfin::MPI::processNumber() << "_time_" << std::fixed << std::setprecision(6) << t << ".txt";
+  filename << "enblad_proc_" << dolfin::MPI::processNumber() << "_time_" << std::fixed << std::setprecision(6) << t << ".txt";
   FILE* fp = fopen(filename.str().c_str(), "w");
   
   // Initialize all cell markers to zero
@@ -1821,10 +1821,14 @@ void ALESolver::computeEnblad() {
     enblad_marker.set(cell, 0.0);
   }
 
-  // Use two MeshFunctions to track marked cells
-  MeshFunction<bool> original_marked_cells(mesh(), mesh().topology().dim());
+  // Use MeshFunctions to track marked cells for each pass
+  MeshFunction<bool> first_pass_cells(mesh(), mesh().topology().dim());
+  MeshFunction<bool> second_pass_cells(mesh(), mesh().topology().dim());
+  MeshFunction<bool> third_pass_cells(mesh(), mesh().topology().dim());
   MeshFunction<bool> all_marked_cells(mesh(), mesh().topology().dim());
-  original_marked_cells = false;
+  first_pass_cells = false;
+  second_pass_cells = false;
+  third_pass_cells = false;
   all_marked_cells = false;
 
   // Initialize counter for marked cells
@@ -1845,7 +1849,7 @@ void ALESolver::computeEnblad() {
 
     // Only process during contraction or expansion phases
     if(phase == CONTRACTION_PHASE || phase == EXPANSION_PHASE) {
-      // First pass: mark the original cells
+      // First pass: mark the original cells (same for both phases)
       for (CellIterator facet(boundary_mesh_enblad); !facet.end(); ++facet) {
         // Get the corresponding facet in the main mesh
         Facet fc(mesh(), cell_map_enblad->get(facet->index()));
@@ -1854,7 +1858,7 @@ void ALESolver::computeEnblad() {
         Cell cc(mesh(), fc.entities(mesh().topology().dim())[0]);
         
         // Skip if this cell has already been marked
-        if(original_marked_cells.get(cc.index()))
+        if(first_pass_cells.get(cc.index()))
           continue;
           
         // Count vertices by boundary type
@@ -1881,9 +1885,11 @@ void ALESolver::computeEnblad() {
         if (wall_vertex_count == num_vertices && inflow_outflow_count == 0) {
           // Only mark if it's in the fluid domain (not solid)
           if (!solid_cells.get(cc)) {
-            enblad_marker.set(cc.index(), 1.0);
-            enblad_block[cc.index()] = 1.0;
-            original_marked_cells.set(cc.index(), true);
+            // Use different marker values based on phase
+            real marker_value = (phase == CONTRACTION_PHASE) ? 2.0 : 1.0;
+            enblad_marker.set(cc.index(), marker_value);
+            enblad_block[cc.index()] = marker_value;
+            first_pass_cells.set(cc.index(), true);
             all_marked_cells.set(cc.index(), true);
             
             // Write cell info to file
@@ -1905,60 +1911,325 @@ void ALESolver::computeEnblad() {
         }
       }
 
-      // Second pass: mark cells adjacent to original marked cells
-      for (CellIterator c(mesh()); !c.end(); ++c) {
-        Cell& cell = *c;
+      if (phase == CONTRACTION_PHASE) {
+        // SYSTOLE (CONTRACTION PHASE) PROCESSING
         
-        // Skip if already marked or if it's a solid cell
-        if (all_marked_cells.get(cell) || solid_cells.get(cell))
-          continue;
-
-        // Check if this cell is adjacent to any originally marked cell
-        bool is_adjacent_to_original = false;
-        bool has_inflow_outflow = false;
-
-        // Check all vertices of this cell
-        for (VertexIterator v(cell); !v.end(); ++v) {
-          gi = (mesh().distdata().get_global(v->index(), 0));
-          alesurface.vector().get(&value, number, &gi);
+        // Second pass: mark cells adjacent to first pass cells with y < 0.73
+        for (CellIterator c(mesh()); !c.end(); ++c) {
+          Cell& cell = *c;
           
-          // Check if vertex is on inflow/outflow boundary
-          if ((int)value == INFLOW_BOUNDARY || (int)value == OUTFLOW_BOUNDARY) {
-            has_inflow_outflow = true;
-            break;
-          }
+          // Skip if already marked or if it's a solid cell
+          if (all_marked_cells.get(cell) || solid_cells.get(cell))
+            continue;
 
-          // Check if vertex is shared with any originally marked cell
-          for (CellIterator neighbor(*v); !neighbor.end(); ++neighbor) {
-            if (original_marked_cells.get(*neighbor)) {
-              is_adjacent_to_original = true;
+          // Check if this cell is adjacent to any first pass cell
+          bool is_adjacent_to_first_pass = false;
+          bool has_inflow_outflow = false;
+
+          // Check all vertices of this cell
+          for (VertexIterator v(cell); !v.end(); ++v) {
+            gi = (mesh().distdata().get_global(v->index(), 0));
+            alesurface.vector().get(&value, number, &gi);
+            
+            // Check if vertex is on inflow/outflow boundary
+            if ((int)value == INFLOW_BOUNDARY || (int)value == OUTFLOW_BOUNDARY) {
+              has_inflow_outflow = true;
               break;
             }
-          }
-          if (is_adjacent_to_original) break;
-        }
 
-        // Mark the cell if it's adjacent to an original marked cell and has no inflow/outflow nodes
-        if (is_adjacent_to_original && !has_inflow_outflow) {
-          enblad_marker.set(cell.index(), 1.0);
-          enblad_block[cell.index()] = 1.0;
-          all_marked_cells.set(cell.index(), true);
+            // Check if vertex is shared with any first pass cell
+            for (CellIterator neighbor(*v); !neighbor.end(); ++neighbor) {
+              if (first_pass_cells.get(*neighbor)) {
+                is_adjacent_to_first_pass = true;
+                break;
+              }
+            }
+            if (is_adjacent_to_first_pass) break;
+          }
+
+          // Get cell midpoint for y-coordinate check
+          Point midpoint = cell.midpoint();
           
-          // Write adjacent cell info to file
-          fprintf(fp, "Marked Adjacent Cell %d (Global ID: %d):\n", 
-                  cell.index(), mesh().distdata().get_cell_global(cell.index()));
+          // Mark the cell if it's adjacent to a first pass cell, has no inflow/outflow nodes,
+          // and its y-coordinate is below 0.73
+          if (is_adjacent_to_first_pass && !has_inflow_outflow && midpoint[1] < 0.73) {
+            enblad_marker.set(cell.index(), 2.0);
+            enblad_block[cell.index()] = 2.0;
+            second_pass_cells.set(cell.index(), true);
+            all_marked_cells.set(cell.index(), true);
+            
+            // Write adjacent cell info to file
+            fprintf(fp, "Marked Second Pass Cell %d (Global ID: %d) y=%.6f:\n", 
+                    cell.index(), mesh().distdata().get_cell_global(cell.index()), midpoint[1]);
+          
+            // Write vertex coordinates to file
+            int vertex_count = 0;
+            for (VertexIterator vertex(cell); !vertex.end(); ++vertex) {
+              fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
+                    vertex_count++,
+                    vertex->x()[0],
+                    vertex->x()[1],
+                    vertex->x()[2]);
+            }
+            
+            tetrahedra_count++;
+          }
+        }
         
-          // Write vertex coordinates to file
-          int vertex_count = 0;
-          for (VertexIterator vertex(cell); !vertex.end(); ++vertex) {
-            fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
-                  vertex_count++,
-                  vertex->x()[0],
-                  vertex->x()[1],
-                  vertex->x()[2]);
+        // Third pass: mark cells adjacent to second pass cells with y < 0.47
+        for (CellIterator c(mesh()); !c.end(); ++c) {
+          Cell& cell = *c;
+          
+          // Skip if already marked or if it's a solid cell
+          if (all_marked_cells.get(cell) || solid_cells.get(cell))
+            continue;
+
+          // Variables to track adjacent second pass cells
+          bool is_adjacent_to_second_pass = false;
+          bool adjacent_second_pass_below_threshold = false;
+          bool has_inflow_outflow = false;
+
+          // Check all vertices of this cell
+          for (VertexIterator v(cell); !v.end(); ++v) {
+            gi = (mesh().distdata().get_global(v->index(), 0));
+            alesurface.vector().get(&value, number, &gi);
+            
+            // Check if vertex is on inflow/outflow boundary
+            if ((int)value == INFLOW_BOUNDARY || (int)value == OUTFLOW_BOUNDARY) {
+              has_inflow_outflow = true;
+              break;
+            }
+
+            // Check if vertex is shared with any second pass cell
+            for (CellIterator neighbor(*v); !neighbor.end(); ++neighbor) {
+              if (second_pass_cells.get(*neighbor)) {
+                is_adjacent_to_second_pass = true;
+                
+                // Check if the second pass cell has y < 0.47
+                Point neighbor_midpoint = neighbor->midpoint();
+                if (neighbor_midpoint[1] < 0.47) {
+                  adjacent_second_pass_below_threshold = true;
+                  break;
+                }
+              }
+            }
+            if (adjacent_second_pass_below_threshold) break;
+          }
+
+          // Mark the cell if it's adjacent to a second pass cell with y < 0.47
+          // and has no inflow/outflow nodes
+          if (is_adjacent_to_second_pass && adjacent_second_pass_below_threshold && !has_inflow_outflow) {
+            enblad_marker.set(cell.index(), 2.0);
+            enblad_block[cell.index()] = 2.0;
+            all_marked_cells.set(cell.index(), true);
+            
+            // Write third pass cell info to file
+            Point midpoint = cell.midpoint();
+            fprintf(fp, "Marked Third Pass Cell %d (Global ID: %d) y=%.6f:\n", 
+                    cell.index(), mesh().distdata().get_cell_global(cell.index()), midpoint[1]);
+          
+            // Write vertex coordinates to file
+            int vertex_count = 0;
+            for (VertexIterator vertex(cell); !vertex.end(); ++vertex) {
+              fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
+                    vertex_count++,
+                    vertex->x()[0],
+                    vertex->x()[1],
+                    vertex->x()[2]);
+            }
+            
+            tetrahedra_count++;
+          }
+        }
+      }
+      else if (phase == EXPANSION_PHASE) {
+        // DIASTOLE (EXPANSION PHASE) PROCESSING
+        
+        // Second pass: mark cells adjacent to first pass cells (no coordinate restriction)
+        for (CellIterator c(mesh()); !c.end(); ++c) {
+          Cell& cell = *c;
+          
+          // Skip if already marked or if it's a solid cell
+          if (all_marked_cells.get(cell) || solid_cells.get(cell))
+            continue;
+
+          // Check if this cell is adjacent to any first pass cell
+          bool is_adjacent_to_first_pass = false;
+          bool has_inflow_outflow = false;
+
+          // Check all vertices of this cell
+          for (VertexIterator v(cell); !v.end(); ++v) {
+            gi = (mesh().distdata().get_global(v->index(), 0));
+            alesurface.vector().get(&value, number, &gi);
+            
+            // Check if vertex is on inflow/outflow boundary
+            if ((int)value == INFLOW_BOUNDARY || (int)value == OUTFLOW_BOUNDARY) {
+              has_inflow_outflow = true;
+              break;
+            }
+
+            // Check if vertex is shared with any first pass cell
+            for (CellIterator neighbor(*v); !neighbor.end(); ++neighbor) {
+              if (first_pass_cells.get(*neighbor)) {
+                is_adjacent_to_first_pass = true;
+                break;
+              }
+            }
+            if (is_adjacent_to_first_pass) break;
           }
           
-          tetrahedra_count++;
+          // Mark the cell if it's adjacent to a first pass cell and has no inflow/outflow nodes
+          if (is_adjacent_to_first_pass && !has_inflow_outflow) {
+            enblad_marker.set(cell.index(), 1.0);
+            enblad_block[cell.index()] = 1.0;
+            second_pass_cells.set(cell.index(), true);
+            all_marked_cells.set(cell.index(), true);
+            
+            // Write adjacent cell info to file
+            Point midpoint = cell.midpoint();
+            fprintf(fp, "Marked Second Pass Cell %d (Global ID: %d) y=%.6f:\n", 
+                    cell.index(), mesh().distdata().get_cell_global(cell.index()), midpoint[1]);
+          
+            // Write vertex coordinates to file
+            int vertex_count = 0;
+            for (VertexIterator vertex(cell); !vertex.end(); ++vertex) {
+              fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
+                    vertex_count++,
+                    vertex->x()[0],
+                    vertex->x()[1],
+                    vertex->x()[2]);
+            }
+            
+            tetrahedra_count++;
+          }
+        }
+        
+        // Third pass: mark cells adjacent to second pass cells with y < 0.73
+        for (CellIterator c(mesh()); !c.end(); ++c) {
+          Cell& cell = *c;
+          
+          // Skip if already marked or if it's a solid cell
+          if (all_marked_cells.get(cell) || solid_cells.get(cell))
+            continue;
+
+          // Variables to track adjacent second pass cells
+          bool is_adjacent_to_second_pass = false;
+          bool has_inflow_outflow = false;
+
+          // Check all vertices of this cell
+          for (VertexIterator v(cell); !v.end(); ++v) {
+            gi = (mesh().distdata().get_global(v->index(), 0));
+            alesurface.vector().get(&value, number, &gi);
+            
+            // Check if vertex is on inflow/outflow boundary
+            if ((int)value == INFLOW_BOUNDARY || (int)value == OUTFLOW_BOUNDARY) {
+              has_inflow_outflow = true;
+              break;
+            }
+
+            // Check if vertex is shared with any second pass cell
+            for (CellIterator neighbor(*v); !neighbor.end(); ++neighbor) {
+              if (second_pass_cells.get(*neighbor)) {
+                is_adjacent_to_second_pass = true;
+                break;
+              }
+            }
+            if (is_adjacent_to_second_pass) break;
+          }
+
+          // Get cell midpoint for y-coordinate check
+          Point midpoint = cell.midpoint();
+          
+          // Mark the cell if it's adjacent to a second pass cell, has no inflow/outflow nodes,
+          // and its y-coordinate is below 0.73
+          if (is_adjacent_to_second_pass && !has_inflow_outflow && midpoint[1] < 0.73) {
+            enblad_marker.set(cell.index(), 1.0);
+            enblad_block[cell.index()] = 1.0;
+            third_pass_cells.set(cell.index(), true);
+            all_marked_cells.set(cell.index(), true);
+            
+            // Write third pass cell info to file
+            fprintf(fp, "Marked Third Pass Cell %d (Global ID: %d) y=%.6f:\n", 
+                    cell.index(), mesh().distdata().get_cell_global(cell.index()), midpoint[1]);
+          
+            // Write vertex coordinates to file
+            int vertex_count = 0;
+            for (VertexIterator vertex(cell); !vertex.end(); ++vertex) {
+              fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
+                    vertex_count++,
+                    vertex->x()[0],
+                    vertex->x()[1],
+                    vertex->x()[2]);
+            }
+            
+            tetrahedra_count++;
+          }
+        }
+        
+        // Fourth pass: mark cells adjacent to third pass cells with y < 0.47
+        for (CellIterator c(mesh()); !c.end(); ++c) {
+          Cell& cell = *c;
+          
+          // Skip if already marked or if it's a solid cell
+          if (all_marked_cells.get(cell) || solid_cells.get(cell))
+            continue;
+
+          // Variables to track adjacent third pass cells
+          bool is_adjacent_to_third_pass = false;
+          bool adjacent_third_pass_below_threshold = false;
+          bool has_inflow_outflow = false;
+
+          // Check all vertices of this cell
+          for (VertexIterator v(cell); !v.end(); ++v) {
+            gi = (mesh().distdata().get_global(v->index(), 0));
+            alesurface.vector().get(&value, number, &gi);
+            
+            // Check if vertex is on inflow/outflow boundary
+            if ((int)value == INFLOW_BOUNDARY || (int)value == OUTFLOW_BOUNDARY) {
+              has_inflow_outflow = true;
+              break;
+            }
+
+            // Check if vertex is shared with any third pass cell
+            for (CellIterator neighbor(*v); !neighbor.end(); ++neighbor) {
+              if (third_pass_cells.get(*neighbor)) {
+                is_adjacent_to_third_pass = true;
+                
+                // Check if the third pass cell has y < 0.47
+                Point neighbor_midpoint = neighbor->midpoint();
+                if (neighbor_midpoint[1] < 0.47) {
+                  adjacent_third_pass_below_threshold = true;
+                  break;
+                }
+              }
+            }
+            if (adjacent_third_pass_below_threshold) break;
+          }
+
+          // Mark the cell if it's adjacent to a third pass cell with y < 0.47
+          // and has no inflow/outflow nodes
+          if (is_adjacent_to_third_pass && adjacent_third_pass_below_threshold && !has_inflow_outflow) {
+            enblad_marker.set(cell.index(), 1.0);
+            enblad_block[cell.index()] = 1.0;
+            all_marked_cells.set(cell.index(), true);
+            
+            // Write fourth pass cell info to file
+            Point midpoint = cell.midpoint();
+            fprintf(fp, "Marked Fourth Pass Cell %d (Global ID: %d) y=%.6f:\n", 
+                    cell.index(), mesh().distdata().get_cell_global(cell.index()), midpoint[1]);
+          
+            // Write vertex coordinates to file
+            int vertex_count = 0;
+            for (VertexIterator vertex(cell); !vertex.end(); ++vertex) {
+              fprintf(fp, "  Vertex %d: (%.6f, %.6f, %.6f)\n",
+                    vertex_count++,
+                    vertex->x()[0],
+                    vertex->x()[1],
+                    vertex->x()[2]);
+            }
+            
+            tetrahedra_count++;
+          }
         }
       }
     }
