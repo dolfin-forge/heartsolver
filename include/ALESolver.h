@@ -344,11 +344,11 @@ namespace dolfin {
         real cfl; 
         real tolerance;
 
-        uint left_papillary_muscle_index= 130091;
-	uint right_papillary_muscle_index = 116308;
+        uint left_papillary_muscle_index= 7100;
+	uint right_papillary_muscle_index = 23240;
 
-        std::ofstream distance_file_left;
-        std:: ofstream distance_file_right;
+//        std::ofstream distance_file_left;
+ //       std:: ofstream distance_file_right;
 
  
     }; // class ALESolver

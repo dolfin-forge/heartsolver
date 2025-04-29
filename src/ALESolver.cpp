@@ -1355,10 +1355,10 @@ void ALESolver::preparestep()
   computeX(X);
   computeW();
   message("W0 norm: %f" ,W.vector().norm(linf));
-
+  
   computeDistances();
   message("computed distances");  
-
+  
 //calculate normal to outflow or inflow area
   // this part can be improved by iterating over inner_boundary instead of whole mesh
   real *ale_block = new real[nsd * local_dim * mesh().numCells()];
@@ -1472,13 +1472,14 @@ void ALESolver::preparestep()
 
   normal_ale.vector().apply(); 
   normal_ale.sync_ghosts();
+  message("here 1");
   area = 0.0;
   total_volume_ale = 0.0;
   real vol_core = 0.0;
   total_area = 0.0;
   BoundaryMesh bmesh(mesh());
   MeshFunction<dolfin::uint>* cell_map_bm = bmesh.data().meshFunction("cell map");
-
+  message("here 2");
   for (CellIterator cell(mesh()); !cell.end(); ++cell)
     vol_core += cell->volume();
 
@@ -1490,7 +1491,7 @@ void ALESolver::preparestep()
 
   //if(phase == EXPANSION_PHASE) //Frida
   //{ 
-
+  
   if(bmesh.numCells()) 
   {
     for (CellIterator facet(bmesh); !facet.end(); ++facet) 
@@ -1513,18 +1514,18 @@ void ALESolver::preparestep()
   MPI_Allreduce(&vol_core, &total_volume_ale, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
   MPI_Allreduce(&area, &total_area, 1, MPI_DOUBLE, MPI_SUM, dolfin::MPI::DOLFIN_COMM);
 
-
+  message("here 3");
   // Inflow center
   real inflow_center[3];
   // Calculate center of mass of the inflow triangles
   MPI_Allreduce(&inflow_center_local[0], inflow_center, nsd, MPI_DOUBLE, MPI_SUM,
       dolfin::MPI::DOLFIN_COMM); // Frida
-
+ message("here 3.1");
   for(uint i = 0; i < nsd; i++) // Frida
   {
     *(inflow_center + i) /= total_area;
   } 
-
+ message("here 3.2");
   if(dolfin::MPI::processNumber() == 0)
   {
     FILE *fp;
@@ -1535,6 +1536,7 @@ void ALESolver::preparestep()
 
     fclose(fp);
   }
+message("here 3.3");
 
 
   // Mass flow rate
@@ -1545,7 +1547,7 @@ void ALESolver::preparestep()
     *mass_flow_rate = (fabs(old_volume - total_volume_ale)) / k; // (k * total_area);
   }
 
-
+  message("here 4");
   // Update previous time step volume
   old_volume = total_volume_ale;
 
@@ -2116,25 +2118,38 @@ void ALESolver::computeDistances(){
  // distance_file_left.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_left.txt");
  // distance_file_right.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_right.txt");
 
-  for (CellIterator c(mesh()); !c.end(); ++c)
+  for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
   {
     
-    Cell& cell = *c;
-    gi = mesh().distdata().get_cell_global(c->index());
+    //Cell& cell = *c;
+    Vertex& v = *vertex;
+    gi = mesh().distdata().get_global(vertex->index(),0);
+    solidvertices.vector().get(&solid, number, &gi);
 
+    message("global index %u", gi);
+    message("solid or not? %f", solid);
 
-    Cell left_papillary_muscle_point(mesh,&left_papillary_muscle_index);
-    Cell right_papillary_muscle_point(mesh,&right_papillary_muscle_index);
+    Cell left_papillary_muscle_point(mesh(),left_papillary_muscle_index);
+    Cell right_papillary_muscle_point(mesh(),right_papillary_muscle_index);
+  //  message("Testing if we get here");
+    
+   // Point p_left = left_papillary_muscle_point.midpoint();
+   // message("Left midpoint x-coord %f", p_left.x());
+	
+    //Point p = cell.midpoint();
+   // message("point x-coord %f", p.x());
 
     // Checking if solid
     if(solid > 0.0){
-      Point p = cell.midpoint();
+      Point p = v.point();
       message("solid part found");
       // To only get leaflets, not papillary muscles since leaflets are higher up
       if (p.y()>0.7){        
         // Shortest distance is to leaflet on same side
         if (p.x() > 0){
           Point p_left = left_papillary_muscle_point.midpoint();
+	  message("Here?");
+
           distance = std::sqrt(std::pow(p_left.x()-p.x(),2) +  std::pow(p_left.y()-p.y(),2) +  std::pow(p_left.z()-p.z(),2));
           message("Computing left distance");
 
@@ -2163,6 +2178,6 @@ void ALESolver::computeDistances(){
 
   assembler->assemble(f, *LSpring, reset_tensor);
 
- distance_file_left.close();
+ //distance_file_left.close();
  // distance_file_right.close();
 }
