@@ -2117,20 +2117,34 @@ void ALESolver::computeDistances(){
   // TODO: Do writing to file some better way
  // distance_file_left.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_left.txt");
  // distance_file_right.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_right.txt");
+  Cell left_papillary_muscle_point(mesh(),left_papillary_muscle_index);
+  Cell right_papillary_muscle_point(mesh(),right_papillary_muscle_index);
 
-  for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex)
-  {
+  const Point p_left = left_papillary_muscle_point.midpoint();
+  const Point p_right = right_papillary_muscle_point.midpoint();
+
+
+  for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex) {
     
     //Cell& cell = *c;
     Vertex& v = *vertex;
     gi = mesh().distdata().get_global(vertex->index(),0);
-    solidvertices.vector().get(&solid, number, &gi);
+   
+    //Point p_left = {-0.05,0.54,0.09};
+    //Point p_right = {-0.05,0.54,0.09};
 
-    message("global index %u", gi);
-    message("solid or not? %f", solid);
+  
+ //message("vänstra punkten är x = %f, y= %f and z=%f",p_left.x(),p_left.y(),p_left.z());
 
-    Cell left_papillary_muscle_point(mesh(),left_papillary_muscle_index);
-    Cell right_papillary_muscle_point(mesh(),right_papillary_muscle_index);
+ //message("högra punkten är x = %f, y= %f and z=%f",p_right.x(),p_right.y(),p_right.z());
+
+//for (CellIterator c(mesh()); !c.end(); ++c)
+  //   {
+    
+  //  Cell& cell = *c;
+   // gi = mesh().distdata().get_cell_global(c->index());
+  //  solidvertices.vector().get(&solid, number, &gi);
+
   //  message("Testing if we get here");
     
    // Point p_left = left_papillary_muscle_point.midpoint();
@@ -2140,34 +2154,63 @@ void ALESolver::computeDistances(){
    // message("point x-coord %f", p.x());
 
     // Checking if solid
-    if(solid > 0.0){
+//    if(solid > 0.0){
       Point p = v.point();
-      message("solid part found");
+    //  Point p = cell.midpoint();
+   
+
+//       message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
+ //  message("global index %u", gi);
+//      message("solid or not? %f", solid);
+
       // To only get leaflets, not papillary muscles since leaflets are higher up
       if (p.y()>0.7){        
         // Shortest distance is to leaflet on same side
         if (p.x() > 0){
-          Point p_left = left_papillary_muscle_point.midpoint();
-	  message("Here?");
-
-          distance = std::sqrt(std::pow(p_left.x()-p.x(),2) +  std::pow(p_left.y()-p.y(),2) +  std::pow(p_left.z()-p.z(),2));
+	
+  //        distance = 1;
+       //   distance = std::sqrt(std::pow(std::fabs(p_left.x()-p.x()),2) +  std::pow(std::fabs(p_left.y()-p.y()),2) +  std::pow(std::fabs(p_left.z()-p.z()),2));
           message("Computing left distance");
 
-           // Store distance to file
+          message("vänstra punkten är x = %f, y= %f and z=%f",p_left.x(),p_left.y(),p_left.z());
+
+          message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
+
+	  double deltax = p_left.x()-p.x();
+          double deltay = p_left.y()-p.y();
+          double deltaz = p_left.z()-p.z();
+
+          distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
+	  message("Avstånd %f", distance);   
+
+        // Store distance to file
            // distance_file_left << distance;
           // distance_file_left << "\n";
 
         }
-        else {
-          Point p_right = right_papillary_muscle_point.midpoint();
-          distance = std::sqrt(std::pow(p_right.x()-p.x(),2) +  std::pow(p_right.y()-p.y(),2) +  std::pow(p_right.z()-p.z(),2));
+         else {
+	 // distance =-1;
            
-	        message("Computing right distance");
-           // Store distance to file
+        //  distance = std::sqrt(std::pow(std::fabs(p_right.x()-p.x()),2) +  std::pow(std::fabs(p_right.y()-p.y()),2) +  std::pow(std::fabs(p_right.z()-p.z()),2));
+//	  message("Computing right distance");
+	          
+  //        message("högra punkten är x = %f, y= %f and z=%f",p_right.x(),p_right.y(),p_right.z());
+
+    //      message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
+	  
+      //    double deltax = p_right.x()-p.x();
+      //    double deltay = p_right.y()-p.y();
+      //    double deltaz = p_right.z()-p.z();
+
+       //   distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
+
+          
+//	  message("Avstånd %f", distance);   
+ // Store distance to file
            // distance_file_right << distance;
            //distance_file_right << "\n";
          
-        }
+   //     }
         dx.vector().set(&distance, 1, &gi);
          
       }
