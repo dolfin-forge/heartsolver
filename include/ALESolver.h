@@ -168,6 +168,9 @@ namespace dolfin {
         // Computes the distances between poits in solid parts (leaflets)
         void computeDistances();
 
+	// Sets fixed points from which to check distances from file
+	void getPapillaryPoints();
+
 //        real mu_f;            // Dynamic viscosity
 //        real mu_s;            // Shear modulus
 //        real rho_f;           // Fluid density
@@ -344,8 +347,10 @@ namespace dolfin {
         real cfl; 
         real tolerance;
 
-        uint left_papillary_muscle_index= 235000;
-	uint right_papillary_muscle_index = 235000;
+        Point leftPapillaryPoint;
+	Point rightPapillaryPoint;
+//        uint left_papillary_muscle_index= 235000;
+//	uint right_papillary_muscle_index = 235000;
 
 //        std::ofstream distance_file_left;
  //       std:: ofstream distance_file_right;

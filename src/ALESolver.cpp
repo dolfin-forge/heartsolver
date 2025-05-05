@@ -1355,7 +1355,7 @@ void ALESolver::preparestep()
   computeX(X);
   computeW();
   message("W0 norm: %f" ,W.vector().norm(linf));
-  
+  getPapillaryPoints();
   computeDistances();
   message("computed distances");  
   
@@ -2106,6 +2106,63 @@ void ALESolver::init_subdomain_function(MeshFunction<bool>& cell_marker, Functio
   delete[] block;
 }
 
+void ALESolver::getPapillaryPoints(){
+   std::ifstream f_left("/cfs/klemming/projects/snic/heartsolver/lovisa/test/iter_0/leftPapillaryMusclePoint.txt");
+   std::ifstream f_right("/cfs/klemming/projects/snic/heartsolver/lovisa/test/iter_0/rightPapillaryMusclePoint.txt");
+   
+   std::string line = "";
+   std::string left = "";
+   std::string right = "";
+	
+   int i = 0;
+   
+   
+   if (f_left.is_open())
+   {
+      while(std::getline(f_left, line)) {
+          i++;
+      
+          if(i==this->t*10000){
+	      left = line;
+	      int space = left.find(' ');
+              float x = std::stof(left.substr(0, space));
+              int space2 = left.find(' ',space+1);
+              float y = std::stof(left.substr(space,space2));
+              float z = std::stof(left.substr(space2));
+              leftPapillaryPoint = {x,y,z};
+
+              break;	
+	  }	
+        }
+    }
+
+
+   i = 0;
+   
+   if (f_right.is_open())
+      {
+      while(std::getline(f_right, line)) {
+          i++;
+          
+          if(i==this->t*10000){
+	      right = line;
+              int space = right.find(' ');
+              float x = std::stof(right.substr(0, space));
+              int space2 = left.find(' ',space+1);
+              float y = std::stof(right.substr(space,space2));
+              float z = std::stof(right.substr(space2));
+              rightPapillaryPoint = {x,y,z};
+
+	      break;	
+	  }	
+        }
+    }
+
+}
+
+
+
+
 void ALESolver::computeDistances(){
   // Defined to be able to check if a vertex is solid
   real solid = 0.0;
@@ -2114,43 +2171,47 @@ void ALESolver::computeDistances(){
   real distance =0;
   real d0 = 0.3;
 
-  // TODO: Do writing to file some better way
- // distance_file_left.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_left.txt");
- // distance_file_right.open("/cfs/klemming/projects/snic/heartsolver/lovisa/test/distance_right.txt");
-  Cell left_papillary_muscle_point(mesh(),left_papillary_muscle_index);
-  Cell right_papillary_muscle_point(mesh(),right_papillary_muscle_index);
-
 
   for (CellIterator c(mesh()); !c.end(); ++c) 
   {  
 
-    const Point p_left = left_papillary_muscle_point.midpoint();
-    const Point p_right = right_papillary_muscle_point.midpoint();
   
 
     Cell& cell = *c;
     gi = mesh().distdata().get_cell_global(cell.index());
+    solidvertices.vector().get(&solid, number, &gi);     
    
-//    if(solid > 0.0){
+    if(solid > 0.0){
     Point p = cell.midpoint();
       // To only get leaflets, not papillary muscles since leaflets are higher up
-      //if (p.y()>0.7){        
+      if (p.y()>0.7){        
         // Shortest distance is to leaflet on same side
-        //if (p.x() > 0){
+        if (p.x() > 0){
 
-    message("vänstra punkten är x = %f, y= %f and z=%f",p_left.x(),p_left.y(),p_left.z());
+   // message("vänstra punkten är x = %f, y= %f and z=%f",leftPapillaryPoint.x(),leftPapillaryPoint.y(),leftPapillaryPoint.z());
     
-    message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
+   // message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
     
-    double deltax = p_left.x()-p.x();
-    double deltay = p_left.y()-p.y();
-    double deltaz = p_left.z()-p.z();
+          double deltax = leftPapillaryPoint.x()-p.x();
+          double deltay = leftPapillaryPoint.y()-p.y();
+          double deltaz = leftPapillaryPoint.z()-p.z();
     
-    distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
-    message("Avstånd %f", distance);   
-    dx.vector().set(&distance, 1, &gi);
-         
-      //}
+          distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
+          message("Avstånd %f", distance);   
+          dx.vector().set(&distance, 1, &gi);
+      }
+       else{
+          double deltax = rightPapillaryPoint.x()-p.x();
+          double deltay = rightPapillaryPoint.y()-p.y();
+          double deltaz = rightPapillaryPoint.z()-p.z();
+ 
+          distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
+          message("Avstånd %f", distance);
+          dx.vector().set(&distance, 1, &gi);
+
+        }   
+      }
+    }
   }
   dx.vector().apply();
   dx.sync_ghosts();
