@@ -2120,107 +2120,40 @@ void ALESolver::computeDistances(){
   Cell left_papillary_muscle_point(mesh(),left_papillary_muscle_index);
   Cell right_papillary_muscle_point(mesh(),right_papillary_muscle_index);
 
-  const Point p_left = left_papillary_muscle_point.midpoint();
-  const Point p_right = right_papillary_muscle_point.midpoint();
 
+  for (CellIterator c(mesh()); !c.end(); ++c) 
+  {  
 
-  for (VertexIterator vertex(mesh()); !vertex.end(); ++vertex) {
-    
-    //Cell& cell = *c;
-    Vertex& v = *vertex;
-    gi = mesh().distdata().get_global(vertex->index(),0);
-   
-    //Point p_left = {-0.05,0.54,0.09};
-    //Point p_right = {-0.05,0.54,0.09};
-
+    const Point p_left = left_papillary_muscle_point.midpoint();
+    const Point p_right = right_papillary_muscle_point.midpoint();
   
- //message("vänstra punkten är x = %f, y= %f and z=%f",p_left.x(),p_left.y(),p_left.z());
 
- //message("högra punkten är x = %f, y= %f and z=%f",p_right.x(),p_right.y(),p_right.z());
-
-//for (CellIterator c(mesh()); !c.end(); ++c)
-  //   {
-    
-  //  Cell& cell = *c;
-   // gi = mesh().distdata().get_cell_global(c->index());
-  //  solidvertices.vector().get(&solid, number, &gi);
-
-  //  message("Testing if we get here");
-    
-   // Point p_left = left_papillary_muscle_point.midpoint();
-   // message("Left midpoint x-coord %f", p_left.x());
-	
-    //Point p = cell.midpoint();
-   // message("point x-coord %f", p.x());
-
-    // Checking if solid
-//    if(solid > 0.0){
-      Point p = v.point();
-    //  Point p = cell.midpoint();
+    Cell& cell = *c;
+    gi = mesh().distdata().get_cell_global(cell.index());
    
-
-//       message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
- //  message("global index %u", gi);
-//      message("solid or not? %f", solid);
-
+//    if(solid > 0.0){
+    Point p = cell.midpoint();
       // To only get leaflets, not papillary muscles since leaflets are higher up
-      if (p.y()>0.7){        
+      //if (p.y()>0.7){        
         // Shortest distance is to leaflet on same side
-        if (p.x() > 0){
-	
-  //        distance = 1;
-       //   distance = std::sqrt(std::pow(std::fabs(p_left.x()-p.x()),2) +  std::pow(std::fabs(p_left.y()-p.y()),2) +  std::pow(std::fabs(p_left.z()-p.z()),2));
-          message("Computing left distance");
+        //if (p.x() > 0){
 
-          message("vänstra punkten är x = %f, y= %f and z=%f",p_left.x(),p_left.y(),p_left.z());
-
-          message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
-
-	  double deltax = p_left.x()-p.x();
-          double deltay = p_left.y()-p.y();
-          double deltaz = p_left.z()-p.z();
-
-          distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
-	  message("Avstånd %f", distance);   
-
-        // Store distance to file
-           // distance_file_left << distance;
-          // distance_file_left << "\n";
-
-        }
-         else {
-	 // distance =-1;
-           
-        //  distance = std::sqrt(std::pow(std::fabs(p_right.x()-p.x()),2) +  std::pow(std::fabs(p_right.y()-p.y()),2) +  std::pow(std::fabs(p_right.z()-p.z()),2));
-//	  message("Computing right distance");
-	          
-  //        message("högra punkten är x = %f, y= %f and z=%f",p_right.x(),p_right.y(),p_right.z());
-
-    //      message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
-	  
-      //    double deltax = p_right.x()-p.x();
-      //    double deltay = p_right.y()-p.y();
-      //    double deltaz = p_right.z()-p.z();
-
-       //   distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
-
-          
-//	  message("Avstånd %f", distance);   
- // Store distance to file
-           // distance_file_right << distance;
-           //distance_file_right << "\n";
+    message("vänstra punkten är x = %f, y= %f and z=%f",p_left.x(),p_left.y(),p_left.z());
+    
+    message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
+    
+    double deltax = p_left.x()-p.x();
+    double deltay = p_left.y()-p.y();
+    double deltaz = p_left.z()-p.z();
+    
+    distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
+    message("Avstånd %f", distance);   
+    dx.vector().set(&distance, 1, &gi);
          
-   //     }
-        dx.vector().set(&distance, 1, &gi);
-         
-      }
-    }
+      //}
   }
   dx.vector().apply();
   dx.sync_ghosts();
 
   assembler->assemble(f, *LSpring, reset_tensor);
-
- //distance_file_left.close();
- // distance_file_right.close();
 }
