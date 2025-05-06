@@ -2165,53 +2165,68 @@ void ALESolver::getPapillaryPoints(){
 
 void ALESolver::computeDistances(){
   // Defined to be able to check if a vertex is solid
-  real solid = 0.0;
+  real solid = 0.0; 
   uint number = 1;
-  uint gi=0;
+  uint gi_v=0;
+  uint gi = 0;
   real distance =0;
   real d0 = 0.3;
 
 
   for (CellIterator c(mesh()); !c.end(); ++c) 
-  {  
+     
+   //  for (VertexIterator v(mesh()); !v.end(); ++v)
+ {  
 
-  
+     Cell& cell = *c;
+     gi = mesh().distdata().get_cell_global(cell.index());     
+     for (VertexIterator v(*c); !v.end(); ++v)
+       {
+        Vertex& vertex = *v;
+        gi_v = mesh().distdata().get_global(vertex.index(),0);
+        solidvertices.vector().get(&solid, number, &gi_v);     
+        message("solid is %f",solid);      
+       if (solid > 0){
+          break;
+      }
+     }
+      
+      if(solid > 0.0){
+        Point p = cell.midpoint();
+  //	Point p = v.point();
+        message("vänstra punkten är x = %f, y= %f and z=%f",leftPapillaryPoint.x(),leftPapillaryPoint.y(),leftPapillaryPoint.z());
 
-    Cell& cell = *c;
-    gi = mesh().distdata().get_cell_global(cell.index());
-    solidvertices.vector().get(&solid, number, &gi);     
-   
-    if(solid > 0.0){
-    Point p = cell.midpoint();
+        message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
+    
+
       // To only get leaflets, not papillary muscles since leaflets are higher up
-      if (p.y()>0.7){        
+        if (p.y()>0.7){        
         // Shortest distance is to leaflet on same side
-        if (p.x() > 0){
+           if (p.x() > 0){
 
-   // message("vänstra punkten är x = %f, y= %f and z=%f",leftPapillaryPoint.x(),leftPapillaryPoint.y(),leftPapillaryPoint.z());
     
-   // message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
     
-          double deltax = leftPapillaryPoint.x()-p.x();
-          double deltay = leftPapillaryPoint.y()-p.y();
-          double deltaz = leftPapillaryPoint.z()-p.z();
+              double deltax = leftPapillaryPoint.x()-p.x();
+              double deltay = leftPapillaryPoint.y()-p.y();
+              double deltaz = leftPapillaryPoint.z()-p.z();
     
-          distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
-          message("Avstånd %f", distance);   
-          dx.vector().set(&distance, 1, &gi);
-      }
-       else{
-          double deltax = rightPapillaryPoint.x()-p.x();
-          double deltay = rightPapillaryPoint.y()-p.y();
-          double deltaz = rightPapillaryPoint.z()-p.z();
+              distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
+              message("Avstånd %f", distance);   
+              dx.vector().set(&distance, 1, &gi);
+                          }
+           else{
+              double deltax = rightPapillaryPoint.x()-p.x();
+              double deltay = rightPapillaryPoint.y()-p.y();
+              double deltaz = rightPapillaryPoint.z()-p.z();
  
-          distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
-          message("Avstånd %f", distance);
-          dx.vector().set(&distance, 1, &gi);
+              distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
+              message("Avstånd %f", distance);
+              dx.vector().set(&distance, 1, &gi);
 
-        }   
-      }
+              }   
+       }
     }
+   
   }
   dx.vector().apply();
   dx.sync_ghosts();
