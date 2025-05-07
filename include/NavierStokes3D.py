@@ -35,9 +35,9 @@ U1 = TrialFunction(K)
 UP = Function(K)        # Velocity previous iteration
 U0 = Function(K)        # Velocity previous time step
 
-UPm = Function(K4)      # Average velocity previous iteration
+UPm = Function(K4)      # Cell average velocity previous iteration
 WP = Function(K)        # Mesh velocity previous iteration
-WPm = Function(K4)      # Average mesh velocity previous iteration
+WPm = Function(K4)      # Cell average mesh velocity previous iteration
 P = Function(K2)        # Pressure
 #nu = Function(K3)       # Kinematic viscosity
 d1 = Function(K3)       # Stabilization parameter
@@ -46,6 +46,7 @@ rho = Function(K3)      # Density
 phi = Function(K3)      # Phase function to mark solid and fluid subdomains
 sigma = Function(K5)
 ff = Function(K)        # Source function
+fs = Function(K)
 mu = Function(K3)       # Dynamic viscosity (fluid)/Shear modulus (solid)
 lmbda = Function(K3)    # Lame parameter
 k = Function(K3)        # Time step size
@@ -87,7 +88,8 @@ def f(u, v):
         -mult((1.0 - phi_porous), mult(mu, brink(UPalem, v))) + \
         -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v)))) + \
         -dot(mult(d2, div(u)), div(v)) + \
-        dot(mult(1.0 - phi, ff), v)
+        dot(mult(1.0 - phi, ff), v) + \
+        dot(mult(phi,fs),v)
 
 
 def dfdu(u, k, v):
@@ -139,4 +141,4 @@ a = (dFdu(U1, U0, k, v))*dx + mult(alpha,mult(k,mult(mu,dot(dSdu(U1, U0, k, v),v
 L = dFdu(UP, U0, k, v)*dx + mult(alpha, mult(k,mult(mu,dot(dSdu(UP, U0, k, v),v))))*ds - F(UP, U0, k, v)*dx + mult(alpha,mult(k,dot(Sn,v)))*ds - mult(alpha,mult(k,mult(mu,dot(SB(UP, U0, k, v),v))))*ds
 
 
-compile([a, L, M, element], "NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})
+compile([a, L, M, element], "/content/drive/MyDrive/NavierStokes3D", {'language': 'dolfin', 'blas': False, 'form_postfix': True, 'precision': '15', 'cpp optimize': False, 'split_implementation': True, 'quadrature_points': False, 'output_dir': '.', 'representation': 'tensor', 'cache_dir': None, 'optimize': False})
