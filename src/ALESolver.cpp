@@ -180,8 +180,11 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   vol_inv.init(mesh, vol_invx, *LS, 4); // Index? 4 should correspond to mu, i.e. piecewise constant on cell level, which is ok
   cell_qual_global.init(mesh, cell_qual_globalx, *LS, 4); 
 
+  distance.init(mesh,distancex,*Lspring,0)
   dx.init(mesh, dxx, *LSpring,0);
   kSpringf.init(mesh,kSpring);
+  direction.init(mesh,direction,*Lspring,0)
+
 
   for (int l = 0; l<DIM; l++){
     testmesh.push_back(new Function); 
@@ -294,7 +297,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> sh_output(&triple_shear, "Shear");
   std::pair<Function*, std::string> el_output(&triple_strain, "Strain");
   std::pair<Function*, std::string> rr_output(&triple_rotation, "Rotation");
-  std::pair<Function*, std::string> dx_output(&dx, "Distance");
+  std::pair<Function*, std::string> dx_output(&dx, "Change in distance");
+  std::pair<Function*, std::string> distance_output(&distance, "Distance");
 
   output.push_back(u_output);
   output.push_back(p_output);
@@ -306,6 +310,8 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   output.push_back(el_output);
   output.push_back(rr_output);
   output.push_back(dx_output);
+  output.push_back(distance_output);
+
 
   real *ale_block = new real[nsd * local_dim * mesh.numCells()];
   uint *ale_indices = new uint[nsd * local_dim * mesh.numCells()];
@@ -2164,14 +2170,9 @@ void ALESolver::getPapillaryPoints(){
 
 
 void ALESolver::computeDistances(){
-  // Defined to be able to check if a vertex is solid
-  real solid = 0.0; 
-  uint number = 1;
-  uint gi_v=0;
   uint gi = 0;
-  real distance =0;
-  real d0 = 0.3;
-
+  real distanceVal =0;
+  Point directionVal;
 
   for (CellIterator c(mesh()); !c.end(); ++c) 
      
@@ -2180,20 +2181,19 @@ void ALESolver::computeDistances(){
 
      Cell& cell = *c;
      gi = mesh().distdata().get_cell_global(cell.index());     
-     for (VertexIterator v(*c); !v.end(); ++v)
-       {
-        Vertex& vertex = *v;
-        gi_v = mesh().distdata().get_global(vertex.index(),0);
-        solidvertices.vector().get(&solid, number, &gi_v);     
-        message("solid is %f",solid);      
-       if (solid > 0){
-          break;
-      }
-     }
+ //    for (VertexIterator v(*c); !v.end(); ++v)
+   //    {
+    //    Vertex& vertex = *v;
+  //      gi_v = mesh().distdata().get_global(vertex.index(),0);
+    //    solidvertices.vector().get(&solid, number, &gi_v);     
+   //     message("solid is %f",solid);      
+    //   if (solid > 0){
+    //      break;
+     // }
+   //  }
       
-      if(solid > 0.0){
+   //   if(solid > 0.0){
         Point p = cell.midpoint();
-  //	Point p = v.point();
         message("vänstra punkten är x = %f, y= %f and z=%f",leftPapillaryPoint.x(),leftPapillaryPoint.y(),leftPapillaryPoint.z());
 
         message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
@@ -2210,26 +2210,66 @@ void ALESolver::computeDistances(){
               double deltay = leftPapillaryPoint.y()-p.y();
               double deltaz = leftPapillaryPoint.z()-p.z();
     
-              distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
-              message("Avstånd %f", distance);   
-              dx.vector().set(&distance, 1, &gi);
-                          }
+              distanceVal = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
+              message("Avstånd %f", distanceVal);   
+              distance.vector().set(&distanceVal, 1, &gi);
+              
+              directionVal = Point{deltax,deltay,deltaz};
+              direction.vector.set(&distanceVal,1,&gi);
+              }
            else{
               double deltax = rightPapillaryPoint.x()-p.x();
               double deltay = rightPapillaryPoint.y()-p.y();
               double deltaz = rightPapillaryPoint.z()-p.z();
  
-              distance = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
-              message("Avstånd %f", distance);
-              dx.vector().set(&distance, 1, &gi);
-
-              }   
+              distanceVal = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
+              message("Avstånd %f", distanceVal);
+              distance.vector().set(&distanceVal, 1, &gi);
+		
+              directionVal = Point{deltax,deltay,deltaz};
+              direction.vector.set(&distanceVal,1,&gi);
+   
+           }   
        }
-    }
+   // }
    
   }
-  dx.vector().apply();
-  dx.sync_ghosts();
+  distance.vector().apply();
+  distance.sync_ghosts();
+  
+  direction.vector().apply();
+  direction.sync_ghosts(); 
 
-  assembler->assemble(f, *LSpring, reset_tensor);
+ 
+  if(t == 0.0){
+       resting_distance = distance.vector();
+       
+  }
+  real dist = 0;
+  Point dir;
+  real changeInDist = 0;
+  real d0 = 0;
+  real c = 0; // constant to normalize direction vector and set force
+  Vector result;
+
+  for (CellIterator c(mesh()); !c.end(); ++c){
+      Cell& cell = *c;
+      gi = mesh().distdata().get_cell_global(cell.index());
+      
+      distance.vector().get(&dist, 1, &gi);  
+      direction.vector().get(&dir, 1, &gi);
+      
+      changeInDist = dist-resting_distance[gi];      
+
+      c = (kSpring*changeInDist)/(std::sqrt(dir.x()*dir.x() + dir.y()*dir.y() + dir.z()*dir.z());
+      result = [c*dir.x(), c*dir.y(), c*dir.z()];
+
+      dx.vector().set(&result,1,&gi);
+
+
+  }
+
+  
+
+//  assembler->assemble(f, *LSpring, reset_tensor);
 }

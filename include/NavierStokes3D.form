@@ -38,6 +38,7 @@ rho = Function(K3)      # Density
 phi = Function(K3)      # Phase function to mark solid and fluid subdomains
 sigma = Function(K5)
 ff = Function(K)        # Source function
+fs = Function(K)
 mu = Function(K3)       # Dynamic viscosity (fluid)/Shear modulus (solid)
 lmbda = Function(K3)    # Lame parameter
 k = Function(K3)        # Time step size
@@ -79,7 +80,8 @@ def f(u, v):
         -mult((1.0 - phi_porous), mult(mu, brink(UPalem, v))) + \
         -mult(d1, dot(mult(rho, ugradu(UPalem, u)), mult(rho, ugradu(UPalem, v)))) + \
         -dot(mult(d2, div(u)), div(v)) + \
-        dot(mult(1.0 - phi, ff), v)
+        dot(mult(1.0 - phi, ff), v) + \
+        dot(mult(phi,fs),v)
 
 
 def dfdu(u, k, v):
