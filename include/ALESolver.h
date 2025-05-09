@@ -123,7 +123,7 @@ namespace dolfin {
         Function alebool;     // True for surface, false for internal vertices
         Function solidvertices; // 1 in solid, 0 in fluid. Not sure why this isn't just phi_solid inverted, but they seem to work differently
         
-        Function dx; //change in distance between papillary muscle and leaflet from resting distance
+        Function fs; //change in distance between papillary muscle and leaflet from resting distance
         Function distance; //Distance between papillary muscle and leaflet
         Function kSpringf;
         real kSpring = 2.0; // Spring constant
@@ -172,6 +172,9 @@ namespace dolfin {
 
 	// Sets fixed points from which to check distances from file
 	void getPapillaryPoints();
+
+        // computes forces
+	void computeForces();
 
 //        real mu_f;            // Dynamic viscosity
 //        real mu_s;            // Shear modulus
@@ -257,9 +260,9 @@ namespace dolfin {
         Vector cell_qual_globalx;
 
         Vector resting_distance; // Stores distance in first timestep
-	vector distancex;
-        Vector f; // For storing forces
-        Vector dxx; // Storing distance changes
+	Vector distancex;
+      //  Vector f; // For storing forces
+        Vector fsx; // Storing distance changes
         Vector directionx; // Storing direction of the force    
  
         Matrix PM;

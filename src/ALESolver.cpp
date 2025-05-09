@@ -129,7 +129,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
 
   FormFactory(mesh,
       a, L, aC, LC, aS, LS, aGrad, LGrad, 
-      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, K_invf, phi_solid, phi_porous, *kf, f, MeanP, normal_ale, alpha, S, vol_inv, LSpring, kSpringf, dx);
+      U, U0, Um, W, Wm, P, mu, d1, d2, d3, rho, K_invf, phi_solid, phi_porous, *kf, f, MeanP, normal_ale, alpha, S, vol_inv, LSpring, kSpringf, fs);
 
   init(*a, *L, 0,0,0);
   init(U, U0);
@@ -180,10 +180,10 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   vol_inv.init(mesh, vol_invx, *LS, 4); // Index? 4 should correspond to mu, i.e. piecewise constant on cell level, which is ok
   cell_qual_global.init(mesh, cell_qual_globalx, *LS, 4); 
 
-  distance.init(mesh,distancex,*Lspring,0)
-  dx.init(mesh, dxx, *LSpring,0);
+  distance.init(mesh,distancex,*LSpring,0);
+  fs.init(mesh, fsx, *L,3);
   kSpringf.init(mesh,kSpring);
-  direction.init(mesh,direction,*Lspring,0)
+  direction.init(mesh,directionx,*LSpring,0);
 
 
   for (int l = 0; l<DIM; l++){
@@ -232,7 +232,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   func.push_back(&Sdot);
   func.push_back(&vol_inv);
   //func.push_back(&kSpringf);
- // func.push_back(&dx);
+  func.push_back(&fs);
 
   if(!chkp.restart()){
     alesurface.vector() = testsurface.vector();
@@ -297,7 +297,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   std::pair<Function*, std::string> sh_output(&triple_shear, "Shear");
   std::pair<Function*, std::string> el_output(&triple_strain, "Strain");
   std::pair<Function*, std::string> rr_output(&triple_rotation, "Rotation");
-  std::pair<Function*, std::string> dx_output(&dx, "Change in distance");
+  std::pair<Function*, std::string> f_output(&fs, "Force");
   std::pair<Function*, std::string> distance_output(&distance, "Distance");
 
   output.push_back(u_output);
@@ -309,7 +309,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   output.push_back(sh_output);
   output.push_back(el_output);
   output.push_back(rr_output);
-  output.push_back(dx_output);
+  output.push_back(f_output);
   output.push_back(distance_output);
 
 
@@ -1363,6 +1363,7 @@ void ALESolver::preparestep()
   message("W0 norm: %f" ,W.vector().norm(linf));
   getPapillaryPoints();
   computeDistances();
+  computeForces();
   message("computed distances");  
   
 //calculate normal to outflow or inflow area
@@ -2172,7 +2173,7 @@ void ALESolver::getPapillaryPoints(){
 void ALESolver::computeDistances(){
   uint gi = 0;
   real distanceVal =0;
-  Point directionVal;
+  real *directionVal = new real[3];
 
   for (CellIterator c(mesh()); !c.end(); ++c) 
      
@@ -2200,11 +2201,11 @@ void ALESolver::computeDistances(){
     
 
       // To only get leaflets, not papillary muscles since leaflets are higher up
-        if (p.y()>0.7){        
+   //     if (p.y()>0.7){        
         // Shortest distance is to leaflet on same side
            if (p.x() > 0){
 
-    
+              message("Gets here?");  
     
               double deltax = leftPapillaryPoint.x()-p.x();
               double deltay = leftPapillaryPoint.y()-p.y();
@@ -2214,8 +2215,15 @@ void ALESolver::computeDistances(){
               message("Avstånd %f", distanceVal);   
               distance.vector().set(&distanceVal, 1, &gi);
               
-              directionVal = Point{deltax,deltay,deltaz};
-              direction.vector.set(&distanceVal,1,&gi);
+              directionVal[0] = deltax;
+              directionVal[1] = deltay;
+              directionVal[2] = deltaz;
+
+              message("Direction x %f", directionVal[0]);             
+              message("Direction y %f", directionVal[1]);             
+              message("Direction z %f", directionVal[2]);             
+              
+              direction.vector().set(directionVal,1,&gi);
               }
            else{
               double deltax = rightPapillaryPoint.x()-p.x();
@@ -2226,11 +2234,20 @@ void ALESolver::computeDistances(){
               message("Avstånd %f", distanceVal);
               distance.vector().set(&distanceVal, 1, &gi);
 		
-              directionVal = Point{deltax,deltay,deltaz};
-              direction.vector.set(&distanceVal,1,&gi);
+              directionVal[0] = deltax;
+              directionVal[1] = deltay;
+              directionVal[2] = deltaz;
+             
+
+              message("Direction x %f", directionVal[0]);             
+              message("Direction y %f", directionVal[1]);             
+              message("Direction z %f", directionVal[2]);             
+              
+ 
+              direction.vector().set(directionVal,1,&gi);
    
            }   
-       }
+     //  }
    // }
    
   }
@@ -2240,36 +2257,71 @@ void ALESolver::computeDistances(){
   direction.vector().apply();
   direction.sync_ghosts(); 
 
- 
+  delete[] directionVal;
+
+
+//  assembler->assemble(f, *LSpring, reset_tensor);
+}
+
+
+void ALESolver::computeForces(){
+  uint gi = 0;
+
   if(t == 0.0){
        resting_distance = distance.vector();
-       
   }
+
   real dist = 0;
-  Point dir;
+  real *dir  = new real[3];
   real changeInDist = 0;
   real d0 = 0;
-  real c = 0; // constant to normalize direction vector and set force
-  Vector result;
+  real scalar = 0; // constant to normalize direction vector and set force
+  real *result = new real[3];
 
   for (CellIterator c(mesh()); !c.end(); ++c){
       Cell& cell = *c;
       gi = mesh().distdata().get_cell_global(cell.index());
       
       distance.vector().get(&dist, 1, &gi);  
-      direction.vector().get(&dir, 1, &gi);
-      
+      direction.vector().get(dir, 1, &gi);
+     
+
+      message("Distance %f", dist);             
+      message("Direction x %f", dir[0]);             
+      message("Direction y %f", dir[1]);             
+      message("Direction z %f", dir[2]);             
+ 
       changeInDist = dist-resting_distance[gi];      
 
-      c = (kSpring*changeInDist)/(std::sqrt(dir.x()*dir.x() + dir.y()*dir.y() + dir.z()*dir.z());
-      result = [c*dir.x(), c*dir.y(), c*dir.z()];
+      scalar = (kSpring*changeInDist)/(std::sqrt(dir[0]*dir[0] + dir[1]*dir[1] + dir[2]*dir[2]));
+      result[0] = scalar*dir[0];
+      result[1] = scalar*dir[1];
+      result[3] = scalar*dir[2];
 
-      dx.vector().set(&result,1,&gi);
+      message("Result x %f", result[0]);             
+      message("Result y %f", result[1]);             
+      message("Result z %f", result[2]);             
+ 
+      fs.vector().set(result,1,&gi);
 
 
   }
-
+  fs.vector().apply();
+  fs.sync_ghosts();
+  
+  delete[] result;
+  delete[] dir;
   
 
-//  assembler->assemble(f, *LSpring, reset_tensor);
+
+
+
 }
+
+
+
+
+
+
+
+
