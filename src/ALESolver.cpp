@@ -1,4 +1,5 @@
 // Copyright (C) 2005 Johan Hoffman.
+
 // Licensed under the GNU GPL Version 2.
 
 // Modified by 
@@ -181,7 +182,7 @@ ALESolver::ALESolver(Mesh& mesh, Function& velocity,Function& initial_velocity,
   cell_qual_global.init(mesh, cell_qual_globalx, *LS, 4); 
 
   distance.init(mesh,distancex,*LSpring,0);
-  fs.init(mesh, fsx, *L,3);
+  fs.init(mesh, fsx, *L,0);
   kSpringf.init(mesh,kSpring);
   direction.init(mesh,directionx,*LSpring,0);
 
@@ -2129,8 +2130,9 @@ void ALESolver::getPapillaryPoints(){
       while(std::getline(f_left, line)) {
           i++;
       
-          if(i==this->t*10000){
-	      left = line;
+          if((i-this->t*10000)<1e-9){
+	      message("Here? %f", i-this->t*10000);
+              left = line;
 	      int space = left.find(' ');
               float x = std::stof(left.substr(0, space));
               int space2 = left.find(' ',space+1);
@@ -2151,7 +2153,7 @@ void ALESolver::getPapillaryPoints(){
       while(std::getline(f_right, line)) {
           i++;
           
-          if(i==this->t*10000){
+          if((i-this->t*10000)<1e-9){
 	      right = line;
               int space = right.find(' ');
               float x = std::stof(right.substr(0, space));
@@ -2175,26 +2177,27 @@ void ALESolver::computeDistances(){
   real distanceVal =0;
   real *directionVal = new real[3];
 
-  for (CellIterator c(mesh()); !c.end(); ++c) 
+ // for (CellIterator c(mesh()); !c.end(); ++c) 
      
-   //  for (VertexIterator v(mesh()); !v.end(); ++v)
+     for (VertexIterator v(mesh()); !v.end(); ++v)
  {  
 
-     Cell& cell = *c;
-     gi = mesh().distdata().get_cell_global(cell.index());     
+  //   Cell& cell = *c;
+  //   gi = mesh().distdata().get_cell_global(cell.index());     
  //    for (VertexIterator v(*c); !v.end(); ++v)
    //    {
-    //    Vertex& vertex = *v;
-  //      gi_v = mesh().distdata().get_global(vertex.index(),0);
+        Vertex& vertex = *v;
+        gi = mesh().distdata().get_global(vertex.index(),0);
     //    solidvertices.vector().get(&solid, number, &gi_v);     
-   //     message("solid is %f",solid);      
+        message("gi is %f",gi);      
     //   if (solid > 0){
     //      break;
      // }
    //  }
       
    //   if(solid > 0.0){
-        Point p = cell.midpoint();
+   //     Point p = cell.midpoint();
+        Point p = vertex.point();      
         message("vänstra punkten är x = %f, y= %f and z=%f",leftPapillaryPoint.x(),leftPapillaryPoint.y(),leftPapillaryPoint.z());
 
         message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
@@ -2223,8 +2226,13 @@ void ALESolver::computeDistances(){
               message("Direction y %f", directionVal[1]);             
               message("Direction z %f", directionVal[2]);             
               
-              direction.vector().set(directionVal,1,&gi);
-              }
+           //   direction.vector().set(directionVal,3,&gi);
+           
+              direction.vector().set(&directionVal[0],1,&gi);
+              direction.vector().set(&directionVal[1],1,&gi);
+              direction.vector().set(&directionVal[2],1,&gi);
+
+           }
            else{
               double deltax = rightPapillaryPoint.x()-p.x();
               double deltay = rightPapillaryPoint.y()-p.y();
@@ -2244,8 +2252,12 @@ void ALESolver::computeDistances(){
               message("Direction z %f", directionVal[2]);             
               
  
-              direction.vector().set(directionVal,1,&gi);
+           //   direction.vector().set(directionVal,3,&gi);
    
+              direction.vector().set(&directionVal[0],1,&gi);
+              direction.vector().set(&directionVal[1],1,&gi);
+              direction.vector().set(&directionVal[2],1,&gi);
+
            }   
      //  }
    // }
@@ -2267,6 +2279,7 @@ void ALESolver::computeDistances(){
 void ALESolver::computeForces(){
   uint gi = 0;
 
+
   if(t == 0.0){
        resting_distance = distance.vector();
   }
@@ -2278,12 +2291,19 @@ void ALESolver::computeForces(){
   real scalar = 0; // constant to normalize direction vector and set force
   real *result = new real[3];
 
-  for (CellIterator c(mesh()); !c.end(); ++c){
-      Cell& cell = *c;
-      gi = mesh().distdata().get_cell_global(cell.index());
+
+
+ for (VertexIterator v(mesh()); !v.end(); ++v)
+{
+//  for (CellIterator c(mesh()); !c.end(); ++c){
+     Vertex& vertex = *v;
+     gi = mesh().distdata().get_global(vertex.index(),0);
+
+//    Cell& cell = *c;
+  //    gi = mesh().distdata().get_cell_global(cell.index());
       
       distance.vector().get(&dist, 1, &gi);  
-      direction.vector().get(dir, 1, &gi);
+      direction.vector().get(dir, 3, &gi);
      
 
       message("Distance %f", dist);             
@@ -2302,7 +2322,7 @@ void ALESolver::computeForces(){
       message("Result y %f", result[1]);             
       message("Result z %f", result[2]);             
  
-      fs.vector().set(result,1,&gi);
+      fs.vector().set(result,3,&gi);
 
 
   }
