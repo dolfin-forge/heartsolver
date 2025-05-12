@@ -2124,222 +2124,174 @@ void ALESolver::getPapillaryPoints(){
 	
    int i = 0;
    
-   
-   if (f_left.is_open())
-   {
-      while(std::getline(f_left, line)) {
-          i++;
+   if (f_left.is_open()) {
+    
+    while(std::getline(f_left, line)) {
+      i++;
       
-          if((i-this->t*10000)<1e-9){
+      if((i-this->t*10000)<1e-9){
 	      message("Here? %f", i-this->t*10000);
-              left = line;
-	      int space = left.find(' ');
-              float x = std::stof(left.substr(0, space));
-              int space2 = left.find(' ',space+1);
-              float y = std::stof(left.substr(space,space2));
-              float z = std::stof(left.substr(space2));
-              leftPapillaryPoint = {x,y,z};
+        left = line;
+        int space = left.find(' ');
+        float x = std::stof(left.substr(0, space));
+        int space2 = left.find(' ',space+1);
+        float y = std::stof(left.substr(space,space2));
+        float z = std::stof(left.substr(space2));
+        leftPapillaryPoint = {x,y,z};
 
-              break;	
-	  }	
-        }
+        break;	
+      }	
     }
-
-
-   i = 0;
+  }
+  
+  i = 0;
    
-   if (f_right.is_open())
-      {
-      while(std::getline(f_right, line)) {
-          i++;
+  if (f_right.is_open()) {
+    
+    while(std::getline(f_right, line)) {
+      i++;
           
-          if((i-this->t*10000)<1e-9){
-	      right = line;
-              int space = right.find(' ');
-              float x = std::stof(right.substr(0, space));
-              int space2 = left.find(' ',space+1);
-              float y = std::stof(right.substr(space,space2));
-              float z = std::stof(right.substr(space2));
-              rightPapillaryPoint = {x,y,z};
+      if((i-this->t*10000)<1e-9){
+        right = line;
+        int space = right.find(' ');
+        float x = std::stof(right.substr(0, space));
+        int space2 = left.find(' ',space+1);
+        float y = std::stof(right.substr(space,space2));
+        float z = std::stof(right.substr(space2));
+        rightPapillaryPoint = {x,y,z};
 
-	      break;	
-	  }	
-        }
+        break;	
+	    }	
     }
-
+  }
 }
-
-
 
 
 void ALESolver::computeDistances(){
   uint gi = 0;
   real distanceVal =0;
-  real *directionVal = new real[3];
+  real restDist = 0;
 
- // for (CellIterator c(mesh()); !c.end(); ++c) 
-     
-     for (VertexIterator v(mesh()); !v.end(); ++v)
- {  
+  for (CellIterator cell(mesh()); !cell.end(); ++cell){  
 
-  //   Cell& cell = *c;
-  //   gi = mesh().distdata().get_cell_global(cell.index());     
- //    for (VertexIterator v(*c); !v.end(); ++v)
-   //    {
-        Vertex& vertex = *v;
-        gi = mesh().distdata().get_global(vertex.index(),0);
-    //    solidvertices.vector().get(&solid, number, &gi_v);     
-        message("gi is %f",gi);      
-    //   if (solid > 0){
-    //      break;
-     // }
-   //  }
+    Cell& c = *cell;
+    gi = mesh().distdata().get_cell_global(cell->index());
+
+    Point p = c.midpoint();      
+    message("vänstra punkten är x = %f, y= %f and z=%f",leftPapillaryPoint.x(),leftPapillaryPoint.y(),leftPapillaryPoint.z());
+    message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
+
+    // To only get leaflets, not papillary muscles since leaflets are higher up
+    if (p.y()>0.7){        
       
-   //   if(solid > 0.0){
-   //     Point p = cell.midpoint();
-        Point p = vertex.point();      
-        message("vänstra punkten är x = %f, y= %f and z=%f",leftPapillaryPoint.x(),leftPapillaryPoint.y(),leftPapillaryPoint.z());
+      // Shortest distance is to leaflet on same side
+      if (p.x() > 0){
 
-        message("punkten p är x = %f, y= %f and z=%f",p.x(),p.y(),p.z());
-    
+        double deltax = leftPapillaryPoint.x()-p.x();
+        double deltay = leftPapillaryPoint.y()-p.y();
+        double deltaz = leftPapillaryPoint.z()-p.z();
 
-      // To only get leaflets, not papillary muscles since leaflets are higher up
-   //     if (p.y()>0.7){        
-        // Shortest distance is to leaflet on same side
-           if (p.x() > 0){
+        distanceVal = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
 
-              message("Gets here?");  
-    
-              double deltax = leftPapillaryPoint.x()-p.x();
-              double deltay = leftPapillaryPoint.y()-p.y();
-              double deltaz = leftPapillaryPoint.z()-p.z();
-    
-              distanceVal = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
-              message("Avstånd %f", distanceVal);   
-              distance.vector().set(&distanceVal, 1, &gi);
-              
-              directionVal[0] = deltax;
-              directionVal[1] = deltay;
-              directionVal[2] = deltaz;
+        changeInDist = distanceVal-resting_distance.get(&restDist, 1, &gi);     
+        distance.vector().set(changeInDist,1,&gi);
+      }
+      
+      else{
+        double deltax = rightPapillaryPoint.x()-p.x();
+        double deltay = rightPapillaryPoint.y()-p.y();
+        double deltaz = rightPapillaryPoint.z()-p.z();
 
-              message("Direction x %f", directionVal[0]);             
-              message("Direction y %f", directionVal[1]);             
-              message("Direction z %f", directionVal[2]);             
-              
-           //   direction.vector().set(directionVal,3,&gi);
-           
-              direction.vector().set(&directionVal[0],1,&gi);
-              direction.vector().set(&directionVal[1],1,&gi);
-              direction.vector().set(&directionVal[2],1,&gi);
+        distanceVal = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
 
-           }
-           else{
-              double deltax = rightPapillaryPoint.x()-p.x();
-              double deltay = rightPapillaryPoint.y()-p.y();
-              double deltaz = rightPapillaryPoint.z()-p.z();
- 
-              distanceVal = std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz);
-              message("Avstånd %f", distanceVal);
-              distance.vector().set(&distanceVal, 1, &gi);
-		
-              directionVal[0] = deltax;
-              directionVal[1] = deltay;
-              directionVal[2] = deltaz;
-             
-
-              message("Direction x %f", directionVal[0]);             
-              message("Direction y %f", directionVal[1]);             
-              message("Direction z %f", directionVal[2]);             
-              
- 
-           //   direction.vector().set(directionVal,3,&gi);
-   
-              direction.vector().set(&directionVal[0],1,&gi);
-              direction.vector().set(&directionVal[1],1,&gi);
-              direction.vector().set(&directionVal[2],1,&gi);
-
-           }   
-     //  }
-   // }
-   
+        changeInDist = distanceVal-resting_distance.get(&restDist, 1, &gi);     
+        distance.vector().set(changeInDist,1,&gi);
+      }   
+    }
   }
   distance.vector().apply();
   distance.sync_ghosts();
-  
-  direction.vector().apply();
-  direction.sync_ghosts(); 
-
-  delete[] directionVal;
-
-
-//  assembler->assemble(f, *LSpring, reset_tensor);
 }
 
 
 void ALESolver::computeForces(){
   uint gi = 0;
-
-
-  if(t == 0.0){
-       resting_distance = distance.vector();
-  }
-
   real dist = 0;
-  real *dir  = new real[3];
-  real changeInDist = 0;
-  real d0 = 0;
   real scalar = 0; // constant to normalize direction vector and set force
-  real *result = new real[3];
 
+  int d = mesh().topology().dim();
+  UFC ufc(a->form(), mesh(), a->dofMaps());
+  Cell c(mesh(), 0);
+  uint local_dim = c.numEntities(0);
+  uint *idx  = new uint[d * local_dim];
+  uint *id  = new uint[d * local_dim];
+  real *forces = new real[d * local_dim];  
+  real *force = new real[d];
 
+  for (CellIterator cell(mesh()); !cell.end(); ++cell) {
+    
+    gi = mesh().distdata().get_cell_global(cell->index());    
+    distance.vector().get(&dist, 1, &gi);  
 
- for (VertexIterator v(mesh()); !v.end(); ++v)
-{
-//  for (CellIterator c(mesh()); !c.end(); ++c){
-     Vertex& vertex = *v;
-     gi = mesh().distdata().get_global(vertex.index(),0);
+    ufc.update(*cell, mesh().distdata());
+    (a->dofMaps())[0].tabulate_dofs(idx, ufc.cell, cell->index());
 
-//    Cell& cell = *c;
-  //    gi = mesh().distdata().get_cell_global(cell.index());
+    Point p = vertex.point();     
+    if (p.y()>0.7){        
+      if (p.x() > 0){ 
+        double deltax = leftPapillaryPoint.x()-p.x();
+        double deltay = leftPapillaryPoint.y()-p.y();
+        double deltaz = leftPapillaryPoint.z()-p.z();
+
+      }
+      else{
+        double deltax = rightPapillaryPoint.x()-p.x();
+        double deltay = rightPapillaryPoint.y()-p.y();
+        double deltaz = rightPapillaryPoint.z()-p.z();
+      }
+    }
+    else{
+      double deltax = 0;
+      double deltay = 0;
+      double deltaz = 0;
+    }
+    scalar = (kSpring*dist)/(std::sqrt(deltax*deltax + deltay*deltay + deltaz*deltaz));
+    
+    force[0] = deltax*scalar;
+    force[1] = deltay*scalar;
+    force[2] = deltaz*scalar;
+
+    uint ii = 0;
+    uint jj = 0;    
+    for(uint i = 0; i < d; i++) {
+
+      for (VertexIterator v(*cell); !v.end(); ++v,i++){      
       
-      distance.vector().get(&dist, 1, &gi);  
-      direction.vector().get(dir, 3, &gi);
-     
-
-      message("Distance %f", dist);             
-      message("Direction x %f", dir[0]);             
-      message("Direction y %f", dir[1]);             
-      message("Direction z %f", dir[2]);             
- 
-      changeInDist = dist-resting_distance[gi];      
-
-      scalar = (kSpring*changeInDist)/(std::sqrt(dir[0]*dir[0] + dir[1]*dir[1] + dir[2]*dir[2]));
-      result[0] = scalar*dir[0];
-      result[1] = scalar*dir[1];
-      result[3] = scalar*dir[2];
-
-      message("Result x %f", result[0]);             
-      message("Result y %f", result[1]);             
-      message("Result z %f", result[2]);             
- 
-      fs.vector().set(result,3,&gi);
-
-
+        if (!mesh().distdata().is_ghost(v->index(), 0)){
+          forces[jj] = force[i];
+          id[jj++] = idx[ii];
+        }
+      }
+    }
+    fs.vector().set(forces,jj,id);
   }
+
   fs.vector().apply();
   fs.sync_ghosts();
   
-  delete[] result;
-  delete[] dir;
-  
-
-
-
-
+  delete[] forces;
+  delete[] idx;
+  delete[] id;
+  delete[] force;
 }
 
 
+void ALESolver::computeRestingDistance(){
+  computeDistances();
 
+  resting_distance = distance.vector();
+
+}
 
 
 

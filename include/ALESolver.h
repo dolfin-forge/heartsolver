@@ -176,6 +176,9 @@ namespace dolfin {
         // computes forces
 	void computeForces();
 
+        void computeRestingDistance();
+
+
 //        real mu_f;            // Dynamic viscosity
 //        real mu_s;            // Shear modulus
 //        real rho_f;           // Fluid density
